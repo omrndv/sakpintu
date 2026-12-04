@@ -1,0 +1,116 @@
+@extends('layouts.app')
+
+@section('title', 'Masuk Portal Warga & Admin — SAKPINTU')
+
+@section('content')
+    <div class="mx-auto max-w-lg px-4 py-8 sm:py-14">
+        <div x-data="{ mode: 'login' }" class="rounded-3xl border border-black/[0.08] bg-white p-6 shadow-sm sm:p-8">
+            <div class="text-center">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#111827] bg-[#DDF843] text-[#111827]">
+                    <i data-lucide="user" class="h-5 w-5"></i>
+                </span>
+                <h1 class="mt-3 text-[1.35rem] font-bold tracking-[-0.02em] text-[#111827]">Masuk ke SAKPINTU</h1>
+                <p class="mt-1 text-[0.82rem] text-[#6B7280]">
+                    Pilih peran demo di bawah untuk langsung mencoba Portal Warga, CS, Instansi, atau Super Admin.
+                </p>
+            </div>
+
+            @if (app()->isLocal() || config('app.debug'))
+                <!-- 1-Click Multi-Role Demo Access (Local/Debug Environment Only) -->
+                <div class="mt-5 space-y-2">
+                    <form action="{{ route('login.demo') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="role" value="citizen">
+                        <input type="hidden" name="redirect" value="{{ request()->query('redirect', route('portal.warga')) }}">
+                        <button type="submit" class="btn-lime w-full py-2.5 text-[0.85rem]">
+                            <i data-lucide="user" class="h-4 w-4"></i>
+                            Masuk sebagai Warga (Navigasi Live & Lacak Tiket)
+                        </button>
+                    </form>
+
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <form action="{{ route('login.demo') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="role" value="cs">
+                            <button type="submit" class="w-full rounded-xl border border-black/12 bg-[#F9F9FB] px-3 py-2 text-[0.78rem] font-bold text-[#111827] hover:border-[#111827] hover:bg-[#DDF843]/40">
+                                CS / Moderator
+                            </button>
+                        </form>
+                        <form action="{{ route('login.demo') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="role" value="polisi">
+                            <button type="submit" class="w-full rounded-xl border border-black/12 bg-[#F9F9FB] px-3 py-2 text-[0.78rem] font-bold text-[#111827] hover:border-[#111827] hover:bg-[#DDF843]/40">
+                                Polisi / Propam
+                            </button>
+                        </form>
+                        <form action="{{ route('login.demo') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="role" value="pemda">
+                            <button type="submit" class="w-full rounded-xl border border-black/12 bg-[#F9F9FB] px-3 py-2 text-[0.78rem] font-bold text-[#111827] hover:border-[#111827] hover:bg-[#DDF843]/40">
+                                Pemda / Dukcapil
+                            </button>
+                        </form>
+                        <form action="{{ route('login.demo') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="role" value="super_admin">
+                            <button type="submit" class="w-full rounded-xl bg-[#111827] px-3 py-2 text-[0.78rem] font-bold text-[#DDF843] hover:bg-black/85">
+                                Super Admin
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="my-5 flex items-center gap-3 text-[0.72rem] text-[#94A3B8]">
+                    <span class="h-px flex-1 bg-black/10"></span>
+                    <span>atau masuk dengan email</span>
+                    <span class="h-px flex-1 bg-black/10"></span>
+                </div>
+            @endif
+
+            <div class="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-[#EEF1F5] p-1">
+                <button type="button" @click="mode = 'login'" :class="mode === 'login' ? 'bg-white text-[#111827] font-bold shadow-2xs' : 'text-[#6B7280]'" class="rounded-lg py-1.5 text-[0.8rem]">Masuk</button>
+                <button type="button" @click="mode = 'register'" :class="mode === 'register' ? 'bg-white text-[#111827] font-bold shadow-2xs' : 'text-[#6B7280]'" class="rounded-lg py-1.5 text-[0.8rem]">Daftar Warga</button>
+            </div>
+
+            @if ($errors->any())
+                <div class="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[0.8rem] text-red-800">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
+            <form x-show="mode === 'login'" action="{{ route('login.submit') }}" method="POST" class="space-y-3.5">
+                @csrf
+                <div>
+                    <label class="block text-[0.78rem] font-semibold text-[#111827]">Email</label>
+                    <input type="email" name="email" value="{{ old('email') }}" required placeholder="warga@sakpintu.id" class="mt-1 w-full rounded-xl border border-black/15 px-3.5 py-2.5 text-[0.875rem] focus:border-[#111827] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[0.78rem] font-semibold text-[#111827]">Kata Sandi</label>
+                    <input type="password" name="password" required placeholder="password" class="mt-1 w-full rounded-xl border border-black/15 px-3.5 py-2.5 text-[0.875rem] focus:border-[#111827] focus:outline-none">
+                </div>
+                <button type="submit" class="w-full rounded-xl bg-[#111827] py-2.5 text-[0.875rem] font-semibold text-white hover:bg-black/85">
+                    Masuk Sekarang
+                </button>
+            </form>
+
+            <form x-show="mode === 'register'" x-cloak action="{{ route('register.submit') }}" method="POST" class="space-y-3.5">
+                @csrf
+                <div>
+                    <label class="block text-[0.78rem] font-semibold text-[#111827]">Nama Lengkap</label>
+                    <input type="text" name="name" required placeholder="Budi Santoso" class="mt-1 w-full rounded-xl border border-black/15 px-3.5 py-2.5 text-[0.875rem] focus:border-[#111827] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[0.78rem] font-semibold text-[#111827]">Email</label>
+                    <input type="email" name="email" required placeholder="nama@email.com" class="mt-1 w-full rounded-xl border border-black/15 px-3.5 py-2.5 text-[0.875rem] focus:border-[#111827] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[0.78rem] font-semibold text-[#111827]">Kata Sandi (min. 6 karakter)</label>
+                    <input type="password" name="password" required minlength="6" placeholder="••••••••" class="mt-1 w-full rounded-xl border border-black/15 px-3.5 py-2.5 text-[0.875rem] focus:border-[#111827] focus:outline-none">
+                </div>
+                <button type="submit" class="w-full rounded-xl bg-[#111827] py-2.5 text-[0.875rem] font-semibold text-white hover:bg-black/85">
+                    Buat Akun Warga
+                </button>
+            </form>
+        </div>
+    </div>
+@endsection

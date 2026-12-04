@@ -1,194 +1,398 @@
 @extends('layouts.app')
 
-@section('title', 'SAKPINTU — Satu Pintu Kesiapan Layanan Publik & Transparansi Tarif')
+@section('title', 'SAKPINTU — Satu Pintu Kesiapan Layanan Publik')
 
 @section('content')
-    <!-- Architectural Civic Hero -->
-    <section class="relative border-b border-slate-200 bg-white bg-civic-grid">
-        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-            <div class="max-w-3xl animate-fade-up">
-                <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-medium text-slate-600 shadow-2xs">
-                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
-                    Sistem Asistensi Kesiapan Pelayanan Publik Terpadu · SDG 16
+    <!-- 1. HERO SECTION (Zero Text Bloat, Animated Brush & Floating Cards) -->
+    <section class="relative overflow-x-clip bg-paper pt-6 pb-10 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+                <!-- Left Column -->
+                <div class="relative lg:col-span-6 animate-fade-up">
+                    <div class="inline-flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.08em] text-[#111827] uppercase sm:text-[0.74rem]">
+                        <span>SIAPKAN URUSAN</span>
+                        <span class="inline-flex items-center gap-1.5 rounded-md bg-[#DDF843] px-2.5 py-1 text-[0.68rem] font-bold tracking-[0.06em] text-[#111827]">
+                            <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+                            BEBAS PUNGLI
+                        </span>
+                    </div>
+
+                    <h1 class="mt-4 text-[clamp(1.9rem,1.25rem+2.9vw,3.35rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-[#111827]">
+                        Urus layanan publik lebih cepat dan
+                        <span class="relative inline-block">
+                            <span class="relative z-10">bebas pungli</span>
+                            <svg class="pointer-events-none absolute -bottom-1 left-0 -z-0 h-3 w-full sm:-bottom-1.5 sm:h-3.5" viewBox="0 0 280 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="animate-draw-stroke" d="M3 12.5C68 5.5 194 4 277 10.5" stroke="#9BB4F5" stroke-width="8" stroke-linecap="round" />
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <!-- Search Form -->
+                    <form action="{{ route('diagnose') }}" method="GET" class="mt-6 max-w-xl animate-fade-up delay-75">
+                        <div class="flex flex-col gap-2 rounded-2xl border border-black/12 bg-white p-1.5 shadow-[0_10px_28px_-14px_rgba(17,24,39,0.14)] transition-all focus-within:border-[#111827] sm:flex-row sm:items-center">
+                            <div class="flex flex-1 items-center gap-2.5 px-3">
+                                <i data-lucide="search" class="h-4 w-4 shrink-0 text-[#94A3B8]"></i>
+                                <input
+                                    type="text"
+                                    name="q"
+                                    required
+                                    placeholder="Ketik urusan: KTP hilang, bikin SIM, Paspor..."
+                                    class="w-full border-0 bg-transparent py-2 text-[0.9rem] text-[#111827] placeholder:text-[#94A3B8] focus:outline-none"
+                                >
+                            </div>
+                            <button type="submit" class="btn-lime shrink-0 px-5 py-2.5 text-[0.875rem]">
+                                Diagnosa
+                                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Quick Scenarios Chips -->
+                    <div class="mt-3.5 flex flex-wrap items-center gap-1.5 text-[0.75rem] animate-fade-up delay-150">
+                        @php
+                            $scenarios = [
+                                ['label' => 'Dompet hilang', 'q' => 'Dompet hilang isinya KTP, SIM C, dan STNK'],
+                                ['label' => 'Bikin SIM', 'q' => 'Buat SIM C baru'],
+                                ['label' => 'Paspor & SKCK', 'q' => 'Bikin Paspor baru dan SKCK untuk beasiswa'],
+                                ['label' => 'NIB UMKM', 'q' => 'Daftar NIB UMKM gratis lewat OSS'],
+                            ];
+                        @endphp
+                        @foreach ($scenarios as $sc)
+                            <a
+                                href="{{ route('diagnose', ['q' => $sc['q']]) }}"
+                                class="rounded-full border border-black/10 bg-white px-3 py-1 font-medium text-[#111827] transition-all hover:-translate-y-0.5 hover:border-[#111827] hover:bg-[#DDF843]"
+                            >
+                                {{ $sc['label'] }}
+                            </a>
+                        @endforeach
+                    </div>
+
+                    <!-- Instant 4-Tile Bento Quick Launch (Visible on BOTH Mobile & Desktop so user sees all tools in 2 seconds!) -->
+                    <div class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 animate-fade-up delay-225">
+                        <a href="{{ route('maps') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DDF843] text-[#111827]">
+                                <i data-lucide="map-pin" class="h-4.5 w-4.5"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="truncate text-[0.82rem] font-bold text-[#111827]">Peta Instansi</p>
+                                <p class="truncate text-[0.68rem] text-[#6B7280]">GPS & Radar 4 warna</p>
+                            </div>
+                        </a>
+
+                        <a href="{{ route('inspector') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF1F5] text-[#111827]">
+                                <i data-lucide="scan-eye" class="h-4.5 w-4.5"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="truncate text-[0.82rem] font-bold text-[#111827]">Cek Berkas</p>
+                                <p class="truncate text-[0.68rem] text-[#6B7280]">Kompres ≤200KB</p>
+                            </div>
+                        </a>
+
+                        <a href="{{ route('studio') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF1F5] text-[#111827]">
+                                <i data-lucide="file-text" class="h-4.5 w-4.5"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="truncate text-[0.82rem] font-bold text-[#111827]">Surat A4</p>
+                                <p class="truncate text-[0.68rem] text-[#6B7280]">Cetak PDF gratis</p>
+                            </div>
+                        </a>
+
+                        <a href="{{ route('radar') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-700">
+                                <i data-lucide="shield-alert" class="h-4.5 w-4.5"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="truncate text-[0.82rem] font-bold text-[#111827]">Radar Pungli</p>
+                                <p class="truncate text-[0.68rem] text-[#6B7280]">Cek & lapor tarif</p>
+                            </div>
+                        </a>
+                    </div>
                 </div>
 
-                <h1 class="mt-5 text-[36px] leading-[1.08] font-extrabold tracking-[-0.03em] text-[#0F172A] sm:text-[48px] lg:text-[54px]">
-                    Satu pintu sebelum ke loket —
-                    <span class="font-editorial font-normal italic text-[#1D4ED8]">anti bolak-balik, anti pungli.</span>
-                </h1>
+                <!-- Right Column: Editorial Photo + Animated Squiggle + Floating KPI Cards -->
+                <div class="relative hidden sm:block lg:col-span-6 lg:pl-6 animate-fade-up delay-150">
+                    <svg class="pointer-events-none absolute -top-5 -right-2 z-20 h-16 w-20 text-[#DDF843]" viewBox="0 0 104 88" fill="none" aria-hidden="true">
+                        <path class="animate-draw-stroke" d="M12 18L36 6L28 38L62 18L48 56L84 36L72 74L98 62" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
 
-                <p class="mt-4 max-w-2xl text-[16px] leading-[1.65] text-slate-600">
-                    Ceritakan urusan administrasi Anda dalam bahasa sehari-hari. SAKPINTU menyusun urutan lintas-instansi, memeriksa kesiapan foto berkas secara lokal, mencetak surat resmi A4, dan membandingkan tarif negara terhadap pungutan liar.
-                </p>
-
-                <!-- Command Search Form -->
-                <form action="{{ route('diagnose') }}" method="GET" class="mt-8 animate-fade-up delay-75">
-                    <div class="flex flex-col gap-2 rounded-xl border border-slate-300 bg-white p-2 shadow-sm transition-all duration-150 focus-within:border-[#1D4ED8] focus-within:ring-4 focus-within:ring-blue-50 sm:flex-row sm:items-center">
-                        <div class="flex flex-1 items-center gap-2.5 px-2.5">
-                            <i data-lucide="search" class="h-4.5 w-4.5 shrink-0 text-slate-400"></i>
-                            <input
-                                type="text"
-                                name="q"
-                                required
-                                placeholder="Contoh: Dompet hilang isinya KTP, SIM C, dan STNK..."
-                                class="w-full border-0 bg-transparent py-2 text-[15px] text-[#0F172A] placeholder:text-slate-400 focus:outline-none"
+                    <div class="relative mx-auto max-w-[29rem] lg:ml-auto lg:mr-0">
+                        <div class="overflow-hidden rounded-3xl bg-[#EEF1F5] shadow-[0_24px_56px_-22px_rgba(17,24,39,0.24)]">
+                            <img
+                                src="{{ asset('images/hero-citizen.jpg') }}"
+                                alt="Warga menyiapkan dokumen layanan publik melalui SAKPINTU"
+                                class="block aspect-[1/1] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                             >
                         </div>
-                        <button
-                            type="submit"
-                            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-5 py-2.5 text-[14px] font-semibold text-white transition-colors duration-150 hover:bg-[#1D4ED8]"
-                        >
-                            Diagnosa Urusan
-                            <i data-lucide="arrow-right" class="h-4 w-4"></i>
-                        </button>
+
+                        <!-- Gently Floating Stat Card 1 -->
+                        <div class="card-float animate-float-slow absolute right-4 bottom-24 z-20 flex items-center gap-3 px-4 py-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF1F5] text-[#111827]">
+                                <i data-lucide="shield-check" class="h-4.5 w-4.5"></i>
+                            </span>
+                            <div class="min-w-0 pr-1">
+                                <p class="text-[0.7rem] leading-tight font-medium text-[#6B7280]">Bebas<br>pungli</p>
+                            </div>
+                            <p class="font-mono-num text-[1.35rem] font-semibold tracking-[-0.03em] text-[#111827]">
+                                {{ $stats['clean_rate'] }}%
+                            </p>
+                        </div>
+
+                        <!-- Gently Floating Stat Card 2 -->
+                        <div class="card-float animate-float-delayed absolute right-4 bottom-4 z-20 flex items-center gap-3 px-4 py-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DDF843] text-[#111827]">
+                                <i data-lucide="clock" class="h-4.5 w-4.5"></i>
+                            </span>
+                            <div class="min-w-0 pr-1">
+                                <p class="text-[0.7rem] leading-tight font-medium text-[#6B7280]">Rata<br>loket</p>
+                            </div>
+                            <p class="font-mono-num text-[1.35rem] font-semibold tracking-[-0.03em] text-[#111827]">
+                                ~{{ $stats['avg_wait'] }}<span class="ml-0.5 text-[0.8rem] font-medium text-[#6B7280]">m</span>
+                            </p>
+                        </div>
                     </div>
-                </form>
-
-                <!-- Quick Real-World Multi-Case Scenarios -->
-                <div class="mt-4 flex flex-wrap items-center gap-2 animate-fade-up delay-150">
-                    <span class="text-[12px] font-medium text-slate-500">Coba skenario nyata:</span>
-                    @php
-                        $scenarios = [
-                            'Dompet hilang isinya KTP, SIM C, dan STNK',
-                            'KTP hilang pas pindah kos, SIM C mati 2 bulan',
-                            'Bikin Paspor baru dan SKCK untuk beasiswa',
-                            'Daftar NIB UMKM gratis lewat OSS',
-                        ];
-                    @endphp
-                    @foreach ($scenarios as $sc)
-                        <a
-                            href="{{ route('diagnose', ['q' => $sc]) }}"
-                            class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[12px] font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-white hover:text-[#1D4ED8]"
-                        >
-                            {{ $sc }}
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-
-            <!-- Live Civic Ledger Strip -->
-            <div class="mt-12 grid grid-cols-2 divide-slate-200 rounded-xl border border-slate-200 bg-white sm:grid-cols-4 sm:divide-x animate-fade-up delay-225">
-                <div class="p-4 sm:p-5">
-                    <p class="text-[11.5px] font-semibold tracking-[0.04em] text-slate-500 uppercase">Layanan Terverifikasi</p>
-                    <p class="font-mono-num mt-1.5 text-[26px] font-semibold text-[#0F172A]">{{ $stats['services_count'] }}</p>
-                    <p class="mt-0.5 text-[12px] text-slate-500">Rujukan UU & PP resmi</p>
-                </div>
-                <div class="border-l border-slate-200 p-4 sm:border-l-0 sm:p-5">
-                    <p class="text-[11.5px] font-semibold tracking-[0.04em] text-slate-500 uppercase">Layanan Gratis (Rp 0)</p>
-                    <p class="font-mono-num mt-1.5 text-[26px] font-semibold text-emerald-700">{{ $stats['free_count'] }}</p>
-                    <p class="mt-0.5 text-[12px] text-slate-500">Dilindungi UU Adminduk</p>
-                </div>
-                <div class="border-t border-slate-200 p-4 sm:border-t-0 sm:p-5">
-                    <p class="text-[11.5px] font-semibold tracking-[0.04em] text-slate-500 uppercase">Indeks Bebas Pungli</p>
-                    <p class="font-mono-num mt-1.5 text-[26px] font-semibold text-[#0F172A]">{{ $stats['clean_rate'] }}%</p>
-                    <p class="mt-0.5 text-[12px] text-slate-500">Dari {{ $stats['total_reports'] }} laporan radar</p>
-                </div>
-                <div class="border-t border-l border-slate-200 p-4 sm:border-t-0 sm:border-l-0 sm:p-5">
-                    <p class="text-[11.5px] font-semibold tracking-[0.04em] text-slate-500 uppercase">Rata-rata Waktu Loket</p>
-                    <p class="font-mono-num mt-1.5 text-[26px] font-semibold text-[#0F172A]">~{{ $stats['avg_wait'] }} <span class="text-[14px] font-normal text-slate-500">mnt</span></p>
-                    <p class="mt-0.5 text-[12px] text-slate-500">Bila berkas siap lengkap</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4-Pillar Civic Toolkit -->
-    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-                <p class="text-[12px] font-semibold tracking-[0.05em] text-[#1D4ED8] uppercase">Ekosistem 4 Pilar</p>
-                <h2 class="mt-1 text-[24px] font-bold tracking-[-0.02em] text-[#0F172A]">
-                    Satu alur terhubung dari persiapan sampai pengawasan
+    <!-- 2. COMPACT TRUST & AGENCY STRIP -->
+    <section data-reveal class="hidden border-y border-black/[0.05] bg-paper py-6 sm:block">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-6 text-[#6B7280]/80">
+                @php
+                    $agencies = [
+                        ['icon' => 'landmark', 'name' => 'dukcapil'],
+                        ['icon' => 'shield', 'name' => 'polri · skck'],
+                        ['icon' => 'globe', 'name' => 'imigrasi'],
+                        ['icon' => 'car', 'name' => 'korlantas'],
+                        ['icon' => 'briefcase', 'name' => 'oss · bkpm'],
+                        ['icon' => 'scale', 'name' => 'ombudsman'],
+                    ];
+                @endphp
+                @foreach ($agencies as $ag)
+                    <div class="flex items-center gap-2 select-none transition-colors hover:text-[#111827]">
+                        <i data-lucide="{{ $ag['icon'] }}" class="h-4 w-4 stroke-[1.8]"></i>
+                        <span class="text-[0.9rem] font-bold tracking-[-0.02em]">{{ $ag['name'] }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE FEATURE PREVIEW (Desktop & Tablet, Ultra-Short Copy) -->
+    <section
+        data-reveal
+        x-data="{
+            activeTab: 'peta',
+            tabs: {
+                peta: {
+                    label: 'Peta & Radar',
+                    heading: 'Cari lokasi terdekat + warna radar pungli',
+                    desc: 'Ketik tujuan seperti buat SIM — rute 3 tahap & pin Hijau–Hitam langsung tampil.',
+                    cta: 'Buka Peta',
+                    href: '{{ route('maps') }}',
+                    badge: 'GPS Live',
+                    kpi1Label: 'Bebas Pungli',
+                    kpi1Val: '{{ $stats['clean_rate'] }}%',
+                    kpi2Label: 'Kota Aktif',
+                    kpi2Val: '5 Kota',
+                    kpi3Label: 'Level Pin',
+                    kpi3Val: '4 Warna',
+                    kpi4Label: 'Rute',
+                    kpi4Val: 'OSRM',
+                    tooltip: 'Hijau–Hitam'
+                },
+                diagnosa: {
+                    label: 'Diagnosa',
+                    heading: 'Urutan instansi & contoh berkas visual',
+                    desc: 'Checklist syarat, contoh foto dokumen, dan tarif resmi UU dalam 1 layar.',
+                    cta: 'Mulai Diagnosa',
+                    href: '{{ route('diagnose') }}',
+                    badge: '{{ $stats['services_count'] }} Layanan',
+                    kpi1Label: 'Layanan Rp 0',
+                    kpi1Val: '{{ $stats['free_count'] }}',
+                    kpi2Label: 'Rata Loket',
+                    kpi2Val: '~{{ $stats['avg_wait'] }}m',
+                    kpi3Label: 'Contoh Foto',
+                    kpi3Val: 'Ada',
+                    kpi4Label: 'Rujukan',
+                    kpi4Val: 'UU & PP',
+                    tooltip: 'Rp 0 Resmi'
+                },
+                inspektor: {
+                    label: 'Cek Berkas',
+                    heading: 'Kompres foto ≤ 200 KB langsung di perangkat',
+                    desc: 'Deteksi buram/gelap untuk M-Paspor & OSS tanpa unggah ke server.',
+                    cta: 'Cek Foto',
+                    href: '{{ route('inspector') }}',
+                    badge: '100% Lokal',
+                    kpi1Label: 'Privasi NIK',
+                    kpi1Val: '100%',
+                    kpi2Label: 'Target File',
+                    kpi2Val: '≤200KB',
+                    kpi3Label: 'Preset',
+                    kpi3Val: '3 Portal',
+                    kpi4Label: 'Upload',
+                    kpi4Val: '0 Byte',
+                    tooltip: 'Lolos Portal'
+                },
+                portal: {
+                    label: 'Lapor & CS',
+                    heading: 'Lacak tiket laporan & live chat CS',
+                    desc: 'Kirim laporan resmi, pantau tindak lanjut instansi, atau chat CS manusia.',
+                    cta: 'Buka Portal',
+                    href: '{{ route('portal.warga') }}',
+                    badge: '5 Tahap',
+                    kpi1Label: 'Laporan Bersih',
+                    kpi1Val: '{{ $stats['clean_rate'] }}%',
+                    kpi2Label: 'Live Chat',
+                    kpi2Val: 'AI → CS',
+                    kpi3Label: 'Identitas',
+                    kpi3Val: 'Disamar',
+                    kpi4Label: 'Tracking',
+                    kpi4Val: 'Real-Time',
+                    tooltip: 'Tiket Resmi'
+                }
+            }
+        }"
+        class="hidden bg-paper py-16 sm:block sm:py-20"
+    >
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-xl text-center">
+                <h2 class="text-[clamp(1.65rem,1.2rem+1.8vw,2.35rem)] leading-[1.14] font-semibold tracking-[-0.025em] text-[#111827]">
+                    Satu aplikasi untuk semua urusan loket
                 </h2>
             </div>
-            <p class="text-[13.5px] text-slate-500">Seluruh alat saling membawa konteks kasus Anda.</p>
-        </div>
 
-        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <a href="{{ route('diagnose') }}" class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-150 hover:border-slate-300 hover:shadow-sm">
-                <div>
-                    <div class="flex items-center justify-between">
-                        <span class="font-mono-num text-[11px] font-semibold text-slate-400">01</span>
-                        <i data-lucide="git-branch" class="h-4.5 w-4.5 text-[#1D4ED8]"></i>
-                    </div>
-                    <h3 class="mt-4 text-[16px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">Diagnosa Lintas-Instansi</h3>
-                    <p class="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
-                        Menyusun urutan pengerjaan antar-instansi (Polsek → Dukcapil → Satpas) lengkap dengan checklist & dasar hukum.
-                    </p>
+            <div class="mt-7 border-b border-black/10">
+                <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-2">
+                    <template x-for="(tab, key) in tabs" :key="key">
+                        <button
+                            type="button"
+                            @click="activeTab = key"
+                            :class="activeTab === key ? 'border-[#111827] text-[#111827] font-semibold' : 'border-transparent text-[#9CA3AF] hover:text-[#111827] font-medium'"
+                            class="-mb-px border-b-2 pb-3 text-[0.9rem] transition-colors"
+                            x-text="tab.label"
+                        ></button>
+                    </template>
                 </div>
-                <span class="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#0F172A] group-hover:text-[#1D4ED8]">
-                    Mulai diagnosa <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-                </span>
-            </a>
+            </div>
 
-            <a href="{{ route('inspector') }}" class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-150 hover:border-slate-300 hover:shadow-sm">
-                <div>
-                    <div class="flex items-center justify-between">
-                        <span class="font-mono-num text-[11px] font-semibold text-slate-400">02</span>
-                        <i data-lucide="scan-eye" class="h-4.5 w-4.5 text-emerald-700"></i>
+            <div class="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+                <div class="lg:col-span-4 space-y-4">
+                    <h3 class="text-[1.75rem] leading-[1.16] font-semibold tracking-[-0.025em] text-[#111827]" x-text="tabs[activeTab].heading"></h3>
+                    <p class="text-[0.9rem] leading-relaxed text-[#6B7280]" x-text="tabs[activeTab].desc"></p>
+                    <div class="pt-1">
+                        <a :href="tabs[activeTab].href" class="btn-lime px-5 py-2.5 text-[0.875rem]">
+                            <span x-text="tabs[activeTab].cta"></span>
+                            <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                        </a>
                     </div>
-                    <h3 class="mt-4 text-[16px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">Inspektor & Kompres Berkas</h3>
-                    <p class="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
-                        Deteksi foto buram/gelap & kompres otomatis ≤ 200 KB agar lolos portal M-Paspor/OSS. 100% lokal di browser.
-                    </p>
                 </div>
-                <span class="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#0F172A] group-hover:text-[#1D4ED8]">
-                    Periksa berkas <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-                </span>
-            </a>
 
-            <a href="{{ route('studio') }}" class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-150 hover:border-slate-300 hover:shadow-sm">
-                <div>
-                    <div class="flex items-center justify-between">
-                        <span class="font-mono-num text-[11px] font-semibold text-slate-400">03</span>
-                        <i data-lucide="file-text" class="h-4.5 w-4.5 text-slate-700"></i>
-                    </div>
-                    <h3 class="mt-4 text-[16px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">Studio Surat Resmi A4</h3>
-                    <p class="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
-                        Buat Surat Kehilangan, Kuasa, Domisili, & Perubahan Data dengan pratinjau A4 live siap cetak PDF gratis.
-                    </p>
-                </div>
-                <span class="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#0F172A] group-hover:text-[#1D4ED8]">
-                    Buka studio surat <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-                </span>
-            </a>
+                <div class="relative lg:col-span-8">
+                    <div class="pointer-events-none absolute -top-4 -right-4 bottom-4 left-8 rounded-2xl bg-[#DCE4F7]"></div>
+                    <div class="relative z-10 overflow-hidden rounded-2xl border-[1.5px] border-[#111827] bg-[#F8F9FB] shadow-[0_24px_56px_-24px_rgba(17,24,39,0.22)]">
+                        <div class="p-5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <h4 class="text-[0.95rem] font-bold text-[#111827]" x-text="tabs[activeTab].label"></h4>
+                                    <span class="rounded-full bg-[#111827] px-2.5 py-0.5 text-[0.65rem] font-bold text-[#DDF843]" x-text="tabs[activeTab].badge"></span>
+                                </div>
+                                <span class="rounded-full bg-white px-2.5 py-1 text-[0.65rem] font-medium text-[#6B7280] shadow-2xs">SAKPINTU Live</span>
+                            </div>
 
-            <a href="{{ route('radar') }}" class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-150 hover:border-slate-300 hover:shadow-sm">
-                <div>
-                    <div class="flex items-center justify-between">
-                        <span class="font-mono-num text-[11px] font-semibold text-slate-400">04</span>
-                        <i data-lucide="shield-alert" class="h-4.5 w-4.5 text-red-700"></i>
+                            <div class="mt-4 grid grid-cols-4 gap-2.5">
+                                <div class="card-spring rounded-xl bg-[#DDF843] p-3">
+                                    <p class="font-mono-num text-[1.1rem] font-bold text-[#111827]" x-text="tabs[activeTab].kpi1Val"></p>
+                                    <p class="mt-0.5 text-[0.65rem] font-medium text-[#111827]/75" x-text="tabs[activeTab].kpi1Label"></p>
+                                </div>
+                                <div class="card-spring rounded-xl bg-white p-3 shadow-2xs">
+                                    <p class="font-mono-num text-[1.1rem] font-bold text-[#111827]" x-text="tabs[activeTab].kpi2Val"></p>
+                                    <p class="mt-0.5 text-[0.65rem] text-[#6B7280]" x-text="tabs[activeTab].kpi2Label"></p>
+                                </div>
+                                <div class="card-spring rounded-xl bg-white p-3 shadow-2xs">
+                                    <p class="font-mono-num text-[1.1rem] font-bold text-[#111827]" x-text="tabs[activeTab].kpi3Val"></p>
+                                    <p class="mt-0.5 text-[0.65rem] text-[#6B7280]" x-text="tabs[activeTab].kpi3Label"></p>
+                                </div>
+                                <div class="card-spring rounded-xl bg-white p-3 shadow-2xs">
+                                    <p class="font-mono-num text-[1.1rem] font-bold text-[#111827]" x-text="tabs[activeTab].kpi4Val"></p>
+                                    <p class="mt-0.5 text-[0.65rem] text-[#6B7280]" x-text="tabs[activeTab].kpi4Label"></p>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 grid grid-cols-12 gap-3">
+                                <div class="col-span-7 rounded-xl bg-white p-3.5 shadow-2xs">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[0.72rem] font-semibold text-[#111827]">Indeks Kesiapan</span>
+                                        <span class="rounded-md bg-[#111827] px-2 py-0.5 text-[0.6rem] font-semibold text-[#DDF843]" x-text="tabs[activeTab].tooltip"></span>
+                                    </div>
+                                    <div class="mt-4 flex items-end justify-between gap-2">
+                                        @php
+                                            $bars = [
+                                                ['label' => 'KTP', 'h1' => 44, 'h2' => 78],
+                                                ['label' => 'SIM', 'h1' => 58, 'h2' => 90],
+                                                ['label' => 'SKCK', 'h1' => 38, 'h2' => 56],
+                                                ['label' => 'Paspor', 'h1' => 64, 'h2' => 74],
+                                                ['label' => 'NIB', 'h1' => 70, 'h2' => 94],
+                                            ];
+                                        @endphp
+                                        @foreach ($bars as $b)
+                                            <div class="flex flex-1 flex-col items-center gap-1.5">
+                                                <div class="flex h-20 w-full items-end justify-center gap-1">
+                                                    <span class="w-2.5 rounded-t-full bg-[#9BB4F5] transition-all duration-500 hover:opacity-80" style="height: {{ $b['h1'] }}%"></span>
+                                                    <span class="w-2.5 rounded-t-full bg-[#DDF843] transition-all duration-500 hover:opacity-80" style="height: {{ $b['h2'] }}%"></span>
+                                                </div>
+                                                <span class="text-[0.6rem] text-[#94A3B8]">{{ $b['label'] }}</span>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+
+                                <div class="col-span-5 flex flex-col justify-center rounded-xl bg-white p-3.5 shadow-2xs space-y-3">
+                                    <div>
+                                        <div class="flex justify-between text-[0.65rem] text-[#6B7280]">
+                                            <span>Tarif Resmi</span>
+                                            <span class="font-mono-num font-bold text-[#111827]">{{ $stats['clean_rate'] }}%</span>
+                                        </div>
+                                        <div class="mt-1 h-2 w-full rounded-full bg-[#EEF1F5]">
+                                            <div class="h-2 rounded-full bg-[#DDF843]" style="width: {{ $stats['clean_rate'] }}%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-[0.65rem] text-[#6B7280]">
+                                            <span>Kesiapan Berkas</span>
+                                            <span class="font-mono-num font-bold text-[#111827]">94%</span>
+                                        </div>
+                                        <div class="mt-1 h-2 w-full rounded-full bg-[#EEF1F5]">
+                                            <div class="h-2 w-[94%] rounded-full bg-[#111827]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h3 class="mt-4 text-[16px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">Radar & Kalkulator Pungli</h3>
-                    <p class="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
-                        Hitung selisih dugaan pungli terhadap tarif resmi negara dan susun draft pengaduan SP4N-LAPOR! dalam 1 klik.
-                    </p>
                 </div>
-                <span class="mt-5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#0F172A] group-hover:text-[#1D4ED8]">
-                    Buka radar <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-                </span>
-            </a>
+            </div>
         </div>
     </section>
 
-    <!-- Verified Public Services Directory (Interactive Filter) -->
-    <section x-data="{ activeCategory: 'Semua' }" class="mx-auto max-w-6xl px-4 pb-8 sm:px-6 lg:px-8">
-        <div class="border-t border-slate-200 pt-10">
-            <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div>
-                    <p class="text-[12px] font-semibold tracking-[0.05em] text-slate-500 uppercase">Direktori Tarif & Syarat Resmi</p>
-                    <h2 class="mt-1 text-[24px] font-bold tracking-[-0.02em] text-[#0F172A]">
-                        Pilih layanan publik yang ingin Anda siapkan
-                    </h2>
-                </div>
+    <!-- 4. ULTRA-CLEAN 2-LINE SERVICE DIRECTORY (Zero Text Clutter!) -->
+    <section data-reveal x-data="{ activeCategory: 'Semua' }" class="bg-paper-band py-10 sm:bg-paper sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col justify-between gap-3.5 lg:flex-row lg:items-end">
+                <h2 class="text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#111827] sm:text-[clamp(1.6rem,1.2rem+1.4vw,2.1rem)]">
+                    Pilih layanan
+                </h2>
 
-                <!-- Category Filter Tabs -->
-                <div class="flex flex-wrap items-center gap-1.5 lg:flex-nowrap">
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:flex-nowrap lg:overflow-visible lg:pb-0">
                     <button
                         type="button"
                         @click="activeCategory = 'Semua'"
-                        :class="activeCategory === 'Semua' ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
-                        class="whitespace-nowrap rounded-lg border px-3 py-1.5 text-[12.5px] font-medium transition-colors"
+                        :class="activeCategory === 'Semua' ? 'bg-[#111827] text-white border-[#111827]' : 'bg-white text-[#6B7280] border-black/10 hover:text-[#111827]'"
+                        class="shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[0.75rem] font-semibold transition-colors sm:rounded-lg"
                     >
                         Semua
                     </button>
@@ -196,8 +400,8 @@
                         <button
                             type="button"
                             @click="activeCategory = '{{ $cat }}'"
-                            :class="activeCategory === '{{ $cat }}' ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'"
-                            class="whitespace-nowrap rounded-lg border px-3 py-1.5 text-[12.5px] font-medium transition-colors"
+                            :class="activeCategory === '{{ $cat }}' ? 'bg-[#111827] text-white border-[#111827]' : 'bg-white text-[#6B7280] border-black/10 hover:text-[#111827]'"
+                            class="shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-[0.75rem] font-semibold transition-colors sm:rounded-lg"
                         >
                             {{ $cat }}
                         </button>
@@ -205,36 +409,78 @@
                 </div>
             </div>
 
-            <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-                @foreach ($services as $service)
+            <!-- Ultra-Clean 2-Line Cards: Name + Agency + Price Pill (Legal basis lives inside Diagnosa!) -->
+            <div class="mt-5 grid grid-cols-1 gap-2.5 sm:mt-7 sm:grid-cols-2 sm:gap-3.5">
+                @foreach ($services as $idx => $service)
                     <a
                         href="{{ route('diagnose', ['layanan' => $service->slug]) }}"
                         x-show="activeCategory === 'Semua' || activeCategory === '{{ $service->category }}'"
                         x-transition.opacity.duration.150ms
-                        class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-150 hover:border-[#1D4ED8]/50 hover:shadow-sm"
+                        data-reveal
+                        data-reveal-delay="{{ ($idx % 4) * 55 }}"
+                        class="card-spring group flex items-center justify-between gap-3 rounded-2xl border border-black/[0.08] bg-white px-4 py-3.5 sm:px-5 sm:py-4"
                     >
-                        <div class="flex items-start justify-between gap-4">
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2 text-[11.5px] font-semibold text-slate-500">
-                                    <span>{{ $service->category }}</span>
-                                    <span class="text-slate-300">·</span>
-                                    <span class="truncate">{{ $service->agency }}</span>
-                                </div>
-                                <h3 class="mt-1.5 text-[16px] font-bold text-[#0F172A] group-hover:text-[#1D4ED8]">
-                                    {{ $service->name }}
-                                </h3>
-                            </div>
-                            <span class="font-mono-num shrink-0 rounded-md px-2.5 py-1 text-[12px] font-semibold {{ $service->official_fee === 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80' : 'bg-slate-100 text-[#0F172A] border border-slate-200' }}">
-                                {{ $service->formatted_fee }}
-                            </span>
+                        <div class="min-w-0">
+                            <h3 class="truncate text-[0.94rem] font-semibold text-[#111827] sm:text-[1rem]">
+                                {{ $service->short_name }}
+                            </h3>
+                            <p class="mt-0.5 truncate text-[0.74rem] text-[#6B7280]">
+                                {{ $service->agency }} · {{ \Illuminate\Support\Str::limit($service->sla_estimate, 24) }}
+                            </p>
                         </div>
 
-                        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-[12px] text-slate-500">
-                            <span class="truncate">{{ $service->legal_basis }}</span>
-                            <span class="font-mono-num shrink-0 text-slate-600">SLA: {{ $service->sla_estimate }}</span>
+                        <div class="flex shrink-0 items-center gap-2">
+                            <span class="font-mono-num rounded-full px-2.5 py-1 text-[0.72rem] font-bold {{ $service->official_fee === 0 ? 'bg-[#DDF843] text-[#111827]' : 'bg-[#EEF1F5] text-[#111827]' }}">
+                                {{ $service->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($service->official_fee, 0, ',', '.') }}
+                            </span>
+                            <i data-lucide="chevron-right" class="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#111827]"></i>
                         </div>
                     </a>
                 @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ULTRA-LIGHT BENEFIT PILLS + COMPACT CTA BANNER (Replaces 6-paragraph essay!) -->
+    <section data-reveal class="bg-paper py-12 sm:bg-paper-band sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-start justify-between gap-6 rounded-3xl bg-paper-band p-6 sm:bg-transparent sm:p-0 lg:flex-row lg:items-center">
+                <div>
+                    <div class="mb-4 flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[0.74rem] font-semibold text-[#111827] shadow-2xs">
+                            <i data-lucide="check" class="h-3.5 w-3.5 text-emerald-600"></i> 100% Gratis
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[0.74rem] font-semibold text-[#111827] shadow-2xs">
+                            <i data-lucide="check" class="h-3.5 w-3.5 text-emerald-600"></i> Privasi Lokal
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[0.74rem] font-semibold text-[#111827] shadow-2xs">
+                            <i data-lucide="check" class="h-3.5 w-3.5 text-emerald-600"></i> Peta 4 Warna
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[0.74rem] font-semibold text-[#111827] shadow-2xs">
+                            <i data-lucide="check" class="h-3.5 w-3.5 text-emerald-600"></i> Rujukan UU Resmi
+                        </span>
+                    </div>
+                    <h2 class="text-[1.5rem] leading-[1.15] font-semibold tracking-[-0.03em] text-[#111827] sm:text-[2.25rem]">
+                        Siap sebelum berangkat ke
+                        <span class="relative inline-block">
+                            <span class="relative z-10">loket pelayanan.</span>
+                            <svg class="pointer-events-none absolute -bottom-1 left-0 -z-0 h-3 w-full" viewBox="0 0 280 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="animate-draw-stroke" d="M3 12C76 6 196 5 277 11" stroke="#DDF843" stroke-width="9" stroke-linecap="round" />
+                            </svg>
+                        </span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="{{ route('diagnose') }}" class="btn-lime px-5 py-3 text-[0.875rem]">
+                        Mulai Diagnosa
+                        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                    </a>
+                    <a href="{{ route('maps') }}" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-black/15 bg-white px-5 py-3 text-[0.875rem] font-semibold text-[#111827] transition-all hover:-translate-y-0.5 hover:border-[#111827]">
+                        <i data-lucide="map-pin" class="h-4 w-4"></i>
+                        Buka Peta
+                    </a>
+                </div>
             </div>
         </div>
     </section>

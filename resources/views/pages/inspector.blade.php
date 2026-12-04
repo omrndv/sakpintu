@@ -1,23 +1,17 @@
-@extends('layouts.app')
+@extends(request()->routeIs('portal.warga.*') ? 'layouts.warga' : 'layouts.app')
 
 @section('title', 'Inspektor & Kompresor Berkas On-Device — SAKPINTU')
 
 @section('content')
-    <section class="border-b border-slate-200 bg-white">
-        <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <p class="text-[12px] font-semibold tracking-[0.05em] text-emerald-700 uppercase">Pilar 02 · 100% On-Device Computer Vision</p>
-                    <h1 class="mt-1 text-[28px] font-extrabold tracking-[-0.025em] text-[#0F172A] sm:text-[34px]">
-                        Inspektor & Kompresor Berkas Siap Unggah
-                    </h1>
-                    <p class="mt-1.5 max-w-2xl text-[14.5px] text-slate-600">
-                        Periksa ketajaman, pencahayaan, dan batas ukuran file sebelum mengunggah ke portal pemerintah (M-Paspor, IKD, SINAR, OSS). Foto tidak pernah meninggalkan perangkat Anda.
-                    </p>
-                </div>
-                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[12px] font-semibold text-emerald-800">
-                    <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
-                    Zero Server Upload · Privasi NIK Terjaga
+    <section class="border-b border-black/[0.06] bg-paper-band">
+        <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h1 class="text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#111827] sm:text-[1.85rem]">
+                    Cek & Kompres Foto Berkas
+                </h1>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-[0.72rem] font-semibold text-[#111827] shadow-2xs">
+                    <span class="h-2 w-2 rounded-full bg-[#DDF843] ring-2 ring-[#111827]/20"></span>
+                    100% Lokal di Perangkat
                 </span>
             </div>
         </div>
@@ -25,71 +19,75 @@
 
     <div
         x-data="documentInspector()"
-        class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8"
+        class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
     >
         @if ($contextService)
-            <div class="mb-6 flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-[13px] text-slate-800">
-                <span>Menyiapkan berkas untuk layanan: <strong>{{ $contextService->name }}</strong></span>
-                <a href="{{ route('diagnose', ['layanan' => $contextService->slug]) }}" class="font-semibold text-[#1D4ED8] hover:underline">← Kembali ke Diagnosa</a>
+            <div class="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#9BB4F5] bg-[#DCE4F7]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
+                <span>Berkas untuk: <strong>{{ $contextService->name }}</strong></span>
+                <a href="{{ route('diagnose', ['layanan' => $contextService->slug]) }}" class="shrink-0 font-semibold text-[#1E3A8A] hover:underline">← Kembali</a>
             </div>
         @endif
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <!-- Left (7 cols): Upload Dropzone + Live Canvas Preview -->
-            <div class="space-y-4 lg:col-span-7">
-                <!-- Portal Preset Selector -->
-                <div class="rounded-xl border border-slate-200 bg-white p-4">
-                    <p class="text-[12px] font-bold tracking-[0.03em] text-slate-500 uppercase">Target Standar Portal Pemerintah</p>
-                    <div class="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+            <!-- Left (7 cols): Upload FIRST on mobile (iLovePDF style), Preset right below -->
+            <div class="flex flex-col gap-4 lg:col-span-7">
+                <!-- Portal Preset Selector (2nd on mobile, 1st on desktop) -->
+                <div class="order-2 rounded-2xl border border-black/[0.08] bg-white p-4 sm:order-1">
+                    <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Target Standar Portal</p>
+                    <div class="mt-2.5 grid grid-cols-3 gap-2">
                         <template x-for="preset in presets" :key="preset.id">
                             <button
                                 type="button"
                                 @click="selectPreset(preset.id)"
-                                :class="activePreset === preset.id ? 'border-[#1D4ED8] bg-blue-50/70 text-[#1D4ED8]' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
-                                class="rounded-lg border px-3 py-2 text-left transition-colors"
+                                :class="activePreset === preset.id ? 'border-[#111827] bg-[#DDF843] text-[#111827]' : 'border-black/10 bg-[#F9F9FB] text-[#6B7280] hover:text-[#111827]'"
+                                class="rounded-xl border px-2.5 py-2 text-left transition-colors sm:px-3"
                             >
-                                <span class="block text-[13px] font-bold" x-text="preset.name"></span>
-                                <span class="font-mono-num text-[11.5px] opacity-80" x-text="'Maks ' + preset.maxKb + ' KB · ' + preset.minWidth + 'px'"></span>
+                                <span class="block truncate text-[0.78rem] font-bold sm:text-[0.82rem]" x-text="preset.name"></span>
+                                <span class="font-mono-num block text-[0.68rem] opacity-80" x-text="'≤' + preset.maxKb + ' KB'"></span>
                             </button>
                         </template>
                     </div>
                 </div>
 
-                <!-- Upload / Preview Box -->
-                <div class="rounded-xl border border-slate-200 bg-white p-5">
+                <!-- Upload / Preview Box (1st on mobile — instant iLovePDF feel!) -->
+                <div class="order-1 rounded-2xl border border-black/[0.08] bg-white p-4 sm:order-2 sm:p-5">
                     <div
                         x-show="!previewUrl"
                         @dragover.prevent="dragging = true"
                         @dragleave.prevent="dragging = false"
                         @drop.prevent="handleDrop($event)"
-                        :class="dragging ? 'border-[#1D4ED8] bg-blue-50/40' : 'border-slate-300 bg-slate-50/50'"
-                        class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-12 text-center transition-colors"
+                        :class="dragging ? 'border-[#111827] bg-[#DCE4F7]/35' : 'border-black/15 bg-[#F9F9FB]'"
+                        class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-9 text-center transition-colors sm:px-6 sm:py-12"
                     >
-                        <i data-lucide="upload-cloud" class="h-9 w-9 text-slate-400"></i>
-                        <p class="mt-3 text-[15px] font-bold text-[#0F172A]">Unggah foto KTP, KK, Pasfoto, atau Surat</p>
-                        <p class="mt-1 max-w-md text-[13px] text-slate-500">
-                            Format JPG, PNG, atau WEBP. Diproses langsung menggunakan Canvas di browser tanpa dikirim ke internet.
+                        <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDF843] text-[#111827] shadow-2xs">
+                            <i data-lucide="upload-cloud" class="h-7 w-7"></i>
+                        </span>
+                        <p class="mt-3.5 text-[1rem] font-bold text-[#111827]">Pilih atau Foto Berkas Anda</p>
+                        <p class="mt-1 max-w-sm text-[0.8rem] text-[#6B7280]">
+                            KTP, KK, Pasfoto, atau Surat (JPG/PNG/WEBP). Langsung dicek & dikompres lokal di perangkat Anda.
                         </p>
-                        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-                            <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1D4ED8]">
+                        <div class="mt-5 flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+                            <label class="btn-lime w-full cursor-pointer px-6 py-3 text-[0.875rem] sm:w-auto">
                                 <i data-lucide="image" class="h-4 w-4"></i>
                                 Pilih Foto Berkas
                                 <input type="file" accept="image/*" @change="handleFileInput($event)" class="hidden">
                             </label>
-                            <button
-                                type="button"
-                                @click="loadSyntheticSample('good')"
-                                class="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-[13px] font-semibold text-slate-700 hover:bg-slate-50"
-                            >
-                                Uji Sampel Tajam
-                            </button>
-                            <button
-                                type="button"
-                                @click="loadSyntheticSample('bad')"
-                                class="rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-[13px] font-semibold text-amber-800 hover:bg-amber-50"
-                            >
-                                Uji Sampel Buram/Besar
-                            </button>
+                            <div class="grid grid-cols-2 gap-2 sm:flex">
+                                <button
+                                    type="button"
+                                    @click="loadSyntheticSample('good')"
+                                    class="rounded-lg border border-black/12 bg-white px-3 py-2 text-[0.78rem] font-semibold text-[#111827] hover:bg-gray-50"
+                                >
+                                    Sampel Tajam
+                                </button>
+                                <button
+                                    type="button"
+                                    @click="loadSyntheticSample('bad')"
+                                    class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[0.78rem] font-semibold text-amber-900 hover:bg-amber-100/70"
+                                >
+                                    Sampel Buram
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -124,24 +122,24 @@
                 </div>
             </div>
 
-            <!-- Right (5 cols): 3-Axis Quality Gauge + 1-Click Auto-Compressor -->
+            <!-- Right (5 cols): Unified Ink/Lime Quality Panel + Auto-Compressor -->
             <aside class="space-y-4 lg:col-span-5">
-                <div class="rounded-xl border border-slate-200 bg-white p-5">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                        <h2 class="text-[15px] font-bold text-[#0F172A]">Hasil Inspeksi Kualitas</h2>
+                <div class="rounded-2xl border border-black/[0.08] bg-white p-5">
+                    <div class="flex items-center justify-between border-b border-black/[0.06] pb-4">
+                        <h2 class="text-[0.95rem] font-bold text-[#111827]">Hasil Inspeksi Kualitas</h2>
                         <span
                             x-show="analysis"
                             x-cloak
-                            :class="analysis?.ready ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'"
-                            class="rounded-full border px-2.5 py-0.5 text-[11.5px] font-bold"
-                            x-text="analysis?.ready ? 'Siap Unggah / Cetak' : 'Perlu Perbaikan'"
+                            :class="analysis?.ready ? 'bg-[#DDF843] text-[#111827]' : 'bg-amber-100 text-amber-900'"
+                            class="rounded-full px-2.5 py-0.5 text-[0.72rem] font-bold"
+                            x-text="analysis?.ready ? 'Siap Unggah' : 'Perlu Perbaikan'"
                         ></span>
                     </div>
 
-                    <div x-show="!analysis" class="py-10 text-center">
-                        <p class="text-[14px] font-semibold text-slate-700">Menunggu foto berkas</p>
-                        <p class="mt-1 text-[12.5px] text-slate-500">
-                            Unggah foto atau klik tombol <strong>Uji Sampel</strong> di sebelah kiri untuk melihat analisis Laplacian blur, pencahayaan, dan kompresor otomatis.
+                    <div x-show="!analysis" class="py-9 text-center">
+                        <p class="text-[0.9rem] font-semibold text-[#111827]">Menunggu foto berkas</p>
+                        <p class="mt-1 text-[0.8rem] text-[#6B7280]">
+                            Pilih foto atau klik <strong>Sampel Tajam</strong> / <strong>Sampel Buram</strong> untuk mengecek ketajaman, pencahayaan, dan kompresor otomatis.
                         </p>
                     </div>
 
@@ -149,63 +147,63 @@
                         <!-- Overall Score -->
                         <div class="flex items-baseline justify-between">
                             <div>
-                                <p class="text-[12px] font-medium text-slate-500">Skor Kesiapan Berkas</p>
-                                <p class="font-mono-num mt-0.5 text-[36px] leading-none font-bold text-[#0F172A]">
-                                    <span x-text="analysis?.overallScore"></span><span class="text-[15px] font-normal text-slate-400"> / 100</span>
+                                <p class="text-[0.75rem] font-medium text-[#6B7280]">Skor Kesiapan Berkas</p>
+                                <p class="font-mono-num mt-0.5 text-[2.25rem] leading-none font-bold text-[#111827]">
+                                    <span x-text="analysis?.overallScore"></span><span class="text-[0.9rem] font-normal text-[#94A3B8]"> / 100</span>
                                 </p>
                             </div>
                         </div>
 
                         <!-- 3-Axis Metrics -->
-                        <dl class="divide-y divide-slate-100 border-y border-slate-200 text-[13px]">
+                        <dl class="divide-y divide-black/[0.06] border-y border-black/[0.08] text-[0.82rem]">
                             <div class="py-3">
                                 <div class="flex items-center justify-between">
-                                    <dt class="font-medium text-slate-600">Ketajaman (Anti-Blur)</dt>
+                                    <dt class="font-medium text-[#6B7280]">Ketajaman (Anti-Blur)</dt>
                                     <dd class="font-mono-num font-bold" :class="analysis?.sharpnessOk ? 'text-emerald-700' : 'text-red-700'" x-text="analysis?.sharpnessLabel"></dd>
                                 </div>
-                                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                                    <div class="h-full transition-all duration-300" :class="analysis?.sharpnessOk ? 'bg-emerald-600' : 'bg-red-600'" :style="'width: ' + (analysis?.sharpnessScore || 0) + '%'"></div>
+                                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EEF1F5]">
+                                    <div class="h-full rounded-full transition-all duration-300" :class="analysis?.sharpnessOk ? 'bg-emerald-600' : 'bg-red-600'" :style="'width: ' + (analysis?.sharpnessScore || 0) + '%'"></div>
                                 </div>
                             </div>
 
                             <div class="py-3">
                                 <div class="flex items-center justify-between">
-                                    <dt class="font-medium text-slate-600">Pencahayaan & Kontras</dt>
+                                    <dt class="font-medium text-[#6B7280]">Pencahayaan & Kontras</dt>
                                     <dd class="font-mono-num font-bold" :class="analysis?.lightingOk ? 'text-emerald-700' : 'text-amber-700'" x-text="analysis?.lightingLabel"></dd>
                                 </div>
-                                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                                    <div class="h-full transition-all duration-300" :class="analysis?.lightingOk ? 'bg-emerald-600' : 'bg-amber-500'" :style="'width: ' + (analysis?.lightingScore || 0) + '%'"></div>
+                                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EEF1F5]">
+                                    <div class="h-full rounded-full transition-all duration-300" :class="analysis?.lightingOk ? 'bg-emerald-600' : 'bg-amber-500'" :style="'width: ' + (analysis?.lightingScore || 0) + '%'"></div>
                                 </div>
                             </div>
 
                             <div class="py-3">
                                 <div class="flex items-center justify-between">
-                                    <dt class="font-medium text-slate-600">Batas Ukuran Portal</dt>
+                                    <dt class="font-medium text-[#6B7280]">Batas Ukuran Portal</dt>
                                     <dd class="font-mono-num font-bold" :class="analysis?.sizeOk ? 'text-emerald-700' : 'text-amber-700'" x-text="analysis?.sizeLabel"></dd>
                                 </div>
-                                <p class="mt-1 text-[12px] text-slate-500" x-text="analysis?.sizeNote"></p>
+                                <p class="mt-1 text-[0.75rem] text-[#6B7280]" x-text="analysis?.sizeNote"></p>
                             </div>
                         </dl>
 
                         <!-- Actionable Recommendations -->
-                        <div class="rounded-lg bg-slate-50 p-3.5">
-                            <p class="text-[11.5px] font-bold tracking-[0.04em] text-slate-500 uppercase">Saran Perbaikan</p>
-                            <ul class="mt-1.5 space-y-1 text-[12.5px] text-slate-700">
+                        <div class="rounded-xl bg-[#F9F9FB] p-3.5">
+                            <p class="text-[0.7rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Saran Perbaikan</p>
+                            <ul class="mt-1.5 space-y-1.5 text-[0.8rem] text-[#111827]">
                                 <template x-for="(tip, idx) in analysis?.tips || []" :key="idx">
                                     <li class="flex items-start gap-2">
-                                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8]"></span>
+                                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#111827]"></span>
                                         <span x-text="tip"></span>
                                     </li>
                                 </template>
                             </ul>
                         </div>
 
-                        <!-- 1-Click On-Device Auto-Optimizer -->
-                        <div class="rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-3">
+                        <!-- 1-Click Auto-Optimizer (Unified Ink/Lime Design!) -->
+                        <div class="rounded-2xl border border-black/[0.08] bg-[#F9F9FB] p-4 space-y-3">
                             <div>
-                                <p class="text-[13px] font-bold text-[#0F172A]">Optimasi Siap Unggah (On-Device)</p>
-                                <p class="mt-0.5 text-[12px] text-slate-600">
-                                    Kompres & sesuaikan dimensi otomatis agar memenuhi batas <strong x-text="currentPreset().maxKb + ' KB'"></strong> tanpa mengurangi keterbacaan teks.
+                                <p class="text-[0.85rem] font-bold text-[#111827]">Optimasi Siap Unggah (Lokal)</p>
+                                <p class="mt-0.5 text-[0.76rem] text-[#6B7280]">
+                                    Kompres otomatis agar memenuhi batas <strong class="text-[#111827]" x-text="currentPreset().maxKb + ' KB'"></strong> dengan teks tetap terbaca jelas.
                                 </p>
                             </div>
 
@@ -213,23 +211,23 @@
                                 type="button"
                                 @click="compressForPortal()"
                                 :disabled="compressing"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1E40AF] disabled:opacity-50"
+                                class="btn-lime w-full py-2.5 text-[0.85rem] disabled:opacity-50"
                             >
                                 <i data-lucide="sparkles" class="h-4 w-4"></i>
                                 <span x-text="compressing ? 'Mengoptimalkan...' : 'Kompres Siap Unggah (≤ ' + currentPreset().maxKb + ' KB)'"></span>
                             </button>
 
-                            <div x-show="compressedUrl" x-cloak class="flex items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-[12.5px]">
+                            <div x-show="compressedUrl" x-cloak class="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[0.78rem]">
                                 <div>
                                     <p class="font-bold text-emerald-900">Berhasil dioptimalkan!</p>
-                                    <p class="font-mono-num text-[11.5px] text-emerald-700">
+                                    <p class="font-mono-num text-[0.72rem] text-emerald-700">
                                         <span x-text="formatBytes(originalSize)"></span> → <strong x-text="formatBytes(compressedSize)"></strong>
                                     </p>
                                 </div>
                                 <a
                                     :href="compressedUrl"
                                     :download="'sakpintu_siap_unggah_' + activePreset + '.jpg'"
-                                    class="rounded-lg bg-emerald-700 px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-emerald-800"
+                                    class="rounded-lg bg-[#111827] px-3 py-1.5 text-[0.75rem] font-semibold text-white hover:bg-black/85"
                                 >
                                     Unduh JPG
                                 </a>

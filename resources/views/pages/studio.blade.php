@@ -1,48 +1,65 @@
-@extends('layouts.app')
+@extends(request()->routeIs('portal.warga.*') ? 'layouts.warga' : 'layouts.app')
 
 @section('title', 'Studio Surat Resmi A4 — SAKPINTU')
 
 @section('content')
-    <section class="no-print border-b border-slate-200 bg-white">
-        <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <p class="text-[12px] font-semibold tracking-[0.05em] text-[#1D4ED8] uppercase">Pilar 03 · Tata Naskah Dinas Instan</p>
-                    <h1 class="mt-1 text-[28px] font-extrabold tracking-[-0.025em] text-[#0F172A] sm:text-[34px]">
-                        Studio Surat Resmi Siap Cetak A4
-                    </h1>
-                    <p class="mt-1.5 max-w-2xl text-[14.5px] text-slate-600">
-                        Susun surat pernyataan dan surat kuasa berstandar administrasi Indonesia dengan pratinjau A4 langsung. Cetak atau simpan PDF gratis tanpa biaya calo/fotokopian.
-                    </p>
-                </div>
-            </div>
+    <section class="no-print border-b border-black/[0.06] bg-paper-band">
+        <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+            <h1 class="text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#111827] sm:text-[1.85rem]">
+                Buat Surat Resmi A4
+            </h1>
         </div>
     </section>
 
     <div
-        x-data="letterStudio('{{ $initialTemplate }}')"
-        class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8"
+        x-data="{ ...letterStudio('{{ $initialTemplate }}'), mobileTab: 'form' }"
+        class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
     >
         @if ($contextService)
-            <div class="no-print mb-6 flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/70 px-4 py-3 text-[13px] text-slate-800">
-                <span>Template otomatis disesuaikan untuk: <strong>{{ $contextService->name }}</strong></span>
-                <a href="{{ route('diagnose', ['layanan' => $contextService->slug]) }}" class="font-semibold text-[#1D4ED8] hover:underline">← Kembali ke Diagnosa</a>
+            <div class="no-print mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#9BB4F5] bg-[#DCE4F7]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
+                <span>Template disesuaikan: <strong>{{ $contextService->name }}</strong></span>
+                <a href="{{ route('diagnose', ['layanan' => $contextService->slug]) }}" class="shrink-0 font-semibold text-[#1E3A8A] hover:underline">← Kembali</a>
             </div>
         @endif
 
+        <!-- Mobile Dual-Tab Switcher (Non-sticky so it NEVER occludes form inputs while scrolling!) -->
+        <div class="no-print mb-4 lg:hidden">
+            <div class="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#EEF1F5] p-1.5">
+                <button
+                    type="button"
+                    @click="mobileTab = 'form'"
+                    :class="mobileTab === 'form' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#6B7280] font-medium'"
+                    class="rounded-xl py-2 text-[0.8rem] transition-all"
+                >
+                    1. Isi Data
+                </button>
+                <button
+                    type="button"
+                    @click="mobileTab = 'preview'"
+                    :class="mobileTab === 'preview' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#6B7280] font-medium'"
+                    class="rounded-xl py-2 text-[0.8rem] transition-all"
+                >
+                    2. Pratinjau A4
+                </button>
+            </div>
+        </div>
+
         <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
             <!-- Left (5 cols): Form Controls -->
-            <div class="no-print space-y-5 lg:col-span-5">
+            <div
+                :class="mobileTab === 'form' ? 'block' : 'hidden lg:block'"
+                class="no-print space-y-4 lg:col-span-5"
+            >
                 <!-- Template Picker -->
-                <div class="rounded-xl border border-slate-200 bg-white p-4">
+                <div class="rounded-2xl border border-black/[0.08] bg-white p-4">
                     <div class="flex items-center justify-between">
-                        <p class="text-[12px] font-bold tracking-[0.03em] text-slate-500 uppercase">Jenis Surat Resmi</p>
+                        <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Pilih Jenis Surat</p>
                         <button
                             type="button"
                             @click="fillExample()"
-                            class="text-[12px] font-semibold text-[#1D4ED8] hover:underline"
+                            class="rounded-lg border border-black/12 bg-[#F9F9FB] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#DDF843]"
                         >
-                            Isi data contoh
+                            Isi contoh otomatis
                         </button>
                     </div>
                     <div class="mt-2.5 grid grid-cols-2 gap-2">
@@ -50,8 +67,8 @@
                             <button
                                 type="button"
                                 @click="template = tpl.id"
-                                :class="template === tpl.id ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'"
-                                class="rounded-lg border px-3 py-2 text-left text-[12.5px] font-semibold transition-colors"
+                                :class="template === tpl.id ? 'border-[#111827] bg-[#111827] text-white' : 'border-black/10 bg-[#F9F9FB] text-[#6B7280] hover:text-[#111827]'"
+                                class="rounded-xl border px-3 py-2.5 text-left text-[0.78rem] font-semibold transition-colors"
                                 x-text="tpl.label"
                             ></button>
                         </template>
@@ -59,69 +76,93 @@
                 </div>
 
                 <!-- Data Pemohon Form -->
-                <div class="rounded-xl border border-slate-200 bg-white p-5 space-y-4">
-                    <p class="text-[12px] font-bold tracking-[0.03em] text-slate-500 uppercase">Data Pemohon</p>
+                <div class="rounded-2xl border border-black/[0.08] bg-white p-4 sm:p-5 space-y-4">
+                    <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Data Pemohon</p>
 
-                    <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div class="sm:col-span-2">
-                            <label class="block text-[12.5px] font-semibold text-slate-700">Nama Lengkap (sesuai KTP)</label>
-                            <input type="text" x-model="form.nama" placeholder="Contoh: Budi Santoso" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[13.5px] focus:border-[#1D4ED8] focus:outline-none">
+                            <label class="block text-[0.78rem] font-semibold text-[#111827]">Nama Lengkap (sesuai KTP)</label>
+                            <input type="text" x-model="form.nama" placeholder="Contoh: Budi Santoso" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
                         </div>
                         <div>
-                            <label class="block text-[12.5px] font-semibold text-slate-700">NIK (16 Digit)</label>
-                            <input type="text" x-model="form.nik" placeholder="3374010101010001" class="font-mono-num mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[13.5px] focus:border-[#1D4ED8] focus:outline-none">
+                            <label class="block text-[0.78rem] font-semibold text-[#111827]">NIK (16 Digit)</label>
+                            <input type="text" x-model="form.nik" placeholder="3374010101010001" class="font-mono-num mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
                         </div>
                         <div>
-                            <label class="block text-[12.5px] font-semibold text-slate-700">Tempat, Tgl Lahir</label>
-                            <input type="text" x-model="form.ttl" placeholder="Semarang, 12 Mei 2002" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[13.5px] focus:border-[#1D4ED8] focus:outline-none">
+                            <label class="block text-[0.78rem] font-semibold text-[#111827]">Tempat, Tgl Lahir</label>
+                            <input type="text" x-model="form.ttl" placeholder="Semarang, 12 Mei 2002" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="block text-[12.5px] font-semibold text-slate-700">Alamat Lengkap</label>
-                            <input type="text" x-model="form.alamat" placeholder="Jl. Prof. H. Soedarto No. 12, Tembalang, Semarang" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[13.5px] focus:border-[#1D4ED8] focus:outline-none">
+                            <label class="block text-[0.78rem] font-semibold text-[#111827]">Alamat Lengkap</label>
+                            <input type="text" x-model="form.alamat" placeholder="Jl. Prof. H. Soedarto No. 12, Tembalang, Semarang" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
                         </div>
-                        <div>
-                            <label class="block text-[12.5px] font-semibold text-slate-700">Kota Pembuatan</label>
-                            <input type="text" x-model="form.kota" placeholder="Semarang" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[13.5px] focus:border-[#1D4ED8] focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-[12.5px] font-semibold text-slate-700">Tanggal Surat</label>
-                            <input type="text" x-model="form.tanggal" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[13.5px] focus:border-[#1D4ED8] focus:outline-none">
+                        <div class="grid grid-cols-2 gap-3 sm:col-span-2">
+                            <div>
+                                <label class="block text-[0.78rem] font-semibold text-[#111827]">Kota</label>
+                                <input type="text" x-model="form.kota" placeholder="Semarang" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[0.78rem] font-semibold text-[#111827]">Tanggal Surat</label>
+                                <input type="text" x-model="form.tanggal" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                            </div>
                         </div>
                     </div>
 
                     <!-- Conditional Fields per Template -->
-                    <div x-show="template === 'kuasa'" class="space-y-3 border-t border-slate-100 pt-4">
-                        <p class="text-[12px] font-bold tracking-[0.03em] text-slate-500 uppercase">Data Penerima Kuasa</p>
-                        <input type="text" x-model="form.penerimaNama" placeholder="Nama Penerima Kuasa" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-[13.5px] focus:border-[#1D4ED8] focus:outline-none">
-                        <input type="text" x-model="form.penerimaNik" placeholder="NIK Penerima Kuasa" class="font-mono-num w-full rounded-lg border border-slate-300 px-3 py-2 text-[13.5px] focus:border-[#1D4ED8] focus:outline-none">
+                    <div x-show="template === 'kuasa'" class="space-y-3 border-t border-black/[0.06] pt-4">
+                        <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Data Penerima Kuasa</p>
+                        <input type="text" x-model="form.penerimaNama" placeholder="Nama Penerima Kuasa" class="w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                        <input type="text" x-model="form.penerimaNik" placeholder="NIK Penerima Kuasa" class="font-mono-num w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
                     </div>
 
-                    <div class="border-t border-slate-100 pt-4">
-                        <label class="block text-[12.5px] font-semibold text-slate-700" x-text="detailLabel()"></label>
-                        <textarea rows="3" x-model="form.detail" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[13.5px] focus:border-[#1D4ED8] focus:outline-none"></textarea>
+                    <div class="border-t border-black/[0.06] pt-4">
+                        <label class="block text-[0.78rem] font-semibold text-[#111827]" x-text="detailLabel()"></label>
+                        <textarea rows="3" x-model="form.detail" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none"></textarea>
                     </div>
 
-                    <div class="flex items-center gap-2 pt-2">
-                        <button
-                            type="button"
-                            @click="window.print()"
-                            class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#0F172A] px-4 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
-                        >
-                            <i data-lucide="printer" class="h-4 w-4"></i>
-                            Cetak / Simpan PDF (A4)
-                        </button>
+                    <div class="pt-2">
+                        <div class="lg:hidden">
+                            <button
+                                type="button"
+                                @click="mobileTab = 'preview'; window.scrollTo({ top: 0, behavior: 'smooth' })"
+                                class="btn-lime w-full py-2.5 text-[0.85rem]"
+                            >
+                                Lihat Pratinjau A4
+                                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                        <div class="hidden lg:block">
+                            <button
+                                type="button"
+                                @click="window.print()"
+                                class="btn-lime w-full py-3 text-[0.875rem]"
+                            >
+                                <i data-lucide="printer" class="h-4 w-4"></i>
+                                Cetak / Simpan PDF (A4)
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Right (7 cols): Live A4 Paper Preview -->
-            <div class="lg:col-span-7">
-                <div class="no-print mb-2.5 flex items-center justify-between text-[12px] text-slate-500">
-                    <span>Pratinjau Kertas A4 Langsung (Standar Tata Naskah)</span>
-                    <span class="font-mono-num">210 × 297 mm</span>
+            <div
+                :class="mobileTab === 'preview' ? 'block' : 'hidden lg:block'"
+                class="lg:col-span-7"
+            >
+                <div class="no-print mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[0.78rem] font-medium text-[#6B7280]">Pratinjau Kertas A4 (210 × 297 mm)</span>
+                    <button
+                        type="button"
+                        @click="window.print()"
+                        class="btn-lime px-4 py-2 text-[0.8rem] lg:hidden"
+                    >
+                        <i data-lucide="printer" class="h-4 w-4"></i>
+                        Cetak / Simpan PDF
+                    </button>
                 </div>
 
-                <div class="print-sheet rounded-xl border border-slate-200 bg-white p-8 shadow-sm sm:p-12 text-[#111827]" style="min-height: 760px;">
+                <div class="print-sheet rounded-2xl border border-black/10 bg-white p-5 shadow-sm sm:p-10 lg:p-12 text-[#111827]" style="min-height: 680px;">
                     <!-- Document Header -->
                     <div class="text-center">
                         <h2 class="text-[18px] font-bold tracking-[0.06em] uppercase underline underline-offset-4" x-text="documentTitle()"></h2>
@@ -131,27 +172,27 @@
                     <div class="mt-8 space-y-5 text-[14px] leading-[1.75]">
                         <p>Saya yang bertanda tangan di bawah ini:</p>
 
-                        <table class="w-full text-[14px]">
+                        <table class="w-full table-fixed text-[13px] sm:text-[14px]">
                             <tbody>
                                 <tr>
-                                    <td class="w-44 whitespace-nowrap py-1 pr-2 align-top text-slate-700">Nama Lengkap</td>
-                                    <td class="w-4 py-1 align-top">:</td>
-                                    <td class="py-1 font-semibold" x-text="form.nama || '........................................'"></td>
+                                    <td class="w-32 py-1 pr-2 align-top text-slate-700 sm:w-44">Nama Lengkap</td>
+                                    <td class="w-3 py-1 align-top sm:w-4">:</td>
+                                    <td class="break-words py-1 font-semibold" x-text="form.nama || '........................'"></td>
                                 </tr>
                                 <tr>
-                                    <td class="whitespace-nowrap py-1 pr-2 align-top text-slate-700">NIK</td>
+                                    <td class="py-1 pr-2 align-top text-slate-700">NIK</td>
                                     <td class="py-1 align-top">:</td>
-                                    <td class="font-mono-num py-1" x-text="form.nik || '........................................'"></td>
+                                    <td class="font-mono-num break-all py-1" x-text="form.nik || '........................'"></td>
                                 </tr>
                                 <tr>
-                                    <td class="whitespace-nowrap py-1 pr-2 align-top text-slate-700">Tempat, Tgl Lahir</td>
+                                    <td class="py-1 pr-2 align-top text-slate-700">Tempat, Tgl Lahir</td>
                                     <td class="py-1 align-top">:</td>
-                                    <td class="py-1" x-text="form.ttl || '........................................'"></td>
+                                    <td class="break-words py-1" x-text="form.ttl || '........................'"></td>
                                 </tr>
                                 <tr>
-                                    <td class="whitespace-nowrap py-1 pr-2 align-top text-slate-700">Alamat</td>
+                                    <td class="py-1 pr-2 align-top text-slate-700">Alamat</td>
                                     <td class="py-1 align-top">:</td>
-                                    <td class="py-1" x-text="form.alamat || '........................................'"></td>
+                                    <td class="break-words py-1" x-text="form.alamat || '........................'"></td>
                                 </tr>
                             </tbody>
                         </table>
