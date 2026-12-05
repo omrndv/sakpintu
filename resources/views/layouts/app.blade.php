@@ -17,6 +17,7 @@
     @php
         $desktopNav = [
             ['route' => 'home', 'label' => 'Beranda'],
+            ['route' => 'dompet.ajaib', 'label' => 'Dompet Ajaib'],
             ['route' => 'diagnose', 'label' => 'Diagnosa'],
             ['route' => 'maps', 'label' => 'Peta'],
             ['route' => 'inspector', 'label' => 'Cek Berkas'],

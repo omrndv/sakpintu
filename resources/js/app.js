@@ -42,6 +42,7 @@ import {
     Navigation,
     PanelLeftClose,
     PanelLeftOpen,
+    Play,
     Printer,
     RotateCcw,
     Route,
@@ -57,11 +58,11 @@ import {
     UploadCloud,
     User,
     Users,
+    Wallet,
     X,
 } from 'lucide';
 
 window.Alpine = Alpine;
-Alpine.start();
 
 const iconSet = {
     AlertTriangle,
@@ -105,6 +106,7 @@ const iconSet = {
     Navigation,
     PanelLeftClose,
     PanelLeftOpen,
+    Play,
     Printer,
     RotateCcw,
     Route,
@@ -120,12 +122,14 @@ const iconSet = {
     UploadCloud,
     User,
     Users,
+    Wallet,
     X,
 };
 
 window.refreshLucideIcons = () => createIcons({ icons: iconSet });
 
 document.addEventListener('DOMContentLoaded', () => {
+    Alpine.start();
     window.refreshLucideIcons();
 
     // Scroll-triggered blur-to-sharp reveal observer

@@ -17,14 +17,16 @@
         $isHomeOverview = request()->routeIs('portal.warga') && $currentTab === '' && ! request()->query('kode') && ! request()->query('office_id');
         $isTiket = request()->routeIs('portal.warga') && ($currentTab === 'tiket' || request()->query('kode'));
         $isLapor = request()->routeIs('portal.warga') && ($currentTab === 'lapor' || request()->query('office_id'));
+        $isDompet = request()->routeIs('portal.warga.dompet');
         $isMaps = request()->routeIs('portal.warga.maps');
         $isDiagnose = request()->routeIs('portal.warga.diagnose');
         $isInspector = request()->routeIs('portal.warga.inspector');
         $isStudio = request()->routeIs('portal.warga.studio');
         $isRadar = request()->routeIs('portal.warga.radar');
-        $moreActive = $isLapor || $isInspector || $isStudio || $isRadar;
+        $moreActive = $isLapor || $isDompet || $isInspector || $isStudio || $isRadar;
 
         $pageHeading = match (true) {
+            $isDompet => 'Dompet Ajaib 3D',
             $isMaps => 'Peta & Navigasi Live',
             $isDiagnose => 'Diagnosa Syarat',
             $isInspector => 'Cek & Kompres Berkas',
@@ -96,6 +98,15 @@
 
                     <div class="my-3 border-t border-black/[0.06]"></div>
                     <p x-show="!sidebarCollapsed" class="px-3 pb-1 text-[0.65rem] font-bold tracking-[0.06em] text-[#6F777B] uppercase">Layanan di Dashboard</p>
+
+                    <a
+                        href="{{ route('portal.warga.dompet') }}"
+                        title="Dompet Ajaib 3D"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isDompet ? 'bg-[#00703C] text-white font-bold' : 'text-[#505A5F] hover:bg-[#E6F4EC] hover:text-[#005A30] font-medium' }}"
+                    >
+                        <i data-lucide="wallet" class="h-4 w-4 shrink-0"></i>
+                        <span x-show="!sidebarCollapsed" class="truncate">Dompet Ajaib 3D</span>
+                    </a>
 
                     <a
                         href="{{ route('portal.warga.maps') }}"

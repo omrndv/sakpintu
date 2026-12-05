@@ -4,12 +4,15 @@ use App\Http\Controllers\AdminPortalController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CitizenPortalController;
+use App\Http\Controllers\DompetAjaibController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\SakpintuController;
 use Illuminate\Support\Facades\Route;
 
 // Public Citizen Tools
 Route::get('/', [SakpintuController::class, 'home'])->name('home');
+Route::get('/dompet-ajaib', [DompetAjaibController::class, 'index'])->name('dompet.ajaib');
+Route::get('/api/dompet-ajaib/plan', [DompetAjaibController::class, 'plan'])->name('dompet.ajaib.plan');
 Route::get('/diagnosa', [SakpintuController::class, 'diagnose'])->name('diagnose');
 Route::get('/inspektor-berkas', [SakpintuController::class, 'inspector'])->name('inspector');
 Route::get('/studio-surat', [SakpintuController::class, 'studio'])->name('studio');
@@ -33,6 +36,7 @@ Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
 Route::prefix('portal-warga')->name('portal.warga')->group(function () {
     Route::get('/', [CitizenPortalController::class, 'index']);
     Route::post('/tiket', [CitizenPortalController::class, 'storeTicket'])->name('.ticket');
+    Route::get('/dompet-ajaib', [DompetAjaibController::class, 'index'])->name('.dompet');
     Route::get('/peta', [MapController::class, 'index'])->name('.maps');
     Route::get('/diagnosa', [SakpintuController::class, 'diagnose'])->name('.diagnose');
     Route::get('/berkas', [SakpintuController::class, 'inspector'])->name('.inspector');

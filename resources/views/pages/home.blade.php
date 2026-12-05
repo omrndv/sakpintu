@@ -49,9 +49,15 @@
 
                     <!-- Quick Scenarios Chips -->
                     <div class="mt-3.5 flex flex-wrap items-center gap-1.5 text-[0.75rem] animate-fade-up delay-150">
+                        <a
+                            href="{{ route('dompet.ajaib') }}"
+                            class="inline-flex items-center gap-1.5 rounded-full border border-[#00703C] bg-[#00703C] px-3 py-1 font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#005A30]"
+                        >
+                            <i data-lucide="wallet" class="h-3.5 w-3.5"></i>
+                            Coba Dompet Ajaib 3D
+                        </a>
                         @php
                             $scenarios = [
-                                ['label' => 'Dompet hilang', 'q' => 'Dompet hilang isinya KTP, SIM C, dan STNK'],
                                 ['label' => 'Bikin SIM', 'q' => 'Buat SIM C baru'],
                                 ['label' => 'Paspor & SKCK', 'q' => 'Bikin Paspor baru dan SKCK untuk beasiswa'],
                                 ['label' => 'NIB UMKM', 'q' => 'Daftar NIB UMKM gratis lewat OSS'],
