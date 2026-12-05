@@ -35,4 +35,22 @@ return [
         ],
     ],
 
+    'gemini' => [
+        'api_key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
+        'fallback_models' => ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
+        'tts_enabled' => filter_var(env('GEMINI_TTS_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
+        'tts_model' => env('GEMINI_TTS_MODEL', 'gemini-3.8-flash-lite-tts'),
+        'tts_voice' => env('GEMINI_TTS_VOICE', 'Aoede'),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 12),
+        'base_url' => env('GEMINI_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta'),
+    ],
+
+    'elevenlabs' => [
+        'api_key' => env('ELEVENLABS_API_KEY'),
+        'voice_id' => env('ELEVENLABS_VOICE_ID', 'EXAVITQu4vr4xnSDxMaL'),
+        'model_id' => env('ELEVENLABS_MODEL_ID', 'eleven_multilingual_v2'),
+        'timeout' => (int) env('ELEVENLABS_TIMEOUT', 12),
+    ],
+
 ];

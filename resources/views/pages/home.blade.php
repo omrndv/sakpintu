@@ -29,18 +29,18 @@
 
                     <!-- Search Form -->
                     <form action="{{ route('diagnose') }}" method="GET" class="mt-6 max-w-xl animate-fade-up delay-75">
-                        <div class="flex flex-col gap-2 rounded-2xl border border-black/12 bg-white p-1.5 shadow-[0_10px_28px_-14px_rgba(17,24,39,0.14)] transition-all focus-within:border-[#111827] sm:flex-row sm:items-center">
-                            <div class="flex flex-1 items-center gap-2.5 px-3">
+                        <div class="flex flex-col gap-2 rounded-2xl border border-black/12 bg-white p-1.5 shadow-[0_10px_28px_-14px_rgba(17,24,39,0.14)] transition-all focus-within:border-[#00703C] focus-within:ring-2 focus-within:ring-[#00703C]/15 sm:flex-row sm:items-center">
+                            <div class="flex flex-1 items-center gap-2.5 px-3" data-ai-guide="home-search-input">
                                 <i data-lucide="search" class="h-4 w-4 shrink-0 text-[#94A3B8]"></i>
                                 <input
                                     type="text"
                                     name="q"
                                     required
-                                    placeholder="Ketik urusan: KTP hilang, bikin SIM, Paspor..."
-                                    class="w-full border-0 bg-transparent py-2 text-[0.9rem] text-[#111827] placeholder:text-[#94A3B8] focus:outline-none"
+                                    placeholder="Cari urusan: KTP, SIM, Paspor..."
+                                    class="w-full appearance-none border-0 bg-transparent py-2 text-[16px] text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-0 sm:text-[0.9rem]"
                                 >
                             </div>
-                            <button type="submit" class="btn-lime shrink-0 px-5 py-2.5 text-[0.875rem]">
+                            <button type="submit" data-ai-guide="home-search-submit" class="btn-lime shrink-0 px-5 py-2.5 text-[0.875rem]">
                                 Diagnosa
                                 <i data-lucide="chevron-right" class="h-4 w-4"></i>
                             </button>
@@ -49,8 +49,18 @@
 
                     <!-- Quick Scenarios Chips -->
                     <div class="mt-3.5 flex flex-wrap items-center gap-1.5 text-[0.75rem] animate-fade-up delay-150">
+                        @auth
+                            <a
+                                href="{{ auth()->user()->isStaff() ? route('admin.portal') : route('portal.warga') }}"
+                                class="inline-flex items-center gap-1.5 rounded-full border border-[#111827] bg-[#111827] px-3 py-1 font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#00703C] hover:border-[#00703C]"
+                            >
+                                <i data-lucide="layout-dashboard" class="h-3.5 w-3.5"></i>
+                                Dashboard {{ \Illuminate\Support\Str::words(auth()->user()->name, 1, '') }}
+                            </a>
+                        @endauth
                         <a
                             href="{{ route('dompet.ajaib') }}"
+                            data-ai-guide="home-btn-dompet"
                             class="inline-flex items-center gap-1.5 rounded-full border border-[#00703C] bg-[#00703C] px-3 py-1 font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#005A30]"
                         >
                             <i data-lucide="wallet" class="h-3.5 w-3.5"></i>
@@ -75,43 +85,35 @@
 
                     <!-- Instant 4-Tile Bento Quick Launch (Visible on BOTH Mobile & Desktop so user sees all tools in 2 seconds!) -->
                     <div class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 animate-fade-up delay-225">
-                        <a href="{{ route('maps') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EC] text-[#005A30]">
-                                <i data-lucide="map-pin" class="h-4.5 w-4.5"></i>
-                            </span>
+                        <a href="{{ route('maps') }}" data-ai-guide="home-card-peta" class="card-spring group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
+                            <x-bento-icon name="map-pin" size="sm" />
                             <div class="min-w-0">
                                 <p class="truncate text-[0.82rem] font-bold text-[#111827]">Peta Instansi</p>
-                                <p class="truncate text-[0.68rem] text-[#6B7280]">GPS & Radar 4 warna</p>
+                                <p class="truncate text-[0.68rem] text-[#6B7280]">GPS &amp; 4 warna</p>
                             </div>
                         </a>
 
-                        <a href="{{ route('inspector') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3F2F1] text-[#111827]">
-                                <i data-lucide="scan-eye" class="h-4.5 w-4.5"></i>
-                            </span>
+                        <a href="{{ route('inspector') }}" data-ai-guide="home-card-berkas" class="card-spring group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
+                            <x-bento-icon name="scan-eye" size="sm" />
                             <div class="min-w-0">
                                 <p class="truncate text-[0.82rem] font-bold text-[#111827]">Cek Berkas</p>
                                 <p class="truncate text-[0.68rem] text-[#6B7280]">Kompres ≤200KB</p>
                             </div>
                         </a>
 
-                        <a href="{{ route('studio') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3F2F1] text-[#111827]">
-                                <i data-lucide="file-text" class="h-4.5 w-4.5"></i>
-                            </span>
+                        <a href="{{ route('studio') }}" data-ai-guide="home-card-surat" class="card-spring group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
+                            <x-bento-icon name="file-text" size="sm" />
                             <div class="min-w-0">
                                 <p class="truncate text-[0.82rem] font-bold text-[#111827]">Surat A4</p>
                                 <p class="truncate text-[0.68rem] text-[#6B7280]">Cetak PDF gratis</p>
                             </div>
                         </a>
 
-                        <a href="{{ route('radar') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-700">
-                                <i data-lucide="shield-alert" class="h-4.5 w-4.5"></i>
-                            </span>
+                        <a href="{{ route('radar') }}" data-ai-guide="home-card-radar" class="card-spring group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
+                            <x-bento-icon name="shield-alert" size="sm" />
                             <div class="min-w-0">
                                 <p class="truncate text-[0.82rem] font-bold text-[#111827]">Radar Pungli</p>
-                                <p class="truncate text-[0.68rem] text-[#6B7280]">Cek & lapor tarif</p>
+                                <p class="truncate text-[0.68rem] text-[#6B7280]">Cek &amp; lapor tarif</p>
                             </div>
                         </a>
                     </div>
@@ -134,9 +136,7 @@
 
                         <!-- Gently Floating Stat Card 1 -->
                         <div class="card-float animate-float-slow absolute right-4 bottom-24 z-20 flex items-center gap-3 px-4 py-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3F2F1] text-[#111827]">
-                                <i data-lucide="shield-check" class="h-4.5 w-4.5"></i>
-                            </span>
+                            <x-bento-icon name="shield-check" size="sm" />
                             <div class="min-w-0 pr-1">
                                 <p class="text-[0.7rem] leading-tight font-medium text-[#6B7280]">Bebas<br>pungli</p>
                             </div>
@@ -147,9 +147,7 @@
 
                         <!-- Gently Floating Stat Card 2 -->
                         <div class="card-float animate-float-delayed absolute right-4 bottom-4 z-20 flex items-center gap-3 px-4 py-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E6F4EC] text-[#005A30]">
-                                <i data-lucide="clock" class="h-4.5 w-4.5"></i>
-                            </span>
+                            <x-bento-icon name="clock" size="sm" />
                             <div class="min-w-0 pr-1">
                                 <p class="text-[0.7rem] leading-tight font-medium text-[#6B7280]">Rata<br>loket</p>
                             </div>
@@ -393,7 +391,7 @@
                     Pilih layanan
                 </h2>
 
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:flex-nowrap lg:overflow-visible lg:pb-0">
+                <div class="scrollbar-none flex flex-wrap items-center gap-1.5 pb-1 lg:flex-nowrap lg:pb-0">
                     <button
                         type="button"
                         @click="activeCategory = 'Semua'"

@@ -53,6 +53,12 @@
 ### 7. Live Chat Asisten AI → CS Manusia (Handover ala Shopee)
 - Widget Live Chat AJAX polling (`2.5s`) yang diawali bot AI lokal (`LocalChatBotService`, siap di-swap ke Gemini API) dengan tombol eskalasi **"Chat dengan Agen (CS Manusia)"** langsung ke konsol CS di `/admin`.
 
+### 8. Pusat Edukasi Warga & Civic Quest (`/edukasi`)
+- **Route publik tanpa login:** `/edukasi` (`edukasi.index`), `/edukasi/{slug}` (`edukasi.show`, mengembalikan `404` untuk slug tidak valid), serta redirect permanen `/edukasii` → `/edukasi`.
+- **Sumber data terstruktur:** Seluruh 13 modul materi, jalur belajar 5 tahap, simulator Civic Quest (3 skenario data sintetis), checklist kesiapan, FAQ, dan daftar rujukan resmi dikelola terpusat di `config/education.php` dan `app/Services/EducationCatalogService.php`.
+- **Motion & Aksesibilitas:** Koreografi SVG hero finite (berhenti otomatis tanpa loop) serta reveal ringan yang di-scope pada `.edu-page`, menghormati `prefers-reduced-motion: reduce`, tetap terbaca tanpa JavaScript (Blade SSR), dan menyimpan progres lokal tanpa PII di `localStorage` (`sakpintu:education:v1`).
+- **Pengujian:** Jalankan `php artisan test --filter=EducationCenterTest` untuk memverifikasi route publik, redirect `/edukasii`, detail modul, slug tidak valid (`404`), dan integrasi navigasi/CTA.
+
 ---
 
 ## Design System & UX

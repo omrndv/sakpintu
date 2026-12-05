@@ -354,7 +354,7 @@
                                         <p class="text-[0.68rem] font-bold text-[#6B7280] uppercase">Kronologi Warga</p>
                                         <p class="mt-1 leading-relaxed">{{ $ticket->chronology }}</p>
                                         @if ($ticket->evidence_path)
-                                            <a href="{{ asset('storage/'.$ticket->evidence_path) }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
+                                            <a href="{{ route('ticket.evidence', $ticket) }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
                                                 <i data-lucide="image" class="h-3.5 w-3.5"></i>
                                                 Lihat Bukti Lampiran
                                             </a>
@@ -427,12 +427,9 @@
                             :class="mobileChatOpen ? 'hidden lg:block' : 'block'"
                             class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white lg:col-span-4"
                         >
-                            <div class="flex items-center justify-between border-b border-black/[0.06] bg-[#F3F2F1] px-4 py-3.5">
-                                <div>
-                                    <h2 class="text-[0.92rem] font-bold text-[#111827]">Antrean Live Chat</h2>
-                                    <p class="text-[0.7rem] text-[#6B7280]">Diperbarui otomatis secara langsung</p>
-                                </div>
-                                <span class="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500"></span>
+                            <div class="border-b border-black/[0.06] bg-[#F3F2F1] px-4 py-3.5">
+                                <h2 class="text-[0.92rem] font-bold text-[#111827]">Antrean Live Chat</h2>
+                                <p class="text-[0.7rem] text-[#6B7280]">Diperbarui otomatis secara langsung</p>
                             </div>
 
                             <ul class="max-h-[500px] divide-y divide-black/[0.06] overflow-y-auto">

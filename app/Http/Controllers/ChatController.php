@@ -67,7 +67,16 @@ class ChatController extends Controller
         ]);
 
         if ($session->status === 'bot') {
-            $reply = $this->bot->reply($validated['body']);
+            $history = $session->messages()
+                ->latest('id')
+                ->limit(6)
+                ->get(['sender_type', 'body'])
+                ->reverse()
+                ->values()
+                ->map(fn (ChatMessage $m) => ['sender_type' => $m->sender_type, 'body' => $m->body])
+                ->all();
+
+            $reply = $this->bot->reply($validated['body'], $history);
             ChatMessage::create([
                 'chat_session_id' => $session->id,
                 'sender_type' => 'bot',

@@ -57,13 +57,21 @@
         >
             <div class="flex flex-col overflow-hidden">
                 <div class="flex h-16 items-center px-4 border-b border-black/[0.06]">
-                    <a href="{{ route('portal.warga') }}" class="flex items-center gap-2.5 overflow-hidden">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#00703C] text-white font-extrabold text-[0.95rem]">
-                            S
+                    <a
+                        href="{{ route('home') }}"
+                        @click.prevent="window.sakpintuGo('{{ route('home') }}')"
+                        title="Kembali ke Beranda SAKPINTU"
+                        class="group flex items-center gap-2.5 overflow-hidden transition-transform duration-150 active:scale-95"
+                    >
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#111827] bg-white text-[#111827] transition-transform duration-200 group-hover:scale-105">
+                            <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 20V11a6 6 0 0 1 12 0v9" />
+                                <circle cx="12" cy="13.5" r="2.2" fill="#00703C" stroke="none" />
+                            </svg>
                         </span>
                         <div x-show="!sidebarCollapsed" x-transition.opacity.duration.150ms class="min-w-0 leading-tight">
-                            <span class="block truncate text-[0.92rem] font-extrabold tracking-[0.04em] text-[#111827]">SAKPINTU</span>
-                            <span class="block truncate text-[0.65rem] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">Portal Warga</span>
+                            <span class="block truncate text-[0.94rem] font-extrabold tracking-[0.04em] text-[#111827]">SAKPINTU</span>
+                            <span class="block truncate text-[0.65rem] font-semibold tracking-[0.05em] text-[#005A30]">← ke Beranda</span>
                         </div>
                     </a>
                 </div>
@@ -153,6 +161,15 @@
                         <span x-show="!sidebarCollapsed" class="truncate">Radar Pungli</span>
                     </a>
 
+                    <a
+                        href="{{ route('edukasi.index') }}"
+                        title="Pusat Edukasi Warga"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] font-medium text-[#505A5F] transition-all hover:bg-[#E6F4EC] hover:text-[#005A30]"
+                    >
+                        <i data-lucide="file-check" class="h-4 w-4 shrink-0"></i>
+                        <span x-show="!sidebarCollapsed" class="truncate">Pusat Edukasi</span>
+                    </a>
+
                     <div class="my-3 border-t border-black/[0.06]"></div>
 
                     <a href="{{ route('home') }}" title="Beranda Publik" class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8rem] font-medium text-[#94A3B8] hover:bg-[#F4F5F7] hover:text-[#111827]">
@@ -207,22 +224,48 @@
                         <i x-show="sidebarCollapsed" x-cloak data-lucide="panel-left-open" class="h-4.5 w-4.5"></i>
                     </button>
 
-                    <!-- Mobile Brand Mark -->
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#00703C] text-[0.75rem] font-extrabold text-white lg:hidden">S</span>
+                    <!-- Mobile Brand Logo (Tap to return smoothly to Landing Page with persistent session!) -->
+                    <a
+                        href="{{ route('home') }}"
+                        @click.prevent="window.sakpintuGo('{{ route('home') }}')"
+                        aria-label="Kembali ke Beranda SAKPINTU"
+                        class="flex shrink-0 items-center gap-2 rounded-full transition-transform duration-150 active:scale-95 lg:hidden"
+                    >
+                        <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#111827] bg-white text-[#111827]">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 20V11a6 6 0 0 1 12 0v9" />
+                                <circle cx="12" cy="13.5" r="2.2" fill="#00703C" stroke="none" />
+                            </svg>
+                        </span>
+                    </a>
 
                     <h1 class="truncate text-[1rem] font-bold tracking-[-0.02em] text-[#0B0C0C] sm:text-[1.15rem]">
                         {{ $pageHeading }}
                     </h1>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button
+                        type="button"
+                        @click="$dispatch('open-saka-assistant')"
+                        aria-label="Buka Saka Pemandu Suara AI"
+                        class="inline-flex items-center gap-1.5 rounded-xl border border-[#00703C]/30 bg-[#E6F4EC] px-2.5 py-1.5 text-[0.74rem] font-bold text-[#005A30] hover:bg-[#00703C] hover:text-white lg:hidden"
+                    >
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" x2="12" y1="19" y2="22"/>
+                        </svg>
+                        <span>Saka</span>
+                    </button>
                     <button
                         type="button"
                         @click="$dispatch('open-sakpintu-chat')"
-                        class="inline-flex items-center gap-1.5 rounded-xl border border-black/12 bg-white px-3 py-1.5 text-[0.76rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30]"
+                        class="inline-flex items-center gap-1.5 rounded-xl border border-black/12 bg-white px-2.5 py-1.5 text-[0.76rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] sm:px-3"
                     >
-                        <span class="h-2 w-2 rounded-full bg-[#00703C]"></span>
-                        Chat CS / AI
+                        <i data-lucide="message-circle" class="h-3.5 w-3.5 text-[#00703C]"></i>
+                        <span class="hidden sm:inline">Chat CS / AI</span>
+                        <span class="sm:hidden">Chat</span>
                     </button>
                     @auth
                         @if (auth()->user()->isStaff())
@@ -235,7 +278,7 @@
             </header>
 
             <!-- Content Slot (with bottom padding on mobile for Fixed Bottom Bar) -->
-            <main class="flex-1 pb-24 lg:pb-6">
+            <main class="flex-1 {{ $isMaps ? 'pb-0' : 'pb-24 lg:pb-6' }}">
                 @yield('content')
             </main>
         </div>
@@ -284,32 +327,58 @@
             </div>
         </nav>
 
-        <!-- MOBILE "LAINNYA" BOTTOM SHEET -->
+        <!-- MOBILE "LAINNYA" BOTTOM SHEET (Swipe down, wheel-overscroll, click handle/×/backdrop to close) -->
         <div
             x-show="moreSheetOpen"
             x-cloak
             x-transition.opacity.duration.150ms
+            @click.self="moreSheetOpen = false"
+            @wheel.self.prevent="moreSheetOpen = false"
+            @touchmove.self.prevent="moreSheetOpen = false"
             @keydown.escape.window="moreSheetOpen = false"
             class="no-print fixed inset-0 z-[60] flex items-end justify-center bg-black/45 backdrop-blur-xs lg:hidden"
         >
-            <div @click.outside="moreSheetOpen = false" class="max-h-[85dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-8 shadow-2xl">
-                <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-black/15"></div>
-                <p class="text-[0.7rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Layanan & Akun Warga</p>
+            <div
+                @click.outside="moreSheetOpen = false"
+                x-sheet-dismiss="moreSheetOpen = false"
+                data-sheet-scroll
+                class="max-h-[85dvh] w-full overscroll-contain overflow-y-auto rounded-t-3xl bg-white p-5 pb-8 shadow-2xl"
+            >
+                <button
+                    type="button"
+                    data-sheet-handle
+                    @click="moreSheetOpen = false"
+                    aria-label="Tutup menu layanan"
+                    class="mx-auto mb-3 flex w-full cursor-grab items-center justify-center py-1 active:cursor-grabbing"
+                >
+                    <span class="h-1.5 w-11 rounded-full bg-black/20"></span>
+                </button>
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-[0.7rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Layanan & Akun Warga</p>
+                    <button
+                        type="button"
+                        @click="moreSheetOpen = false"
+                        aria-label="Tutup menu"
+                        class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F3F2F1] text-[#111827] hover:bg-black/10"
+                    >
+                        <i data-lucide="x" class="h-4 w-4"></i>
+                    </button>
+                </div>
                 <div class="mt-3 grid grid-cols-2 gap-2">
-                    <a href="{{ route('portal.warga', ['tab' => 'lapor']) }}" class="flex items-center gap-2.5 rounded-2xl bg-[#00703C] p-3 text-white">
-                        <i data-lucide="shield-alert" class="h-4.5 w-4.5 shrink-0"></i>
+                    <a href="{{ route('portal.warga', ['tab' => 'lapor']) }}" class="group flex items-center gap-2.5 rounded-2xl border border-red-100 bg-white p-2.5 text-[#0B0C0C] shadow-2xs">
+                        <x-bento-icon name="shield-alert" size="sm" />
                         <span class="text-[0.8rem] font-bold">Buat Laporan</span>
                     </a>
-                    <a href="{{ route('portal.warga.inspector') }}" class="flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3 text-[#0B0C0C]">
-                        <i data-lucide="scan-eye" class="h-4.5 w-4.5 shrink-0"></i>
+                    <a href="{{ route('portal.warga.inspector') }}" class="group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-2.5 text-[#0B0C0C] shadow-2xs">
+                        <x-bento-icon name="scan-eye" size="sm" />
                         <span class="text-[0.8rem] font-bold">Cek Berkas</span>
                     </a>
-                    <a href="{{ route('portal.warga.studio') }}" class="flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3 text-[#0B0C0C]">
-                        <i data-lucide="file-text" class="h-4.5 w-4.5 shrink-0"></i>
+                    <a href="{{ route('portal.warga.studio') }}" class="group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-2.5 text-[#0B0C0C] shadow-2xs">
+                        <x-bento-icon name="file-text" size="sm" />
                         <span class="text-[0.8rem] font-bold">Surat A4</span>
                     </a>
-                    <a href="{{ route('portal.warga.radar') }}" class="flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3 text-[#0B0C0C]">
-                        <i data-lucide="shield-check" class="h-4.5 w-4.5 shrink-0"></i>
+                    <a href="{{ route('portal.warga.radar') }}" class="group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-2.5 text-[#0B0C0C] shadow-2xs">
+                        <x-bento-icon name="shield-check" size="sm" />
                         <span class="text-[0.8rem] font-bold">Radar Pungli</span>
                     </a>
                 </div>
@@ -339,6 +408,7 @@
     </div>
 
     @include('components.live-chat-widget')
+    @include('components.saka-live-assistant')
     @stack('scripts')
 </body>
 </html>

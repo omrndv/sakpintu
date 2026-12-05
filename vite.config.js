@@ -6,7 +6,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/dompet-ajaib.js'],
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.js',
+                'resources/js/dompet-ajaib.js',
+                'resources/js/leaflet-bundle.js',
+                'resources/js/maps-3d-overlay.js',
+            ],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {

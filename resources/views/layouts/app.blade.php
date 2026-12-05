@@ -16,13 +16,14 @@
     <div id="scroll-progress-bar" class="no-print scroll-progress-bar" aria-hidden="true"></div>
     @php
         $desktopNav = [
-            ['route' => 'home', 'label' => 'Beranda'],
-            ['route' => 'dompet.ajaib', 'label' => 'Dompet Ajaib'],
-            ['route' => 'diagnose', 'label' => 'Diagnosa'],
-            ['route' => 'maps', 'label' => 'Peta'],
-            ['route' => 'inspector', 'label' => 'Cek Berkas'],
-            ['route' => 'studio', 'label' => 'Surat A4'],
-            ['route' => 'radar', 'label' => 'Radar Pungli'],
+            ['route' => 'home', 'label' => 'Beranda', 'guide' => 'nav-home'],
+            ['route' => 'dompet.ajaib', 'label' => 'Dompet Ajaib', 'guide' => 'nav-dompet'],
+            ['route' => 'diagnose', 'label' => 'Diagnosa', 'guide' => 'nav-diagnosa'],
+            ['route' => 'maps', 'label' => 'Peta', 'guide' => 'nav-peta'],
+            ['route' => 'inspector', 'label' => 'Cek Berkas', 'guide' => 'nav-berkas'],
+            ['route' => 'studio', 'label' => 'Surat A4', 'guide' => 'nav-surat'],
+            ['route' => 'radar', 'label' => 'Radar Pungli', 'guide' => 'nav-radar'],
+            ['route' => 'edukasi.index', 'match' => 'edukasi.*', 'label' => 'Edukasi', 'guide' => 'nav-edukasi'],
         ];
         $mobilePrimaryNav = [
             ['route' => 'home', 'short' => 'Beranda', 'icon' => 'home'],
@@ -30,12 +31,12 @@
             ['route' => 'maps', 'short' => 'Peta', 'icon' => 'map-pin'],
             ['route' => 'inspector', 'short' => 'Berkas', 'icon' => 'scan-eye'],
         ];
-        $moreActive = request()->routeIs('studio', 'radar', 'portal.warga', 'admin.*', 'login');
+        $moreActive = request()->routeIs('edukasi.*', 'studio', 'radar', 'portal.warga', 'admin.*', 'login');
     @endphp
 
     <!-- Top Navigation Bar -->
     <header class="no-print sticky top-0 z-40 border-b border-black/[0.08] bg-white/95 backdrop-blur-md">
-        <div class="mx-auto flex min-h-[3.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:min-h-[4.5rem] lg:px-8">
+        <div class="mx-auto flex h-[calc(3.5rem-1px)] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:h-[calc(4.5rem-1px)] lg:gap-4 lg:px-8">
             <!-- Brand -->
             <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 group">
                 <span class="flex h-8 w-8 items-center justify-center rounded-full border-[1.75px] border-[#111827] bg-white text-[#111827] transition-transform duration-200 group-hover:scale-[1.04]">
@@ -47,13 +48,14 @@
                 <span class="text-[0.95rem] font-extrabold tracking-[0.04em] text-[#111827] sm:text-[1rem]">SAKPINTU</span>
             </a>
 
-            <!-- Centered Desktop Navigation -->
-            <nav aria-label="Navigasi utama" class="hidden items-center gap-0.5 md:flex">
+            <!-- Centered Desktop Navigation (lg+ so 768px Tablet uses clean app bottom bar without clipping!) -->
+            <nav aria-label="Navigasi utama" class="hidden items-center gap-0.5 lg:flex">
                 @foreach ($desktopNav as $item)
-                    @php $active = request()->routeIs($item['route']); @endphp
+                    @php $active = request()->routeIs($item['match'] ?? $item['route']); @endphp
                     <a
                         href="{{ route($item['route']) }}"
-                        class="relative rounded-lg px-2.5 py-2 text-[0.85rem] transition-colors duration-150 lg:px-3 {{ $active ? 'font-semibold text-[#111827]' : 'font-medium text-[#6B7280] hover:text-[#111827]' }}"
+                        data-ai-guide="{{ $item['guide'] }}"
+                        class="relative whitespace-nowrap rounded-lg px-3 py-2 text-[0.85rem] transition-colors duration-150 {{ $active ? 'font-semibold text-[#111827]' : 'font-medium text-[#6B7280] hover:text-[#111827]' }}"
                     >
                         {{ $item['label'] }}
                         @if ($active)
@@ -63,17 +65,30 @@
                 @endforeach
             </nav>
 
-            <!-- Right Auth / Mobile Chat / Portal Actions -->
-            <div class="flex items-center gap-2">
+            <!-- Right Auth / Mobile Saka & Chat / Portal Actions -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
                 @if (! request()->routeIs('admin.*'))
+                    <button
+                        type="button"
+                        @click="$dispatch('open-saka-assistant')"
+                        aria-label="Buka Saka Pemandu Suara AI"
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-[#00703C]/30 bg-[#E6F4EC] px-2.5 py-1.5 text-[0.74rem] font-bold text-[#005A30] hover:bg-[#00703C] hover:text-white lg:hidden"
+                    >
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" x2="12" y1="19" y2="22"/>
+                        </svg>
+                        <span>Saka</span>
+                    </button>
                     <button
                         type="button"
                         @click="$dispatch('open-sakpintu-chat')"
                         aria-label="Buka Live Chat CS & AI"
-                        class="inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-[0.76rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] md:hidden"
+                        class="inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-[0.76rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] {{ request()->routeIs('maps', 'home') ? 'lg:hidden' : '2xl:hidden' }}"
                     >
-                        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-                        Chat
+                        <i data-lucide="message-circle" class="h-3.5 w-3.5 text-[#00703C]"></i>
+                        <span>Chat</span>
                     </button>
                 @endif
                 @auth
@@ -87,9 +102,8 @@
                         >
                             <span class="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#00703C] text-[0.72rem] font-extrabold text-white">
                                 {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
-                                <span class="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white"></span>
                             </span>
-                            <span class="hidden max-w-[8rem] truncate sm:inline">{{ \Illuminate\Support\Str::words(auth()->user()->name, 2, '') }}</span>
+                            <span class="max-w-[5.25rem] truncate sm:max-w-[8rem]">{{ \Illuminate\Support\Str::words(auth()->user()->name, 1, '') }}</span>
                             <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-[#6B7280] transition-transform" :class="profileOpen ? 'rotate-180' : ''"></i>
                         </button>
 
@@ -132,6 +146,7 @@
                 @else
                     <a
                         href="{{ route('login') }}"
+                        data-ai-guide="nav-auth"
                         class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#111827] px-3.5 py-1.5 text-[0.78rem] font-semibold text-white transition-colors duration-150 hover:bg-black/85 sm:px-4 sm:py-2 sm:text-[0.8125rem]"
                     >
                         <i data-lucide="log-in" class="h-3.5 w-3.5"></i>
@@ -142,11 +157,13 @@
         </div>
     </header>
 
+    @php $isFullBleedMap = request()->routeIs('maps'); @endphp
     <!-- Main Workspace -->
-    <main class="flex-1 pb-24 md:pb-0">
+    <main class="flex-1 {{ $isFullBleedMap ? 'pb-0' : 'pb-24 lg:pb-0' }}">
         @yield('content')
     </main>
 
+    @unless ($isFullBleedMap)
     <!-- Editorial Footer -->
     <footer class="no-print border-t border-black/[0.06] bg-paper pb-24 md:pb-16">
         <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-14 lg:px-8">
@@ -178,6 +195,7 @@
                             <li><a href="{{ route('inspector') }}" class="transition-colors hover:text-[#111827]">Cek Foto Berkas</a></li>
                             <li><a href="{{ route('studio') }}" class="transition-colors hover:text-[#111827]">Studio Surat A4</a></li>
                             <li><a href="{{ route('radar') }}" class="transition-colors hover:text-[#111827]">Radar Anti-Pungli</a></li>
+                            <li><a href="{{ route('edukasi.index') }}" class="transition-colors hover:text-[#111827]">Pusat Edukasi</a></li>
                         </ul>
                     </div>
 
@@ -228,11 +246,12 @@
             </div>
         </div>
     </footer>
+    @endunless
 
-    <!-- App-Like Mobile Fixed Bottom Navigation Bar -->
+    <!-- App-Like Mobile/Tablet Fixed Bottom Navigation Bar -->
     <nav
         aria-label="Navigasi aplikasi mobile"
-        class="no-print fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 backdrop-blur-lg md:hidden"
+        class="no-print fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 backdrop-blur-lg lg:hidden"
         style="padding-bottom: env(safe-area-inset-bottom);"
     >
         <div class="mx-auto grid max-w-lg grid-cols-5 px-1 py-1.5">
@@ -266,62 +285,85 @@
         </div>
     </nav>
 
-    <!-- Mobile "Lainnya" Bottom Sheet -->
+    <!-- Mobile "Lainnya" Bottom Sheet (Swipe down, wheel-overscroll, click handle/×/backdrop to close) -->
     <div
         x-show="moreSheetOpen"
         x-cloak
         x-transition.opacity.duration.150ms
+        @click.self="moreSheetOpen = false"
+        @wheel.self.prevent="moreSheetOpen = false"
+        @touchmove.self.prevent="moreSheetOpen = false"
         @keydown.escape.window="moreSheetOpen = false"
-        class="no-print fixed inset-0 z-[60] flex items-end justify-center bg-black/45 backdrop-blur-xs md:hidden"
+        class="no-print fixed inset-0 z-[60] flex items-end justify-center bg-black/45 backdrop-blur-xs lg:hidden"
     >
-        <div @click.outside="moreSheetOpen = false" class="max-h-[85dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 pb-8 shadow-2xl">
-            <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-black/15"></div>
-            <p class="text-[0.72rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Menu Lainnya</p>
+        <div
+            @click.outside="moreSheetOpen = false"
+            x-sheet-dismiss="moreSheetOpen = false"
+            data-sheet-scroll
+            class="max-h-[85dvh] w-full overscroll-contain overflow-y-auto rounded-t-3xl bg-white p-5 pb-8 shadow-2xl"
+        >
+            <button
+                type="button"
+                data-sheet-handle
+                @click="moreSheetOpen = false"
+                aria-label="Tutup menu lainnya"
+                class="mx-auto mb-3 flex w-full cursor-grab items-center justify-center py-1 active:cursor-grabbing"
+            >
+                <span class="h-1.5 w-11 rounded-full bg-black/20"></span>
+            </button>
+            <div class="flex items-center justify-between gap-2">
+                <p class="text-[0.72rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Menu Lainnya</p>
+                <button
+                    type="button"
+                    @click="moreSheetOpen = false"
+                    aria-label="Tutup menu"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F3F2F1] text-[#111827] hover:bg-black/10"
+                >
+                    <i data-lucide="x" class="h-4 w-4"></i>
+                </button>
+            </div>
             <div class="mt-3 grid grid-cols-1 gap-2">
-                <a href="{{ route('portal.warga') }}" class="flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3.5">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00703C] text-white">
-                        <i data-lucide="ticket" class="h-5 w-5"></i>
-                    </span>
+                <a href="{{ route('edukasi.index') }}" class="group flex items-center gap-3 rounded-2xl border {{ request()->routeIs('edukasi.*') ? 'border-[#00703C] bg-[#E6F4EC]' : 'border-black/[0.08] bg-[#F3F2F1]' }} p-3.5">
+                    <x-bento-icon name="compass" size="md" />
                     <div>
-                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Portal Warga & Lacak Laporan</p>
-                        <p class="text-[0.72rem] text-[#505A5F]">Kirim laporan resmi & pantau tindak lanjut</p>
+                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Pusat Edukasi Warga</p>
+                        <p class="text-[0.72rem] text-[#505A5F]">Pelajari prosedur, hak warga &amp; simulasi loket</p>
                     </div>
                 </a>
-                <a href="{{ route('studio') }}" class="flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3.5">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0B0C0C] shadow-2xs">
-                        <i data-lucide="file-text" class="h-5 w-5"></i>
-                    </span>
+                <a href="{{ route('portal.warga') }}" class="group flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3.5">
+                    <x-bento-icon name="ticket" size="md" />
+                    <div>
+                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Portal Warga &amp; Lacak Laporan</p>
+                        <p class="text-[0.72rem] text-[#505A5F]">Kirim laporan resmi &amp; pantau tindak lanjut</p>
+                    </div>
+                </a>
+                <a href="{{ route('studio') }}" class="group flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3.5">
+                    <x-bento-icon name="file-text" size="md" />
                     <div>
                         <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Studio Surat A4</p>
-                        <p class="text-[0.72rem] text-[#505A5F]">Buat & cetak surat pernyataan resmi gratis</p>
+                        <p class="text-[0.72rem] text-[#505A5F]">Buat &amp; cetak surat pernyataan resmi gratis</p>
                     </div>
                 </a>
-                <a href="{{ route('radar') }}" class="flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3.5">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-[#D4351C] shadow-2xs">
-                        <i data-lucide="shield-alert" class="h-5 w-5"></i>
-                    </span>
+                <a href="{{ route('radar') }}" class="group flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3.5">
+                    <x-bento-icon name="shield-alert" size="md" />
                     <div>
                         <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Radar Anti-Pungli</p>
-                        <p class="text-[0.72rem] text-[#505A5F]">Kalkulator selisih pungli & laporan warga</p>
+                        <p class="text-[0.72rem] text-[#505A5F]">Kalkulator selisih pungli &amp; laporan warga</p>
                     </div>
                 </a>
                 @auth
                     @if (auth()->user()->isStaff())
-                        <a href="{{ route('admin.portal') }}" class="flex items-center gap-3 rounded-2xl bg-[#0B0C0C] p-3.5 text-white">
-                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00703C] text-white">
-                                <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
-                            </span>
+                        <a href="{{ route('admin.portal') }}" class="group flex items-center gap-3 rounded-2xl bg-[#0B0C0C] p-3.5 text-white">
+                            <x-bento-icon name="dashboard" size="md" />
                             <div>
                                 <p class="text-[0.875rem] font-bold">Portal Admin ({{ auth()->user()->role_label }})</p>
-                                <p class="text-[0.72rem] text-white/75">Kelola tiket laporan & live chat CS</p>
+                                <p class="text-[0.72rem] text-white/75">Kelola tiket laporan &amp; live chat CS</p>
                             </div>
                         </a>
                     @endif
                     <div class="flex items-center justify-between rounded-2xl border border-[#00703C]/20 bg-[#E6F4EC] p-3.5">
                         <div class="flex items-center gap-3">
-                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0B0C0C]">
-                                <i data-lucide="user" class="h-5 w-5"></i>
-                            </span>
+                            <x-bento-icon name="user" size="md" />
                             <div>
                                 <p class="text-[0.85rem] font-bold text-[#0B0C0C]">{{ auth()->user()->name }}</p>
                                 <p class="text-[0.7rem] text-[#005A30]">{{ auth()->user()->role_label }}</p>
@@ -333,10 +375,8 @@
                         </form>
                     </div>
                 @else
-                    <a href="{{ route('login') }}" class="flex items-center gap-3 rounded-2xl bg-[#0B0C0C] p-3.5 text-white">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00703C] text-white">
-                            <i data-lucide="log-in" class="h-5 w-5"></i>
-                        </span>
+                    <a href="{{ route('login') }}" class="group flex items-center gap-3 rounded-2xl bg-[#0B0C0C] p-3.5 text-white">
+                        <x-bento-icon name="login" size="md" />
                         <div>
                             <p class="text-[0.875rem] font-bold">Masuk Portal Warga / Admin</p>
                             <p class="text-[0.72rem] text-white/75">Pilih role demo (Warga, CS, Polisi, Pemda, Admin)</p>
@@ -347,9 +387,10 @@
         </div>
     </div>
 
-    <!-- Floating Live Chat Widget (Visible on all citizen pages, hidden inside Admin Console) -->
+    <!-- Floating Live Chat Widget & Saka Live Voice Co-Pilot (Persistent across all citizen routes) -->
     @if (! request()->routeIs('admin.*'))
         @include('components.live-chat-widget')
+        @include('components.saka-live-assistant')
     @endif
 
     @stack('scripts')

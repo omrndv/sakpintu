@@ -7,8 +7,10 @@ use App\Models\PublicOffice;
 use App\Models\PungliTicket;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CitizenPortalController extends Controller
 {
@@ -63,13 +65,14 @@ class CitizenPortalController extends Controller
             ? PublicOffice::find($validated['public_office_id'])
             : null;
 
-        $officeName = $office?->name ?: ($validated['office_name'] ?: 'Loket '.$service->agency);
+        $officeName = $office?->name ?: (($validated['office_name'] ?? null) ?: 'Loket '.$service->agency);
         $city = $office?->city ?: $validated['city'];
         $delta = max(0, (int) $validated['amount_asked'] - (int) $service->official_fee);
 
         $evidencePath = null;
         if ($request->hasFile('evidence')) {
-            $evidencePath = $request->file('evidence')->store('ticket-evidence', 'public');
+            // Store ticket evidence on private local disk — never expose citizen documents publicly
+            $evidencePath = $request->file('evidence')->store('ticket-evidence', 'local');
         }
 
         $code = 'SKP-'.now()->format('Y').'-'.strtoupper(Str::random(4));
@@ -98,5 +101,32 @@ class CitizenPortalController extends Controller
         return redirect()
             ->route('portal.warga', ['kode' => $ticket->ticket_code])
             ->with('ticket_success', "Tiket {$ticket->ticket_code} berhasil dikirim! Skor Radar Peta akan diperbarui otomatis setelah diverifikasi CS.");
+    }
+
+    /**
+     * Serve private ticket evidence only to the ticket owner, CS/Super Admin, or the assigned agency.
+     */
+    public function showEvidence(PungliTicket $ticket): StreamedResponse
+    {
+        $user = auth()->user();
+        abort_unless($user, 403, 'Masuk terlebih dahulu untuk melihat lampiran bukti.');
+
+        $canView = ($ticket->user_id !== null && $ticket->user_id === $user->id)
+            || $user->isCs()
+            || $user->isSuperAdmin()
+            || ($user->isAgency() && $ticket->target_agency_type === $user->agency_type);
+
+        abort_unless($canView, 403, 'Anda tidak berwenang mengakses lampiran tiket ini.');
+        abort_unless($ticket->evidence_path, 404);
+
+        if (Storage::disk('local')->exists($ticket->evidence_path)) {
+            return Storage::disk('local')->response($ticket->evidence_path);
+        }
+
+        if (Storage::disk('public')->exists($ticket->evidence_path)) {
+            return Storage::disk('public')->response($ticket->evidence_path);
+        }
+
+        abort(404);
     }
 }

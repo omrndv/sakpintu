@@ -11,8 +11,14 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function showLogin(): View
+    public function showLogin(): View|RedirectResponse
     {
+        if (auth()->check()) {
+            $user = auth()->user();
+
+            return redirect()->to($user->isStaff() ? route('admin.portal') : route('portal.warga'));
+        }
+
         return view('pages.auth-login');
     }
 
@@ -65,7 +71,8 @@ class AuthController extends Controller
      */
     public function demoLogin(Request $request): RedirectResponse
     {
-        abort_unless(app()->isLocal() || config('app.debug'), 403, 'Login demo hanya aktif di lingkungan pengembangan.');
+        $demoAllowed = app()->isLocal() || config('app.debug') || filter_var(env('SAKPINTU_DEMO_LOGIN', false), FILTER_VALIDATE_BOOLEAN);
+        abort_unless($demoAllowed, 403, 'Login demo dinonaktifkan pada lingkungan produksi.');
 
         $roleKey = $request->input('role', 'citizen');
 
@@ -109,7 +116,7 @@ class AuthController extends Controller
 
         $profile = $profiles[$roleKey] ?? $profiles['citizen'];
 
-        $user = User::updateOrCreate(
+        $user = User::firstOrCreate(
             ['email' => $profile['email']],
             [
                 'name' => $profile['name'],
@@ -124,10 +131,38 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         $defaultRedirect = $user->isStaff() ? route('admin.portal') : route('portal.warga');
-        $target = $request->input('redirect') ?: $defaultRedirect;
+        $target = $this->sanitizeLocalRedirect($request->input('redirect'), $defaultRedirect);
 
         return redirect()->to($target)
             ->with('auth_success', "Masuk sebagai {$user->name} ({$user->role_label}).");
+    }
+
+    /**
+     * Prevent open redirect by allowing only relative paths or URLs matching the app host.
+     */
+    private function sanitizeLocalRedirect(?string $candidate, string $fallback): string
+    {
+        $candidate = trim((string) $candidate);
+        if ($candidate === '') {
+            return $fallback;
+        }
+
+        if (str_starts_with($candidate, '/') && ! str_starts_with($candidate, '//')) {
+            return $candidate;
+        }
+
+        $parsedTarget = parse_url($candidate);
+        $parsedApp = parse_url(url('/'));
+        if (
+            is_array($parsedTarget)
+            && ! empty($parsedTarget['host'])
+            && isset($parsedApp['host'])
+            && strcasecmp($parsedTarget['host'], $parsedApp['host']) === 0
+        ) {
+            return $candidate;
+        }
+
+        return $fallback;
     }
 
     public function logout(Request $request): RedirectResponse

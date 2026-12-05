@@ -11,21 +11,14 @@
             initialPlan: @js($initialPlan),
             planUrl: @js(route('dompet.ajaib.plan')),
         })"
-        class="min-h-[calc(100dvh-4.5rem)] bg-white py-6 sm:py-8"
+        class="min-h-[calc(100dvh-4.5rem)] bg-white py-3.5 sm:py-5 lg:pb-16"
     >
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
-            <!-- TOP BAR: Title, City Selector, Mini-Wallet Progress & 2D/3D Toggle -->
-            <div class="flex flex-col gap-3 border-b border-black/[0.08] pb-4 lg:flex-row lg:items-center lg:justify-between">
+            <!-- TOP BAR: Title, City Selector & 2D/3D Toggle -->
+            <div class="flex flex-col gap-2.5 border-b border-black/[0.08] pb-3 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-flex items-center gap-1.5 rounded-md bg-[#E6F4EC] px-2.5 py-1 text-[0.68rem] font-bold tracking-[0.06em] text-[#005A30] uppercase">
-                            <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-                            DOMPET AJAIB
-                        </span>
-                        <span class="text-[0.72rem] font-semibold text-[#505A5F]">Kasus Unggulan: Dompet Hilang</span>
-                    </div>
-                    <h1 class="mt-1.5 text-[1.45rem] leading-[1.15] font-bold tracking-[-0.025em] text-[#0B0C0C] sm:text-[1.85rem]">
+                    <h1 class="text-[1.45rem] leading-[1.15] font-bold tracking-[-0.025em] text-[#0B0C0C] sm:text-[1.85rem]">
                         Penuhkan lagi dompetmu.
                     </h1>
                 </div>
@@ -35,6 +28,7 @@
                     <select
                         x-model="city"
                         @change="onCityChange()"
+                        data-ai-guide="dompet-city-select"
                         aria-label="Pilih kota"
                         class="rounded-xl border border-black/15 bg-white px-3 py-2 text-[0.8rem] font-semibold text-[#0B0C0C] focus:border-[#0B0C0C] focus:outline-none"
                     >
@@ -46,10 +40,11 @@
                     <button
                         type="button"
                         @click="toggleSimpleMode()"
-                        :class="simpleMode2D ? 'bg-[#0B0C0C] text-white border-[#0B0C0C]' : 'bg-[#F3F2F1] text-[#0B0C0C] border-black/10 hover:bg-[#E6F4EC]'"
+                        data-ai-guide="dompet-mode-toggle"
+                        :class="simpleMode2D ? 'bg-[#00703C] text-white border-[#00703C]' : 'bg-[#F3F2F1] text-[#0B0C0C] border-black/10 hover:bg-[#E6F4EC]'"
                         class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[0.78rem] font-semibold transition-colors"
                     >
-                        <i :data-lucide="simpleMode2D ? 'eye' : 'sparkles'" class="h-3.5 w-3.5"></i>
+                        <i :data-lucide="simpleMode2D ? 'eye' : 'layers'" class="h-3.5 w-3.5"></i>
                         <span x-text="simpleMode2D ? 'Mode 2D Ringan (Aktif)' : 'Mode 3D Sinematik'"></span>
                     </button>
                 </div>
@@ -77,9 +72,9 @@
 
                 <!-- Stage Stepper Pills -->
                 <div class="flex items-center gap-1 text-[0.7rem] font-bold">
-                    <button type="button" @click="backToWallet()" class="rounded-lg px-2.5 py-1 transition-colors" :class="stage === 'wallet' ? 'bg-[#0B0C0C] text-white' : 'text-[#505A5F] hover:bg-white'">1. Dompet</button>
+                    <button type="button" @click="backToWallet()" class="rounded-lg px-2.5 py-1 transition-colors" :class="stage === 'wallet' ? 'bg-[#00703C] text-white' : 'text-[#505A5F] hover:bg-white'">1. Dompet</button>
                     <span class="text-[#6F777B]">→</span>
-                    <button type="button" @click="enterMapStage(false)" :disabled="selectedCards.length === 0" class="rounded-lg px-2.5 py-1 transition-colors disabled:opacity-40" :class="stage === 'map' ? 'bg-[#0B0C0C] text-white' : 'text-[#505A5F] hover:bg-white'">2. Peta 3D</button>
+                    <button type="button" @click="enterMapStage(false)" :disabled="selectedCards.length === 0" class="rounded-lg px-2.5 py-1 transition-colors disabled:opacity-40" :class="stage === 'map' ? 'bg-[#00703C] text-white' : 'text-[#505A5F] hover:bg-white'">2. Peta 3D</button>
                     <span class="text-[#6F777B]">→</span>
                     <button type="button" @click="enterOneThumbMode()" :disabled="selectedCards.length === 0" class="rounded-lg px-2.5 py-1 transition-colors disabled:opacity-40" :class="stage === 'one_thumb' ? 'bg-[#00703C] text-white' : 'text-[#505A5F] hover:bg-white'">3. Satu Jempol</button>
                 </div>
@@ -99,10 +94,10 @@
             <!-- ===================================================================== -->
             <!-- FASE 1: DOMPET AJAIB 3D (Three.js + GSAP) & GARIS KETERGANTUNGAN       -->
             <!-- ===================================================================== -->
-            <div x-show="stage === 'wallet'" class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div x-show="stage === 'wallet'" class="mt-4 grid grid-cols-1 gap-4 sm:mt-5 sm:gap-5 lg:grid-cols-12">
                 <!-- Left: 3D Wallet Canvas (or 2D Tactile Cards in Simple Mode) -->
                 <div class="lg:col-span-7">
-                    <div class="overflow-hidden rounded-3xl border border-black/[0.09] bg-white shadow-xs">
+                    <div data-ai-guide="dompet-card-stage" class="overflow-hidden rounded-3xl border border-black/[0.09] bg-white shadow-xs">
                         <!-- 3D Three.js Stage -->
                         <div x-show="!simpleMode2D" class="relative h-[310px] w-full bg-white sm:h-[360px]">
                             <div x-ref="walletCanvas" class="h-full w-full"></div>
@@ -112,28 +107,28 @@
                         </div>
 
                         <!-- 2D Simple Mode Stage (Accessible for Elderly & Low-End Phones) -->
-                        <div x-show="simpleMode2D" x-cloak class="bg-[#F3F2F1] p-5">
-                            <p class="text-[0.82rem] font-bold text-[#0B0C0C]">Mode Sederhana 2D — Ketuk kartu yang hilang atau rusak:</p>
-                            <div class="mt-3 grid grid-cols-2 gap-3">
+                        <div x-show="simpleMode2D" x-cloak class="bg-[#F3F2F1] p-3.5 sm:p-5">
+                            <p class="text-[0.8rem] font-bold text-[#0B0C0C]">Mode Sederhana 2D — Ketuk kartu yang hilang atau rusak:</p>
+                            <div class="mt-2.5 grid grid-cols-2 gap-2.5 sm:mt-3 sm:gap-3">
                                 <template x-for="c in cardCatalog" :key="c.key">
                                     <button
                                         type="button"
                                         @click="toggleCard(c.key)"
-                                        class="flex flex-col items-start justify-between rounded-2xl border-2 p-4 text-left transition-all"
+                                        class="flex flex-col items-start justify-between rounded-2xl border-2 p-3 text-left transition-all sm:p-4"
                                         :class="selectedCards.includes(c.key)
                                             ? 'border-[#D4351C] bg-white shadow-sm -translate-y-0.5'
                                             : 'border-black/10 bg-white/75 opacity-80 hover:opacity-100'"
                                     >
-                                        <span class="rounded-md px-2 py-0.5 text-[0.68rem] font-bold text-white" :style="`background:${c.color}`" x-text="c.label"></span>
-                                        <p class="mt-3 text-[0.82rem] font-bold text-[#0B0C0C]" x-text="selectedCards.includes(c.key) ? 'Hilang / Perlu Diurus' : 'Masih Aman di Dompet'"></p>
-                                        <p class="mt-0.5 text-[0.7rem] text-[#505A5F]" x-text="c.desc"></p>
+                                        <span class="rounded-md px-2 py-0.5 text-[0.66rem] font-bold text-white" :style="`background:${c.color}`" x-text="c.label"></span>
+                                        <p class="mt-2 text-[0.78rem] font-bold text-[#0B0C0C] sm:mt-3 sm:text-[0.82rem]" x-text="selectedCards.includes(c.key) ? 'Hilang / Perlu Diurus' : 'Masih Aman di Dompet'"></p>
+                                        <p class="mt-0.5 text-[0.68rem] text-[#505A5F] sm:text-[0.7rem]" x-text="c.desc"></p>
                                     </button>
                                 </template>
                             </div>
                         </div>
 
-                        <!-- Quick Touch Card Chips (Always synced with 3D Wallet for effortless mobile tap) -->
-                        <div class="border-t border-black/[0.06] bg-[#F3F2F1] p-3.5">
+                        <!-- Quick Touch Card Chips (Always visible for 3D Canvas; hidden in 2D simple mode so cards never duplicate on mobile) -->
+                        <div x-show="!simpleMode2D" class="border-t border-black/[0.06] bg-[#F3F2F1] p-3.5">
                             <p class="mb-2 text-[0.7rem] font-bold tracking-[0.04em] text-[#505A5F] uppercase">Pilih Kartu yang Hilang:</p>
                             <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
                                 <template x-for="c in cardCatalog" :key="c.key">
@@ -155,81 +150,82 @@
                 </div>
 
                 <!-- Right: Live Glowing Dependency Chain & Launch CTA -->
-                <div class="flex flex-col justify-between gap-4 lg:col-span-5">
-                    <div class="rounded-3xl border border-black/[0.09] bg-white p-5">
+                <div class="flex flex-col justify-start gap-3 pb-4 lg:col-span-5 lg:pb-16">
+                    <div class="rounded-3xl border border-black/[0.09] bg-white p-4">
                         <div class="flex items-center justify-between gap-2">
-                            <h2 class="text-[1rem] font-bold text-[#0B0C0C]">Urutan Ketergantungan</h2>
+                            <h2 class="text-[0.95rem] font-bold text-[#0B0C0C]">Urutan Ketergantungan</h2>
                             <span class="font-mono-num rounded-full bg-[#E6F4EC] px-2.5 py-0.5 text-[0.72rem] font-bold text-[#005A30]" x-text="`${plan.steps?.length || 0} Tahap`"></span>
                         </div>
-                        <p class="mt-1 text-[0.78rem] text-[#505A5F]">
-                            Garis menyala menunjukkan dokumen mana yang wajib selesai dulu agar tidak ditolak di loket berikutnya.
+                        <p class="mt-0.5 text-[0.74rem] text-[#505A5F]">
+                            Urutan dokumen wajib selesai dulu agar tidak ditolak loket berikutnya.
                         </p>
 
                         <!-- Empty State -->
-                        <div x-show="!plan.steps || plan.steps.length === 0" x-cloak class="mt-5 rounded-2xl border border-dashed border-black/15 bg-[#F3F2F1] p-5 text-center">
+                        <div x-show="!plan.steps || plan.steps.length === 0" x-cloak class="mt-4 rounded-2xl border border-dashed border-black/15 bg-[#F3F2F1] p-4 text-center">
                             <p class="text-[0.86rem] font-bold text-[#0B0C0C]">Dompet Anda penuh!</p>
                             <p class="mt-1 text-[0.76rem] text-[#505A5F]">Ketuk minimal 1 kartu yang hilang/rusak untuk menyusun rute otomatis.</p>
                         </div>
 
                         <!-- Glowing Dependency Timeline -->
-                        <div x-show="plan.steps && plan.steps.length > 0" class="relative mt-4 space-y-2.5">
+                        <div x-show="plan.steps && plan.steps.length > 0" class="relative mt-2.5 space-y-1.5">
                             <template x-for="(step, idx) in plan.steps" :key="step.id">
-                                <div class="relative flex items-start gap-3">
+                                <div class="relative flex items-start gap-2.5">
                                     <!-- Glowing vertical connector -->
                                     <span
                                         x-show="idx < plan.steps.length - 1"
-                                        class="absolute top-7 left-[13px] h-[calc(100%-6px)] w-[2.5px] rounded-full bg-gradient-to-b from-[#00703C] to-[#1D70B8]"
+                                        class="absolute top-6.5 left-[12px] h-[calc(100%-6px)] w-[2px] rounded-full bg-gradient-to-b from-[#00703C] to-[#1D70B8]"
                                     ></span>
 
                                     <span
-                                        class="font-mono-num relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.75rem] font-bold text-white shadow-xs"
+                                        class="font-mono-num relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.72rem] font-bold text-white shadow-xs"
                                         :class="step.is_prerequisite ? 'bg-[#1D70B8]' : 'bg-[#00703C]'"
                                         x-text="step.order"
                                     ></span>
 
-                                    <div class="min-w-0 flex-1 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] px-3.5 py-2.5">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <p class="truncate text-[0.84rem] font-bold text-[#0B0C0C]" x-text="step.title"></p>
+                                    <div class="min-w-0 flex-1 rounded-xl border border-black/[0.08] bg-[#F3F2F1] px-3 py-1.5">
+                                        <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                                            <p class="text-[0.8rem] font-bold leading-snug text-[#0B0C0C]" x-text="step.title"></p>
                                             <span class="font-mono-num shrink-0 text-[0.68rem] font-bold text-[#005A30]" x-text="step.fee"></span>
                                         </div>
-                                        <p class="mt-0.5 truncate text-[0.72rem] text-[#505A5F]" x-text="`${step.office.name} • ${step.eta_start}–${step.eta_end} WIB`"></p>
+                                        <p class="mt-0.5 text-[0.68rem] leading-snug text-[#505A5F]" x-text="`${step.office.name} • ${step.eta_start}–${step.eta_end} WIB`"></p>
                                     </div>
                                 </div>
                             </template>
                         </div>
 
                         <!-- Summary Totals -->
-                        <div x-show="plan.steps && plan.steps.length > 0" class="mt-4 grid grid-cols-2 gap-2 border-t border-black/[0.06] pt-3.5">
-                            <div class="rounded-xl bg-[#F3F2F1] px-3 py-2">
-                                <p class="text-[0.66rem] font-semibold text-[#505A5F] uppercase">Total Tarif Resmi</p>
-                                <p class="font-mono-num text-[0.95rem] font-bold text-[#0B0C0C]" x-text="formatRupiah(plan.total_fee)"></p>
+                        <div x-show="plan.steps && plan.steps.length > 0" class="mt-3 grid grid-cols-2 gap-2 border-t border-black/[0.06] pt-2.5">
+                            <div class="rounded-xl bg-[#F3F2F1] px-3 py-1.5">
+                                <p class="text-[0.64rem] font-semibold text-[#505A5F] uppercase">Total Tarif Resmi</p>
+                                <p class="font-mono-num text-[0.9rem] font-bold text-[#0B0C0C]" x-text="formatRupiah(plan.total_fee)"></p>
                             </div>
-                            <div class="rounded-xl bg-[#F3F2F1] px-3 py-2">
-                                <p class="text-[0.66rem] font-semibold text-[#505A5F] uppercase">Estimasi Selesai</p>
-                                <p class="font-mono-num text-[0.95rem] font-bold text-[#005A30]" x-text="plan.total_days > 1 ? `${plan.total_days} Hari Kerja` : '1 Hari Beres'"></p>
+                            <div class="rounded-xl bg-[#F3F2F1] px-3 py-1.5">
+                                <p class="text-[0.64rem] font-semibold text-[#505A5F] uppercase">Estimasi Selesai</p>
+                                <p class="font-mono-num text-[0.9rem] font-bold text-[#005A30]" x-text="plan.total_days > 1 ? `${plan.total_days} Hari Kerja` : '1 Hari Beres'"></p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Primary Launch Buttons -->
-                    <div class="space-y-2">
+                    <div class="space-y-2 lg:pr-36 xl:pr-0">
                         <button
                             type="button"
                             @click="enterMapStage(true)"
+                            data-ai-guide="dompet-launch-map"
                             :disabled="!plan.steps || plan.steps.length === 0"
-                            class="btn-gov w-full py-3.5 text-[0.92rem] disabled:opacity-40"
+                            class="btn-gov w-full py-3 text-[0.88rem] disabled:opacity-40"
                         >
-                            <i data-lucide="play" class="h-4 w-4"></i>
-                            Putar Masa Depan (20 Detik) &amp; Peta 3D
+                            <i data-lucide="play" class="h-4 w-4 shrink-0"></i>
+                            <span>Putar Masa Depan &amp; Peta 3D</span>
                         </button>
                         <button
                             type="button"
                             @click="enterOneThumbMode()"
                             :disabled="!plan.steps || plan.steps.length === 0"
-                            class="flex w-full items-center justify-center gap-2 rounded-xl border border-black/15 bg-white py-2.5 text-[0.82rem] font-bold text-[#0B0C0C] transition-colors hover:bg-[#F3F2F1] disabled:opacity-40"
+                            class="flex w-full items-center justify-center gap-2 rounded-xl border border-black/15 bg-white py-2 text-[0.8rem] font-bold text-[#0B0C0C] transition-colors hover:bg-[#F3F2F1] disabled:opacity-40"
                         >
                             Langsung ke Mode Satu Jempol
-                            <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                            <i data-lucide="arrow-right" class="h-4 w-4 shrink-0"></i>
                         </button>
                     </div>
                 </div>
@@ -362,14 +358,13 @@
                                 >
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="text-[0.72rem] font-bold" :class="isStepDone(step.id) ? 'text-[#005A30]' : 'text-[#0B0C0C]'">
-                                            <span x-text="isStepDone(step.id) ? '✓' : (idx > activeStepIndex ? '🔒' : '●')"></span>
-                                            <span x-text="`Tahap ${step.order} · Hari ${step.day}`"></span>
+                                            <span x-text="isStepDone(step.id) ? 'Selesai · ' : (idx > activeStepIndex ? 'Terkunci · ' : '')"></span><span x-text="`Tahap ${step.order} · Hari ${step.day}`"></span>
                                         </span>
                                         <span class="font-mono-num text-[0.68rem] font-semibold text-[#505A5F]" x-text="`${step.eta_start}–${step.eta_end}`"></span>
                                     </div>
                                     <p class="mt-1 text-[0.84rem] font-bold text-[#0B0C0C]" x-text="step.title"></p>
                                     <p class="truncate text-[0.72rem] text-[#505A5F]" x-text="step.office.name"></p>
-                                    <p class="mt-1.5 rounded-lg bg-amber-50 px-2 py-1 text-[0.68rem] font-medium text-amber-950" x-text="`⚠ ${step.radar_warning}`"></p>
+                                    <p class="mt-1.5 rounded-lg bg-amber-50 px-2 py-1 text-[0.68rem] font-medium text-amber-950" x-text="`Catatan: ${step.radar_warning}`"></p>
                                 </button>
                             </template>
                         </div>
@@ -529,10 +524,19 @@
             x-show="helpModalOpen"
             x-cloak
             x-transition.opacity.duration.150ms
+            @click.self="helpModalOpen = false"
+            @wheel.self.prevent="helpModalOpen = false"
+            @touchmove.self.prevent="helpModalOpen = false"
             @keydown.escape.window="helpModalOpen = false"
             class="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-4 backdrop-blur-xs sm:items-center"
         >
-            <div @click.outside="helpModalOpen = false" class="w-full max-w-lg rounded-3xl border-2 border-[#0B0C0C] bg-white p-5 shadow-2xl sm:p-6">
+            <div
+                @click.outside="helpModalOpen = false"
+                x-sheet-dismiss="helpModalOpen = false"
+                data-sheet-scroll
+                class="max-h-[90dvh] w-full max-w-lg overscroll-contain overflow-y-auto rounded-3xl border-2 border-[#0B0C0C] bg-white p-5 shadow-2xl sm:p-6"
+            >
+                <div data-sheet-handle class="mx-auto mb-3 h-1.5 w-10 cursor-grab rounded-full bg-black/15 sm:hidden"></div>
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <span class="rounded-md bg-[#E6F4EC] px-2 py-0.5 text-[0.68rem] font-bold text-[#005A30] uppercase">Perisai Loket Anti-Pungli</span>

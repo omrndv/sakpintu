@@ -12,6 +12,8 @@ use Illuminate\View\View;
 
 class SakpintuController extends Controller
 {
+    private const PILOT_CITIES = ['Semarang', 'Jakarta', 'Bandung', 'Surabaya', 'Yogyakarta'];
+
     public function __construct(
         private readonly CivicDiagnosisService $diagnosisService
     ) {}
@@ -44,31 +46,22 @@ class SakpintuController extends Controller
     {
         $query = trim((string) $request->query('q', ''));
         $slug = trim((string) $request->query('layanan', ''));
+        $docsParam = trim((string) $request->query('dokumen', ''));
+        $city = trim((string) $request->query('kota', 'Semarang'));
+        if (! in_array($city, self::PILOT_CITIES, true)) {
+            $city = 'Semarang';
+        }
 
         $services = CivicService::orderBy('priority_order')->get();
         $result = null;
 
-        if ($slug !== '') {
+        if ($docsParam !== '') {
+            $requestedSlugs = array_values(array_unique(array_filter(array_map('trim', explode(',', $docsParam)))));
+            $result = $this->diagnosisService->buildChainFromSlugs($requestedSlugs, $query);
+        } elseif ($slug !== '') {
             $selected = $services->firstWhere('slug', $slug);
             if ($selected) {
-                $chainSlugs = array_merge($selected->prerequisites ?? [], [$selected->slug]);
-                $chain = $services->whereIn('slug', $chainSlugs)->sortBy('priority_order')->values();
-                $alerts = [];
-                if ($chain->count() > 1) {
-                    $alerts[] = [
-                        'type' => 'chain',
-                        'title' => 'Urutan Prasyarat Lintas-Instansi',
-                        'message' => 'Selesaikan langkah di urutan pertama sebelum menuju loket utama agar berkas tidak ditolak.',
-                    ];
-                }
-                $result = [
-                    'query' => $selected->name,
-                    'chain' => $chain,
-                    'alerts' => $alerts,
-                    'total_official_fee' => $chain->sum('official_fee'),
-                    'is_multi_case' => $chain->count() > 1,
-                    'suggested_letter' => $chain->pluck('default_letter_template')->filter()->first(),
-                ];
+                $result = $this->diagnosisService->buildChainFromSlugs([$selected->slug], $selected->name);
             }
         } elseif ($query !== '') {
             $result = $this->diagnosisService->diagnose($query);
@@ -77,6 +70,8 @@ class SakpintuController extends Controller
         return view('pages.diagnose', [
             'services' => $services,
             'query' => $query,
+            'city' => $city,
+            'cities' => self::PILOT_CITIES,
             'result' => $result,
         ]);
     }
@@ -88,8 +83,16 @@ class SakpintuController extends Controller
             $contextService = CivicService::where('slug', $slug)->first();
         }
 
+        $itemId = trim((string) $request->query('item', ''));
+        $rawReturnTo = trim((string) $request->query('return_to', ''));
+        $returnTo = (str_starts_with($rawReturnTo, '/') && ! str_starts_with($rawReturnTo, '//'))
+            ? $rawReturnTo
+            : null;
+
         return view('pages.inspector', [
             'contextService' => $contextService,
+            'itemId' => $itemId !== '' ? $itemId : null,
+            'returnTo' => $returnTo,
         ]);
     }
 
@@ -134,7 +137,7 @@ class SakpintuController extends Controller
                 'service' => $service,
                 'count' => $count,
                 'pungli_count' => $pungliCount,
-                'clean_percent' => $count > 0 ? (int) round((($count - $pungliCount) / $count) * 100) : 100,
+                'clean_percent' => $count > 0 ? (int) round((($count - $pungliCount) / $count) * 100) : null,
                 'avg_asked' => $avgAsked,
                 'avg_wait' => $avgWait,
             ];
@@ -178,12 +181,13 @@ class SakpintuController extends Controller
             'rating' => (int) $validated['rating'],
             'notes' => $validated['notes'] ?? null,
             'is_sample' => false,
-            'status' => 'verified',
+            // Anti-spam: queue public anonymous reports as pending until verified
+            'status' => 'pending',
         ]);
 
         return redirect()
             ->route('radar', ['layanan' => $service->slug])
-            ->with('report_success', 'Laporan transparansi anonim berhasil dicatat dan langsung memperbarui Radar Transparansi.');
+            ->with('report_success', 'Laporan transparansi anonim berhasil dicatat dan masuk antrean verifikasi sebelum memperbarui indeks Radar.');
     }
 
     public function storeSuggestion(Request $request): RedirectResponse

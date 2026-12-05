@@ -34,7 +34,7 @@
         @endif
 
         <!-- Clean 3-Tab Switcher (Consistent #111827 active state, zero 2-line wrap on 390px) -->
-        <div class="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F3F2F1] p-1.5 sm:inline-grid sm:w-auto">
+        <div data-ai-guide="radar-tabs" class="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F3F2F1] p-1.5 sm:inline-grid sm:w-auto">
             <button
                 type="button"
                 @click="activeTab = 'kalkulator'"
@@ -94,7 +94,7 @@
                 </button>
             </div>
 
-            <div class="grid grid-cols-1 divide-y divide-black/[0.06] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div data-ai-guide="radar-calculator-form" class="grid grid-cols-1 divide-y divide-black/[0.06] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
                 <!-- Left (5 cols): Inputs -->
                 <div class="space-y-4 p-4 sm:p-6 lg:col-span-5">
                     <div>
@@ -224,7 +224,7 @@
             <div class="overflow-hidden rounded-2xl border border-black/[0.08] bg-white lg:col-span-7">
                 <div class="border-b border-black/[0.06] px-4 py-4 sm:px-5">
                     <h2 class="text-[1rem] font-bold text-[#111827]">Indeks Transparansi Layanan</h2>
-                    <p class="text-[0.78rem] text-[#6B7280]">Tarif resmi vs rata-rata laporan warga di lapangan.</p>
+                    <p class="text-[0.78rem] text-[#6B7280]">Tarif resmi negara vs rata-rata laporan warga terverifikasi (periode pilot berjalan).</p>
                 </div>
 
                 <!-- Mobile Card List -->
@@ -234,11 +234,15 @@
                             <div class="flex items-start justify-between gap-2">
                                 <div>
                                     <p class="text-[0.875rem] font-bold text-[#111827]">{{ $row['service']->short_name }}</p>
-                                    <p class="text-[0.72rem] text-[#6B7280]">{{ $row['count'] }} laporan @if($row['avg_wait']) · ~{{ $row['avg_wait'] }} mnt @endif</p>
+                                    <p class="text-[0.72rem] text-[#6B7280]">{{ $row['count'] }} laporan terverifikasi @if($row['avg_wait']) · ~{{ $row['avg_wait'] }} mnt @endif</p>
                                 </div>
-                                <span class="font-mono-num rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold {{ $row['clean_percent'] >= 80 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-amber-100 text-amber-900' }}">
-                                    {{ $row['clean_percent'] }}% Bersih
-                                </span>
+                                @if ($row['clean_percent'] === null)
+                                    <span class="rounded-full bg-[#F3F2F1] px-2.5 py-0.5 text-[0.72rem] font-semibold text-[#505A5F]">Belum ada data</span>
+                                @else
+                                    <span class="font-mono-num rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold {{ $row['clean_percent'] >= 80 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-amber-100 text-amber-900' }}">
+                                        {{ $row['clean_percent'] }}% Sesuai
+                                    </span>
+                                @endif
                             </div>
                             <div class="mt-2.5 grid grid-cols-2 gap-2 rounded-xl bg-[#F3F2F1] p-2.5 text-[0.75rem]">
                                 <div>
@@ -247,7 +251,9 @@
                                 </div>
                                 <div>
                                     <span class="block text-[0.65rem] text-[#6B7280]">Rata Lapangan</span>
-                                    <span class="font-mono-num font-bold {{ $row['avg_asked'] > $row['service']->official_fee ? 'text-red-700' : 'text-[#111827]' }}">Rp {{ number_format($row['avg_asked'], 0, ',', '.') }}</span>
+                                    <span class="font-mono-num font-bold {{ $row['avg_asked'] > $row['service']->official_fee ? 'text-red-700' : 'text-[#111827]' }}">
+                                        {{ $row['count'] > 0 ? 'Rp ' . number_format($row['avg_asked'], 0, ',', '.') : 'Belum ada data' }}
+                                    </span>
                                 </div>
                             </div>
                         </li>
@@ -262,7 +268,7 @@
                                 <th class="px-5 py-3">Layanan</th>
                                 <th class="px-4 py-3">Tarif Resmi</th>
                                 <th class="px-4 py-3">Rata Lapangan</th>
-                                <th class="px-5 py-3 text-right">Bebas Pungli</th>
+                                <th class="px-5 py-3 text-right">Kesesuaian Tarif</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-black/[0.05]">
@@ -270,18 +276,22 @@
                                 <tr class="hover:bg-[#F3F2F1]">
                                     <td class="px-5 py-3">
                                         <p class="font-semibold text-[#111827]">{{ $row['service']->short_name }}</p>
-                                        <p class="text-[0.72rem] text-[#6B7280]">{{ $row['count'] }} laporan @if($row['avg_wait']) · ~{{ $row['avg_wait'] }} mnt @endif</p>
+                                        <p class="text-[0.72rem] text-[#6B7280]">{{ $row['count'] }} laporan terverifikasi @if($row['avg_wait']) · ~{{ $row['avg_wait'] }} mnt @endif</p>
                                     </td>
                                     <td class="font-mono-num px-4 py-3 font-medium text-emerald-700">
                                         Rp {{ number_format($row['service']->official_fee, 0, ',', '.') }}
                                     </td>
                                     <td class="font-mono-num px-4 py-3 font-semibold {{ $row['avg_asked'] > $row['service']->official_fee ? 'text-red-700' : 'text-[#111827]' }}">
-                                        Rp {{ number_format($row['avg_asked'], 0, ',', '.') }}
+                                        {{ $row['count'] > 0 ? 'Rp ' . number_format($row['avg_asked'], 0, ',', '.') : 'Belum ada data' }}
                                     </td>
                                     <td class="px-5 py-3 text-right">
-                                        <span class="font-mono-num inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold {{ $row['clean_percent'] >= 80 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-amber-100 text-amber-900' }}">
-                                            {{ $row['clean_percent'] }}%
-                                        </span>
+                                        @if ($row['clean_percent'] === null)
+                                            <span class="inline-flex items-center rounded-full bg-[#F3F2F1] px-2.5 py-0.5 text-[0.72rem] font-semibold text-[#505A5F]">Belum ada data</span>
+                                        @else
+                                            <span class="font-mono-num inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold {{ $row['clean_percent'] >= 80 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-amber-100 text-amber-900' }}">
+                                                {{ $row['clean_percent'] }}%
+                                            </span>
+                                        @endif
                                     </td>
                                 </tr>
                             @endforeach

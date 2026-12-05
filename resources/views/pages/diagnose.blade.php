@@ -4,31 +4,69 @@
 
 @section('content')
     @php
-        $diagnoseAction = request()->routeIs('portal.warga.*') ? route('portal.warga.diagnose') : route('diagnose');
+        $isWargaPortal = request()->routeIs('portal.warga.*');
+        $diagnoseAction = $isWargaPortal ? route('portal.warga.diagnose') : route('diagnose');
+        $inspectorRouteName = $isWargaPortal ? 'portal.warga.inspector' : 'inspector';
+        $studioRouteName = $isWargaPortal ? 'portal.warga.studio' : 'studio';
+        $mapsRouteName = $isWargaPortal ? 'portal.warga.maps' : 'maps';
+        $currentReturnTo = request()->getRequestUri();
+
+        $chainPayload = ($result && $result['chain']->isNotEmpty())
+            ? $result['chain']->map(function ($srv, $idx) {
+                $reqs = collect($srv->requirements ?? [])->values()->map(function ($req, $rIdx) use ($srv) {
+                    return [
+                        'id' => $srv->slug.'::'.$rIdx,
+                        'label' => $req['label'] ?? '',
+                        'detail' => $req['detail'] ?? '',
+                        'needsPhotoCheck' => ! empty($req['needsPhotoCheck']),
+                    ];
+                })->all();
+
+                return [
+                    'slug' => $srv->slug,
+                    'order' => $idx + 1,
+                    'short_name' => $srv->short_name,
+                    'name' => $srv->name,
+                    'agency' => $srv->agency,
+                    'official_fee' => (int) $srv->official_fee,
+                    'formatted_fee' => $srv->formatted_fee,
+                    'fee_note' => $srv->fee_note,
+                    'legal_basis' => $srv->legal_basis,
+                    'official_portal_name' => $srv->official_portal_name,
+                    'official_portal_url' => $srv->official_portal_url,
+                    'verified_at' => $srv->verified_at?->translatedFormat('d M Y') ?? '-',
+                    'has_support_cost' => str_contains(mb_strtolower($srv->fee_note ?? ''), 'belum termasuk')
+                        || str_contains(mb_strtolower($srv->fee_note ?? ''), 'ditambah'),
+                    'requirements' => $reqs,
+                ];
+            })->values()->all()
+            : [];
     @endphp
     <!-- Compact Top Search Header (No AI Slop, Slim on Mobile) -->
-    <section class="border-b border-black/[0.06] bg-paper-band">
+    <section class="no-print border-b border-black/[0.06] bg-paper-band">
         <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-            @unless (request()->routeIs('portal.warga.*'))
+            @unless ($isWargaPortal)
                 <h1 class="text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#111827] sm:text-[1.85rem]">
-                    Diagnosa Urusan & Syarat Berkas
+                    Diagnosa Urusan &amp; Lembar Siap ke Loket
                 </h1>
             @endunless
 
-            <form action="{{ $diagnoseAction }}" method="GET" class="{{ request()->routeIs('portal.warga.*') ? '' : 'mt-3.5 sm:mt-4' }} max-w-3xl">
-                <div class="flex flex-col gap-2 rounded-xl border border-black/12 bg-white p-1.5 shadow-[0_8px_24px_-12px_rgba(17,24,39,0.12)] focus-within:border-[#111827] sm:flex-row sm:items-center">
-                    <div class="flex flex-1 items-center gap-2.5 px-3">
+            <form action="{{ $diagnoseAction }}" method="GET" class="{{ $isWargaPortal ? '' : 'mt-3.5 sm:mt-4' }} max-w-3xl">
+                <input type="hidden" name="kota" value="{{ $city }}">
+                <div class="flex flex-col gap-2 rounded-xl border border-black/12 bg-white p-1.5 shadow-[0_8px_24px_-12px_rgba(17,24,39,0.12)] focus-within:border-[#00703C] focus-within:ring-2 focus-within:ring-[#00703C]/15 sm:flex-row sm:items-center">
+                    <div class="flex flex-1 items-center gap-2.5 px-3" data-ai-guide="diagnose-search-input">
                         <i data-lucide="search" class="h-4.5 w-4.5 shrink-0 text-[#94A3B8]"></i>
                         <input
                             type="text"
                             name="q"
                             value="{{ $query }}"
-                            placeholder="Misal: Dompet hilang isinya KTP, SIM C, STNK..."
-                            class="w-full border-0 bg-transparent py-2 text-[0.9rem] text-[#111827] placeholder:text-[#94A3B8] focus:outline-none"
+                            placeholder="Misal: Dompet hilang, buat SIM, Paspor..."
+                            class="w-full appearance-none border-0 bg-transparent py-2 text-[16px] text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-0 sm:text-[0.9rem]"
                         >
                     </div>
                     <button
                         type="submit"
+                        data-ai-guide="diagnose-search-submit"
                         class="btn-lime shrink-0 px-5 py-2.5 text-[0.875rem]"
                     >
                         Cari Syarat
@@ -36,22 +74,97 @@
                     </button>
                 </div>
             </form>
+
+            <!-- Instant Quick Diagnosis Chips -->
+            <div data-ai-guide="diagnose-quick-chips" class="mt-3 flex flex-wrap items-center gap-1.5">
+                @foreach ([
+                    'Dompet hilang' => 'dompet hilang',
+                    'Buat SIM C' => 'Buat SIM C baru',
+                    'Bikin Paspor' => 'Bikin Paspor baru',
+                    'Buat SKCK' => 'Buat SKCK',
+                    'NIB UMKM' => 'Daftar NIB UMKM gratis',
+                ] as $label => $chipQuery)
+                    <a
+                        href="{{ route($isWargaPortal ? 'portal.warga.diagnose' : 'diagnose', ['q' => $chipQuery, 'kota' => $city]) }}"
+                        class="rounded-full border px-3 py-1 text-[0.72rem] font-semibold transition-colors {{ mb_strtolower($query) === mb_strtolower($chipQuery) ? 'border-[#00703C] bg-[#00703C] text-white' : 'border-black/10 bg-white text-[#111827] hover:border-[#00703C] hover:bg-[#E6F4EC] hover:text-[#005A30]' }}"
+                    >
+                        {{ $label }}
+                    </a>
+                @endforeach
+            </div>
         </div>
     </section>
 
     <div
-        x-data="diagnoseWorkspace()"
-        class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
+        x-data="diagnoseWorkspace({
+            city: @js($city),
+            diagnoseUrl: @js($diagnoseAction),
+            chain: @js($chainPayload),
+        })"
+        class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8"
     >
         @if ($result && $result['chain']->isNotEmpty())
             @php
                 $chain = $result['chain'];
                 $firstService = $chain->first();
+                $activeSlugs = $chain->pluck('slug')->values()->all();
+                $docToggleOptions = [
+                    ['slug' => 'ktp-hilang', 'label' => 'KTP-el'],
+                    ['slug' => 'sim-baru', 'label' => 'SIM C'],
+                    ['slug' => 'stnk-hilang', 'label' => 'STNK'],
+                    ['slug' => 'skck-baru', 'label' => 'SKCK'],
+                    ['slug' => 'paspor-baru', 'label' => 'Paspor'],
+                    ['slug' => 'nib-umkm', 'label' => 'NIB UMKM'],
+                ];
             @endphp
+
+            <!-- City & Document Correction Bar (Preserves shared checklist progress!) -->
+            <div class="no-print mb-5 rounded-2xl border border-black/[0.08] bg-white p-4">
+                <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Dokumen Terpilih:</span>
+                        @foreach ($docToggleOptions as $opt)
+                            @php $isSelected = in_array($opt['slug'], $activeSlugs, true); @endphp
+                            <button
+                                type="button"
+                                @click="toggleDocumentSlug('{{ $opt['slug'] }}')"
+                                class="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[0.76rem] font-semibold transition-colors {{ $isSelected ? 'border-[#00703C] bg-[#E6F4EC] text-[#005A30]' : 'border-black/12 bg-[#F3F2F1] text-[#505A5F] hover:text-[#111827]' }}"
+                            >
+                                <span>{{ $isSelected ? '✓' : '+' }}</span>
+                                {{ $opt['label'] }}
+                            </button>
+                        @endforeach
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <label for="diagnose-city-select" class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Wilayah:</label>
+                        <select
+                            id="diagnose-city-select"
+                            x-model="city"
+                            @change="onCityChange()"
+                            class="rounded-lg border border-black/15 bg-[#F3F2F1] px-2.5 py-1.5 text-[0.78rem] font-semibold text-[#111827] focus:border-[#111827] focus:outline-none"
+                        >
+                            @foreach ($cities as $c)
+                                <option value="{{ $c }}">{{ $c }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                @if (! empty($result['ai_powered']) && ! empty($result['ai_summary']))
+                    <div class="mt-3 flex items-start gap-2 rounded-xl border border-[#1D70B8]/30 bg-[#E8F1FA]/55 px-3 py-2 text-[0.78rem] text-[#111827]">
+                        <i data-lucide="compass" class="mt-0.5 h-4 w-4 shrink-0 text-[#1D70B8]"></i>
+                        <div>
+                            <span class="font-bold text-[#1D70B8]">Triase Semantik Gemini AI:</span>
+                            <span>{{ $result['ai_summary'] }}</span>
+                        </div>
+                    </div>
+                @endif
+            </div>
 
             <!-- Compact Context Alert (Collapsible on Mobile) -->
             @if (! empty($result['alerts']))
-                <div class="mb-4 space-y-2 animate-fade-up">
+                <div class="no-print mb-4 space-y-2 animate-fade-up">
                     @foreach ($result['alerts'] as $alertIdx => $alert)
                         @php
                             $style = match ($alert['type']) {
@@ -80,8 +193,12 @@
                 </div>
             @endif
 
+            <!-- 2-COLUMN MEJA PERSIAPAN WARGA (Left 8: Checklist Stages | Right 4: Sticky Lembar Siap ke Loket) -->
+            <div class="no-print grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+                <div class="space-y-4 lg:col-span-8">
+
             <!-- Compact Summary Strip -->
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/[0.08] bg-white p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/[0.08] bg-white p-4">
                 <div class="flex items-center gap-4 sm:gap-6">
                     <div>
                         <p class="text-[0.68rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">Urutan</p>
@@ -101,7 +218,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                     @if ($result['suggested_letter'])
                         <a
-                            href="{{ route('studio', ['template' => $result['suggested_letter'], 'layanan' => $firstService->slug]) }}"
+                            href="{{ route($studioRouteName, ['template' => $result['suggested_letter'], 'layanan' => $firstService->slug]) }}"
                             class="btn-lime px-3.5 py-2 text-[0.78rem]"
                         >
                             <i data-lucide="file-text" class="h-3.5 w-3.5"></i>
@@ -109,14 +226,14 @@
                         </a>
                     @endif
                     <a
-                        href="{{ route('maps', ['q' => $query ?: $firstService->short_name]) }}"
+                        href="{{ route($mapsRouteName, ['q' => $query ?: $firstService->short_name]) }}"
                         class="inline-flex items-center gap-1.5 rounded-lg border border-black/12 bg-white px-3 py-2 text-[0.78rem] font-semibold text-[#111827] hover:border-[#111827]"
                     >
                         <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
                         Lihat di Peta
                     </a>
                     <a
-                        href="{{ route('inspector', ['layanan' => $firstService->slug]) }}"
+                        href="{{ route($inspectorRouteName, ['layanan' => $firstService->slug, 'return_to' => $currentReturnTo]) }}"
                         class="inline-flex items-center gap-1.5 rounded-lg border border-black/12 bg-white px-3 py-2 text-[0.78rem] font-semibold text-[#111827] hover:bg-gray-50"
                     >
                         <i data-lucide="scan-eye" class="h-3.5 w-3.5"></i>
@@ -125,21 +242,21 @@
                 </div>
             </div>
 
-            <!-- MUTUAL-EXCLUSIVE STAGE BUTTONS (Click a stage -> replaces previous stage!) -->
+            <!-- MUTUAL-EXCLUSIVE STAGE BUTTONS (Clean flex-wrap so all stages show without scrollbar!) -->
             @if ($chain->count() > 1)
                 <div class="mb-4">
                     <p class="mb-2 text-[0.72rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">Pilih Tahap Urutan:</p>
-                    <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <div class="flex flex-wrap items-center gap-2">
                         @foreach ($chain as $index => $service)
                             <button
                                 type="button"
                                 @click="selectStage({{ $index }})"
                                 :class="activeStage === {{ $index }} ? 'bg-[#111827] text-white border-[#111827] shadow-sm' : 'bg-white text-[#6B7280] border-black/12 hover:border-[#111827]/40 hover:text-[#111827]'"
-                                class="inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-[0.8125rem] font-semibold transition-all"
+                                class="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-[0.78rem] font-semibold transition-all sm:px-3.5 sm:py-2.5 sm:text-[0.8125rem]"
                             >
                                 <span
                                     :class="activeStage === {{ $index }} ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#111827]'"
-                                    class="font-mono-num flex h-5 w-5 items-center justify-center rounded-full text-[0.7rem] font-bold"
+                                    class="font-mono-num flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-bold"
                                 >
                                     {{ $index + 1 }}
                                 </span>
@@ -155,7 +272,6 @@
                 <article
                     x-show="activeStage === {{ $index }}"
                     x-transition.opacity.duration.150ms
-                    x-data="serviceChecklist('sakpintu_chk_{{ $service->slug }}', {{ count($service->requirements) }})"
                     class="overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-2xs"
                 >
                     <!-- Stage Header -->
@@ -188,7 +304,7 @@
                             >
                                 <i data-lucide="list-checks" class="h-3.5 w-3.5"></i>
                                 Syarat Berkas
-                                <span class="font-mono-num text-[0.7rem] opacity-80" x-text="'(' + checkedCount + '/{{ count($service->requirements) }})'"></span>
+                                <span class="font-mono-num text-[0.7rem] opacity-80" x-text="'(' + stageCheckedCount('{{ $service->slug }}') + '/{{ count($service->requirements) }})'"></span>
                             </button>
 
                             <button
@@ -227,32 +343,40 @@
                     <div x-show="activePanel === 'syarat'" x-transition.opacity.duration.150ms class="p-4 sm:p-6">
                         <div class="flex items-center justify-between gap-3">
                             <p class="text-[0.8rem] font-semibold text-[#111827]">Centang berkas yang sudah Anda siapkan:</p>
-                            <span class="font-mono-num shrink-0 whitespace-nowrap text-[0.75rem] font-bold" :class="progress === 100 ? 'text-emerald-700' : 'text-[#6B7280]'" x-text="progress + '% siap'"></span>
+                            <span class="font-mono-num shrink-0 whitespace-nowrap text-[0.75rem] font-bold" :class="stageProgress('{{ $service->slug }}') === 100 ? 'text-emerald-700' : 'text-[#6B7280]'" x-text="stageProgress('{{ $service->slug }}') + '% siap'"></span>
                         </div>
                         <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#F3F2F1]">
-                            <div class="h-full rounded-full bg-[#111827] transition-all duration-300" :style="'width: ' + progress + '%'"></div>
+                            <div class="h-full rounded-full bg-[#111827] transition-all duration-300" :style="'width: ' + stageProgress('{{ $service->slug }}') + '%'"></div>
                         </div>
 
                         <ul class="mt-4 divide-y divide-black/[0.06]">
                             @foreach ($service->requirements as $reqIdx => $req)
+                                @php $stableReqId = $service->slug.'::'.$reqIdx; @endphp
                                 <li x-data="{ showDetail: false }" class="py-3 first:pt-0 last:pb-0">
                                     <div class="flex items-start gap-3">
                                         <input
                                             type="checkbox"
-                                            :checked="isChecked({{ $reqIdx }})"
-                                            @change="toggle({{ $reqIdx }})"
-                                            class="mt-1 h-4.5 w-4.5 shrink-0 rounded border-black/25 text-[#111827] focus:ring-[#111827]"
+                                            :checked="isItemChecked('{{ $stableReqId }}')"
+                                            @change="toggleItem('{{ $stableReqId }}')"
+                                            class="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-black/25 text-[#00703C] focus:ring-[#00703C]"
                                         >
                                         <div class="min-w-0 flex-1">
-                                            <div class="flex items-start justify-between gap-2">
+                                            <div class="flex flex-wrap items-start justify-between gap-2">
                                                 <button
                                                     type="button"
-                                                    @click="toggle({{ $reqIdx }})"
+                                                    @click="toggleItem('{{ $stableReqId }}')"
                                                     class="text-left text-[0.875rem] font-semibold transition-colors"
-                                                    :class="isChecked({{ $reqIdx }}) ? 'text-[#94A3B8] line-through' : 'text-[#111827]'"
+                                                    :class="isItemChecked('{{ $stableReqId }}') ? 'text-[#94A3B8] line-through' : 'text-[#111827]'"
                                                 >
                                                     {{ $req['label'] }}
                                                 </button>
+                                                <template x-if="itemInspection('{{ $stableReqId }}')">
+                                                    <span
+                                                        class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[0.68rem] font-bold"
+                                                        :class="itemInspection('{{ $stableReqId }}').ready ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-amber-100 text-amber-900'"
+                                                        x-text="itemInspection('{{ $stableReqId }}').statusLabel"
+                                                    ></span>
+                                                </template>
                                             </div>
 
                                             <!-- Action Pills Row: Unified Ink/Lime styling -->
@@ -279,7 +403,7 @@
 
                                                 @if (! empty($req['canGenerateLetter']))
                                                     <a
-                                                        href="{{ route('studio', ['template' => $req['canGenerateLetter'], 'layanan' => $service->slug]) }}"
+                                                        href="{{ route($studioRouteName, ['template' => $req['canGenerateLetter'], 'layanan' => $service->slug]) }}"
                                                         class="inline-flex items-center gap-1 rounded-lg bg-[#00703C] px-2.5 py-1 text-[0.72rem] font-bold text-white hover:bg-[#005A30]"
                                                     >
                                                         <i data-lucide="file-text" class="h-3 w-3"></i>
@@ -289,11 +413,11 @@
 
                                                 @if (! empty($req['needsPhotoCheck']))
                                                     <a
-                                                        href="{{ route('inspector', ['layanan' => $service->slug]) }}"
+                                                        href="{{ route($inspectorRouteName, ['layanan' => $service->slug, 'item' => $stableReqId, 'return_to' => $currentReturnTo]) }}"
                                                         class="inline-flex items-center gap-1 rounded-lg border border-black/12 bg-white px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-gray-50"
                                                     >
                                                         <i data-lucide="scan-eye" class="h-3 w-3"></i>
-                                                        Cek Foto
+                                                        <span x-text="itemInspection('{{ $stableReqId }}') ? 'Cek Ulang Foto' : 'Cek Foto'"></span>
                                                     </a>
                                                 @endif
                                             </div>
@@ -430,6 +554,108 @@
                     @endif
                 </article>
             @endforeach
+                </div><!-- /Left 8 cols -->
+
+                <!-- RIGHT 4 COLS: STICKY LEMBAR SIAP KE LOKET (Constrained above bottom-right chat launcher on 1280px!) -->
+                <aside class="lg:sticky lg:top-20 lg:col-span-4 lg:pb-16">
+                    <div class="rounded-2xl border-t-4 border-[#00703C] border-x border-b border-x-black/[0.08] border-b-black/[0.08] bg-[#F3F2F1] p-4 shadow-2xs sm:p-5 lg:max-h-[calc(100dvh-11.5rem)] lg:overflow-y-auto">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p class="text-[0.68rem] font-bold tracking-[0.06em] text-[#005A30] uppercase">Ringkasan Persiapan</p>
+                                <h2 class="mt-0.5 text-[1.2rem] font-bold tracking-[-0.02em] text-[#111827]">Lembar Siap ke Loket</h2>
+                            </div>
+                            <span class="rounded-md bg-white px-2 py-0.5 text-[0.7rem] font-bold text-[#111827] border border-black/10" x-text="city"></span>
+                        </div>
+
+                        <p aria-live="polite" class="mt-3 text-[0.84rem] font-semibold text-[#111827]" x-text="`${totalChecked()} dari ${totalItems()} persiapan ditandai siap`"></p>
+                        <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-white border border-black/10">
+                            <div class="h-full rounded-full bg-[#00703C] transition-all duration-300" :style="`width: ${overallProgress()}%`"></div>
+                        </div>
+
+                        <p class="mt-3 min-h-[2.4rem] text-[0.8rem] leading-relaxed text-[#505A5F]" x-text="nextHint()"></p>
+
+                        <!-- P1: Traceable Fee Breakdown -->
+                        <div class="mt-4 rounded-xl border border-black/[0.08] bg-white p-3.5 space-y-2">
+                            <p class="text-[0.68rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Rincian Tarif Terverifikasi</p>
+                            <ul class="space-y-1.5 text-[0.76rem]">
+                                @foreach ($chain as $srv)
+                                    <li class="flex items-start justify-between gap-2">
+                                        <span class="text-[#111827] font-medium">{{ $srv->short_name }}</span>
+                                        <span class="font-mono-num shrink-0 font-bold {{ $srv->official_fee === 0 ? 'text-[#005A30]' : 'text-[#111827]' }}">
+                                            {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}
+                                        </span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                            @if ($chain->contains(fn ($s) => str_contains(mb_strtolower($s->fee_note ?? ''), 'belum termasuk') || str_contains(mb_strtolower($s->fee_note ?? ''), 'ditambah')))
+                                <p class="border-t border-black/[0.06] pt-2 text-[0.7rem] leading-snug text-amber-900">
+                                    Catatan: biaya pendukung non-PNBP (mis. tes kesehatan/psikologi klinik) belum ditetapkan seragam negara — konfirmasi tarif di loket.
+                                </p>
+                            @endif
+                        </div>
+
+                        <div class="mt-4 space-y-2">
+                            <button
+                                type="button"
+                                @click="printLoketSheet()"
+                                class="btn-lime w-full py-3 text-[0.86rem]"
+                            >
+                                <i data-lucide="printer" class="h-4 w-4"></i>
+                                Cetak Lembar ke Loket
+                            </button>
+
+                            <button
+                                type="button"
+                                @click="resetProgress()"
+                                class="w-full py-1.5 text-center text-[0.75rem] font-semibold text-[#505A5F] underline underline-offset-4 hover:text-red-700"
+                            >
+                                Hapus progres di perangkat
+                            </button>
+                        </div>
+
+                        <p x-show="feedbackMessage" x-cloak role="status" class="mt-2 text-[0.74rem] font-medium text-[#005A30]" x-text="feedbackMessage"></p>
+                    </div>
+                </aside>
+            </div><!-- /2-Column Meja Persiapan -->
+
+            <!-- A4 PRINT-ONLY LEMBAR SIAP KE LOKET (Exact live state from screen!) -->
+            <section id="loket-print-sheet" class="hidden print:block print-sheet space-y-4 text-black">
+                <div class="border-b-2 border-black pb-3">
+                    <div class="flex items-baseline justify-between">
+                        <strong class="text-[16pt] font-extrabold tracking-tight">SAKPINTU — Lembar Siap ke Loket</strong>
+                        <span class="text-[9pt]">Persiapan Pribadi Warga</span>
+                    </div>
+                    <p class="mt-1 text-[9.5pt]" x-text="`Wilayah: ${city} · Dicetak: ${printedAtWib()} · Progres: ${totalChecked()} dari ${totalItems()} siap`"></p>
+                </div>
+
+                <template x-for="stage in chain" :key="stage.slug">
+                    <div class="border-b border-black/25 pb-3" style="break-inside: avoid;">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="text-[11.5pt] font-bold" x-text="`Tahap ${stage.order}: ${stage.name} (${stage.agency})`"></h3>
+                            <span class="font-mono-num text-[10pt] font-bold" x-text="stage.formatted_fee"></span>
+                        </div>
+                        <p class="text-[8.5pt] text-black/75" x-text="`Dasar hukum: ${stage.legal_basis} · Terverifikasi: ${stage.verified_at}`"></p>
+                        <ul class="mt-2 space-y-1 text-[9.5pt]">
+                            <template x-for="req in stage.requirements" :key="req.id">
+                                <li class="flex items-start gap-2">
+                                    <span class="font-mono-num font-bold" x-text="isItemChecked(req.id) ? '[SIAP]' : '[BELUM]'"></span>
+                                    <div>
+                                        <span x-text="req.label"></span>
+                                        <template x-if="itemInspection(req.id)">
+                                            <span class="ml-1 text-[8.5pt]" x-text="`(${itemInspection(req.id).statusLabel})`"></span>
+                                        </template>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
+
+                <div class="pt-1 text-[8.5pt] leading-relaxed text-black/80">
+                    <strong>Catatan Transparansi &amp; Cakupan:</strong>
+                    Dokumen ini adalah lembar persiapan pribadi untuk dibawa ke loket, bukan surat terbitan resmi instansi pemerintah. Konfirmasikan syarat mutakhir dan tarif komponen pendukung (jika ada) pada portal resmi instansi terkait.
+                </div>
+            </section>
         @elseif ($query !== '')
             <div class="rounded-2xl border border-black/[0.08] bg-white p-6 text-center sm:p-8">
                 <p class="text-[1rem] font-bold text-[#111827]">Belum ditemukan hasil untuk "{{ $query }}"</p>
@@ -439,14 +665,14 @@
             </div>
         @endif
 
-        <!-- Quick Service Picker (Balanced 2-col grid -> 10 items = 5 full rows, zero orphan!) -->
-        <div class="mt-8 border-t border-black/[0.06] pt-6 sm:mt-10 sm:pt-8">
+        <!-- Quick Service Picker (Balanced 2-col grid -> 10 items = 5 full rows, stays inside active shell!) -->
+        <div data-ai-guide="diagnose-verified-list" class="no-print {{ $result && $result['chain']->isNotEmpty() ? 'mt-8 border-t border-black/[0.06] pt-6 sm:mt-10 sm:pt-8' : 'mt-2' }}">
             <h2 class="text-[0.95rem] font-bold text-[#111827]">Pilih langsung layanan terverifikasi:</h2>
             <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 @foreach ($services as $srv)
                     <a
-                        href="{{ route('diagnose', ['layanan' => $srv->slug]) }}"
-                        class="flex items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-[0.85rem] font-medium text-[#111827] transition-colors hover:border-[#111827]"
+                        href="{{ route($isWargaPortal ? 'portal.warga.diagnose' : 'diagnose', ['layanan' => $srv->slug, 'kota' => $city]) }}"
+                        class="flex items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-[0.85rem] font-medium text-[#111827] transition-colors hover:border-[#00703C]"
                     >
                         <span class="truncate">{{ $srv->short_name }}</span>
                         <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold {{ $srv->official_fee === 0 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#6B7280]' }}">
@@ -462,13 +688,19 @@
             x-show="previewOpen"
             x-cloak
             x-transition.opacity.duration.150ms
+            @click.self="previewOpen = false"
+            @wheel.self.prevent="previewOpen = false"
+            @touchmove.self.prevent="previewOpen = false"
             @keydown.escape.window="previewOpen = false"
             class="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-0 backdrop-blur-xs sm:items-center sm:p-4"
         >
             <div
                 @click.outside="previewOpen = false"
-                class="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-5 pb-7 shadow-2xl sm:rounded-2xl sm:p-6"
+                x-sheet-dismiss="previewOpen = false"
+                data-sheet-scroll
+                class="max-h-[90dvh] w-full max-w-md overscroll-contain overflow-y-auto rounded-t-3xl bg-white p-5 pb-7 shadow-2xl sm:rounded-2xl sm:p-6"
             >
+                <div data-sheet-handle class="mx-auto mb-3 h-1.5 w-10 cursor-grab rounded-full bg-black/15 sm:hidden"></div>
                 <!-- Header -->
                 <div class="flex items-start justify-between gap-3">
                     <div>
@@ -558,7 +790,7 @@
                     <ul class="space-y-1.5 text-[0.82rem] text-[#111827]">
                         <template x-for="tip in previewDoc.tips" :key="tip">
                             <li class="flex items-start gap-2">
-                                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#111827]"></span>
+                                <i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00703C]"></i>
                                 <span x-text="tip"></span>
                             </li>
                         </template>
@@ -567,7 +799,7 @@
                 </div>
 
                 <div class="mt-5 flex items-center gap-2">
-                    <a href="{{ route('inspector') }}" class="btn-lime flex-1 py-2.5 text-[0.82rem]">
+                    <a href="{{ route($inspectorRouteName, ['return_to' => $currentReturnTo]) }}" class="btn-lime flex-1 py-2.5 text-[0.82rem]">
                         Cek Kualitas Foto Saya
                     </a>
                     <button
@@ -586,9 +818,18 @@
 @push('scripts')
 <script>
     document.addEventListener('alpine:init', () => {
-        Alpine.data('diagnoseWorkspace', () => ({
+        const LOKET_SHEET_KEY = 'sakpintu.loket_sheet.v1';
+
+        Alpine.data('diagnoseWorkspace', (cfg = {}) => ({
+            city: cfg.city || 'Semarang',
+            diagnoseUrl: cfg.diagnoseUrl || '/diagnosa',
+            chain: Array.isArray(cfg.chain) ? cfg.chain : [],
             activeStage: 0,
             activePanel: 'syarat',
+            checkedIds: [],
+            inspectorResults: {},
+            storageAvailable: true,
+            feedbackMessage: '',
             previewOpen: false,
             previewDoc: {
                 title: '',
@@ -596,6 +837,155 @@
                 visual: 'document',
                 detail: '',
                 tips: [],
+            },
+
+            init() {
+                this.loadSheetState();
+            },
+
+            loadSheetState() {
+                try {
+                    const raw = localStorage.getItem(LOKET_SHEET_KEY);
+                    if (!raw) return;
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed?.checkedIds)) {
+                        this.checkedIds = parsed.checkedIds.filter((id) => typeof id === 'string');
+                    }
+                    if (parsed?.inspectorResults && typeof parsed.inspectorResults === 'object') {
+                        this.inspectorResults = parsed.inspectorResults;
+                        // Auto-sync passing inspector checks into checkedIds without overwriting manual checks
+                        Object.entries(this.inspectorResults).forEach(([itemId, res]) => {
+                            if (res?.ready && !this.checkedIds.includes(itemId)) {
+                                this.checkedIds.push(itemId);
+                            }
+                        });
+                    }
+                } catch {
+                    this.storageAvailable = false;
+                    this.feedbackMessage = 'Penyimpanan perangkat dibatasi — Anda tetap bisa mencentang dan mencetak pada sesi ini.';
+                }
+            },
+
+            persistSheetState() {
+                try {
+                    const existing = JSON.parse(localStorage.getItem(LOKET_SHEET_KEY) || '{}');
+                    localStorage.setItem(LOKET_SHEET_KEY, JSON.stringify({
+                        ...existing,
+                        city: this.city,
+                        checkedIds: this.checkedIds,
+                        inspectorResults: this.inspectorResults,
+                    }));
+                } catch {
+                    this.storageAvailable = false;
+                    this.feedbackMessage = 'Penyimpanan perangkat tidak tersedia. Anda masih dapat mencetak lembar ini.';
+                }
+            },
+
+            isItemChecked(itemId) {
+                return this.checkedIds.includes(itemId);
+            },
+
+            toggleItem(itemId) {
+                if (this.checkedIds.includes(itemId)) {
+                    this.checkedIds = this.checkedIds.filter((id) => id !== itemId);
+                } else {
+                    this.checkedIds = [...this.checkedIds, itemId];
+                }
+                this.persistSheetState();
+            },
+
+            itemInspection(itemId) {
+                return this.inspectorResults?.[itemId] || null;
+            },
+
+            stageCheckedCount(slug) {
+                const st = this.chain.find((s) => s.slug === slug);
+                if (!st) return 0;
+                return st.requirements.filter((r) => this.checkedIds.includes(r.id)).length;
+            },
+
+            stageProgress(slug) {
+                const st = this.chain.find((s) => s.slug === slug);
+                if (!st || st.requirements.length === 0) return 0;
+                return Math.round((this.stageCheckedCount(slug) / st.requirements.length) * 100);
+            },
+
+            allRequirements() {
+                return this.chain.flatMap((s) => s.requirements || []);
+            },
+
+            totalItems() {
+                return this.allRequirements().length;
+            },
+
+            totalChecked() {
+                return this.allRequirements().filter((r) => this.checkedIds.includes(r.id)).length;
+            },
+
+            overallProgress() {
+                const total = this.totalItems();
+                return total > 0 ? Math.round((this.totalChecked() / total) * 100) : 0;
+            },
+
+            nextHint() {
+                const remaining = this.allRequirements().filter((r) => !this.checkedIds.includes(r.id));
+                if (this.totalItems() === 0) return 'Pilih layanan atau dokumen untuk memulai persiapan.';
+                if (remaining.length === 0) return 'Semua persiapan pribadi sudah ditandai siap. Anda dapat mencetak lembar ini ke loket.';
+                return `Berikutnya: ${remaining[0].label}.`;
+            },
+
+            toggleDocumentSlug(slug) {
+                const current = this.chain.map((s) => s.slug);
+                let next = current.includes(slug)
+                    ? current.filter((s) => s !== slug)
+                    : [...current, slug];
+                if (next.length === 0) {
+                    next = [slug];
+                }
+                this.persistSheetState();
+                const params = new URLSearchParams({
+                    dokumen: next.join(','),
+                    kota: this.city,
+                });
+                window.location.href = `${this.diagnoseUrl}?${params.toString()}`;
+            },
+
+            onCityChange() {
+                this.persistSheetState();
+                const current = this.chain.map((s) => s.slug);
+                if (current.length > 0) {
+                    const params = new URLSearchParams({
+                        dokumen: current.join(','),
+                        kota: this.city,
+                    });
+                    window.location.href = `${this.diagnoseUrl}?${params.toString()}`;
+                }
+            },
+
+            printLoketSheet() {
+                window.print();
+            },
+
+            resetProgress() {
+                if (!window.confirm('Hapus semua tanda siap dan hasil cek foto dari perangkat ini?')) return;
+                this.checkedIds = [];
+                this.inspectorResults = {};
+                try {
+                    localStorage.removeItem(LOKET_SHEET_KEY);
+                } catch {}
+                this.feedbackMessage = 'Progres persiapan di perangkat telah dihapus.';
+            },
+
+            printedAtWib() {
+                try {
+                    return new Intl.DateTimeFormat('id-ID', {
+                        dateStyle: 'long',
+                        timeStyle: 'short',
+                        timeZone: 'Asia/Jakarta',
+                    }).format(new Date()) + ' WIB';
+                } catch {
+                    return new Date().toLocaleDateString('id-ID');
+                }
             },
 
             selectStage(index) {
@@ -650,35 +1040,6 @@
                 this.previewDoc = { title: label, badge, visual, detail, tips };
                 this.previewOpen = true;
             },
-        }));
-
-        Alpine.data('serviceChecklist', (storageKey, total) => ({
-            checked: [],
-            init() {
-                try {
-                    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-                    if (Array.isArray(saved)) this.checked = saved;
-                } catch {
-                    this.checked = [];
-                }
-            },
-            isChecked(idx) {
-                return this.checked.includes(idx);
-            },
-            toggle(idx) {
-                if (this.checked.includes(idx)) {
-                    this.checked = this.checked.filter(i => i !== idx);
-                } else {
-                    this.checked.push(idx);
-                }
-                localStorage.setItem(storageKey, JSON.stringify(this.checked));
-            },
-            get checkedCount() {
-                return this.checked.length;
-            },
-            get progress() {
-                return total > 0 ? Math.round((this.checked.length / total) * 100) : 0;
-            }
         }));
     });
 </script>

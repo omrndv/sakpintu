@@ -10,7 +10,7 @@
                     Cek & Kompres Foto Berkas
                 </h1>
                 <span class="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-[0.72rem] font-semibold text-[#111827] shadow-2xs">
-                    <span class="h-2 w-2 rounded-full bg-[#00703C] ring-2 ring-[#111827]/20"></span>
+                    <i data-lucide="shield-check" class="h-3.5 w-3.5 text-[#00703C]"></i>
                     100% Lokal di Perangkat
                 </span>
             </div>
@@ -18,13 +18,27 @@
     </section>
 
     <div
-        x-data="documentInspector()"
+        x-data="documentInspector({
+            itemId: @js($itemId),
+            returnTo: @js($returnTo),
+        })"
         class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
     >
-        @if ($contextService)
-            <div class="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#1D70B8] bg-[#E8F1FA]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
-                <span>Berkas untuk: <strong>{{ $contextService->name }}</strong></span>
-                <a href="{{ route('diagnose', ['layanan' => $contextService->slug]) }}" class="shrink-0 font-semibold text-[#1E3A8A] hover:underline">← Kembali</a>
+        @if ($contextService || $returnTo)
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1D70B8] bg-[#E8F1FA]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
+                <span>
+                    @if ($contextService)
+                        Berkas untuk: <strong>{{ $contextService->name }}</strong>
+                    @else
+                        Pemeriksaan berkas lokal untuk <strong>Lembar Siap ke Loket</strong>
+                    @endif
+                    <span x-show="itemId && savedToSheet" x-cloak class="ml-1.5 inline-flex items-center rounded-md bg-[#E6F4EC] px-2 py-0.5 text-[0.7rem] font-bold text-[#005A30]">
+                        ✓ Hasil teknis tersimpan ke checklist
+                    </span>
+                </span>
+                <a href="{{ $returnTo ?: route('diagnose', ['layanan' => $contextService?->slug]) }}" class="shrink-0 font-bold text-[#005A30] hover:underline">
+                    ← Kembali ke Lembar Siap ke Loket
+                </a>
             </div>
         @endif
 
@@ -32,18 +46,18 @@
             <!-- Left (7 cols): Upload FIRST on mobile (iLovePDF style), Preset right below -->
             <div class="flex flex-col gap-4 lg:col-span-7">
                 <!-- Portal Preset Selector (2nd on mobile, 1st on desktop) -->
-                <div class="order-2 rounded-2xl border border-black/[0.08] bg-white p-4 sm:order-1">
+                <div data-ai-guide="inspector-presets" class="order-2 rounded-2xl border border-black/[0.08] bg-white p-4 sm:order-1">
                     <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Target Standar Portal</p>
                     <div class="mt-2.5 grid grid-cols-3 gap-2">
                         <template x-for="preset in presets" :key="preset.id">
                             <button
                                 type="button"
                                 @click="selectPreset(preset.id)"
-                                :class="activePreset === preset.id ? 'border-[#111827] bg-[#E6F4EC] text-[#005A30]' : 'border-black/10 bg-[#F3F2F1] text-[#6B7280] hover:text-[#111827]'"
-                                class="rounded-xl border px-2.5 py-2 text-left transition-colors sm:px-3"
+                                :class="activePreset === preset.id ? 'border-[#00703C] bg-[#E6F4EC] text-[#005A30]' : 'border-black/10 bg-[#F3F2F1] text-[#6B7280] hover:text-[#111827]'"
+                                class="rounded-xl border px-2 py-2 text-center transition-colors sm:px-3 sm:text-left"
                             >
-                                <span class="block truncate text-[0.78rem] font-bold sm:text-[0.82rem]" x-text="preset.name"></span>
-                                <span class="font-mono-num block text-[0.68rem] opacity-80" x-text="'≤' + preset.maxKb + ' KB'"></span>
+                                <span class="block text-[0.74rem] font-bold leading-tight sm:text-[0.82rem]" x-text="preset.name"></span>
+                                <span class="font-mono-num mt-0.5 block text-[0.68rem] opacity-80" x-text="'≤' + preset.maxKb + ' KB'"></span>
                             </button>
                         </template>
                     </div>
@@ -59,15 +73,13 @@
                         :class="dragging ? 'border-[#111827] bg-[#E8F1FA]/35' : 'border-black/15 bg-[#F3F2F1]'"
                         class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-9 text-center transition-colors sm:px-6 sm:py-12"
                     >
-                        <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F4EC] text-[#005A30] shadow-2xs">
-                            <i data-lucide="upload-cloud" class="h-7 w-7"></i>
-                        </span>
+                        <x-bento-icon name="upload-cloud" size="lg" animate="float" />
                         <p class="mt-3.5 text-[1rem] font-bold text-[#111827]">Pilih atau Foto Berkas Anda</p>
                         <p class="mt-1 max-w-sm text-[0.8rem] text-[#6B7280]">
                             KTP, KK, Pasfoto, atau Surat (JPG/PNG/WEBP). Langsung dicek & dikompres lokal di perangkat Anda.
                         </p>
                         <div class="mt-5 flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
-                            <label class="btn-lime w-full cursor-pointer px-6 py-3 text-[0.875rem] sm:w-auto">
+                            <label data-ai-guide="inspector-upload-btn" class="btn-lime w-full cursor-pointer px-6 py-3 text-[0.875rem] sm:w-auto">
                                 <i data-lucide="image" class="h-4 w-4"></i>
                                 Pilih Foto Berkas
                                 <input type="file" accept="image/*" @change="handleFileInput($event)" class="hidden">
@@ -75,6 +87,7 @@
                             <div class="grid grid-cols-2 gap-2 sm:flex">
                                 <button
                                     type="button"
+                                    data-ai-guide="inspector-sample-good"
                                     @click="loadSyntheticSample('good')"
                                     class="rounded-lg border border-black/12 bg-white px-3 py-2 text-[0.78rem] font-semibold text-[#111827] hover:bg-gray-50"
                                 >
@@ -191,7 +204,7 @@
                             <ul class="mt-1.5 space-y-1.5 text-[0.8rem] text-[#111827]">
                                 <template x-for="(tip, idx) in analysis?.tips || []" :key="idx">
                                     <li class="flex items-start gap-2">
-                                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#111827]"></span>
+                                        <i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00703C]"></i>
                                         <span x-text="tip"></span>
                                     </li>
                                 </template>
@@ -213,25 +226,43 @@
                                 :disabled="compressing"
                                 class="btn-lime w-full py-2.5 text-[0.85rem] disabled:opacity-50"
                             >
-                                <i data-lucide="sparkles" class="h-4 w-4"></i>
+                                <i data-lucide="file-check" class="h-4 w-4"></i>
                                 <span x-text="compressing ? 'Mengoptimalkan...' : 'Kompres Siap Unggah (≤ ' + currentPreset().maxKb + ' KB)'"></span>
                             </button>
 
-                            <div x-show="compressedUrl" x-cloak class="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-[0.78rem]">
-                                <div>
-                                    <p class="font-bold text-emerald-900">Berhasil dioptimalkan!</p>
-                                    <p class="font-mono-num text-[0.72rem] text-emerald-700">
-                                        <span x-text="formatBytes(originalSize)"></span> → <strong x-text="formatBytes(compressedSize)"></strong>
-                                    </p>
-                                </div>
-                                <a
-                                    :href="compressedUrl"
-                                    :download="'sakpintu_siap_unggah_' + activePreset + '.jpg'"
-                                    class="rounded-lg bg-[#111827] px-3 py-1.5 text-[0.75rem] font-semibold text-white hover:bg-black/85"
+                            <div x-show="compressedUrl" x-cloak class="space-y-2">
+                                <div
+                                    class="flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-[0.78rem]"
+                                    :class="compressedFitsTarget ? 'border-emerald-200 bg-emerald-50' : 'border-amber-200 bg-amber-50'"
                                 >
-                                    Unduh JPG
-                                </a>
+                                    <div>
+                                        <p class="font-bold" :class="compressedFitsTarget ? 'text-emerald-900' : 'text-amber-900'" x-text="compressedFitsTarget ? 'Berhasil dioptimalkan!' : 'Belum mencapai batas ukuran'"></p>
+                                        <p class="font-mono-num text-[0.72rem]" :class="compressedFitsTarget ? 'text-emerald-700' : 'text-amber-800'">
+                                            <span x-text="formatBytes(originalSize)"></span> → <strong x-text="formatBytes(compressedSize)"></strong>
+                                            <span x-show="!compressedFitsTarget" x-text="'(Target ≤ ' + currentPreset().maxKb + ' KB)'"></span>
+                                        </p>
+                                    </div>
+                                    <a
+                                        :href="compressedUrl"
+                                        :download="'sakpintu_siap_unggah_' + activePreset + '.jpg'"
+                                        class="rounded-lg bg-[#111827] px-3 py-1.5 text-[0.75rem] font-semibold text-white hover:bg-black/85"
+                                    >
+                                        Unduh JPG
+                                    </a>
+                                </div>
+                                <p x-show="!compressedFitsTarget" x-cloak class="text-[0.74rem] font-medium text-amber-900">
+                                    Langkah pemulihan: potong (crop) lebih rapat ke tepi dokumen dan foto ulang dengan pencahayaan merata.
+                                </p>
                             </div>
+
+                            <template x-if="returnTo">
+                                <a
+                                    :href="returnTo"
+                                    class="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#00703C] bg-white py-2.5 text-[0.82rem] font-bold text-[#005A30] hover:bg-[#E6F4EC]"
+                                >
+                                    ← Kembali ke Lembar Siap ke Loket
+                                </a>
+                            </template>
                         </div>
                     </div>
                 </div>
@@ -243,11 +274,14 @@
 @push('scripts')
 <script>
     document.addEventListener('alpine:init', () => {
-        Alpine.data('documentInspector', () => ({
+        Alpine.data('documentInspector', (cfg = {}) => ({
+            itemId: cfg.itemId || null,
+            returnTo: cfg.returnTo || null,
+            savedToSheet: false,
             presets: [
-                { id: 'mpaspor', name: 'M-Paspor / IKD', maxKb: 200, minWidth: 800 },
-                { id: 'oss', name: 'OSS / SKCK / CPNS', maxKb: 500, minWidth: 900 },
-                { id: 'cetak', name: 'Arsip Cetak A4', maxKb: 1500, minWidth: 1200 },
+                { id: 'mpaspor', name: 'M-Paspor', maxKb: 200, minWidth: 800 },
+                { id: 'oss', name: 'OSS / SKCK', maxKb: 500, minWidth: 900 },
+                { id: 'cetak', name: 'Arsip A4', maxKb: 1500, minWidth: 1200 },
             ],
             activePreset: 'mpaspor',
             dragging: false,
@@ -260,6 +294,7 @@
             compressing: false,
             compressedUrl: null,
             compressedSize: 0,
+            compressedFitsTarget: false,
 
             currentPreset() {
                 return this.presets.find(p => p.id === this.activePreset) || this.presets[0];
@@ -427,8 +462,38 @@
                     sizeOk,
                     sizeLabel,
                     sizeNote,
+                    sizeKb,
                     tips,
                 };
+                this.persistTechnicalResult(sizeKb, sizeOk);
+            },
+            persistTechnicalResult(actualKb, sizeOk) {
+                if (!this.itemId || !this.analysis) return;
+                const sheetKey = 'sakpintu.loket_sheet.v1';
+                try {
+                    const saved = JSON.parse(localStorage.getItem(sheetKey) || '{}');
+                    const inspectorResults = (saved && typeof saved.inspectorResults === 'object' && saved.inspectorResults) ? saved.inspectorResults : {};
+                    const ready = Boolean(this.analysis.sharpnessOk && this.analysis.lightingOk && sizeOk);
+                    inspectorResults[this.itemId] = {
+                        ready,
+                        sharpnessOk: this.analysis.sharpnessOk,
+                        lightingOk: this.analysis.lightingOk,
+                        sizeOk,
+                        actualKb,
+                        targetKb: this.currentPreset().maxKb,
+                        presetName: this.currentPreset().name,
+                        statusLabel: ready
+                            ? `Lolos (${actualKb} KB · ${this.currentPreset().name})`
+                            : (!this.analysis.sharpnessOk
+                                ? 'Foto buram — perlu ambil ulang'
+                                : (!this.analysis.lightingOk
+                                    ? `${this.analysis.lightingLabel} — perbaiki cahaya`
+                                    : `Ukuran ${actualKb} KB > ${this.currentPreset().maxKb} KB`)),
+                        checkedAt: new Date().toISOString(),
+                    };
+                    localStorage.setItem(sheetKey, JSON.stringify({ ...saved, inspectorResults }));
+                    this.savedToSheet = true;
+                } catch {}
             },
             async compressForPortal() {
                 if (!this.imgElement) return;
@@ -436,28 +501,38 @@
                 const preset = this.currentPreset();
                 const maxBytes = preset.maxKb * 1024;
 
-                const canvas = document.createElement('canvas');
-                let targetW = Math.min(this.imgElement.width, 1400);
-                let targetH = Math.round((this.imgElement.height / this.imgElement.width) * targetW);
-                canvas.width = targetW;
-                canvas.height = targetH;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(0, 0, targetW, targetH);
-                ctx.drawImage(this.imgElement, 0, 0, targetW, targetH);
+                const attemptCompress = async (maxWidth) => {
+                    const canvas = document.createElement('canvas');
+                    const targetW = Math.min(this.imgElement.width, maxWidth);
+                    const targetH = Math.round((this.imgElement.height / this.imgElement.width) * targetW);
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, targetW, targetH);
+                    ctx.drawImage(this.imgElement, 0, 0, targetW, targetH);
 
-                let quality = 0.88;
-                let blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
+                    let quality = 0.88;
+                    let blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
+                    while (blob && blob.size > maxBytes && quality > 0.35) {
+                        quality -= 0.1;
+                        blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
+                    }
+                    return blob;
+                };
 
-                while (blob && blob.size > maxBytes && quality > 0.35) {
-                    quality -= 0.1;
-                    blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', quality));
+                let blob = await attemptCompress(1400);
+                if (blob && blob.size > maxBytes) {
+                    blob = await attemptCompress(900);
                 }
 
                 if (blob) {
                     if (this.compressedUrl) URL.revokeObjectURL(this.compressedUrl);
                     this.compressedUrl = URL.createObjectURL(blob);
                     this.compressedSize = blob.size;
+                    this.compressedFitsTarget = blob.size <= maxBytes;
+                    const compressedKb = Math.round(blob.size / 1024);
+                    this.persistTechnicalResult(compressedKb, this.compressedFitsTarget);
                 }
                 this.compressing = false;
             },

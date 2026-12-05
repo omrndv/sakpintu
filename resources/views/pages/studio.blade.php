@@ -28,16 +28,16 @@
                 <button
                     type="button"
                     @click="mobileTab = 'form'"
-                    :class="mobileTab === 'form' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#6B7280] font-medium'"
-                    class="rounded-xl py-2 text-[0.8rem] transition-all"
+                    :class="mobileTab === 'form' ? 'bg-[#00703C] text-white shadow-xs font-bold' : 'text-[#505A5F] font-semibold'"
+                    class="rounded-xl py-2.5 text-[0.8rem] transition-all"
                 >
                     1. Isi Data
                 </button>
                 <button
                     type="button"
                     @click="mobileTab = 'preview'"
-                    :class="mobileTab === 'preview' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#6B7280] font-medium'"
-                    class="rounded-xl py-2 text-[0.8rem] transition-all"
+                    :class="mobileTab === 'preview' ? 'bg-[#00703C] text-white shadow-xs font-bold' : 'text-[#505A5F] font-semibold'"
+                    class="rounded-xl py-2.5 text-[0.8rem] transition-all"
                 >
                     2. Pratinjau A4
                 </button>
@@ -51,11 +51,12 @@
                 class="no-print space-y-4 lg:col-span-5"
             >
                 <!-- Template Picker -->
-                <div class="rounded-2xl border border-black/[0.08] bg-white p-4">
+                <div data-ai-guide="studio-template-picker" class="rounded-2xl border border-black/[0.08] bg-white p-4">
                     <div class="flex items-center justify-between">
                         <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Pilih Jenis Surat</p>
                         <button
                             type="button"
+                            data-ai-guide="studio-fill-example"
                             @click="fillExample()"
                             class="rounded-lg border border-black/12 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]"
                         >
@@ -94,7 +95,7 @@
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-[0.78rem] font-semibold text-[#111827]">Alamat Lengkap</label>
-                            <input type="text" x-model="form.alamat" placeholder="Jl. Prof. H. Soedarto No. 12, Tembalang, Semarang" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                            <input type="text" x-model="form.alamat" placeholder="Jl. Sudirman No. 12, Semarang" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[16px] focus:border-[#00703C] focus:outline-none sm:text-[0.85rem]">
                         </div>
                         <div class="grid grid-cols-2 gap-3 sm:col-span-2">
                             <div>
@@ -134,6 +135,7 @@
                         <div class="hidden lg:block">
                             <button
                                 type="button"
+                                data-ai-guide="studio-print-btn"
                                 @click="window.print()"
                                 class="btn-lime w-full py-3 text-[0.875rem]"
                             >
@@ -148,7 +150,7 @@
             <!-- Right (7 cols): Live A4 Paper Preview -->
             <div
                 :class="mobileTab === 'preview' ? 'block' : 'hidden lg:block'"
-                class="lg:col-span-7"
+                class="lg:col-span-7 lg:pb-16"
             >
                 <div class="no-print mb-3 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[0.78rem] font-medium text-[#6B7280]">Pratinjau Kertas A4 (210 × 297 mm)</span>

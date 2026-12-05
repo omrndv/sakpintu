@@ -7,6 +7,10 @@ use Illuminate\Support\Collection;
 
 class CivicDiagnosisService
 {
+    public function __construct(
+        private readonly GeminiService $gemini
+    ) {}
+
     /**
      * Menganalisis keluhan warga berbahasa Indonesia alami menjadi
      * rantai layanan lintas-instansi terurut lengkap dengan peringatan aturan.
@@ -17,18 +21,13 @@ class CivicDiagnosisService
         $allServices = CivicService::orderBy('priority_order')->get()->keyBy('slug');
 
         if ($normalized === '') {
-            return [
-                'query' => '',
-                'chain' => collect(),
-                'alerts' => [],
-                'total_official_fee' => 0,
-                'is_multi_case' => false,
-                'suggested_letter' => null,
-            ];
+            return $this->emptyResult('');
         }
 
         $matchedSlugs = [];
         $alerts = [];
+        $aiPowered = false;
+        $aiSummary = null;
 
         // 1. Deteksi skenario khusus tingkat tinggi (Multi-Case & Aturan Kritis)
         if (str_contains($normalized, 'dompet hilang') || str_contains($normalized, 'kecopetan')) {
@@ -40,7 +39,6 @@ class CivicDiagnosisService
             if (str_contains($normalized, 'stnk')) {
                 $matchedSlugs[] = 'stnk-hilang';
             }
-            // Jika hanya menyebut "dompet hilang" tanpa rincian, tampilkan paket standar KTP + SIM
             if (! str_contains($normalized, 'sim') && ! str_contains($normalized, 'stnk')) {
                 $matchedSlugs[] = 'sim-baru';
             }
@@ -80,7 +78,6 @@ class CivicDiagnosisService
         foreach ($allServices as $slug => $service) {
             foreach ($service->keywords ?? [] as $kw) {
                 if (str_contains($normalized, mb_strtolower($kw))) {
-                    // Hindari bentrok sim-perpanjang saat sudah terdeteksi sim mati
                     if ($slug === 'sim-perpanjang' && in_array('sim-baru', $matchedSlugs, true)) {
                         continue;
                     }
@@ -91,12 +88,47 @@ class CivicDiagnosisService
         }
 
         // Deteksi indikasi pungli di query
-        if (
-            str_contains($normalized, 'pungli') ||
-            str_contains($normalized, 'calo') ||
-            str_contains($normalized, 'diminta') ||
-            str_contains($normalized, 'bayar mahal')
-        ) {
+        $hasPungliCue = str_contains($normalized, 'pungli')
+            || str_contains($normalized, 'calo')
+            || str_contains($normalized, 'diminta')
+            || str_contains($normalized, 'bayar mahal');
+
+        // 2. Hybrid Gemini Semantic Extraction (for complex/nuanced queries when API key is configured)
+        if ($this->gemini->isConfigured()) {
+            $catalog = $allServices->map(fn (CivicService $s) => [
+                'slug' => $s->slug,
+                'name' => $s->name,
+                'short_name' => $s->short_name,
+            ])->values()->all();
+
+            $aiResult = $this->gemini->extractDiagnosisIntent($query, $catalog);
+            if ($aiResult !== null && ! empty($aiResult['slugs'])) {
+                $aiPowered = true;
+                $aiSummary = $aiResult['summary_note'] ?: null;
+
+                foreach ($aiResult['slugs'] as $aiSlug) {
+                    if ($aiSlug === 'sim-perpanjang' && in_array('sim-baru', $matchedSlugs, true)) {
+                        continue;
+                    }
+                    if (! in_array($aiSlug, $matchedSlugs, true)) {
+                        $matchedSlugs[] = $aiSlug;
+                    }
+                }
+
+                if ($aiResult['is_pungli_concern']) {
+                    $hasPungliCue = true;
+                }
+                if ($aiResult['is_sim_expired'] && ! collect($alerts)->contains('type', 'rule')) {
+                    $alerts[] = [
+                        'type' => 'rule',
+                        'title' => 'Aturan Kritis SIM Lewat Masa Berlaku',
+                        'message' => 'SIM yang terlambat diperpanjang meski 1 hari tidak dapat diperpanjang melalui SINAR/SIM Keliling — wajib mengikuti penerbitan SIM Baru di Satpas.',
+                    ];
+                }
+            }
+        }
+
+        if ($hasPungliCue) {
             $alerts[] = [
                 'type' => 'pungli',
                 'title' => 'Terdeteksi Kekhawatiran Biaya / Pungli',
@@ -104,8 +136,46 @@ class CivicDiagnosisService
             ];
         }
 
-        // 2. Resolusi prasyarat otomatis (Topological Chaining)
-        $resolvedSlugs = array_unique($matchedSlugs);
+        return $this->resolveChain($matchedSlugs, $allServices, $query, $alerts, $aiPowered, $aiSummary);
+    }
+
+    /**
+     * Build an ordered service chain from an explicit list of selected service slugs
+     * (used by the interactive document switcher on Lembar Siap ke Loket).
+     *
+     * @param  array<int, string>  $slugs
+     */
+    public function buildChainFromSlugs(array $slugs, string $queryLabel = ''): array
+    {
+        $allServices = CivicService::orderBy('priority_order')->get()->keyBy('slug');
+        $validSlugs = array_values(array_filter(
+            array_unique($slugs),
+            fn (string $s) => $allServices->has($s)
+        ));
+
+        if (empty($validSlugs)) {
+            return $this->emptyResult($queryLabel);
+        }
+
+        return $this->resolveChain($validSlugs, $allServices, $queryLabel ?: 'Pilihan Dokumen Terpilih', [], false, null);
+    }
+
+    /**
+     * Shared prerequisite resolution and chain formatting.
+     *
+     * @param  array<int, string>  $matchedSlugs
+     * @param  Collection<string, CivicService>  $allServices
+     * @param  array<int, array<string, string>>  $alerts
+     */
+    private function resolveChain(
+        array $matchedSlugs,
+        Collection $allServices,
+        string $query,
+        array $alerts,
+        bool $aiPowered,
+        ?string $aiSummary
+    ): array {
+        $resolvedSlugs = array_values(array_unique($matchedSlugs));
         $addedPrerequisites = [];
 
         foreach ($resolvedSlugs as $slug) {
@@ -114,7 +184,6 @@ class CivicDiagnosisService
                 continue;
             }
             foreach ($service->prerequisites ?? [] as $prereqSlug) {
-                // Prasyarat KTP hilang untuk SIM hanya wajib jika memang KTP ikut hilang
                 if ($prereqSlug === 'ktp-hilang' && ! in_array('ktp-hilang', $resolvedSlugs, true)) {
                     continue;
                 }
@@ -129,7 +198,7 @@ class CivicDiagnosisService
             $alerts[] = [
                 'type' => 'chain',
                 'title' => 'Prasyarat Otomatis Ditambahkan',
-                'message' => 'Sistem otomatis menambahkan ' . implode(', ', array_unique($addedPrerequisites)) . ' di urutan awal karena menjadi syarat wajib sebelum layanan berikutnya.',
+                'message' => 'Sistem otomatis menambahkan '.implode(', ', array_unique($addedPrerequisites)).' di urutan awal karena menjadi syarat wajib sebelum layanan berikutnya.',
             ];
         }
 
@@ -140,7 +209,13 @@ class CivicDiagnosisService
             ->sortBy('priority_order')
             ->values();
 
-        $suggestedLetter = $chain->pluck('default_letter_template')->filter()->first();
+        if ($chain->count() > 1 && empty($alerts)) {
+            $alerts[] = [
+                'type' => 'chain',
+                'title' => 'Urutan Prasyarat Lintas-Instansi',
+                'message' => 'Selesaikan tahap prasyarat lebih dulu agar dokumen tidak ditolak di loket berikutnya. Pekerjaan tanpa ketergantungan dapat disiapkan paralel.',
+            ];
+        }
 
         return [
             'query' => $query,
@@ -148,7 +223,23 @@ class CivicDiagnosisService
             'alerts' => $alerts,
             'total_official_fee' => $chain->sum('official_fee'),
             'is_multi_case' => $chain->count() > 1,
-            'suggested_letter' => $suggestedLetter,
+            'suggested_letter' => $chain->pluck('default_letter_template')->filter()->first(),
+            'ai_powered' => $aiPowered,
+            'ai_summary' => $aiSummary,
+        ];
+    }
+
+    private function emptyResult(string $query): array
+    {
+        return [
+            'query' => $query,
+            'chain' => collect(),
+            'alerts' => [],
+            'total_official_fee' => 0,
+            'is_multi_case' => false,
+            'suggested_letter' => null,
+            'ai_powered' => false,
+            'ai_summary' => null,
         ];
     }
 }

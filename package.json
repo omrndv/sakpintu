@@ -19,6 +19,7 @@
     "dependencies": {
         "alpinejs": "^3.17.6",
         "gsap": "^3.15.1",
+        "leaflet": "^1.9.4",
         "lucide": "^1.87.0",
         "maplibre-gl": "^6.21.0",
         "three": "^0.187.0"

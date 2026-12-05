@@ -9,20 +9,19 @@
         csrf: '{{ csrf_token() }}',
     })"
     @open-sakpintu-chat.window="openChat()"
-    class="no-print fixed right-4 bottom-20 z-[55] md:right-6 md:bottom-5"
+    class="no-print fixed right-4 bottom-20 z-[55] lg:right-4 lg:bottom-4"
 >
-    <!-- Desktop-only Floating Launcher Button (On mobile, triggered cleanly from Top Bar so zero content/buttons are ever blocked!) -->
+    <!-- Desktop-only Compact Floating Launcher Pill -->
     <button
         x-show="!open"
         type="button"
         @click="openChat()"
-        class="group hidden items-center gap-2.5 rounded-full border-2 border-[#0B0C0C] bg-[#0B0C0C] px-4 py-2.5 text-white shadow-[0_14px_32px_-8px_rgba(11,12,12,0.45)] transition-transform hover:scale-[1.03] active:scale-[0.98] md:inline-flex"
+        class="group hidden items-center gap-2 rounded-full border border-[#0B0C0C] bg-[#0B0C0C] px-3.5 py-2 text-white shadow-[0_10px_24px_-8px_rgba(11,12,12,0.4)] transition-transform hover:scale-[1.03] active:scale-[0.98] {{ request()->routeIs('maps', 'home') ? 'lg:inline-flex' : '2xl:inline-flex' }}"
     >
-        <span class="relative flex h-6 w-6 items-center justify-center rounded-full bg-[#00703C] text-white">
-            <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
-            <span class="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#FFDD00] ring-2 ring-[#0B0C0C]"></span>
+        <span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#00703C] text-white">
+            <i data-lucide="message-circle" class="h-3 w-3"></i>
         </span>
-        <span class="text-[0.8125rem] font-bold tracking-[-0.01em]">Tanya CS / AI</span>
+        <span class="text-[0.76rem] font-bold tracking-[-0.01em]">Tanya CS / AI</span>
     </button>
 
     <!-- Chat Window -->
@@ -41,20 +40,29 @@
                     </span>
                     <div class="min-w-0">
                         <p class="truncate text-[0.875rem] font-bold" x-text="session?.status === 'assigned_cs' ? (session.assigned_cs_name || 'Agen CS SAKPINTU') : 'Bantuan SAKPINTU'"></p>
-                        <div class="flex items-center gap-1.5 text-[0.7rem] text-white/75">
-                            <span class="h-1.5 w-1.5 rounded-full" :class="session?.status === 'waiting_cs' ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'"></span>
-                            <span x-text="session?.status_label || 'Asisten AI'"></span>
-                        </div>
+                        <p class="text-[0.7rem] text-white/75" x-text="session?.status_label || 'Asisten AI'"></p>
                     </div>
                 </div>
-                <button
-                    type="button"
-                    @click="closeChat()"
-                    aria-label="Tutup chat"
-                    class="rounded-full bg-white/10 p-1.5 text-white hover:bg-white/20"
-                >
-                    <i data-lucide="x" class="h-4 w-4"></i>
-                </button>
+                <div class="flex items-center gap-1">
+                    <button
+                        type="button"
+                        @click="resetChat()"
+                        :disabled="busy"
+                        title="Mulai percakapan baru"
+                        aria-label="Mulai percakapan baru"
+                        class="rounded-full bg-white/10 p-1.5 text-white hover:bg-white/20"
+                    >
+                        <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
+                    </button>
+                    <button
+                        type="button"
+                        @click="closeChat()"
+                        aria-label="Tutup chat"
+                        class="rounded-full bg-white/10 p-1.5 text-white hover:bg-white/20"
+                    >
+                        <i data-lucide="x" class="h-4 w-4"></i>
+                    </button>
+                </div>
             </div>
 
             <!-- Shopee-Style "Chat dengan Agen (CS)" Escalation Bar -->
@@ -72,7 +80,6 @@
                 </template>
                 <template x-if="session && session.status === 'waiting_cs'">
                     <div class="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400/20 px-3 py-1.5 text-[0.72rem] font-semibold text-amber-200">
-                        <span class="h-2 w-2 animate-ping rounded-full bg-amber-300"></span>
                         Menunggu Agen CS masuk ke percakapan...
                     </div>
                 </template>
@@ -122,7 +129,7 @@
                                 :class="msg.sender_type === 'cs' ? 'border-[#00703C]/25 bg-[#E6F4EC]' : 'border-black/[0.08] bg-white'"
                             >
                                 <p class="mb-1 text-[0.65rem] font-bold uppercase tracking-[0.04em]" :class="msg.sender_type === 'cs' ? 'text-[#005A30]' : 'text-[#1D70B8]'" x-text="msg.sender_name"></p>
-                                <p class="whitespace-pre-line" x-text="msg.body"></p>
+                                <div class="whitespace-pre-line break-words [&_strong]:font-bold [&_em]:italic" x-html="formatBody(msg.body)"></div>
                                 <p class="mt-1 text-[0.62rem] text-[#6F777B]" x-text="msg.time"></p>
                             </div>
                         </div>
@@ -226,7 +233,7 @@
             },
 
             async poll() {
-                if (!this.open || !this.token) return;
+                if (!this.open || !this.token || document.hidden) return;
                 try {
                     const res = await fetch(`${cfg.pollUrl}?token=${encodeURIComponent(this.token)}`, {
                         headers: { 'Accept': 'application/json' },
@@ -295,6 +302,20 @@
             scrollBottom() {
                 const el = this.$refs.chatFeed;
                 if (el) el.scrollTop = el.scrollHeight;
+            },
+
+            formatBody(raw) {
+                const text = String(raw ?? '');
+                const escaped = text
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+                return escaped
+                    .replace(/^[ \t]*[\*\-][ \t]+/gm, '• ')
+                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/(^|[^*])\*([^\s*\n][^*\n]*?)\*(?!\*)/g, '$1<em>$2</em>');
             },
         }));
     });
