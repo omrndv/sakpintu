@@ -60,7 +60,7 @@
                         <button
                             type="button"
                             @click="locateUser()"
-                            :class="gpsActive ? 'bg-[#111827] text-[#DDF843] border-[#111827]' : 'bg-white text-[#111827] border-black/15 hover:border-[#111827]'"
+                            :class="gpsActive ? 'bg-[#111827] text-white border-[#111827]' : 'bg-white text-[#111827] border-black/15 hover:border-[#111827]'"
                             class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-[0.8rem] font-semibold transition-colors"
                         >
                             <i data-lucide="crosshair" class="h-4 w-4" :class="gpsLoading ? 'animate-spin' : ''"></i>
@@ -161,7 +161,7 @@
             <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
                 <!-- MAP CANVAS (7 cols desktop, sticky while scrolling right panel) -->
                 <div class="lg:sticky lg:top-24 lg:col-span-7">
-                    <div class="relative isolate z-0 overflow-hidden rounded-2xl border border-black/12 bg-[#EEF1F5] shadow-sm">
+                    <div class="relative isolate z-0 overflow-hidden rounded-2xl border border-black/12 bg-[#F3F2F1] shadow-sm">
                         <!-- REAL-TIME TURN-BY-TURN NAVIGATION HUD (Visible when Live Nav is active for Logged-in Users) -->
                         <div
                             x-show="liveNav.active"
@@ -170,7 +170,7 @@
                         >
                             <div class="flex items-start justify-between gap-3">
                                 <div class="flex items-start gap-3">
-                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#DDF843] text-[#111827]">
+                                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EC] text-[#005A30]">
                                         <i data-lucide="navigation" class="h-5 w-5"></i>
                                     </span>
                                     <div class="min-w-0">
@@ -222,10 +222,10 @@
                     <!-- A. MULTI-STEP JOURNEY CARD (e.g. "ingin buat SIM" -> 1. Klinik Kesehatan -> 2. Satpas Uji -> 3. Cetak SIM) -->
                     <template x-if="journey">
                         <div class="overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-2xs">
-                            <div class="border-b border-black/[0.06] bg-[#DDF843]/40 p-4">
+                            <div class="border-b border-black/[0.06] bg-[#E6F4EC] p-4">
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
-                                        <span class="inline-block rounded-md bg-[#111827] px-2 py-0.5 text-[0.65rem] font-bold text-[#DDF843] uppercase">Rute Berantai Otomatis</span>
+                                        <span class="inline-block rounded-md bg-[#111827] px-2 py-0.5 text-[0.65rem] font-bold text-white uppercase">Rute Berantai Otomatis</span>
                                         <h2 class="mt-1.5 text-[1.05rem] font-bold text-[#111827]" x-text="journey.title"></h2>
                                         <p class="mt-0.5 text-[0.78rem] text-[#111827]/80" x-text="journey.summary"></p>
                                     </div>
@@ -242,9 +242,9 @@
 
                             <div class="divide-y divide-black/[0.06]">
                                 <template x-for="st in journey.steps" :key="st.step">
-                                    <div class="p-4 transition-colors hover:bg-[#F9F9FB]">
+                                    <div class="p-4 transition-colors hover:bg-[#F3F2F1]">
                                         <div class="flex items-start gap-3">
-                                            <span class="font-mono-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[0.78rem] font-bold text-[#DDF843]" x-text="st.step"></span>
+                                            <span class="font-mono-num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[0.78rem] font-bold text-white" x-text="st.step"></span>
                                             <div class="min-w-0 flex-1">
                                                 <div class="flex flex-wrap items-center justify-between gap-1.5">
                                                     <h3 class="text-[0.9rem] font-bold text-[#111827]" x-text="st.title"></h3>
@@ -287,8 +287,8 @@
                                 </template>
                             </div>
 
-                            <div class="flex items-center justify-between border-t border-black/[0.06] bg-[#F9F9FB] px-4 py-3">
-                                <a :href="journey.diagnose_url" class="text-[0.78rem] font-semibold text-[#111827] underline decoration-[#9BB4F5] decoration-2 underline-offset-4">
+                            <div class="flex items-center justify-between border-t border-black/[0.06] bg-[#F3F2F1] px-4 py-3">
+                                <a :href="journey.diagnose_url" class="text-[0.78rem] font-semibold text-[#111827] underline decoration-[#1D70B8] decoration-2 underline-offset-4">
                                     Lihat Checklist Syarat Berkas →
                                 </a>
                             </div>
@@ -324,7 +324,7 @@
                             <p
                                 x-show="selectedOffice.pungli_note"
                                 class="mt-3 rounded-xl px-3 py-2 text-[0.78rem] leading-relaxed"
-                                :class="selectedOffice.radar_level === 'black' || selectedOffice.radar_level === 'red' ? 'bg-red-50 text-red-900 border border-red-200' : 'bg-[#F9F9FB] text-[#6B7280]'"
+                                :class="selectedOffice.radar_level === 'black' || selectedOffice.radar_level === 'red' ? 'bg-red-50 text-red-900 border border-red-200' : 'bg-[#F3F2F1] text-[#6B7280]'"
                                 x-text="selectedOffice.pungli_note"
                             ></p>
 
@@ -355,15 +355,15 @@
                                 <h2 class="text-[0.95rem] font-bold text-[#111827]">Instansi Terdekat</h2>
                                 <p class="text-[0.72rem] text-[#6B7280]">Diurutkan berdasarkan jarak & warna radar pungli.</p>
                             </div>
-                            <span class="font-mono-num rounded-full bg-[#EEF1F5] px-2.5 py-0.5 text-[0.72rem] font-bold text-[#111827]" x-text="offices.length"></span>
+                            <span class="font-mono-num rounded-full bg-[#F3F2F1] px-2.5 py-0.5 text-[0.72rem] font-bold text-[#111827]" x-text="offices.length"></span>
                         </div>
 
                         <ul class="max-h-[380px] divide-y divide-black/[0.06] overflow-y-auto">
                             <template x-for="office in offices" :key="office.id">
                                 <li
                                     @click="focusOffice(office)"
-                                    class="cursor-pointer p-3.5 transition-colors hover:bg-[#F9F9FB]"
-                                    :class="selectedOffice && selectedOffice.id === office.id ? 'bg-[#DCE4F7]/30' : ''"
+                                    class="cursor-pointer p-3.5 transition-colors hover:bg-[#F3F2F1]"
+                                    :class="selectedOffice && selectedOffice.id === office.id ? 'bg-[#E8F1FA]/30' : ''"
                                 >
                                     <div class="flex items-start justify-between gap-2.5">
                                         <div class="min-w-0">
@@ -404,7 +404,7 @@
             <div @click.outside="loginGateOpen = false" class="w-full max-w-md rounded-t-3xl bg-white p-5 pb-7 shadow-2xl sm:rounded-2xl sm:p-6">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-2.5">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF843] text-[#111827]">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F4EC] text-[#005A30]">
                             <i data-lucide="navigation" class="h-5 w-5"></i>
                         </span>
                         <div>
@@ -412,7 +412,7 @@
                             <p class="text-[0.75rem] text-[#6B7280]">Khusus warga yang sudah masuk</p>
                         </div>
                     </div>
-                    <button type="button" @click="loginGateOpen = false" class="rounded-full bg-[#EEF1F5] p-1.5 text-[#111827]">
+                    <button type="button" @click="loginGateOpen = false" class="rounded-full bg-[#F3F2F1] p-1.5 text-[#111827]">
                         <i data-lucide="x" class="h-4 w-4"></i>
                     </button>
                 </div>

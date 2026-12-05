@@ -6,7 +6,7 @@
     <div class="mx-auto max-w-lg px-4 py-8 sm:py-14">
         <div x-data="{ mode: 'login' }" class="rounded-3xl border border-black/[0.08] bg-white p-6 shadow-sm sm:p-8">
             <div class="text-center">
-                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#111827] bg-[#DDF843] text-[#111827]">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#111827] bg-[#E6F4EC] text-[#005A30]">
                     <i data-lucide="user" class="h-5 w-5"></i>
                 </span>
                 <h1 class="mt-3 text-[1.35rem] font-bold tracking-[-0.02em] text-[#111827]">Masuk ke SAKPINTU</h1>
@@ -32,28 +32,28 @@
                         <form action="{{ route('login.demo') }}" method="POST">
                             @csrf
                             <input type="hidden" name="role" value="cs">
-                            <button type="submit" class="w-full rounded-xl border border-black/12 bg-[#F9F9FB] px-3 py-2 text-[0.78rem] font-bold text-[#111827] hover:border-[#111827] hover:bg-[#DDF843]/40">
+                            <button type="submit" class="w-full rounded-xl border border-black/12 bg-[#F3F2F1] px-3 py-2 text-[0.78rem] font-bold text-[#111827] hover:border-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]/40">
                                 CS / Moderator
                             </button>
                         </form>
                         <form action="{{ route('login.demo') }}" method="POST">
                             @csrf
                             <input type="hidden" name="role" value="polisi">
-                            <button type="submit" class="w-full rounded-xl border border-black/12 bg-[#F9F9FB] px-3 py-2 text-[0.78rem] font-bold text-[#111827] hover:border-[#111827] hover:bg-[#DDF843]/40">
+                            <button type="submit" class="w-full rounded-xl border border-black/12 bg-[#F3F2F1] px-3 py-2 text-[0.78rem] font-bold text-[#111827] hover:border-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]/40">
                                 Polisi / Propam
                             </button>
                         </form>
                         <form action="{{ route('login.demo') }}" method="POST">
                             @csrf
                             <input type="hidden" name="role" value="pemda">
-                            <button type="submit" class="w-full rounded-xl border border-black/12 bg-[#F9F9FB] px-3 py-2 text-[0.78rem] font-bold text-[#111827] hover:border-[#111827] hover:bg-[#DDF843]/40">
+                            <button type="submit" class="w-full rounded-xl border border-black/12 bg-[#F3F2F1] px-3 py-2 text-[0.78rem] font-bold text-[#111827] hover:border-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]/40">
                                 Pemda / Dukcapil
                             </button>
                         </form>
                         <form action="{{ route('login.demo') }}" method="POST">
                             @csrf
                             <input type="hidden" name="role" value="super_admin">
-                            <button type="submit" class="w-full rounded-xl bg-[#111827] px-3 py-2 text-[0.78rem] font-bold text-[#DDF843] hover:bg-black/85">
+                            <button type="submit" class="w-full rounded-xl bg-[#111827] px-3 py-2 text-[0.78rem] font-bold text-white hover:bg-black/85">
                                 Super Admin
                             </button>
                         </form>
@@ -67,7 +67,7 @@
                 </div>
             @endif
 
-            <div class="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-[#EEF1F5] p-1">
+            <div class="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-[#F3F2F1] p-1">
                 <button type="button" @click="mode = 'login'" :class="mode === 'login' ? 'bg-white text-[#111827] font-bold shadow-2xs' : 'text-[#6B7280]'" class="rounded-lg py-1.5 text-[0.8rem]">Masuk</button>
                 <button type="button" @click="mode = 'register'" :class="mode === 'register' ? 'bg-white text-[#111827] font-bold shadow-2xs' : 'text-[#6B7280]'" class="rounded-lg py-1.5 text-[0.8rem]">Daftar Warga</button>
             </div>

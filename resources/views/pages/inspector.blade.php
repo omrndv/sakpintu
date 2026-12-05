@@ -10,7 +10,7 @@
                     Cek & Kompres Foto Berkas
                 </h1>
                 <span class="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-[0.72rem] font-semibold text-[#111827] shadow-2xs">
-                    <span class="h-2 w-2 rounded-full bg-[#DDF843] ring-2 ring-[#111827]/20"></span>
+                    <span class="h-2 w-2 rounded-full bg-[#00703C] ring-2 ring-[#111827]/20"></span>
                     100% Lokal di Perangkat
                 </span>
             </div>
@@ -22,7 +22,7 @@
         class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
     >
         @if ($contextService)
-            <div class="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#9BB4F5] bg-[#DCE4F7]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
+            <div class="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#1D70B8] bg-[#E8F1FA]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
                 <span>Berkas untuk: <strong>{{ $contextService->name }}</strong></span>
                 <a href="{{ route('diagnose', ['layanan' => $contextService->slug]) }}" class="shrink-0 font-semibold text-[#1E3A8A] hover:underline">← Kembali</a>
             </div>
@@ -39,7 +39,7 @@
                             <button
                                 type="button"
                                 @click="selectPreset(preset.id)"
-                                :class="activePreset === preset.id ? 'border-[#111827] bg-[#DDF843] text-[#111827]' : 'border-black/10 bg-[#F9F9FB] text-[#6B7280] hover:text-[#111827]'"
+                                :class="activePreset === preset.id ? 'border-[#111827] bg-[#E6F4EC] text-[#005A30]' : 'border-black/10 bg-[#F3F2F1] text-[#6B7280] hover:text-[#111827]'"
                                 class="rounded-xl border px-2.5 py-2 text-left transition-colors sm:px-3"
                             >
                                 <span class="block truncate text-[0.78rem] font-bold sm:text-[0.82rem]" x-text="preset.name"></span>
@@ -56,10 +56,10 @@
                         @dragover.prevent="dragging = true"
                         @dragleave.prevent="dragging = false"
                         @drop.prevent="handleDrop($event)"
-                        :class="dragging ? 'border-[#111827] bg-[#DCE4F7]/35' : 'border-black/15 bg-[#F9F9FB]'"
+                        :class="dragging ? 'border-[#111827] bg-[#E8F1FA]/35' : 'border-black/15 bg-[#F3F2F1]'"
                         class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-9 text-center transition-colors sm:px-6 sm:py-12"
                     >
-                        <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DDF843] text-[#111827] shadow-2xs">
+                        <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F4EC] text-[#005A30] shadow-2xs">
                             <i data-lucide="upload-cloud" class="h-7 w-7"></i>
                         </span>
                         <p class="mt-3.5 text-[1rem] font-bold text-[#111827]">Pilih atau Foto Berkas Anda</p>
@@ -130,7 +130,7 @@
                         <span
                             x-show="analysis"
                             x-cloak
-                            :class="analysis?.ready ? 'bg-[#DDF843] text-[#111827]' : 'bg-amber-100 text-amber-900'"
+                            :class="analysis?.ready ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-amber-100 text-amber-900'"
                             class="rounded-full px-2.5 py-0.5 text-[0.72rem] font-bold"
                             x-text="analysis?.ready ? 'Siap Unggah' : 'Perlu Perbaikan'"
                         ></span>
@@ -161,7 +161,7 @@
                                     <dt class="font-medium text-[#6B7280]">Ketajaman (Anti-Blur)</dt>
                                     <dd class="font-mono-num font-bold" :class="analysis?.sharpnessOk ? 'text-emerald-700' : 'text-red-700'" x-text="analysis?.sharpnessLabel"></dd>
                                 </div>
-                                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EEF1F5]">
+                                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F3F2F1]">
                                     <div class="h-full rounded-full transition-all duration-300" :class="analysis?.sharpnessOk ? 'bg-emerald-600' : 'bg-red-600'" :style="'width: ' + (analysis?.sharpnessScore || 0) + '%'"></div>
                                 </div>
                             </div>
@@ -171,7 +171,7 @@
                                     <dt class="font-medium text-[#6B7280]">Pencahayaan & Kontras</dt>
                                     <dd class="font-mono-num font-bold" :class="analysis?.lightingOk ? 'text-emerald-700' : 'text-amber-700'" x-text="analysis?.lightingLabel"></dd>
                                 </div>
-                                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EEF1F5]">
+                                <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#F3F2F1]">
                                     <div class="h-full rounded-full transition-all duration-300" :class="analysis?.lightingOk ? 'bg-emerald-600' : 'bg-amber-500'" :style="'width: ' + (analysis?.lightingScore || 0) + '%'"></div>
                                 </div>
                             </div>
@@ -186,7 +186,7 @@
                         </dl>
 
                         <!-- Actionable Recommendations -->
-                        <div class="rounded-xl bg-[#F9F9FB] p-3.5">
+                        <div class="rounded-xl bg-[#F3F2F1] p-3.5">
                             <p class="text-[0.7rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Saran Perbaikan</p>
                             <ul class="mt-1.5 space-y-1.5 text-[0.8rem] text-[#111827]">
                                 <template x-for="(tip, idx) in analysis?.tips || []" :key="idx">
@@ -199,7 +199,7 @@
                         </div>
 
                         <!-- 1-Click Auto-Optimizer (Unified Ink/Lime Design!) -->
-                        <div class="rounded-2xl border border-black/[0.08] bg-[#F9F9FB] p-4 space-y-3">
+                        <div class="rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-4 space-y-3">
                             <div>
                                 <p class="text-[0.85rem] font-bold text-[#111827]">Optimasi Siap Unggah (Lokal)</p>
                                 <p class="mt-0.5 text-[0.76rem] text-[#6B7280]">

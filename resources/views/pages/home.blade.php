@@ -11,7 +11,7 @@
                 <div class="relative lg:col-span-6 animate-fade-up">
                     <div class="inline-flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.08em] text-[#111827] uppercase sm:text-[0.74rem]">
                         <span>SIAPKAN URUSAN</span>
-                        <span class="inline-flex items-center gap-1.5 rounded-md bg-[#DDF843] px-2.5 py-1 text-[0.68rem] font-bold tracking-[0.06em] text-[#111827]">
+                        <span class="inline-flex items-center gap-1.5 rounded-md bg-[#E6F4EC] px-2.5 py-1 text-[0.68rem] font-bold tracking-[0.06em] text-[#005A30]">
                             <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
                             BEBAS PUNGLI
                         </span>
@@ -22,7 +22,7 @@
                         <span class="relative inline-block">
                             <span class="relative z-10">bebas pungli</span>
                             <svg class="pointer-events-none absolute -bottom-1 left-0 -z-0 h-3 w-full sm:-bottom-1.5 sm:h-3.5" viewBox="0 0 280 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                                <path class="animate-draw-stroke" d="M3 12.5C68 5.5 194 4 277 10.5" stroke="#9BB4F5" stroke-width="8" stroke-linecap="round" />
+                                <path class="animate-draw-stroke" d="M3 12.5C68 5.5 194 4 277 10.5" stroke="#1D70B8" stroke-width="8" stroke-linecap="round" />
                             </svg>
                         </span>
                     </h1>
@@ -60,7 +60,7 @@
                         @foreach ($scenarios as $sc)
                             <a
                                 href="{{ route('diagnose', ['q' => $sc['q']]) }}"
-                                class="rounded-full border border-black/10 bg-white px-3 py-1 font-medium text-[#111827] transition-all hover:-translate-y-0.5 hover:border-[#111827] hover:bg-[#DDF843]"
+                                class="rounded-full border border-black/10 bg-white px-3 py-1 font-medium text-[#111827] transition-all hover:-translate-y-0.5 hover:border-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]"
                             >
                                 {{ $sc['label'] }}
                             </a>
@@ -70,7 +70,7 @@
                     <!-- Instant 4-Tile Bento Quick Launch (Visible on BOTH Mobile & Desktop so user sees all tools in 2 seconds!) -->
                     <div class="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 animate-fade-up delay-225">
                         <a href="{{ route('maps') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DDF843] text-[#111827]">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EC] text-[#005A30]">
                                 <i data-lucide="map-pin" class="h-4.5 w-4.5"></i>
                             </span>
                             <div class="min-w-0">
@@ -80,7 +80,7 @@
                         </a>
 
                         <a href="{{ route('inspector') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF1F5] text-[#111827]">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3F2F1] text-[#111827]">
                                 <i data-lucide="scan-eye" class="h-4.5 w-4.5"></i>
                             </span>
                             <div class="min-w-0">
@@ -90,7 +90,7 @@
                         </a>
 
                         <a href="{{ route('studio') }}" class="card-spring flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF1F5] text-[#111827]">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3F2F1] text-[#111827]">
                                 <i data-lucide="file-text" class="h-4.5 w-4.5"></i>
                             </span>
                             <div class="min-w-0">
@@ -113,12 +113,12 @@
 
                 <!-- Right Column: Editorial Photo + Animated Squiggle + Floating KPI Cards -->
                 <div class="relative hidden sm:block lg:col-span-6 lg:pl-6 animate-fade-up delay-150">
-                    <svg class="pointer-events-none absolute -top-5 -right-2 z-20 h-16 w-20 text-[#DDF843]" viewBox="0 0 104 88" fill="none" aria-hidden="true">
+                    <svg class="pointer-events-none absolute -top-5 -right-2 z-20 h-16 w-20 text-[#00703C]" viewBox="0 0 104 88" fill="none" aria-hidden="true">
                         <path class="animate-draw-stroke" d="M12 18L36 6L28 38L62 18L48 56L84 36L72 74L98 62" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
 
                     <div class="relative mx-auto max-w-[29rem] lg:ml-auto lg:mr-0">
-                        <div class="overflow-hidden rounded-3xl bg-[#EEF1F5] shadow-[0_24px_56px_-22px_rgba(17,24,39,0.24)]">
+                        <div class="overflow-hidden rounded-3xl bg-[#F3F2F1] shadow-[0_24px_56px_-22px_rgba(17,24,39,0.24)]">
                             <img
                                 src="{{ asset('images/hero-citizen.jpg') }}"
                                 alt="Warga menyiapkan dokumen layanan publik melalui SAKPINTU"
@@ -128,7 +128,7 @@
 
                         <!-- Gently Floating Stat Card 1 -->
                         <div class="card-float animate-float-slow absolute right-4 bottom-24 z-20 flex items-center gap-3 px-4 py-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF1F5] text-[#111827]">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3F2F1] text-[#111827]">
                                 <i data-lucide="shield-check" class="h-4.5 w-4.5"></i>
                             </span>
                             <div class="min-w-0 pr-1">
@@ -141,7 +141,7 @@
 
                         <!-- Gently Floating Stat Card 2 -->
                         <div class="card-float animate-float-delayed absolute right-4 bottom-4 z-20 flex items-center gap-3 px-4 py-3">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DDF843] text-[#111827]">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E6F4EC] text-[#005A30]">
                                 <i data-lucide="clock" class="h-4.5 w-4.5"></i>
                             </span>
                             <div class="min-w-0 pr-1">
@@ -293,21 +293,21 @@
                 </div>
 
                 <div class="relative lg:col-span-8">
-                    <div class="pointer-events-none absolute -top-4 -right-4 bottom-4 left-8 rounded-2xl bg-[#DCE4F7]"></div>
+                    <div class="pointer-events-none absolute -top-4 -right-4 bottom-4 left-8 rounded-2xl bg-[#E8F1FA]"></div>
                     <div class="relative z-10 overflow-hidden rounded-2xl border-[1.5px] border-[#111827] bg-[#F8F9FB] shadow-[0_24px_56px_-24px_rgba(17,24,39,0.22)]">
                         <div class="p-5">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2.5">
                                     <h4 class="text-[0.95rem] font-bold text-[#111827]" x-text="tabs[activeTab].label"></h4>
-                                    <span class="rounded-full bg-[#111827] px-2.5 py-0.5 text-[0.65rem] font-bold text-[#DDF843]" x-text="tabs[activeTab].badge"></span>
+                                    <span class="rounded-full bg-[#111827] px-2.5 py-0.5 text-[0.65rem] font-bold text-white" x-text="tabs[activeTab].badge"></span>
                                 </div>
                                 <span class="rounded-full bg-white px-2.5 py-1 text-[0.65rem] font-medium text-[#6B7280] shadow-2xs">SAKPINTU Live</span>
                             </div>
 
                             <div class="mt-4 grid grid-cols-4 gap-2.5">
-                                <div class="card-spring rounded-xl bg-[#DDF843] p-3">
-                                    <p class="font-mono-num text-[1.1rem] font-bold text-[#111827]" x-text="tabs[activeTab].kpi1Val"></p>
-                                    <p class="mt-0.5 text-[0.65rem] font-medium text-[#111827]/75" x-text="tabs[activeTab].kpi1Label"></p>
+                                <div class="card-spring rounded-xl bg-[#00703C] p-3 text-white">
+                                    <p class="font-mono-num text-[1.1rem] font-bold text-white" x-text="tabs[activeTab].kpi1Val"></p>
+                                    <p class="mt-0.5 text-[0.65rem] font-medium text-white/80" x-text="tabs[activeTab].kpi1Label"></p>
                                 </div>
                                 <div class="card-spring rounded-xl bg-white p-3 shadow-2xs">
                                     <p class="font-mono-num text-[1.1rem] font-bold text-[#111827]" x-text="tabs[activeTab].kpi2Val"></p>
@@ -327,7 +327,7 @@
                                 <div class="col-span-7 rounded-xl bg-white p-3.5 shadow-2xs">
                                     <div class="flex items-center justify-between">
                                         <span class="text-[0.72rem] font-semibold text-[#111827]">Indeks Kesiapan</span>
-                                        <span class="rounded-md bg-[#111827] px-2 py-0.5 text-[0.6rem] font-semibold text-[#DDF843]" x-text="tabs[activeTab].tooltip"></span>
+                                        <span class="rounded-md bg-[#111827] px-2 py-0.5 text-[0.6rem] font-semibold text-white" x-text="tabs[activeTab].tooltip"></span>
                                     </div>
                                     <div class="mt-4 flex items-end justify-between gap-2">
                                         @php
@@ -342,8 +342,8 @@
                                         @foreach ($bars as $b)
                                             <div class="flex flex-1 flex-col items-center gap-1.5">
                                                 <div class="flex h-20 w-full items-end justify-center gap-1">
-                                                    <span class="w-2.5 rounded-t-full bg-[#9BB4F5] transition-all duration-500 hover:opacity-80" style="height: {{ $b['h1'] }}%"></span>
-                                                    <span class="w-2.5 rounded-t-full bg-[#DDF843] transition-all duration-500 hover:opacity-80" style="height: {{ $b['h2'] }}%"></span>
+                                                    <span class="w-2.5 rounded-t-full bg-[#1D70B8] transition-all duration-500 hover:opacity-80" style="height: {{ $b['h1'] }}%"></span>
+                                                    <span class="w-2.5 rounded-t-full bg-[#00703C] transition-all duration-500 hover:opacity-80" style="height: {{ $b['h2'] }}%"></span>
                                                 </div>
                                                 <span class="text-[0.6rem] text-[#94A3B8]">{{ $b['label'] }}</span>
                                             </div>
@@ -357,8 +357,8 @@
                                             <span>Tarif Resmi</span>
                                             <span class="font-mono-num font-bold text-[#111827]">{{ $stats['clean_rate'] }}%</span>
                                         </div>
-                                        <div class="mt-1 h-2 w-full rounded-full bg-[#EEF1F5]">
-                                            <div class="h-2 rounded-full bg-[#DDF843]" style="width: {{ $stats['clean_rate'] }}%"></div>
+                                        <div class="mt-1 h-2 w-full rounded-full bg-[#F3F2F1]">
+                                            <div class="h-2 rounded-full bg-[#00703C]" style="width: {{ $stats['clean_rate'] }}%"></div>
                                         </div>
                                     </div>
                                     <div>
@@ -366,7 +366,7 @@
                                             <span>Kesiapan Berkas</span>
                                             <span class="font-mono-num font-bold text-[#111827]">94%</span>
                                         </div>
-                                        <div class="mt-1 h-2 w-full rounded-full bg-[#EEF1F5]">
+                                        <div class="mt-1 h-2 w-full rounded-full bg-[#F3F2F1]">
                                             <div class="h-2 w-[94%] rounded-full bg-[#111827]"></div>
                                         </div>
                                     </div>
@@ -430,7 +430,7 @@
                         </div>
 
                         <div class="flex shrink-0 items-center gap-2">
-                            <span class="font-mono-num rounded-full px-2.5 py-1 text-[0.72rem] font-bold {{ $service->official_fee === 0 ? 'bg-[#DDF843] text-[#111827]' : 'bg-[#EEF1F5] text-[#111827]' }}">
+                            <span class="font-mono-num rounded-full px-2.5 py-1 text-[0.72rem] font-bold {{ $service->official_fee === 0 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#111827]' }}">
                                 {{ $service->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($service->official_fee, 0, ',', '.') }}
                             </span>
                             <i data-lucide="chevron-right" class="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#111827]"></i>
@@ -465,7 +465,7 @@
                         <span class="relative inline-block">
                             <span class="relative z-10">loket pelayanan.</span>
                             <svg class="pointer-events-none absolute -bottom-1 left-0 -z-0 h-3 w-full" viewBox="0 0 280 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                                <path class="animate-draw-stroke" d="M3 12C76 6 196 5 277 11" stroke="#DDF843" stroke-width="9" stroke-linecap="round" />
+                                <path class="animate-draw-stroke" d="M3 12C76 6 196 5 277 11" stroke="#00703C" stroke-width="9" stroke-linecap="round" />
                             </svg>
                         </span>
                     </h2>

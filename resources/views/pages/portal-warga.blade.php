@@ -44,7 +44,7 @@
             </div>
         @endif
         @if (session('auth_success'))
-            <div class="animate-fade-up rounded-2xl border border-black/10 bg-[#DDF843]/45 px-4 py-3 text-[0.84rem] font-semibold text-[#111827]">
+            <div class="animate-fade-up rounded-2xl border border-black/10 bg-[#E6F4EC] px-4 py-3 text-[0.84rem] font-semibold text-[#111827]">
                 {{ session('auth_success') }}
             </div>
         @endif
@@ -61,16 +61,16 @@
                         <p class="text-[0.68rem] font-semibold text-[#6B7280] uppercase">Diproses</p>
                         <p class="font-mono-num mt-1.5 text-[1.5rem] font-bold text-amber-700">{{ $displayTickets->whereIn('status', ['submitted', 'verified_cs', 'assigned_agency', 'in_progress'])->count() }}</p>
                     </div>
-                    <div class="card-spring rounded-2xl border border-black/[0.06] bg-[#DDF843] p-4">
-                        <p class="text-[0.68rem] font-semibold text-[#111827]/75 uppercase">Selesai</p>
-                        <p class="font-mono-num mt-1.5 text-[1.5rem] font-bold text-[#111827]">{{ $displayTickets->where('status', 'resolved')->count() }}</p>
+                    <div class="card-spring rounded-2xl border border-[#00703C] bg-[#00703C] p-4 text-white">
+                        <p class="text-[0.68rem] font-semibold text-white/80 uppercase">Selesai</p>
+                        <p class="font-mono-num mt-1.5 text-[1.5rem] font-bold text-white">{{ $displayTickets->where('status', 'resolved')->count() }}</p>
                     </div>
                 </div>
 
                 <!-- Quick Citizen Actions (All stay inside Dashboard Warga!) -->
                 <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
                     <a href="{{ route('portal.warga.maps') }}" class="card-spring flex flex-col gap-2 rounded-2xl border border-black/[0.06] bg-white p-4">
-                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#DDF843] text-[#111827]">
+                        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6F4EC] text-[#005A30]">
                             <i data-lucide="navigation" class="h-4.5 w-4.5"></i>
                         </span>
                         <p class="text-[0.84rem] font-bold text-[#111827]">Navigasi Peta Live</p>
@@ -99,7 +99,7 @@
                 <div class="rounded-2xl border border-black/[0.06] bg-white p-5">
                     <div class="flex items-center justify-between">
                         <h2 class="text-[0.95rem] font-bold text-[#111827]">Tiket Terbaru Anda</h2>
-                        <a href="{{ route('portal.warga', ['tab' => 'tiket']) }}" class="text-[0.78rem] font-semibold text-[#111827] underline decoration-[#DDF843] decoration-2 underline-offset-4">
+                        <a href="{{ route('portal.warga', ['tab' => 'tiket']) }}" class="text-[0.78rem] font-semibold text-[#111827] underline decoration-[#00703C] decoration-2 underline-offset-4">
                             Lacak semua →
                         </a>
                     </div>
@@ -109,7 +109,7 @@
                                 <div class="min-w-0">
                                     <div class="flex flex-wrap items-center gap-1.5">
                                         <span class="font-mono-num text-[0.72rem] font-bold text-[#111827]">{{ $t->ticket_code }}</span>
-                                        <span class="rounded-full px-2 py-0.5 text-[0.64rem] font-bold {{ $t->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : 'bg-[#DDF843] text-[#111827]' }}">{{ $t->status_label }}</span>
+                                        <span class="rounded-full px-2 py-0.5 text-[0.64rem] font-bold {{ $t->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : 'bg-[#E6F4EC] text-[#005A30]' }}">{{ $t->status_label }}</span>
                                     </div>
                                     <p class="mt-0.5 truncate text-[0.78rem] text-[#6B7280]">{{ $t->office_name }} · {{ $t->city }}</p>
                                 </div>
@@ -168,11 +168,11 @@
                                 $currStep = $ticket->status_step;
                             @endphp
                             <article x-data="{ open: {{ $autoOpen ? 'true' : 'false' }} }" class="card-spring overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs">
-                                <button type="button" @click="open = !open" class="flex w-full flex-col justify-between gap-2.5 px-4 py-3.5 text-left hover:bg-[#F9F9FB] sm:flex-row sm:items-center sm:px-5">
+                                <button type="button" @click="open = !open" class="flex w-full flex-col justify-between gap-2.5 px-4 py-3.5 text-left hover:bg-[#F3F2F1] sm:flex-row sm:items-center sm:px-5">
                                     <div class="min-w-0">
                                         <div class="flex flex-wrap items-center gap-2">
-                                            <span class="font-mono-num rounded-md bg-[#111827] px-2 py-0.5 text-[0.7rem] font-bold text-[#DDF843]">{{ $ticket->ticket_code }}</span>
-                                            <span class="rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold {{ $ticket->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($ticket->status === 'rejected' ? 'bg-red-100 text-red-900' : 'bg-[#DDF843] text-[#111827]') }}">
+                                            <span class="font-mono-num rounded-md bg-[#111827] px-2 py-0.5 text-[0.7rem] font-bold text-white">{{ $ticket->ticket_code }}</span>
+                                            <span class="rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold {{ $ticket->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($ticket->status === 'rejected' ? 'bg-red-100 text-red-900' : 'bg-[#E6F4EC] text-[#005A30]') }}">
                                                 {{ $ticket->status_label }}
                                             </span>
                                         </div>
@@ -182,7 +182,7 @@
 
                                     <div class="flex items-center justify-between gap-3 sm:justify-end">
                                         <span class="font-mono-num text-[0.82rem] font-bold text-red-700">+Rp {{ number_format($ticket->pungli_delta, 0, ',', '.') }}</span>
-                                        <span class="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-[#F9F9FB] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827]">
+                                        <span class="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827]">
                                             <span x-text="open ? 'Tutup' : 'Detail'"></span>
                                             <i data-lucide="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
                                         </span>
@@ -191,11 +191,11 @@
 
                                 <div class="grid grid-cols-5 gap-1 px-4 pb-3 sm:px-5">
                                     @foreach ($steps as $num => $lbl)
-                                        <div class="h-1 rounded-full {{ $ticket->status === 'rejected' ? 'bg-red-200' : ($num <= $currStep ? 'bg-[#111827]' : 'bg-[#EEF1F5]') }}" title="{{ $lbl }}"></div>
+                                        <div class="h-1 rounded-full {{ $ticket->status === 'rejected' ? 'bg-red-200' : ($num <= $currStep ? 'bg-[#111827]' : 'bg-[#F3F2F1]') }}" title="{{ $lbl }}"></div>
                                     @endforeach
                                 </div>
 
-                                <div x-show="open" x-cloak x-transition.opacity.duration.200ms class="border-t border-black/[0.06] bg-[#F9F9FB]/70 p-4 sm:p-5 space-y-3.5">
+                                <div x-show="open" x-cloak x-transition.opacity.duration.200ms class="border-t border-black/[0.06] bg-[#F3F2F1]/70 p-4 sm:p-5 space-y-3.5">
                                     <div class="grid grid-cols-5 gap-1 text-center text-[0.65rem] font-semibold">
                                         @foreach ($steps as $num => $lbl)
                                             <span class="truncate {{ $num <= $currStep ? 'text-[#111827]' : 'text-[#94A3B8]' }}">{{ $lbl }}</span>
@@ -206,7 +206,7 @@
                                         <p class="text-[0.65rem] font-bold text-[#6B7280] uppercase">Kronologi</p>
                                         <p class="mt-1">{{ $ticket->chronology }}</p>
                                         @if ($ticket->evidence_path && $isOwnerOrStaff)
-                                            <a href="{{ asset('storage/'.$ticket->evidence_path) }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-[#F9F9FB] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#DDF843]">
+                                            <a href="{{ asset('storage/'.$ticket->evidence_path) }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
                                                 <i data-lucide="image" class="h-3.5 w-3.5"></i>
                                                 Lihat Lampiran Bukti
                                             </a>
@@ -218,7 +218,7 @@
                                             <p class="text-[0.65rem] font-bold text-[#6B7280] uppercase">Catatan CS</p>
                                             <p class="mt-1 text-[0.78rem] text-[#111827]">{{ $ticket->cs_note ?: 'Menunggu verifikasi CS.' }}</p>
                                             @if ($ticket->target_agency_type)
-                                                <span class="mt-1.5 inline-block rounded-md bg-[#EEF1F5] px-2 py-0.5 text-[0.68rem] font-bold text-[#111827]">→ {{ $ticket->agency_label }}</span>
+                                                <span class="mt-1.5 inline-block rounded-md bg-[#F3F2F1] px-2 py-0.5 text-[0.68rem] font-bold text-[#111827]">→ {{ $ticket->agency_label }}</span>
                                             @endif
                                         </div>
                                         <div class="rounded-xl border border-black/[0.06] bg-white p-3">
@@ -292,7 +292,7 @@
 
                         <div>
                             <label class="block text-[0.78rem] font-semibold text-[#111827]">Lampiran Bukti (Foto / PDF — opsional, maks 5 MB)</label>
-                            <input type="file" name="evidence" accept=".jpg,.jpeg,.png,.webp,.pdf" class="mt-1 block w-full rounded-xl border border-black/15 bg-[#F9F9FB] px-3 py-2 text-[0.8rem] text-[#6B7280] file:mr-3 file:rounded-lg file:border-0 file:bg-[#111827] file:px-3 file:py-1.5 file:text-[0.75rem] file:font-semibold file:text-white">
+                            <input type="file" name="evidence" accept=".jpg,.jpeg,.png,.webp,.pdf" class="mt-1 block w-full rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.8rem] text-[#6B7280] file:mr-3 file:rounded-lg file:border-0 file:bg-[#111827] file:px-3 file:py-1.5 file:text-[0.75rem] file:font-semibold file:text-white">
                         </div>
 
                         <button type="submit" class="btn-lime w-full py-3 text-[0.875rem]">
@@ -306,9 +306,9 @@
                     <div class="rounded-2xl border border-black/[0.06] bg-white p-5 space-y-3">
                         <h3 class="text-[0.92rem] font-bold text-[#111827]">Alur Penanganan</h3>
                         <ol class="space-y-2.5 text-[0.78rem] text-[#6B7280]">
-                            <li class="flex gap-2.5"><span class="font-mono-num flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[0.68rem] font-bold text-[#DDF843]">1</span><span><strong class="text-[#111827]">Tiket Terbit:</strong> Dapat kode unik pelacakan.</span></li>
-                            <li class="flex gap-2.5"><span class="font-mono-num flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[0.68rem] font-bold text-[#DDF843]">2</span><span><strong class="text-[#111827]">Verifikasi CS:</strong> Cek bukti sebelum diteruskan & memperbarui Radar Peta.</span></li>
-                            <li class="flex gap-2.5"><span class="font-mono-num flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[0.68rem] font-bold text-[#DDF843]">3</span><span><strong class="text-[#111827]">Tindak Lanjut:</strong> Tanggapan resmi Propam/Pemda/Ombudsman tampil di tiket.</span></li>
+                            <li class="flex gap-2.5"><span class="font-mono-num flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[0.68rem] font-bold text-white">1</span><span><strong class="text-[#111827]">Tiket Terbit:</strong> Dapat kode unik pelacakan.</span></li>
+                            <li class="flex gap-2.5"><span class="font-mono-num flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[0.68rem] font-bold text-white">2</span><span><strong class="text-[#111827]">Verifikasi CS:</strong> Cek bukti sebelum diteruskan & memperbarui Radar Peta.</span></li>
+                            <li class="flex gap-2.5"><span class="font-mono-num flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#111827] text-[0.68rem] font-bold text-white">3</span><span><strong class="text-[#111827]">Tindak Lanjut:</strong> Tanggapan resmi Propam/Pemda/Ombudsman tampil di tiket.</span></li>
                         </ol>
                     </div>
 

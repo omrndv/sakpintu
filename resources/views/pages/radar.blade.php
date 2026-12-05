@@ -28,13 +28,13 @@
             </div>
         @endif
         @if (session('suggestion_success'))
-            <div class="rounded-2xl border border-[#9BB4F5] bg-[#DCE4F7]/55 px-4 py-3 text-[0.85rem] font-medium text-[#111827]">
+            <div class="rounded-2xl border border-[#1D70B8] bg-[#E8F1FA]/55 px-4 py-3 text-[0.85rem] font-medium text-[#111827]">
                 {{ session('suggestion_success') }}
             </div>
         @endif
 
         <!-- Clean 3-Tab Switcher (Consistent #111827 active state, zero 2-line wrap on 390px) -->
-        <div class="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#EEF1F5] p-1.5 sm:inline-grid sm:w-auto">
+        <div class="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F3F2F1] p-1.5 sm:inline-grid sm:w-auto">
             <button
                 type="button"
                 @click="activeTab = 'kalkulator'"
@@ -80,7 +80,7 @@
             ])->values()), '{{ $selectedSlug }}')"
             class="overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-2xs"
         >
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-[#F9F9FB] px-4 py-3.5 sm:px-6 sm:py-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-[#F3F2F1] px-4 py-3.5 sm:px-6 sm:py-4">
                 <div>
                     <h2 class="text-[1rem] font-bold text-[#111827]">Kalkulator Cek Pungli</h2>
                     <p class="text-[0.78rem] text-[#6B7280]">Masukkan nominal yang diminta di loket untuk cek selisihnya.</p>
@@ -128,7 +128,7 @@
                         >
                     </div>
 
-                    <div class="rounded-xl bg-[#F9F9FB] p-3.5 text-[0.78rem] text-[#6B7280]">
+                    <div class="rounded-xl bg-[#F3F2F1] p-3.5 text-[0.78rem] text-[#6B7280]">
                         <p class="font-semibold text-[#111827]" x-text="currentService()?.name"></p>
                         <p class="mt-1" x-text="currentService()?.fee_note"></p>
                         <p class="font-mono-num mt-1.5 text-[0.72rem] text-[#94A3B8]" x-text="'Dasar: ' + currentService()?.legal_basis"></p>
@@ -138,16 +138,16 @@
                 <!-- Right (7 cols): Instant Verdict & SP4N-LAPOR! Draft (Natural flow, no vertical void) -->
                 <div class="space-y-4 p-4 sm:p-6 lg:col-span-7">
                     <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                        <div class="rounded-xl border border-black/[0.06] bg-[#F9F9FB] p-3 sm:p-3.5">
+                        <div class="rounded-xl border border-black/[0.06] bg-[#F3F2F1] p-3 sm:p-3.5">
                             <p class="text-[0.65rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">Tarif Resmi</p>
                             <p class="font-mono-num mt-1 text-[0.95rem] font-bold text-emerald-700 sm:text-[1.2rem]" x-text="formatRp(currentService()?.official_fee || 0)"></p>
                         </div>
-                        <div class="rounded-xl border border-black/[0.06] bg-[#F9F9FB] p-3 sm:p-3.5">
+                        <div class="rounded-xl border border-black/[0.06] bg-[#F3F2F1] p-3 sm:p-3.5">
                             <p class="text-[0.65rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">Diminta</p>
                             <p class="font-mono-num mt-1 text-[0.95rem] font-bold text-[#111827] sm:text-[1.2rem]" x-text="formatRp(amountAsked || 0)"></p>
                         </div>
                         <div
-                            :class="delta() > 0 ? 'border-red-200 bg-red-50' : 'border-emerald-200 bg-[#DDF843]/40'"
+                            :class="delta() > 0 ? 'border-red-200 bg-red-50' : 'border-emerald-200 bg-[#E6F4EC]'"
                             class="rounded-xl border p-3 sm:p-3.5"
                         >
                             <p class="text-[0.65rem] font-semibold tracking-[0.04em] uppercase" :class="delta() > 0 ? 'text-red-700' : 'text-[#111827]'">
@@ -236,11 +236,11 @@
                                     <p class="text-[0.875rem] font-bold text-[#111827]">{{ $row['service']->short_name }}</p>
                                     <p class="text-[0.72rem] text-[#6B7280]">{{ $row['count'] }} laporan @if($row['avg_wait']) · ~{{ $row['avg_wait'] }} mnt @endif</p>
                                 </div>
-                                <span class="font-mono-num rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold {{ $row['clean_percent'] >= 80 ? 'bg-[#DDF843] text-[#111827]' : 'bg-amber-100 text-amber-900' }}">
+                                <span class="font-mono-num rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold {{ $row['clean_percent'] >= 80 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-amber-100 text-amber-900' }}">
                                     {{ $row['clean_percent'] }}% Bersih
                                 </span>
                             </div>
-                            <div class="mt-2.5 grid grid-cols-2 gap-2 rounded-xl bg-[#F9F9FB] p-2.5 text-[0.75rem]">
+                            <div class="mt-2.5 grid grid-cols-2 gap-2 rounded-xl bg-[#F3F2F1] p-2.5 text-[0.75rem]">
                                 <div>
                                     <span class="block text-[0.65rem] text-[#6B7280]">Tarif Resmi</span>
                                     <span class="font-mono-num font-bold text-emerald-700">Rp {{ number_format($row['service']->official_fee, 0, ',', '.') }}</span>
@@ -257,7 +257,7 @@
                 <!-- Desktop Table -->
                 <div class="hidden overflow-x-auto sm:block">
                     <table class="w-full text-left text-[0.825rem]">
-                        <thead class="border-b border-black/[0.06] bg-[#F9F9FB] text-[0.7rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">
+                        <thead class="border-b border-black/[0.06] bg-[#F3F2F1] text-[0.7rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">
                             <tr>
                                 <th class="px-5 py-3">Layanan</th>
                                 <th class="px-4 py-3">Tarif Resmi</th>
@@ -267,7 +267,7 @@
                         </thead>
                         <tbody class="divide-y divide-black/[0.05]">
                             @foreach ($serviceStats as $row)
-                                <tr class="hover:bg-[#F9F9FB]">
+                                <tr class="hover:bg-[#F3F2F1]">
                                     <td class="px-5 py-3">
                                         <p class="font-semibold text-[#111827]">{{ $row['service']->short_name }}</p>
                                         <p class="text-[0.72rem] text-[#6B7280]">{{ $row['count'] }} laporan @if($row['avg_wait']) · ~{{ $row['avg_wait'] }} mnt @endif</p>
@@ -279,7 +279,7 @@
                                         Rp {{ number_format($row['avg_asked'], 0, ',', '.') }}
                                     </td>
                                     <td class="px-5 py-3 text-right">
-                                        <span class="font-mono-num inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold {{ $row['clean_percent'] >= 80 ? 'bg-[#DDF843] text-[#111827]' : 'bg-amber-100 text-amber-900' }}">
+                                        <span class="font-mono-num inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.75rem] font-bold {{ $row['clean_percent'] >= 80 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-amber-100 text-amber-900' }}">
                                             {{ $row['clean_percent'] }}%
                                         </span>
                                     </td>
@@ -297,7 +297,7 @@
                         <h2 class="text-[1rem] font-bold text-[#111827]">Laporan Warga Terbaru</h2>
                         <p class="text-[0.75rem] text-[#6B7280]">Pengalaman nyata dari loket daerah.</p>
                     </div>
-                    <span class="font-mono-num rounded-full bg-[#EEF1F5] px-2.5 py-0.5 text-[0.72rem] font-semibold text-[#111827]">{{ $reports->count() }}</span>
+                    <span class="font-mono-num rounded-full bg-[#F3F2F1] px-2.5 py-0.5 text-[0.72rem] font-semibold text-[#111827]">{{ $reports->count() }}</span>
                 </div>
 
                 <ul class="divide-y divide-black/[0.06]">
@@ -308,7 +308,7 @@
                                     <p class="text-[0.85rem] font-bold text-[#111827]">{{ $rep->service?->short_name }}</p>
                                     <p class="text-[0.75rem] text-[#6B7280]">{{ $rep->office_name }} ({{ $rep->city }})</p>
                                 </div>
-                                <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold {{ $rep->pungli_delta > 0 ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-[#DDF843] text-[#111827]' }}">
+                                <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold {{ $rep->pungli_delta > 0 ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-[#E6F4EC] text-[#005A30]' }}">
                                     {{ $rep->pungli_delta > 0 ? '+Rp ' . number_format($rep->pungli_delta, 0, ',', '.') : 'Resmi' }}
                                 </span>
                             </div>
@@ -331,7 +331,7 @@
         <!-- TAB 3: KIRIM DATA ANONIM RADAR & USULAN PEMBARUAN ATURAN -->
         <section x-show="activeTab === 'lapor'" x-cloak x-transition.opacity.duration.150ms class="space-y-4">
             <!-- Clear distinction banner: Anonymous Radar vs Official Tracked Ticket -->
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/10 bg-[#DDF843]/35 px-4 py-3.5 sm:px-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/10 bg-[#E6F4EC] px-4 py-3.5 sm:px-5">
                 <p class="text-[0.82rem] text-[#111827]">
                     <strong>Butuh tindak lanjut resmi ke Propam / Inspektorat + kode pelacakan?</strong> Gunakan form tiket resmi di Portal Warga.
                 </p>
@@ -408,7 +408,7 @@
             <div id="usulan-aturan" class="rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6 lg:col-span-5">
                 <div class="flex items-center justify-between">
                     <h2 class="text-[1rem] font-bold text-[#111827]">Usulkan Pembaruan Aturan</h2>
-                    <span class="font-mono-num rounded-full bg-[#EEF1F5] px-2.5 py-0.5 text-[0.72rem] font-semibold text-[#6B7280]">{{ $suggestionsCount }} usulan</span>
+                    <span class="font-mono-num rounded-full bg-[#F3F2F1] px-2.5 py-0.5 text-[0.72rem] font-semibold text-[#6B7280]">{{ $suggestionsCount }} usulan</span>
                 </div>
                 <p class="mt-1 text-[0.8rem] text-[#6B7280]">
                     Ada perubahan tarif PP PNBP atau aturan syarat daerah terbaru? Kirim agar data tetap akurat.

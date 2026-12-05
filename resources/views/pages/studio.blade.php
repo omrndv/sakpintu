@@ -16,7 +16,7 @@
         class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
     >
         @if ($contextService)
-            <div class="no-print mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#9BB4F5] bg-[#DCE4F7]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
+            <div class="no-print mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#1D70B8] bg-[#E8F1FA]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
                 <span>Template disesuaikan: <strong>{{ $contextService->name }}</strong></span>
                 <a href="{{ route('diagnose', ['layanan' => $contextService->slug]) }}" class="shrink-0 font-semibold text-[#1E3A8A] hover:underline">← Kembali</a>
             </div>
@@ -24,7 +24,7 @@
 
         <!-- Mobile Dual-Tab Switcher (Non-sticky so it NEVER occludes form inputs while scrolling!) -->
         <div class="no-print mb-4 lg:hidden">
-            <div class="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#EEF1F5] p-1.5">
+            <div class="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F3F2F1] p-1.5">
                 <button
                     type="button"
                     @click="mobileTab = 'form'"
@@ -57,7 +57,7 @@
                         <button
                             type="button"
                             @click="fillExample()"
-                            class="rounded-lg border border-black/12 bg-[#F9F9FB] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#DDF843]"
+                            class="rounded-lg border border-black/12 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]"
                         >
                             Isi contoh otomatis
                         </button>
@@ -67,7 +67,7 @@
                             <button
                                 type="button"
                                 @click="template = tpl.id"
-                                :class="template === tpl.id ? 'border-[#111827] bg-[#111827] text-white' : 'border-black/10 bg-[#F9F9FB] text-[#6B7280] hover:text-[#111827]'"
+                                :class="template === tpl.id ? 'border-[#111827] bg-[#111827] text-white' : 'border-black/10 bg-[#F3F2F1] text-[#6B7280] hover:text-[#111827]'"
                                 class="rounded-xl border px-3 py-2.5 text-left text-[0.78rem] font-semibold transition-colors"
                                 x-text="tpl.label"
                             ></button>

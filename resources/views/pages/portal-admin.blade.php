@@ -22,12 +22,12 @@
             <div class="flex flex-col overflow-hidden">
                 <div class="flex h-16 items-center justify-between border-b border-white/10 px-4">
                     <a href="{{ route('admin.portal') }}" class="flex items-center gap-2.5 overflow-hidden">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DDF843] text-[#111827] font-extrabold text-[0.95rem]">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EC] text-[#005A30] font-extrabold text-[0.95rem]">
                             S
                         </span>
                         <div x-show="!sidebarCollapsed" x-transition.opacity.duration.150ms class="min-w-0 leading-tight">
                             <span class="block truncate text-[0.92rem] font-extrabold tracking-[0.04em] text-white">SAKPINTU</span>
-                            <span class="block truncate text-[0.65rem] font-semibold tracking-[0.06em] text-[#DDF843] uppercase">Admin Panel</span>
+                            <span class="block truncate text-[0.65rem] font-semibold tracking-[0.06em] text-white uppercase">Admin Panel</span>
                         </div>
                     </a>
 
@@ -48,7 +48,7 @@
                         type="button"
                         @click="switchTab('overview')"
                         title="Ringkasan"
-                        :class="tab === 'overview' ? 'bg-[#DDF843] text-[#111827] font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                        :class="tab === 'overview' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
                         class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                     >
                         <i data-lucide="layout-dashboard" class="h-4.5 w-4.5 shrink-0"></i>
@@ -59,7 +59,7 @@
                         type="button"
                         @click="switchTab('tiket')"
                         title="Tiket Pelaporan"
-                        :class="tab === 'tiket' ? 'bg-[#DDF843] text-[#111827] font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                        :class="tab === 'tiket' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
                         class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                     >
                         <span class="flex items-center gap-3 min-w-0">
@@ -68,7 +68,7 @@
                         </span>
                         <span
                             x-show="!sidebarCollapsed"
-                            :class="tab === 'tiket' ? 'bg-[#111827] text-[#DDF843]' : 'bg-white/15 text-white'"
+                            :class="tab === 'tiket' ? 'bg-[#111827] text-white' : 'bg-white/15 text-white'"
                             class="font-mono-num shrink-0 rounded-full px-2 py-0.5 text-[0.68rem] font-bold"
                         >
                             {{ $tickets->count() }}
@@ -80,7 +80,7 @@
                             type="button"
                             @click="openChatTab()"
                             title="Live Chat CS"
-                            :class="tab === 'chat' ? 'bg-[#DDF843] text-[#111827] font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                            :class="tab === 'chat' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
                             class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                         >
                             <span class="flex items-center gap-3 min-w-0">
@@ -100,7 +100,7 @@
                             type="button"
                             @click="switchTab('instansi')"
                             title="Radar Peta"
-                            :class="tab === 'instansi' ? 'bg-[#DDF843] text-[#111827] font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                            :class="tab === 'instansi' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
                             class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                         >
                             <span class="flex items-center gap-3 min-w-0">
@@ -114,7 +114,7 @@
                             type="button"
                             @click="switchTab('users')"
                             title="Role & Akun"
-                            :class="tab === 'users' ? 'bg-[#DDF843] text-[#111827] font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                            :class="tab === 'users' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
                             class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                         >
                             <span class="flex items-center gap-3 min-w-0">
@@ -141,7 +141,7 @@
             <!-- Bottom: User Identity + Logout -->
             <div class="border-t border-white/10 p-3">
                 <div class="flex items-center gap-2.5 rounded-xl bg-white/[0.06] p-2.5">
-                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#DDF843] text-[0.78rem] font-extrabold text-[#111827]">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E6F4EC] text-[0.78rem] font-extrabold text-[#005A30]">
                         {{ strtoupper(mb_substr($user->name, 0, 1)) }}
                     </span>
                     <div x-show="!sidebarCollapsed" class="min-w-0 flex-1">
@@ -169,7 +169,7 @@
             <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-black/[0.06] bg-white/95 px-4 backdrop-blur-md sm:px-6">
                 <div class="flex items-center gap-3 min-w-0">
                     <!-- Mobile Brand Badge (No Hamburger — Mobile uses Bottom Bar!) -->
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#111827] text-[0.75rem] font-extrabold text-[#DDF843] lg:hidden">S</span>
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#111827] text-[0.75rem] font-extrabold text-white lg:hidden">S</span>
 
                     <!-- Desktop Collapsible Sidebar Toggle -->
                     <button
@@ -177,7 +177,7 @@
                         @click="toggleSidebar()"
                         :title="sidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'"
                         aria-label="Buka atau tutup sidebar"
-                        class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/12 bg-white text-[#111827] transition-colors hover:bg-[#DDF843] lg:inline-flex"
+                        class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/12 bg-white text-[#111827] transition-colors hover:bg-[#E6F4EC] hover:text-[#005A30] lg:inline-flex"
                     >
                         <i x-show="!sidebarCollapsed" data-lucide="panel-left-close" class="h-4.5 w-4.5"></i>
                         <i x-show="sidebarCollapsed" x-cloak data-lucide="panel-left-open" class="h-4.5 w-4.5"></i>
@@ -207,7 +207,7 @@
                                     <input type="hidden" name="role" value="{{ $dr['key'] }}">
                                     <button
                                         type="submit"
-                                        class="rounded-lg px-2.5 py-1 text-[0.72rem] font-semibold transition-colors {{ ($dr['key'] === 'super_admin' && $user->isSuperAdmin()) || ($dr['key'] === 'cs' && $user->isCs()) || ($dr['key'] === $user->agency_type) ? 'bg-[#111827] text-[#DDF843]' : 'text-[#6B7280] hover:bg-white hover:text-[#111827]' }}"
+                                        class="rounded-lg px-2.5 py-1 text-[0.72rem] font-semibold transition-colors {{ ($dr['key'] === 'super_admin' && $user->isSuperAdmin()) || ($dr['key'] === 'cs' && $user->isCs()) || ($dr['key'] === $user->agency_type) ? 'bg-[#111827] text-white' : 'text-[#6B7280] hover:bg-white hover:text-[#111827]' }}"
                                     >
                                         {{ $dr['label'] }}
                                     </button>
@@ -216,7 +216,7 @@
                         </div>
                     @endif
 
-                    <span class="rounded-full bg-[#111827] px-3 py-1 text-[0.7rem] font-bold text-[#DDF843]">
+                    <span class="rounded-full bg-[#111827] px-3 py-1 text-[0.7rem] font-bold text-white">
                         {{ $user->role_label }}
                     </span>
                 </div>
@@ -230,7 +230,7 @@
                     </div>
                 @endif
                 @if (session('auth_success'))
-                    <div class="animate-fade-up rounded-2xl border border-black/10 bg-[#DDF843]/45 px-4 py-3 text-[0.84rem] font-semibold text-[#111827]">
+                    <div class="animate-fade-up rounded-2xl border border-black/10 bg-[#E6F4EC] px-4 py-3 text-[0.84rem] font-semibold text-[#111827]">
                         {{ session('auth_success') }}
                     </div>
                 @endif
@@ -250,11 +250,11 @@
                             <p class="text-[0.68rem] font-semibold text-[#6B7280] uppercase">Di Instansi</p>
                             <p class="font-mono-num mt-1.5 text-[1.65rem] font-bold text-[#111827]">{{ $stats['in_agency'] }}</p>
                         </div>
-                        <div class="card-spring rounded-2xl border border-black/[0.06] bg-[#DDF843] p-4">
-                            <p class="text-[0.68rem] font-semibold text-[#111827]/75 uppercase">
+                        <div class="card-spring rounded-2xl border border-[#00703C] bg-[#00703C] p-4 text-white">
+                            <p class="text-[0.68rem] font-semibold text-white/80 uppercase">
                                 {{ $user->isCs() || $user->isSuperAdmin() ? 'Antrean Chat' : 'Tiket Selesai' }}
                             </p>
-                            <p class="font-mono-num mt-1.5 text-[1.65rem] font-bold text-[#111827]">
+                            <p class="font-mono-num mt-1.5 text-[1.65rem] font-bold text-white">
                                 {{ $user->isCs() || $user->isSuperAdmin() ? $waitingChatCount : $stats['resolved'] }}
                             </p>
                         </div>
@@ -265,7 +265,7 @@
                         <div class="rounded-2xl border border-black/[0.06] bg-white p-5 lg:col-span-7">
                             <div class="flex items-center justify-between">
                                 <h2 class="text-[0.95rem] font-bold text-[#111827]">Tiket Terbaru</h2>
-                                <button type="button" @click="switchTab('tiket')" class="text-[0.78rem] font-semibold text-[#111827] underline decoration-[#DDF843] decoration-2 underline-offset-4">
+                                <button type="button" @click="switchTab('tiket')" class="text-[0.78rem] font-semibold text-[#111827] underline decoration-[#00703C] decoration-2 underline-offset-4">
                                     Lihat semua →
                                 </button>
                             </div>
@@ -275,7 +275,7 @@
                                         <div class="min-w-0">
                                             <div class="flex items-center gap-2">
                                                 <span class="font-mono-num text-[0.72rem] font-bold text-[#111827]">{{ $t->ticket_code }}</span>
-                                                <span class="rounded-full px-2 py-0.5 text-[0.65rem] font-bold {{ $t->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($t->status === 'submitted' ? 'bg-amber-100 text-amber-900' : 'bg-[#EEF1F5] text-[#111827]') }}">{{ $t->status_label }}</span>
+                                                <span class="rounded-full px-2 py-0.5 text-[0.65rem] font-bold {{ $t->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($t->status === 'submitted' ? 'bg-amber-100 text-amber-900' : 'bg-[#F3F2F1] text-[#111827]') }}">{{ $t->status_label }}</span>
                                             </div>
                                             <p class="mt-0.5 truncate text-[0.8rem] text-[#6B7280]">{{ $t->office_name }} · {{ $t->city }}</p>
                                         </div>
@@ -289,22 +289,22 @@
 
                         <div class="rounded-2xl border border-black/[0.06] bg-white p-5 lg:col-span-5 space-y-3">
                             <h2 class="text-[0.95rem] font-bold text-[#111827]">Aksi Cepat</h2>
-                            <button type="button" @click="switchTab('tiket')" class="flex w-full items-center justify-between rounded-xl border border-black/[0.08] bg-[#F9F9FB] px-4 py-3 text-[0.84rem] font-semibold text-[#111827] hover:bg-[#DDF843]">
+                            <button type="button" @click="switchTab('tiket')" class="flex w-full items-center justify-between rounded-xl border border-black/[0.08] bg-[#F3F2F1] px-4 py-3 text-[0.84rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
                                 <span class="flex items-center gap-2.5"><i data-lucide="ticket" class="h-4 w-4"></i> Proses Tiket Pelaporan</span>
                                 <i data-lucide="chevron-right" class="h-4 w-4"></i>
                             </button>
                             @if ($user->isCs() || $user->isSuperAdmin())
-                                <button type="button" @click="openChatTab()" class="flex w-full items-center justify-between rounded-xl border border-black/[0.08] bg-[#F9F9FB] px-4 py-3 text-[0.84rem] font-semibold text-[#111827] hover:bg-[#DDF843]">
+                                <button type="button" @click="openChatTab()" class="flex w-full items-center justify-between rounded-xl border border-black/[0.08] bg-[#F3F2F1] px-4 py-3 text-[0.84rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
                                     <span class="flex items-center gap-2.5"><i data-lucide="headphones" class="h-4 w-4"></i> Buka Antrean Live Chat</span>
-                                    <span class="font-mono-num rounded-full bg-[#111827] px-2 py-0.5 text-[0.7rem] font-bold text-[#DDF843]" x-text="waitingCount"></span>
+                                    <span class="font-mono-num rounded-full bg-[#111827] px-2 py-0.5 text-[0.7rem] font-bold text-white" x-text="waitingCount"></span>
                                 </button>
                             @endif
                             @if ($user->isSuperAdmin())
-                                <button type="button" @click="switchTab('instansi')" class="flex w-full items-center justify-between rounded-xl border border-black/[0.08] bg-[#F9F9FB] px-4 py-3 text-[0.84rem] font-semibold text-[#111827] hover:bg-[#DDF843]">
+                                <button type="button" @click="switchTab('instansi')" class="flex w-full items-center justify-between rounded-xl border border-black/[0.08] bg-[#F3F2F1] px-4 py-3 text-[0.84rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
                                     <span class="flex items-center gap-2.5"><i data-lucide="map-pin" class="h-4 w-4"></i> Kelola Skor Radar Peta</span>
                                     <i data-lucide="chevron-right" class="h-4 w-4"></i>
                                 </button>
-                                <button type="button" @click="switchTab('users')" class="flex w-full items-center justify-between rounded-xl border border-black/[0.08] bg-[#F9F9FB] px-4 py-3 text-[0.84rem] font-semibold text-[#111827] hover:bg-[#DDF843]">
+                                <button type="button" @click="switchTab('users')" class="flex w-full items-center justify-between rounded-xl border border-black/[0.08] bg-[#F3F2F1] px-4 py-3 text-[0.84rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
                                     <span class="flex items-center gap-2.5"><i data-lucide="users" class="h-4 w-4"></i> Kelola Role & Akun</span>
                                     <i data-lucide="chevron-right" class="h-4 w-4"></i>
                                 </button>
@@ -323,12 +323,12 @@
                             <button
                                 type="button"
                                 @click="open = !open"
-                                class="flex w-full flex-col justify-between gap-2.5 px-4 py-3.5 text-left transition-colors hover:bg-[#F9F9FB] sm:flex-row sm:items-center sm:px-5"
+                                class="flex w-full flex-col justify-between gap-2.5 px-4 py-3.5 text-left transition-colors hover:bg-[#F3F2F1] sm:flex-row sm:items-center sm:px-5"
                             >
                                 <div class="min-w-0">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <span class="font-mono-num rounded-md bg-[#111827] px-2 py-0.5 text-[0.7rem] font-bold text-[#DDF843]">{{ $ticket->ticket_code }}</span>
-                                        <span class="rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold {{ $ticket->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($ticket->status === 'submitted' ? 'bg-amber-100 text-amber-900' : 'bg-[#EEF1F5] text-[#111827]') }}">
+                                        <span class="font-mono-num rounded-md bg-[#111827] px-2 py-0.5 text-[0.7rem] font-bold text-white">{{ $ticket->ticket_code }}</span>
+                                        <span class="rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold {{ $ticket->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($ticket->status === 'submitted' ? 'bg-amber-100 text-amber-900' : 'bg-[#F3F2F1] text-[#111827]') }}">
                                             {{ $ticket->status_label }}
                                         </span>
                                         @if ($ticket->target_agency_type)
@@ -341,20 +341,20 @@
 
                                 <div class="flex items-center justify-between gap-3 sm:justify-end">
                                     <span class="font-mono-num text-[0.88rem] font-bold text-red-700">+Rp {{ number_format($ticket->pungli_delta, 0, ',', '.') }}</span>
-                                    <span class="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-[#F9F9FB] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827]">
+                                    <span class="inline-flex items-center gap-1 rounded-lg border border-black/10 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827]">
                                         <span x-text="open ? 'Tutup' : 'Proses'"></span>
                                         <i data-lucide="chevron-down" class="h-3.5 w-3.5 transition-transform duration-200" :class="open ? 'rotate-180' : ''"></i>
                                     </span>
                                 </div>
                             </button>
 
-                            <div x-show="open" x-cloak x-transition.opacity.duration.200ms class="grid grid-cols-1 items-start gap-5 border-t border-black/[0.06] bg-[#F9F9FB]/60 p-4 sm:p-5 lg:grid-cols-12">
+                            <div x-show="open" x-cloak x-transition.opacity.duration.200ms class="grid grid-cols-1 items-start gap-5 border-t border-black/[0.06] bg-[#F3F2F1]/60 p-4 sm:p-5 lg:grid-cols-12">
                                 <div class="space-y-3 lg:col-span-6">
                                     <div class="rounded-xl border border-black/[0.06] bg-white p-3.5 text-[0.82rem] text-[#111827]">
                                         <p class="text-[0.68rem] font-bold text-[#6B7280] uppercase">Kronologi Warga</p>
                                         <p class="mt-1 leading-relaxed">{{ $ticket->chronology }}</p>
                                         @if ($ticket->evidence_path)
-                                            <a href="{{ asset('storage/'.$ticket->evidence_path) }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-[#F9F9FB] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#DDF843]">
+                                            <a href="{{ asset('storage/'.$ticket->evidence_path) }}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
                                                 <i data-lucide="image" class="h-3.5 w-3.5"></i>
                                                 Lihat Bukti Lampiran
                                             </a>
@@ -382,18 +382,18 @@
                                             @csrf
                                             <p class="text-[0.72rem] font-bold text-[#111827] uppercase">Aksi CS: Verifikasi & Teruskan</p>
                                             <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                                                <select name="action" class="rounded-xl border border-black/15 bg-[#F9F9FB] px-3 py-2 text-[0.8rem] font-semibold">
+                                                <select name="action" class="rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.8rem] font-semibold">
                                                     <option value="assign">Verifikasi & Teruskan</option>
                                                     <option value="reject">Tolak / Data Kurang</option>
                                                 </select>
-                                                <select name="target_agency_type" class="rounded-xl border border-black/15 bg-[#F9F9FB] px-3 py-2 text-[0.8rem] font-semibold">
+                                                <select name="target_agency_type" class="rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.8rem] font-semibold">
                                                     <option value="polisi" @selected($ticket->target_agency_type === 'polisi')>Kepolisian / Propam</option>
                                                     <option value="pemda" @selected($ticket->target_agency_type === 'pemda')>Pemda / Disdukcapil</option>
                                                     <option value="imigrasi" @selected($ticket->target_agency_type === 'imigrasi')>Ditjen Imigrasi</option>
                                                     <option value="ombudsman" @selected($ticket->target_agency_type === 'ombudsman')>Ombudsman RI</option>
                                                 </select>
                                             </div>
-                                            <textarea name="cs_note" required rows="2" placeholder="Catatan verifikasi CS..." class="w-full rounded-xl border border-black/15 bg-[#F9F9FB] px-3 py-2 text-[0.8rem]">{{ $ticket->cs_note }}</textarea>
+                                            <textarea name="cs_note" required rows="2" placeholder="Catatan verifikasi CS..." class="w-full rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.8rem]">{{ $ticket->cs_note }}</textarea>
                                             <button type="submit" class="btn-lime px-4 py-2 text-[0.8rem]">Simpan Verifikasi & Teruskan</button>
                                         </form>
                                     @endif
@@ -402,11 +402,11 @@
                                         <form action="{{ route('admin.ticket.respond', $ticket) }}" method="POST" class="rounded-xl border border-black/[0.08] bg-white p-4 space-y-3">
                                             @csrf
                                             <p class="text-[0.72rem] font-bold text-emerald-800 uppercase">Aksi Instansi: Tindak Lanjut Resmi</p>
-                                            <select name="status" class="w-full rounded-xl border border-black/15 bg-[#F9F9FB] px-3 py-2 text-[0.8rem] font-semibold">
+                                            <select name="status" class="w-full rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.8rem] font-semibold">
                                                 <option value="in_progress" @selected($ticket->status === 'in_progress')>Sedang Ditindaklanjuti</option>
                                                 <option value="resolved" @selected($ticket->status === 'resolved')>Selesai Ditangani</option>
                                             </select>
-                                            <textarea name="agency_response" required rows="2" placeholder="Tulis hasil tindak lanjut resmi..." class="w-full rounded-xl border border-black/15 bg-[#F9F9FB] px-3 py-2 text-[0.8rem]">{{ $ticket->agency_response }}</textarea>
+                                            <textarea name="agency_response" required rows="2" placeholder="Tulis hasil tindak lanjut resmi..." class="w-full rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.8rem]">{{ $ticket->agency_response }}</textarea>
                                             <button type="submit" class="w-full rounded-xl bg-[#111827] py-2 text-[0.8rem] font-semibold text-white hover:bg-black/85">Kirim Tanggapan Resmi</button>
                                         </form>
                                     @endif
@@ -427,7 +427,7 @@
                             :class="mobileChatOpen ? 'hidden lg:block' : 'block'"
                             class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white lg:col-span-4"
                         >
-                            <div class="flex items-center justify-between border-b border-black/[0.06] bg-[#F9F9FB] px-4 py-3.5">
+                            <div class="flex items-center justify-between border-b border-black/[0.06] bg-[#F3F2F1] px-4 py-3.5">
                                 <div>
                                     <h2 class="text-[0.92rem] font-bold text-[#111827]">Antrean Live Chat</h2>
                                     <p class="text-[0.7rem] text-[#6B7280]">Diperbarui otomatis secara langsung</p>
@@ -439,14 +439,14 @@
                                 <template x-for="s in sessions" :key="s.id">
                                     <li
                                         @click="selectSession(s.id)"
-                                        class="cursor-pointer p-3.5 transition-colors hover:bg-[#F9F9FB]"
-                                        :class="activeSessionId === s.id ? 'bg-[#EEF1F5]' : ''"
+                                        class="cursor-pointer p-3.5 transition-colors hover:bg-[#F3F2F1]"
+                                        :class="activeSessionId === s.id ? 'bg-[#F3F2F1]' : ''"
                                     >
                                         <div class="flex items-center justify-between gap-2">
                                             <p class="truncate text-[0.84rem] font-bold text-[#111827]" x-text="s.visitor_name"></p>
                                             <span
                                                 class="shrink-0 rounded-full px-2 py-0.5 text-[0.65rem] font-bold"
-                                                :class="s.status === 'waiting_cs' ? 'bg-red-100 text-red-800' : (s.status === 'assigned_cs' ? 'bg-[#DDF843] text-[#111827]' : 'bg-[#EEF1F5] text-[#6B7280]')"
+                                                :class="s.status === 'waiting_cs' ? 'bg-red-100 text-red-800' : (s.status === 'assigned_cs' ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#6B7280]')"
                                                 x-text="s.status_label"
                                             ></span>
                                         </div>
@@ -466,7 +466,7 @@
                         >
                             <template x-if="!activeSession">
                                 <div class="flex flex-1 flex-col items-center justify-center p-8 text-center">
-                                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF1F5] text-[#111827]">
+                                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3F2F1] text-[#111827]">
                                         <i data-lucide="headphones" class="h-6 w-6"></i>
                                     </span>
                                     <p class="mt-3 text-[0.95rem] font-bold text-[#111827]">Pilih Percakapan di Antrean</p>
@@ -492,11 +492,11 @@
                                         </div>
                                     </div>
 
-                                    <div x-ref="adminFeed" class="flex-1 space-y-3 overflow-y-auto bg-[#F9F9FB] p-4">
+                                    <div x-ref="adminFeed" class="flex-1 space-y-3 overflow-y-auto bg-[#F3F2F1] p-4">
                                         <template x-for="m in activeMessages" :key="m.id">
                                             <div>
                                                 <template x-if="m.sender_type === 'system'">
-                                                    <div class="mx-auto max-w-md rounded-xl bg-[#EEF1F5] px-3 py-1.5 text-center text-[0.72rem] text-[#6B7280]" x-text="m.body"></div>
+                                                    <div class="mx-auto max-w-md rounded-xl bg-[#F3F2F1] px-3 py-1.5 text-center text-[0.72rem] text-[#6B7280]" x-text="m.body"></div>
                                                 </template>
                                                 <template x-if="m.sender_type === 'user'">
                                                     <div class="flex justify-start">
@@ -509,7 +509,7 @@
                                                 </template>
                                                 <template x-if="m.sender_type === 'bot' || m.sender_type === 'cs'">
                                                     <div class="flex justify-end">
-                                                        <div class="max-w-[80%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-[0.82rem]" :class="m.sender_type === 'cs' ? 'bg-[#111827] text-white' : 'bg-[#EEF1F5] text-[#111827]'">
+                                                        <div class="max-w-[80%] rounded-2xl rounded-br-sm px-3.5 py-2.5 text-[0.82rem]" :class="m.sender_type === 'cs' ? 'bg-[#111827] text-white' : 'bg-[#F3F2F1] text-[#111827]'">
                                                             <p class="mb-0.5 text-[0.65rem] font-bold uppercase opacity-75" x-text="m.sender_name"></p>
                                                             <p class="whitespace-pre-line" x-text="m.body"></p>
                                                             <p class="mt-1 text-right text-[0.62rem] opacity-60" x-text="m.time"></p>
@@ -521,7 +521,7 @@
                                     </div>
 
                                     <form @submit.prevent="sendReply()" class="flex items-center gap-2 border-t border-black/[0.08] bg-white p-3">
-                                        <input type="text" x-model="replyDraft" :disabled="activeSession.status === 'closed'" placeholder="Ketik balasan CS ke warga..." class="w-full rounded-xl border border-black/15 bg-[#F9F9FB] px-3.5 py-2.5 text-[0.85rem] focus:border-[#111827] focus:bg-white focus:outline-none">
+                                        <input type="text" x-model="replyDraft" :disabled="activeSession.status === 'closed'" placeholder="Ketik balasan CS ke warga..." class="w-full rounded-xl border border-black/15 bg-[#F3F2F1] px-3.5 py-2.5 text-[0.85rem] focus:border-[#111827] focus:bg-white focus:outline-none">
                                         <button type="submit" :disabled="!replyDraft.trim() || activeSession.status === 'closed'" class="btn-lime shrink-0 px-5 py-2.5 text-[0.82rem] disabled:opacity-40">Kirim</button>
                                     </form>
                                 </div>
@@ -540,7 +540,7 @@
                         class="space-y-4"
                     >
                         <div class="flex flex-col gap-2.5 rounded-2xl border border-black/[0.06] bg-white p-3.5 sm:flex-row sm:items-center">
-                            <div class="flex flex-1 items-center gap-2 rounded-xl border border-black/12 bg-[#F9F9FB] px-3 py-2">
+                            <div class="flex flex-1 items-center gap-2 rounded-xl border border-black/12 bg-[#F3F2F1] px-3 py-2">
                                 <i data-lucide="search" class="h-4 w-4 text-[#94A3B8]"></i>
                                 <input type="text" x-model="officeQuery" placeholder="Cari nama kantor atau alamat..." class="w-full border-0 bg-transparent text-[0.82rem] text-[#111827] focus:outline-none">
                             </div>
@@ -589,7 +589,7 @@
                                             <textarea name="pungli_note" rows="2" class="mt-1 w-full rounded-lg border border-black/15 px-2.5 py-1.5 text-[0.78rem] leading-snug">{{ $office->pungli_note }}</textarea>
                                         </div>
                                     </div>
-                                    <button type="submit" class="rounded-lg border border-black/15 bg-[#F9F9FB] px-3.5 py-1.5 text-[0.75rem] font-bold text-[#111827] hover:bg-[#DDF843]">
+                                    <button type="submit" class="rounded-lg border border-black/15 bg-[#F3F2F1] px-3.5 py-1.5 text-[0.75rem] font-bold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
                                         Simpan Perubahan
                                     </button>
                                 </form>
@@ -613,13 +613,13 @@
                                     <p class="mt-1 text-[0.72rem] font-semibold text-[#6B7280]">Role: <span class="text-[#111827]">{{ $u->role_label }}</span></p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <select name="role" x-model="role" class="rounded-xl border border-black/15 bg-[#F9F9FB] px-3 py-2 text-[0.78rem] font-semibold text-[#111827]">
+                                    <select name="role" x-model="role" class="rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.78rem] font-semibold text-[#111827]">
                                         <option value="citizen">Warga</option>
                                         <option value="cs">CS / Moderator</option>
                                         <option value="agency">Instansi Pengawas</option>
                                         <option value="super_admin">Super Admin</option>
                                     </select>
-                                    <select x-show="role === 'agency'" x-cloak name="agency_type" class="rounded-xl border border-black/15 bg-[#F9F9FB] px-3 py-2 text-[0.78rem] font-semibold text-[#111827]">
+                                    <select x-show="role === 'agency'" x-cloak name="agency_type" class="rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.78rem] font-semibold text-[#111827]">
                                         <option value="polisi" @selected($u->agency_type === 'polisi')>Kepolisian / Propam</option>
                                         <option value="pemda" @selected($u->agency_type === 'pemda')>Pemda / Disdukcapil</option>
                                         <option value="imigrasi" @selected($u->agency_type === 'imigrasi')>Ditjen Imigrasi</option>
@@ -646,23 +646,23 @@
                 $adminCols = $user->isSuperAdmin() ? 'grid-cols-5' : ($user->isCs() ? 'grid-cols-4' : 'grid-cols-3');
             @endphp
             <div class="mx-auto grid max-w-lg {{ $adminCols }} px-1 py-1.5">
-                <button type="button" @click="switchTab('overview')" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'overview' ? 'text-[#DDF843]' : 'text-white/65'">
-                    <span class="flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'overview' ? 'bg-[#DDF843] text-[#111827]' : ''">
+                <button type="button" @click="switchTab('overview')" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'overview' ? 'text-white' : 'text-white/65'">
+                    <span class="flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'overview' ? 'bg-[#E6F4EC] text-[#005A30]' : ''">
                         <i data-lucide="layout-dashboard" class="h-[1.1rem] w-[1.1rem]"></i>
                     </span>
                     <span class="text-[0.64rem] leading-none font-semibold">Ringkas</span>
                 </button>
 
-                <button type="button" @click="switchTab('tiket')" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'tiket' ? 'text-[#DDF843]' : 'text-white/65'">
-                    <span class="flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'tiket' ? 'bg-[#DDF843] text-[#111827]' : ''">
+                <button type="button" @click="switchTab('tiket')" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'tiket' ? 'text-white' : 'text-white/65'">
+                    <span class="flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'tiket' ? 'bg-[#E6F4EC] text-[#005A30]' : ''">
                         <i data-lucide="ticket" class="h-[1.1rem] w-[1.1rem]"></i>
                     </span>
                     <span class="text-[0.64rem] leading-none font-semibold">Tiket</span>
                 </button>
 
                 @if ($user->isCs() || $user->isSuperAdmin())
-                    <button type="button" @click="openChatTab()" class="relative flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'chat' ? 'text-[#DDF843]' : 'text-white/65'">
-                        <span class="relative flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'chat' ? 'bg-[#DDF843] text-[#111827]' : ''">
+                    <button type="button" @click="openChatTab()" class="relative flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'chat' ? 'text-white' : 'text-white/65'">
+                        <span class="relative flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'chat' ? 'bg-[#E6F4EC] text-[#005A30]' : ''">
                             <i data-lucide="headphones" class="h-[1.1rem] w-[1.1rem]"></i>
                             <span x-show="waitingCount > 0" class="absolute -top-0.5 right-1 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#111827]"></span>
                         </span>
@@ -671,15 +671,15 @@
                 @endif
 
                 @if ($user->isSuperAdmin())
-                    <button type="button" @click="switchTab('instansi')" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'instansi' ? 'text-[#DDF843]' : 'text-white/65'">
-                        <span class="flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'instansi' ? 'bg-[#DDF843] text-[#111827]' : ''">
+                    <button type="button" @click="switchTab('instansi')" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'instansi' ? 'text-white' : 'text-white/65'">
+                        <span class="flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'instansi' ? 'bg-[#E6F4EC] text-[#005A30]' : ''">
                             <i data-lucide="map-pin" class="h-[1.1rem] w-[1.1rem]"></i>
                         </span>
                         <span class="text-[0.64rem] leading-none font-semibold">Radar</span>
                     </button>
 
-                    <button type="button" @click="switchTab('users')" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'users' ? 'text-[#DDF843]' : 'text-white/65'">
-                        <span class="flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'users' ? 'bg-[#DDF843] text-[#111827]' : ''">
+                    <button type="button" @click="switchTab('users')" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5" :class="tab === 'users' ? 'text-white' : 'text-white/65'">
+                        <span class="flex h-7 w-11 items-center justify-center rounded-full" :class="tab === 'users' ? 'bg-[#E6F4EC] text-[#005A30]' : ''">
                             <i data-lucide="users" class="h-[1.1rem] w-[1.1rem]"></i>
                         </span>
                         <span class="text-[0.64rem] leading-none font-semibold">Role</span>

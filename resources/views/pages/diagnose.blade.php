@@ -57,7 +57,7 @@
                             $style = match ($alert['type']) {
                                 'pungli' => 'border-red-200 bg-red-50 text-red-950',
                                 'rule' => 'border-amber-200 bg-amber-50 text-amber-950',
-                                default => 'border-[#9BB4F5]/60 bg-[#DCE4F7]/50 text-[#111827]',
+                                default => 'border-[#1D70B8]/60 bg-[#E8F1FA]/50 text-[#111827]',
                             };
                         @endphp
                         <div x-data="{ open: false }" class="rounded-xl border px-3.5 py-2.5 sm:px-4 sm:py-3 {{ $style }}">
@@ -138,7 +138,7 @@
                                 class="inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2.5 text-[0.8125rem] font-semibold transition-all"
                             >
                                 <span
-                                    :class="activeStage === {{ $index }} ? 'bg-[#DDF843] text-[#111827]' : 'bg-[#EEF1F5] text-[#111827]'"
+                                    :class="activeStage === {{ $index }} ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#111827]'"
                                     class="font-mono-num flex h-5 w-5 items-center justify-center rounded-full text-[0.7rem] font-bold"
                                 >
                                     {{ $index + 1 }}
@@ -159,10 +159,10 @@
                     class="overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-2xs"
                 >
                     <!-- Stage Header -->
-                    <div class="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.06] bg-[#F9F9FB] px-4 py-4 sm:px-6">
+                    <div class="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.06] bg-[#F3F2F1] px-4 py-4 sm:px-6">
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-1.5 text-[0.72rem] font-medium text-[#6B7280]">
-                                <span class="rounded-md bg-[#111827] px-2 py-0.5 font-bold text-[#DDF843]">Tahap {{ $index + 1 }}</span>
+                                <span class="rounded-md bg-[#111827] px-2 py-0.5 font-bold text-white">Tahap {{ $index + 1 }}</span>
                                 <span class="font-semibold text-[#111827]">{{ $service->agency }}</span>
                                 <span class="text-black/20">·</span>
                                 <span>SLA {{ $service->sla_estimate }}</span>
@@ -172,7 +172,7 @@
                             </h2>
                         </div>
 
-                        <span class="font-mono-num shrink-0 rounded-full px-3 py-1 text-[0.8rem] font-bold {{ $service->official_fee === 0 ? 'bg-[#DDF843] text-[#111827]' : 'bg-[#EEF1F5] text-[#111827]' }}">
+                        <span class="font-mono-num shrink-0 rounded-full px-3 py-1 text-[0.8rem] font-bold {{ $service->official_fee === 0 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#111827]' }}">
                             {{ $service->formatted_fee }}
                         </span>
                     </div>
@@ -183,7 +183,7 @@
                             <button
                                 type="button"
                                 @click="activePanel = 'syarat'"
-                                :class="activePanel === 'syarat' ? 'bg-[#DDF843] text-[#111827] border-[#111827]/20 font-bold' : 'bg-[#F9F9FB] text-[#6B7280] border-black/[0.08] font-medium hover:text-[#111827]'"
+                                :class="activePanel === 'syarat' ? 'bg-[#E6F4EC] text-[#005A30] border-[#111827]/20 font-bold' : 'bg-[#F3F2F1] text-[#6B7280] border-black/[0.08] font-medium hover:text-[#111827]'"
                                 class="inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[0.8rem] transition-colors"
                             >
                                 <i data-lucide="list-checks" class="h-3.5 w-3.5"></i>
@@ -194,7 +194,7 @@
                             <button
                                 type="button"
                                 @click="activePanel = 'langkah'"
-                                :class="activePanel === 'langkah' ? 'bg-[#DDF843] text-[#111827] border-[#111827]/20 font-bold' : 'bg-[#F9F9FB] text-[#6B7280] border-black/[0.08] font-medium hover:text-[#111827]'"
+                                :class="activePanel === 'langkah' ? 'bg-[#E6F4EC] text-[#005A30] border-[#111827]/20 font-bold' : 'bg-[#F3F2F1] text-[#6B7280] border-black/[0.08] font-medium hover:text-[#111827]'"
                                 class="inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[0.8rem] transition-colors"
                             >
                                 <i data-lucide="compass" class="h-3.5 w-3.5"></i>
@@ -204,7 +204,7 @@
                             <button
                                 type="button"
                                 @click="activePanel = 'tarif'"
-                                :class="activePanel === 'tarif' ? 'bg-[#DDF843] text-[#111827] border-[#111827]/20 font-bold' : 'bg-[#F9F9FB] text-[#6B7280] border-black/[0.08] font-medium hover:text-[#111827]'"
+                                :class="activePanel === 'tarif' ? 'bg-[#E6F4EC] text-[#005A30] border-[#111827]/20 font-bold' : 'bg-[#F3F2F1] text-[#6B7280] border-black/[0.08] font-medium hover:text-[#111827]'"
                                 class="inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-[0.8rem] transition-colors"
                             >
                                 <i data-lucide="scale" class="h-3.5 w-3.5"></i>
@@ -229,7 +229,7 @@
                             <p class="text-[0.8rem] font-semibold text-[#111827]">Centang berkas yang sudah Anda siapkan:</p>
                             <span class="font-mono-num shrink-0 whitespace-nowrap text-[0.75rem] font-bold" :class="progress === 100 ? 'text-emerald-700' : 'text-[#6B7280]'" x-text="progress + '% siap'"></span>
                         </div>
-                        <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#EEF1F5]">
+                        <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#F3F2F1]">
                             <div class="h-full rounded-full bg-[#111827] transition-all duration-300" :style="'width: ' + progress + '%'"></div>
                         </div>
 
@@ -260,7 +260,7 @@
                                                 <button
                                                     type="button"
                                                     @click="openDocPreview(@js($req['label']), @js($req['detail'] ?? ''))"
-                                                    class="inline-flex items-center gap-1 rounded-lg border border-black/15 bg-[#EEF1F5] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] transition-colors hover:bg-[#DDF843]"
+                                                    class="inline-flex items-center gap-1 rounded-lg border border-black/15 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] transition-colors hover:bg-[#E6F4EC] hover:text-[#005A30]"
                                                 >
                                                     <i data-lucide="eye" class="h-3 w-3"></i>
                                                     Contoh
@@ -280,7 +280,7 @@
                                                 @if (! empty($req['canGenerateLetter']))
                                                     <a
                                                         href="{{ route('studio', ['template' => $req['canGenerateLetter'], 'layanan' => $service->slug]) }}"
-                                                        class="inline-flex items-center gap-1 rounded-lg bg-[#DDF843] px-2.5 py-1 text-[0.72rem] font-bold text-[#111827] hover:bg-[#CFF028]"
+                                                        class="inline-flex items-center gap-1 rounded-lg bg-[#00703C] px-2.5 py-1 text-[0.72rem] font-bold text-white hover:bg-[#005A30]"
                                                     >
                                                         <i data-lucide="file-text" class="h-3 w-3"></i>
                                                         Buat Surat
@@ -304,7 +304,7 @@
                                                     x-show="showDetail"
                                                     x-cloak
                                                     x-transition.opacity.duration.150ms
-                                                    class="mt-2 rounded-lg bg-[#F9F9FB] px-3 py-2 text-[0.8rem] leading-relaxed text-[#6B7280]"
+                                                    class="mt-2 rounded-lg bg-[#F3F2F1] px-3 py-2 text-[0.8rem] leading-relaxed text-[#6B7280]"
                                                 >
                                                     {{ $req['detail'] }}
                                                 </p>
@@ -326,7 +326,7 @@
                                     $stepTitle = $parts[0] ?? $stepText;
                                     $stepBody = $parts[1] ?? null;
                                 @endphp
-                                <li x-data="{ expanded: {{ $stepIdx === 0 ? 'true' : 'false' }} }" class="rounded-xl border border-black/[0.08] bg-[#F9F9FB]">
+                                <li x-data="{ expanded: {{ $stepIdx === 0 ? 'true' : 'false' }} }" class="rounded-xl border border-black/[0.08] bg-[#F3F2F1]">
                                     <button
                                         type="button"
                                         @click="expanded = !expanded"
@@ -364,7 +364,7 @@
 
                     <!-- PANEL 3: TARIF & DASAR HUKUM -->
                     <div x-show="activePanel === 'tarif'" x-cloak x-transition.opacity.duration.150ms class="p-4 sm:p-6 space-y-4">
-                        <div class="rounded-xl border border-black/[0.08] bg-[#F9F9FB] p-4">
+                        <div class="rounded-xl border border-black/[0.08] bg-[#F3F2F1] p-4">
                             <p class="text-[0.7rem] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">Tarif Resmi Negara</p>
                             <p class="font-mono-num mt-1 text-[1.5rem] font-bold {{ $service->official_fee === 0 ? 'text-emerald-700' : 'text-[#111827]' }}">
                                 {{ $service->formatted_fee }}
@@ -408,7 +408,7 @@
 
                     <!-- Stage Navigation Footer (Compact, zero wrapping on 390px!) -->
                     @if ($chain->count() > 1)
-                        <div class="flex items-center justify-between gap-2 border-t border-black/[0.06] bg-[#F9F9FB] px-4 py-3 sm:px-6">
+                        <div class="flex items-center justify-between gap-2 border-t border-black/[0.06] bg-[#F3F2F1] px-4 py-3 sm:px-6">
                             <button
                                 type="button"
                                 @click="selectStage(Math.max(0, activeStage - 1))"
@@ -449,7 +449,7 @@
                         class="flex items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-[0.85rem] font-medium text-[#111827] transition-colors hover:border-[#111827]"
                     >
                         <span class="truncate">{{ $srv->short_name }}</span>
-                        <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold {{ $srv->official_fee === 0 ? 'bg-[#DDF843] text-[#111827]' : 'bg-[#EEF1F5] text-[#6B7280]' }}">
+                        <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold {{ $srv->official_fee === 0 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#6B7280]' }}">
                             {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}
                         </span>
                     </a>
@@ -472,21 +472,21 @@
                 <!-- Header -->
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <span class="inline-block rounded-md bg-[#DDF843] px-2 py-0.5 text-[0.68rem] font-bold text-[#111827] uppercase">Contoh Bentuk Berkas</span>
+                        <span class="inline-block rounded-md bg-[#E6F4EC] px-2 py-0.5 text-[0.68rem] font-bold text-[#005A30] uppercase">Contoh Bentuk Berkas</span>
                         <h3 class="mt-1.5 text-[1.05rem] font-bold text-[#111827]" x-text="previewDoc.title"></h3>
                     </div>
                     <button
                         type="button"
                         @click="previewOpen = false"
                         aria-label="Tutup pratinjau"
-                        class="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEF1F5] text-[#111827] hover:bg-black/10"
+                        class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3F2F1] text-[#111827] hover:bg-black/10"
                     >
                         <i data-lucide="x" class="h-4 w-4"></i>
                     </button>
                 </div>
 
                 <!-- Realistic Visual Document Illustration Card -->
-                <div class="mt-4 overflow-hidden rounded-2xl border border-black/10 bg-[#F9F9FB] p-4">
+                <div class="mt-4 overflow-hidden rounded-2xl border border-black/10 bg-[#F3F2F1] p-4">
                     <!-- ID Card style (KTP / SIM / NPWP) -->
                     <template x-if="previewDoc.visual === 'card'">
                         <div class="mx-auto max-w-[18rem] rounded-xl border border-sky-300 bg-gradient-to-br from-sky-100 via-sky-50 to-white p-3.5 shadow-sm">
@@ -529,7 +529,7 @@
                     <template x-if="previewDoc.visual === 'document'">
                         <div class="mx-auto max-w-[16rem] rounded-lg border border-black/15 bg-white p-4 shadow-sm">
                             <div class="flex items-center justify-between border-b-2 border-[#111827] pb-2">
-                                <div class="h-5 w-5 rounded-full bg-[#DCE4F7] border border-[#111827]/30"></div>
+                                <div class="h-5 w-5 rounded-full bg-[#E8F1FA] border border-[#111827]/30"></div>
                                 <div class="flex-1 px-2 text-center">
                                     <p class="text-[0.58rem] font-extrabold tracking-[0.06em] text-[#111827] uppercase" x-text="previewDoc.badge"></p>
                                     <div class="mx-auto mt-1 h-1.5 w-24 rounded bg-black/15"></div>
@@ -542,7 +542,7 @@
                                 <div class="h-2 w-4/6 rounded bg-black/10"></div>
                             </div>
                             <div class="mt-4 flex items-end justify-between">
-                                <span class="rounded bg-[#DDF843] px-1.5 py-0.5 text-[0.55rem] font-bold text-[#111827]">STEMPEL / QR RESMI</span>
+                                <span class="rounded bg-[#E6F4EC] px-1.5 py-0.5 text-[0.55rem] font-bold text-[#005A30]">STEMPEL / QR RESMI</span>
                                 <div class="text-right">
                                     <div class="ml-auto h-4 w-12 rounded border-b border-black/30"></div>
                                     <p class="mt-0.5 text-[0.52rem] text-[#6B7280]">Tanda Tangan</p>
@@ -563,7 +563,7 @@
                             </li>
                         </template>
                     </ul>
-                    <p x-show="previewDoc.detail" class="mt-2 rounded-xl bg-[#EEF1F5] px-3 py-2 text-[0.78rem] text-[#6B7280]" x-text="previewDoc.detail"></p>
+                    <p x-show="previewDoc.detail" class="mt-2 rounded-xl bg-[#F3F2F1] px-3 py-2 text-[0.78rem] text-[#6B7280]" x-text="previewDoc.detail"></p>
                 </div>
 
                 <div class="mt-5 flex items-center gap-2">

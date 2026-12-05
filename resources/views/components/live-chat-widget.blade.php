@@ -16,11 +16,11 @@
         x-show="!open"
         type="button"
         @click="openChat()"
-        class="group hidden items-center gap-2.5 rounded-full border-2 border-[#111827] bg-[#111827] px-4 py-2.5 text-white shadow-[0_14px_32px_-8px_rgba(17,24,39,0.45)] transition-transform hover:scale-[1.03] active:scale-[0.98] md:inline-flex"
+        class="group hidden items-center gap-2.5 rounded-full border-2 border-[#0B0C0C] bg-[#0B0C0C] px-4 py-2.5 text-white shadow-[0_14px_32px_-8px_rgba(11,12,12,0.45)] transition-transform hover:scale-[1.03] active:scale-[0.98] md:inline-flex"
     >
-        <span class="relative flex h-6 w-6 items-center justify-center rounded-full bg-[#DDF843] text-[#111827]">
+        <span class="relative flex h-6 w-6 items-center justify-center rounded-full bg-[#00703C] text-white">
             <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
-            <span class="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-[#111827]"></span>
+            <span class="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#FFDD00] ring-2 ring-[#0B0C0C]"></span>
         </span>
         <span class="text-[0.8125rem] font-bold tracking-[-0.01em]">Tanya CS / AI</span>
     </button>
@@ -30,13 +30,13 @@
         x-show="open"
         x-cloak
         x-transition.opacity.duration.150ms
-        class="flex h-[510px] max-h-[75dvh] w-[calc(100vw-2rem)] max-w-[23.5rem] flex-col overflow-hidden rounded-3xl border-[1.5px] border-[#111827] bg-white shadow-2xl"
+        class="flex h-[510px] max-h-[75dvh] w-[calc(100vw-2rem)] max-w-[23.5rem] flex-col overflow-hidden rounded-3xl border-[1.5px] border-[#0B0C0C] bg-white shadow-2xl"
     >
         <!-- Chat Header -->
-        <div class="bg-[#111827] px-4 py-3.5 text-white">
+        <div class="bg-[#0B0C0C] px-4 py-3.5 text-white">
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" :class="session?.status === 'assigned_cs' ? 'bg-[#DDF843] text-[#111827]' : 'bg-[#9BB4F5] text-[#111827]'">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" :class="session?.status === 'assigned_cs' ? 'bg-[#00703C] text-white' : 'bg-[#1D70B8] text-white'">
                         <i :data-lucide="session?.status === 'assigned_cs' ? 'headphones' : 'bot'" class="h-4.5 w-4.5"></i>
                     </span>
                     <div class="min-w-0">
@@ -64,7 +64,7 @@
                         type="button"
                         @click="requestAgent()"
                         :disabled="busy"
-                        class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#DDF843] px-3 py-1.5 text-[0.75rem] font-bold text-[#111827] transition-colors hover:bg-[#CFF028]"
+                        class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#00703C] px-3 py-1.5 text-[0.75rem] font-bold text-white transition-colors hover:bg-[#005A30]"
                     >
                         <i data-lucide="headphones" class="h-3.5 w-3.5"></i>
                         Chat dengan Agen (CS Manusia)
@@ -96,20 +96,20 @@
         </div>
 
         <!-- Messages List -->
-        <div x-ref="chatFeed" class="flex-1 space-y-3 overflow-y-auto bg-[#F9F9FB] p-3.5">
+        <div x-ref="chatFeed" class="flex-1 space-y-3 overflow-y-auto bg-[#F3F2F1] p-3.5">
             <template x-for="msg in messages" :key="msg.id">
                 <div>
                     <!-- System Notice -->
                     <template x-if="msg.sender_type === 'system'">
-                        <div class="mx-auto my-1 max-w-[92%] rounded-xl bg-[#EEF1F5] px-3 py-1.5 text-center text-[0.7rem] font-medium text-[#6B7280]" x-text="msg.body"></div>
+                        <div class="mx-auto my-1 max-w-[92%] rounded-xl bg-white px-3 py-1.5 text-center text-[0.7rem] font-medium text-[#505A5F] shadow-2xs" x-text="msg.body"></div>
                     </template>
 
                     <!-- User Bubble -->
                     <template x-if="msg.sender_type === 'user'">
                         <div class="flex justify-end">
-                            <div class="max-w-[82%] rounded-2xl rounded-br-sm bg-[#111827] px-3.5 py-2.5 text-[0.8rem] leading-relaxed text-white">
+                            <div class="max-w-[82%] rounded-2xl rounded-br-sm bg-[#0B0C0C] px-3.5 py-2.5 text-[0.8rem] leading-relaxed text-white">
                                 <p class="whitespace-pre-line" x-text="msg.body"></p>
-                                <p class="mt-1 text-right text-[0.62rem] text-white/55" x-text="msg.time"></p>
+                                <p class="mt-1 text-right text-[0.62rem] text-white/60" x-text="msg.time"></p>
                             </div>
                         </div>
                     </template>
@@ -118,12 +118,12 @@
                     <template x-if="msg.sender_type === 'bot' || msg.sender_type === 'cs'">
                         <div class="flex justify-start">
                             <div
-                                class="max-w-[85%] rounded-2xl rounded-bl-sm border px-3.5 py-2.5 text-[0.8rem] leading-relaxed text-[#111827]"
-                                :class="msg.sender_type === 'cs' ? 'border-[#111827]/20 bg-[#DDF843]/35' : 'border-black/[0.08] bg-white'"
+                                class="max-w-[85%] rounded-2xl rounded-bl-sm border px-3.5 py-2.5 text-[0.8rem] leading-relaxed text-[#0B0C0C]"
+                                :class="msg.sender_type === 'cs' ? 'border-[#00703C]/25 bg-[#E6F4EC]' : 'border-black/[0.08] bg-white'"
                             >
-                                <p class="mb-1 text-[0.65rem] font-bold uppercase tracking-[0.04em]" :class="msg.sender_type === 'cs' ? 'text-[#111827]' : 'text-[#3B5BDB]'" x-text="msg.sender_name"></p>
+                                <p class="mb-1 text-[0.65rem] font-bold uppercase tracking-[0.04em]" :class="msg.sender_type === 'cs' ? 'text-[#005A30]' : 'text-[#1D70B8]'" x-text="msg.sender_name"></p>
                                 <p class="whitespace-pre-line" x-text="msg.body"></p>
-                                <p class="mt-1 text-[0.62rem] text-[#94A3B8]" x-text="msg.time"></p>
+                                <p class="mt-1 text-[0.62rem] text-[#6F777B]" x-text="msg.time"></p>
                             </div>
                         </div>
                     </template>
@@ -133,10 +133,10 @@
 
         <!-- Quick Prompts (Only in AI mode) -->
         <div x-show="!session || session.status === 'bot'" class="flex items-center gap-1.5 overflow-x-auto border-t border-black/[0.06] bg-white px-3 py-2">
-            <button type="button" @click="sendQuick('Syarat dan tarif bikin SIM')" class="shrink-0 rounded-full border border-black/10 bg-[#F9F9FB] px-2.5 py-1 text-[0.7rem] font-semibold text-[#111827] hover:bg-[#DDF843]">Syarat SIM</button>
-            <button type="button" @click="sendQuick('Tarif resmi KTP hilang')" class="shrink-0 rounded-full border border-black/10 bg-[#F9F9FB] px-2.5 py-1 text-[0.7rem] font-semibold text-[#111827] hover:bg-[#DDF843]">Tarif KTP</button>
-            <button type="button" @click="sendQuick('Cara lapor pungli')" class="shrink-0 rounded-full border border-black/10 bg-[#F9F9FB] px-2.5 py-1 text-[0.7rem] font-semibold text-[#111827] hover:bg-[#DDF843]">Cara Lapor</button>
-            <button type="button" @click="sendQuick('Arti warna peta radar pungli')" class="shrink-0 rounded-full border border-black/10 bg-[#F9F9FB] px-2.5 py-1 text-[0.7rem] font-semibold text-[#111827] hover:bg-[#DDF843]">Warna Peta</button>
+            <button type="button" @click="sendQuick('Syarat dan tarif bikin SIM')" class="shrink-0 rounded-full border border-black/10 bg-[#F3F2F1] px-2.5 py-1 text-[0.7rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30]">Syarat SIM</button>
+            <button type="button" @click="sendQuick('Tarif resmi KTP hilang')" class="shrink-0 rounded-full border border-black/10 bg-[#F3F2F1] px-2.5 py-1 text-[0.7rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30]">Tarif KTP</button>
+            <button type="button" @click="sendQuick('Cara lapor pungli')" class="shrink-0 rounded-full border border-black/10 bg-[#F3F2F1] px-2.5 py-1 text-[0.7rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30]">Cara Lapor</button>
+            <button type="button" @click="sendQuick('Arti warna peta radar pungli')" class="shrink-0 rounded-full border border-black/10 bg-[#F3F2F1] px-2.5 py-1 text-[0.7rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30]">Warna Peta</button>
         </div>
 
         <!-- Input Bar -->
@@ -146,13 +146,13 @@
                 x-model="draft"
                 :disabled="busy || session?.status === 'closed'"
                 placeholder="Ketik pesan Anda..."
-                class="w-full rounded-xl border border-black/12 bg-[#F9F9FB] px-3 py-2 text-[0.825rem] text-[#111827] placeholder:text-[#94A3B8] focus:border-[#111827] focus:bg-white focus:outline-none"
+                class="w-full rounded-xl border border-black/12 bg-[#F3F2F1] px-3 py-2 text-[0.825rem] text-[#0B0C0C] placeholder:text-[#6F777B] focus:border-[#0B0C0C] focus:bg-white focus:outline-none"
             >
             <button
                 type="submit"
                 :disabled="busy || !draft.trim() || session?.status === 'closed'"
                 aria-label="Kirim pesan"
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#111827] text-[#DDF843] transition-colors hover:bg-black/85 disabled:opacity-40"
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#00703C] text-white transition-colors hover:bg-[#005A30] disabled:opacity-40"
             >
                 <i data-lucide="send" class="h-4 w-4"></i>
             </button>
