@@ -448,9 +448,9 @@
     <!-- 5. ULTRA-LIGHT BENEFIT PILLS + COMPACT CTA BANNER (Replaces 6-paragraph essay!) -->
     <section data-reveal class="bg-paper py-12 sm:bg-paper-band sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col items-start justify-between gap-6 rounded-3xl bg-paper-band p-6 sm:bg-transparent sm:p-0 lg:flex-row lg:items-center">
-                <div>
-                    <div class="mb-4 flex flex-wrap gap-2">
+            <div class="flex flex-col items-center justify-between gap-6 rounded-3xl bg-paper-band p-6 text-center sm:bg-transparent sm:p-0 md:items-start md:text-left lg:flex-row lg:items-center">
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="mb-4 flex flex-wrap justify-center gap-2 md:justify-start">
                         <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[0.74rem] font-semibold text-[#111827] shadow-2xs">
                             <i data-lucide="check" class="h-3.5 w-3.5 text-emerald-600"></i> 100% Gratis
                         </span>
@@ -475,12 +475,12 @@
                     </h2>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <a href="{{ route('diagnose') }}" class="btn-lime px-5 py-3 text-[0.875rem]">
+                <div class="flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row md:justify-start">
+                    <a href="{{ route('diagnose') }}" class="btn-lime w-full px-5 py-3 text-[0.875rem] sm:w-auto">
                         Mulai Diagnosa
                         <i data-lucide="chevron-right" class="h-4 w-4"></i>
                     </a>
-                    <a href="{{ route('maps') }}" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-black/15 bg-white px-5 py-3 text-[0.875rem] font-semibold text-[#111827] transition-all hover:-translate-y-0.5 hover:border-[#111827]">
+                    <a href="{{ route('maps') }}" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-black/15 bg-white px-5 py-3 text-[0.875rem] font-semibold text-[#111827] transition-all hover:-translate-y-0.5 hover:border-[#111827] sm:w-auto">
                         <i data-lucide="map-pin" class="h-4 w-4"></i>
                         Buka Peta
                     </a>

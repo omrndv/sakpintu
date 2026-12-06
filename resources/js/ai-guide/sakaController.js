@@ -1,14 +1,34 @@
 /**
- * Persistent Cross-Page Controller for Saka — Live Voice AI Co-Pilot & Agentic Guided Navigation.
- * Persists workflow steps, pending cross-page highlights, conversation history, and voice state
- * across Laravel MPA page navigations via sessionStorage.
+ * Persistent Cross-Page Controller for Unified Saka AI (Voice + Text + Spotlight Guide)
+ * and Live CS Handover Widget (Bottom-Right Single Widget).
  */
 
 import { buildRegistryPayload, findTargetMeta } from './registry';
 import { SakaSpotlightEngine } from './spotlightEngine';
 import { SakaVoicePipeline } from './voicePipeline';
 
-const STORAGE_KEY = 'sakpintu.saka.state.v1';
+const STORAGE_KEY = 'sakpintu.saka.state.v2';
+const CHAT_TOKEN_KEY = 'sakpintu_chat_token';
+const CHAT_USER_KEY = 'sakpintu_chat_user_id';
+
+function nowTimeStr() {
+    try {
+        return new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+    } catch {
+        return '';
+    }
+}
+
+function defaultWelcomeMessage() {
+    return {
+        id: 'saka-welcome',
+        role: 'bot',
+        text: 'Halo! Saya Saka, Asisten AI SAKPINTU. Tanyakan syarat dokumen, tarif resmi, lokasi instansi, atau tekan ikon mikrofon untuk berbicara langsung. Jika butuh petugas manusia, klik "Alihkan ke Agen CS".',
+        time: nowTimeStr(),
+        unsatisfied: false,
+        suggestEscalation: false,
+    };
+}
 
 export function registerSakaAssistant(Alpine) {
     Alpine.data('sakaLiveAssistant', (config = {}) => {
@@ -18,9 +38,17 @@ export function registerSakaAssistant(Alpine) {
         return {
             chatUrl: config.chatUrl || '/api/ai-assistant/chat',
             ttsUrl: config.ttsUrl || '/api/ai-assistant/tts',
+            csInitUrl: config.csInitUrl || '/api/chat/init',
+            csPollUrl: config.csPollUrl || '/api/chat/messages',
+            csSendUrl: config.csSendUrl || '/api/chat/send',
+            csRequestAgentUrl: config.csRequestAgentUrl || '/api/chat/request-agent',
+            csResetUrl: config.csResetUrl || '/api/chat/reset',
             csrfToken: config.csrfToken || '',
+            currentUserId: String(config.currentUserId ?? 'guest'),
 
+            // Unified Widget State
             panelOpen: false,
+            mode: 'ai', // 'ai' | 'cs'
             state: 'idle', // 'idle' | 'listening' | 'thinking' | 'speaking' | 'guiding'
             handsFree: false,
             draft: '',
@@ -31,13 +59,31 @@ export function registerSakaAssistant(Alpine) {
             voiceSupported: true,
             bars: [0.22, 0.34, 0.48, 0.62, 0.44, 0.3, 0.2],
 
+            // Saka AI Conversation + Guided Workflow State
             history: [],
+            aiMessages: [defaultWelcomeMessage()],
             activeWorkflow: null,
             activeStep: null,
             guidingActive: false,
-            dodgeLeft: false,
+
+            // Live CS Handover State
+            csToken: '',
+            csSession: null,
+            csMessages: [],
+            csPollTimer: null,
+            csBusy: false,
 
             init() {
+                // Prevent inheriting a stale chat session when user logs in / registers as a different account
+                try {
+                    const lastUser = localStorage.getItem(CHAT_USER_KEY);
+                    if (lastUser !== null && lastUser !== this.currentUserId) {
+                        localStorage.removeItem(CHAT_TOKEN_KEY);
+                    }
+                    localStorage.setItem(CHAT_USER_KEY, this.currentUserId);
+                    this.csToken = localStorage.getItem(CHAT_TOKEN_KEY) || '';
+                } catch {}
+
                 voice = new SakaVoicePipeline({
                     ttsUrl: this.ttsUrl,
                     csrfToken: this.csrfToken,
@@ -56,6 +102,7 @@ export function registerSakaAssistant(Alpine) {
                     },
                     onFinalTranscript: (text) => {
                         this.interimText = '';
+                        this.mode = 'ai';
                         this.sendMessage(text, { fromVoice: true });
                     },
                     onSpeakStart: (spoken) => {
@@ -79,14 +126,7 @@ export function registerSakaAssistant(Alpine) {
                         if (text) voice?.speak(text, { resumeHandsFreeAfter: this.handsFree });
                     },
                     onClose: () => this.clearGuide(true),
-                    onTargetRectChange: (rect) => {
-                        if (!rect) {
-                            this.dodgeLeft = false;
-                            return;
-                        }
-                        const nearBottomRight = rect.right > window.innerWidth - 260 && rect.bottom > window.innerHeight - 190;
-                        this.dodgeLeft = nearBottomRight;
-                    },
+                    onTargetRectChange: () => {},
                 });
 
                 this.hydratePersistentState();
@@ -95,7 +135,9 @@ export function registerSakaAssistant(Alpine) {
             savePersistentState(extra = {}) {
                 try {
                     const payload = {
+                        mode: this.mode,
                         history: this.history.slice(-10),
+                        aiMessages: this.aiMessages.slice(-20),
                         activeWorkflow: this.activeWorkflow,
                         pendingHighlight: extra.pendingHighlight ?? null,
                         handsFree: this.handsFree,
@@ -115,8 +157,14 @@ export function registerSakaAssistant(Alpine) {
 
                 if (!saved) return;
 
+                if (saved.mode === 'cs' || saved.mode === 'ai') {
+                    this.mode = saved.mode;
+                }
                 if (Array.isArray(saved.history)) {
                     this.history = saved.history.slice(-10);
+                }
+                if (Array.isArray(saved.aiMessages) && saved.aiMessages.length > 0) {
+                    this.aiMessages = saved.aiMessages.slice(-20);
                 }
                 if (typeof saved.subtitle === 'string' && saved.subtitle) {
                     this.subtitle = saved.subtitle;
@@ -125,7 +173,6 @@ export function registerSakaAssistant(Alpine) {
 
                 const currentPath = window.location.pathname;
 
-                // Resume active multi-step workflow on this page
                 if (saved.activeWorkflow?.steps?.length) {
                     this.activeWorkflow = saved.activeWorkflow;
                     const idx = saved.activeWorkflow.currentIndex || 0;
@@ -137,7 +184,6 @@ export function registerSakaAssistant(Alpine) {
                     }
                 }
 
-                // Resume single pending cross-page highlight
                 if (saved.pendingHighlight && this.pathsMatch(saved.pendingHighlight.path, currentPath)) {
                     const hl = saved.pendingHighlight;
                     this.savePersistentState({ pendingHighlight: null, autoSpeakOnLoad: null });
@@ -157,22 +203,35 @@ export function registerSakaAssistant(Alpine) {
                 const cleanTarget = targetPath.split('?')[0].replace(/\/+$/, '') || '/';
                 const cleanCurrent = (currentPathname || '/').split('?')[0].replace(/\/+$/, '') || '/';
                 if (cleanTarget === cleanCurrent) return true;
-                // Allow /diagnosa to match /portal-warga/diagnosa etc.
                 if (cleanCurrent.endsWith(cleanTarget) && cleanTarget !== '/') return true;
                 return false;
             },
 
-            openPanel() {
+            async openPanel(preferredMode = null) {
+                if (preferredMode === 'ai' || preferredMode === 'cs') {
+                    this.mode = preferredMode;
+                }
                 this.panelOpen = true;
-                this.$nextTick(() => window.refreshLucideIcons?.());
+                if (this.mode === 'cs') {
+                    await this.initCsSession();
+                    this.startCsPolling();
+                }
+                this.$nextTick(() => {
+                    window.refreshLucideIcons?.();
+                    this.scrollFeedBottom();
+                });
             },
 
             closePanel() {
                 this.panelOpen = false;
+                this.stopCsPolling();
             },
 
             toggleLiveVoice() {
                 this.errorText = '';
+                this.mode = 'ai';
+                this.stopCsPolling();
+
                 if (this.handsFree || this.state === 'listening') {
                     this.handsFree = false;
                     voice?.stopListening(true);
@@ -196,6 +255,7 @@ export function registerSakaAssistant(Alpine) {
 
             pushToTalk() {
                 this.errorText = '';
+                this.mode = 'ai';
                 if (this.state === 'listening') {
                     voice?.stopListening(false);
                     return;
@@ -208,6 +268,42 @@ export function registerSakaAssistant(Alpine) {
                 voice?.stopSpeaking();
                 voice?.stopListening(true);
                 this.savePersistentState();
+            },
+
+            shouldSuggestEscalation(replyText, toolCalls) {
+                if (Array.isArray(toolCalls) && toolCalls.length > 0) {
+                    return false;
+                }
+                const lower = String(replyText || '').toLowerCase();
+                return (
+                    lower.includes('maaf') ||
+                    lower.includes('tidak tahu') ||
+                    lower.includes('belum tahu') ||
+                    lower.includes('kurang yakin') ||
+                    lower.includes('tidak menemukan') ||
+                    lower.includes('agen cs') ||
+                    lower.includes('petugas') ||
+                    lower.includes('bilang saja, nanti saka arahkan')
+                );
+            },
+
+            markUnsatisfied(msg) {
+                if (!msg) return;
+                msg.unsatisfied = true;
+                msg.suggestEscalation = true;
+                this.savePersistentState();
+                this.$nextTick(() => {
+                    window.refreshLucideIcons?.();
+                    this.scrollFeedBottom();
+                });
+            },
+
+            async handleSubmit() {
+                if (this.mode === 'cs') {
+                    await this.sendCsMessage();
+                } else {
+                    await this.sendMessage();
+                }
             },
 
             async sendMessage(rawText = null, { fromVoice = false } = {}) {
@@ -224,6 +320,15 @@ export function registerSakaAssistant(Alpine) {
 
                 this.history.push({ role: 'user', text });
                 this.history = this.history.slice(-10);
+
+                this.aiMessages.push({
+                    id: 'u-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    role: 'user',
+                    text,
+                    time: nowTimeStr(),
+                });
+                this.aiMessages = this.aiMessages.slice(-20);
+                this.$nextTick(() => this.scrollFeedBottom());
 
                 try {
                     const res = await fetch(this.chatUrl, {
@@ -252,7 +357,22 @@ export function registerSakaAssistant(Alpine) {
                     this.history.push({ role: 'model', text: reply });
                     this.history = this.history.slice(-10);
                     this.subtitle = reply;
+
+                    this.aiMessages.push({
+                        id: 'b-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        role: 'bot',
+                        text: reply,
+                        time: nowTimeStr(),
+                        unsatisfied: false,
+                        suggestEscalation: this.shouldSuggestEscalation(reply, toolCalls),
+                    });
+                    this.aiMessages = this.aiMessages.slice(-20);
                     this.savePersistentState();
+
+                    this.$nextTick(() => {
+                        window.refreshLucideIcons?.();
+                        this.scrollFeedBottom();
+                    });
 
                     const navigated = await this.executeToolCalls(toolCalls, reply);
 
@@ -264,13 +384,223 @@ export function registerSakaAssistant(Alpine) {
                         }
                     }
                 } catch {
-                    this.errorText = 'Koneksi ke Saka terganggu. Coba lagi sebentar ya.';
+                    this.errorText = 'Koneksi ke Saka AI terganggu. Anda bisa mencoba lagi atau langsung alihkan ke Agen CS.';
+                    this.aiMessages.push({
+                        id: 'err-' + Date.now(),
+                        role: 'bot',
+                        text: 'Maaf, Saka belum dapat memproses pertanyaan tersebut saat ini. Anda dapat langsung mengalihkan percakapan ini ke Agen CS SAKPINTU.',
+                        time: nowTimeStr(),
+                        unsatisfied: false,
+                        suggestEscalation: true,
+                    });
                     this.state = this.guidingActive ? 'guiding' : 'idle';
+                    this.$nextTick(() => {
+                        window.refreshLucideIcons?.();
+                        this.scrollFeedBottom();
+                    });
                 } finally {
                     this.busy = false;
                 }
             },
 
+            // =================================================================
+            // LIVE CS HANDOVER METHODS (Preserves AI History Above!)
+            // =================================================================
+            buildAiContextSummary() {
+                const userTurns = this.aiMessages
+                    .filter((m) => m.id !== 'saka-welcome')
+                    .slice(-6)
+                    .map((m) => `${m.role === 'user' ? 'Warga' : 'Saka AI'}: ${m.text}`);
+                return userTurns.join('\n').slice(0, 1100);
+            },
+
+            async escalateToCs() {
+                if (this.csBusy) return;
+                this.stopVoice();
+                this.errorText = '';
+                this.mode = 'cs';
+                this.csBusy = true;
+                this.savePersistentState();
+
+                try {
+                    await this.initCsSession();
+                    const res = await fetch(this.csRequestAgentUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': this.csrfToken,
+                            Accept: 'application/json',
+                        },
+                        body: JSON.stringify({
+                            token: this.csToken,
+                            context_summary: this.buildAiContextSummary(),
+                        }),
+                    });
+                    const data = await res.json();
+                    this.applyCsPayload(data);
+                    this.startCsPolling();
+                    this.$nextTick(() => {
+                        window.refreshLucideIcons?.();
+                        this.scrollFeedBottom();
+                    });
+                } catch {
+                    this.errorText = 'Gagal menghubungkan ke Agen CS. Coba lagi sebentar.';
+                } finally {
+                    this.csBusy = false;
+                }
+            },
+
+            switchToAiMode() {
+                this.stopCsPolling();
+                this.mode = 'ai';
+                this.savePersistentState();
+                this.$nextTick(() => {
+                    window.refreshLucideIcons?.();
+                    this.scrollFeedBottom();
+                });
+            },
+
+            async initCsSession() {
+                try {
+                    const res = await fetch(this.csInitUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': this.csrfToken,
+                            Accept: 'application/json',
+                        },
+                        body: JSON.stringify({ token: this.csToken }),
+                    });
+                    const data = await res.json();
+                    this.applyCsPayload(data);
+                } catch {}
+            },
+
+            applyCsPayload(data) {
+                if (!data?.session) return;
+                const prevLen = this.csMessages.length;
+                this.csSession = data.session;
+                this.csToken = data.session.token;
+                try {
+                    localStorage.setItem(CHAT_TOKEN_KEY, this.csToken);
+                } catch {}
+                // Filter out initial bot greeting from CS feed because Saka AI history is already shown above
+                this.csMessages = (data.messages || []).filter((m) => m.sender_type !== 'bot');
+                if (this.csMessages.length !== prevLen) {
+                    this.$nextTick(() => {
+                        window.refreshLucideIcons?.();
+                        this.scrollFeedBottom();
+                    });
+                }
+            },
+
+            startCsPolling() {
+                this.stopCsPolling();
+                this.csPollTimer = setInterval(() => this.pollCs(), 2500);
+            },
+
+            stopCsPolling() {
+                if (this.csPollTimer) {
+                    clearInterval(this.csPollTimer);
+                    this.csPollTimer = null;
+                }
+            },
+
+            async pollCs() {
+                if (!this.panelOpen || this.mode !== 'cs' || !this.csToken || document.hidden) return;
+                try {
+                    const res = await fetch(`${this.csPollUrl}?token=${encodeURIComponent(this.csToken)}`, {
+                        headers: { Accept: 'application/json' },
+                    });
+                    const data = await res.json();
+                    this.applyCsPayload(data);
+                } catch {}
+            },
+
+            async sendCsMessage() {
+                const body = this.draft.trim();
+                if (!body || this.csBusy) return;
+                this.csBusy = true;
+                this.draft = '';
+                this.errorText = '';
+                try {
+                    const res = await fetch(this.csSendUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': this.csrfToken,
+                            Accept: 'application/json',
+                        },
+                        body: JSON.stringify({ body, token: this.csToken }),
+                    });
+                    const data = await res.json();
+                    this.applyCsPayload(data);
+                } catch {
+                    this.errorText = 'Pesan gagal dikirim ke Agen CS. Silakan coba lagi.';
+                } finally {
+                    this.csBusy = false;
+                }
+            },
+
+            async resetConversation() {
+                this.stopVoice();
+                this.stopCsPolling();
+                this.clearGuide(false);
+                this.mode = 'ai';
+                this.history = [];
+                this.aiMessages = [defaultWelcomeMessage()];
+                this.subtitle = 'Halo! Aku Saka. Mau cari layanan apa di Sakpintu? Bilang saja, nanti Saka arahkan layarnya!';
+                this.csMessages = [];
+                this.csSession = null;
+
+                if (this.csToken) {
+                    try {
+                        const res = await fetch(this.csResetUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': this.csrfToken,
+                                Accept: 'application/json',
+                            },
+                            body: JSON.stringify({ token: this.csToken }),
+                        });
+                        const data = await res.json();
+                        if (data?.session?.token) {
+                            this.csToken = data.session.token;
+                            localStorage.setItem(CHAT_TOKEN_KEY, this.csToken);
+                        }
+                    } catch {}
+                }
+
+                this.savePersistentState({ pendingHighlight: null, autoSpeakOnLoad: null });
+                this.$nextTick(() => {
+                    window.refreshLucideIcons?.();
+                    this.scrollFeedBottom();
+                });
+            },
+
+            scrollFeedBottom() {
+                const el = this.$refs.chatFeed;
+                if (el) el.scrollTop = el.scrollHeight;
+            },
+
+            formatBody(raw) {
+                const text = String(raw ?? '');
+                const escaped = text
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+                return escaped
+                    .replace(/^[ \t]*[\*\-][ \t]+/gm, '• ')
+                    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/(^|[^*])\*([^\s*\n][^*\n]*?)\*(?!\*)/g, '$1<em>$2</em>');
+            },
+
+            // =================================================================
+            // AGENTIC SPOTLIGHT & WORKFLOW EXECUTION
+            // =================================================================
             async executeToolCalls(toolCalls, spokenReply) {
                 if (!toolCalls.length) return false;
 
@@ -342,7 +672,7 @@ export function registerSakaAssistant(Alpine) {
             async presentSingleHighlight(hl, speakAfter = null) {
                 this.activeStep = hl;
                 this.guidingActive = true;
-                this.panelOpen = false; // Shrink into Floating Mini Voice Pill so spotlight stays unobstructed!
+                this.panelOpen = false;
                 this.state = 'guiding';
 
                 const ok = await spotlight?.highlight({
@@ -365,7 +695,7 @@ export function registerSakaAssistant(Alpine) {
             async presentStep(step, index, total, speakAfter = null) {
                 this.activeStep = step;
                 this.guidingActive = true;
-                this.panelOpen = false; // Shrink cleanly into Floating Mini Voice Pill
+                this.panelOpen = false;
                 this.state = 'guiding';
 
                 const ok = await spotlight?.highlight({
@@ -373,7 +703,6 @@ export function registerSakaAssistant(Alpine) {
                     stepNumber: index + 1,
                     totalSteps: total,
                     onUserClickTarget: () => {
-                        // Queue next step immediately so even a full-page link click auto-advances cleanly!
                         this.advanceWorkflow({ triggeredByClick: true });
                     },
                 });
@@ -424,7 +753,6 @@ export function registerSakaAssistant(Alpine) {
                 this.guidingActive = false;
                 this.activeWorkflow = null;
                 this.activeStep = null;
-                this.dodgeLeft = false;
                 if (this.state === 'guiding') {
                     this.state = 'idle';
                 }
@@ -443,11 +771,23 @@ export function registerSakaAssistant(Alpine) {
             },
 
             stateLabel() {
-                if (this.state === 'listening') return 'Mendengarkan...';
-                if (this.state === 'thinking') return 'Berpikir...';
-                if (this.state === 'speaking') return 'Berbicara...';
-                if (this.state === 'guiding') return 'Memandu Layar';
-                return 'Siap Membantu';
+                if (this.mode === 'cs') {
+                    if (this.csSession?.status === 'assigned_cs') {
+                        return 'Terhubung langsung dengan Agen CS';
+                    }
+                    if (this.csSession?.status === 'waiting_cs') {
+                        return 'Menunggu Agen CS masuk...';
+                    }
+                    if (this.csSession?.status === 'closed') {
+                        return 'Sesi CS selesai';
+                    }
+                    return 'Live Chat Agen CS';
+                }
+                if (this.state === 'listening') return 'Mendengarkan suara...';
+                if (this.state === 'thinking') return 'Saka sedang berpikir...';
+                if (this.state === 'speaking') return 'Saka sedang berbicara...';
+                if (this.state === 'guiding') return 'Memandu layar Anda';
+                return 'Asisten AI & Suara';
             },
         };
     });

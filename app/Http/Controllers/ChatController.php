@@ -95,6 +95,11 @@ class ChatController extends Controller
      */
     public function requestAgent(Request $request): JsonResponse
     {
+        $validated = $request->validate([
+            'token' => ['nullable', 'string', 'max:64'],
+            'context_summary' => ['nullable', 'string', 'max:1200'],
+        ]);
+
         $session = $this->resolveSession($request, true);
 
         if ($session->status === 'bot' || $session->status === 'closed') {
@@ -104,11 +109,21 @@ class ChatController extends Controller
                 'last_message_at' => now(),
             ]);
 
+            $contextSummary = trim((string) ($validated['context_summary'] ?? ''));
+            if ($contextSummary !== '') {
+                ChatMessage::create([
+                    'chat_session_id' => $session->id,
+                    'sender_type' => 'system',
+                    'sender_name' => 'Konteks Saka AI',
+                    'body' => "Ringkasan percakapan AI sebelumnya:\n{$contextSummary}",
+                ]);
+            }
+
             ChatMessage::create([
                 'chat_session_id' => $session->id,
                 'sender_type' => 'system',
                 'sender_name' => 'Sistem',
-                'body' => 'Permintaan diteruskan ke antrean CS manusia. Asisten AI dijeda — mohon tunggu sebentar sampai Agen CS mengambil percakapan.',
+                'body' => 'Permintaan diteruskan ke antrean Agen CS. Asisten AI dijeda — riwayat percakapan Anda tetap terlihat agar Agen CS memahami konteks masalah Anda.',
             ]);
         }
 

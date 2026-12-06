@@ -86,8 +86,22 @@
                             <input type="text" x-model="form.nama" placeholder="Contoh: Budi Santoso" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
                         </div>
                         <div>
-                            <label class="block text-[0.78rem] font-semibold text-[#111827]">NIK (16 Digit)</label>
-                            <input type="text" x-model="form.nik" placeholder="3374010101010001" class="font-mono-num mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="studio-nik" class="block text-[0.78rem] font-semibold text-[#111827]">NIK (16 Digit)</label>
+                                <span x-show="form.nik.length > 0" x-cloak class="font-mono-num text-[0.68rem] font-semibold" :class="form.nik.length === 16 ? 'text-[#00703C]' : 'text-[#6B7280]'" x-text="form.nik.length + '/16'"></span>
+                            </div>
+                            <input
+                                id="studio-nik"
+                                type="text"
+                                inputmode="numeric"
+                                pattern="[0-9]*"
+                                maxlength="16"
+                                autocomplete="off"
+                                x-model="form.nik"
+                                @input="$el.value = $el.value.replace(/\D/g, '').slice(0, 16); form.nik = $el.value"
+                                placeholder="3374010101010001"
+                                class="font-mono-num mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none"
+                            >
                         </div>
                         <div>
                             <label class="block text-[0.78rem] font-semibold text-[#111827]">Tempat, Tgl Lahir</label>
@@ -113,7 +127,17 @@
                     <div x-show="template === 'kuasa'" class="space-y-3 border-t border-black/[0.06] pt-4">
                         <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Data Penerima Kuasa</p>
                         <input type="text" x-model="form.penerimaNama" placeholder="Nama Penerima Kuasa" class="w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
-                        <input type="text" x-model="form.penerimaNik" placeholder="NIK Penerima Kuasa" class="font-mono-num w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            pattern="[0-9]*"
+                            maxlength="16"
+                            autocomplete="off"
+                            x-model="form.penerimaNik"
+                            @input="$el.value = $el.value.replace(/\D/g, '').slice(0, 16); form.penerimaNik = $el.value"
+                            placeholder="NIK Penerima Kuasa (16 Digit)"
+                            class="font-mono-num w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none"
+                        >
                     </div>
 
                     <div class="border-t border-black/[0.06] pt-4">

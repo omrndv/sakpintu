@@ -45,6 +45,9 @@ Route::get('/api/peta/search', [MapController::class, 'search'])
 Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:15,1')->name('login.submit');
 Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.submit');
+Route::get('/auth/google/redirect', [AuthController::class, 'redirectToGoogle'])->name('auth.google.redirect');
+Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+Route::post('/auth/google/demo', [AuthController::class, 'googleDemoLogin'])->middleware('throttle:20,1')->name('auth.google.demo');
 Route::post('/masuk-demo', [AuthController::class, 'demoLogin'])->middleware('throttle:20,1')->name('login.demo');
 Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
 

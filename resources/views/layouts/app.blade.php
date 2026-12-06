@@ -36,16 +36,16 @@
 
     <!-- Top Navigation Bar -->
     <header class="no-print sticky top-0 z-40 border-b border-black/[0.08] bg-white/95 backdrop-blur-md">
-        <div class="mx-auto flex h-[calc(3.5rem-1px)] max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:h-[calc(4.5rem-1px)] lg:gap-4 lg:px-8">
+        <div class="mx-auto flex h-[calc(3.5rem-1px)] max-w-7xl items-center justify-between gap-1.5 px-3 sm:gap-2 sm:px-6 lg:h-[calc(4.5rem-1px)] lg:gap-4 lg:px-8">
             <!-- Brand -->
-            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2.5 group">
-                <span class="flex h-8 w-8 items-center justify-center rounded-full border-[1.75px] border-[#111827] bg-white text-[#111827] transition-transform duration-200 group-hover:scale-[1.04]">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="{{ route('home') }}" class="flex min-w-0 shrink-0 items-center gap-2 group sm:gap-2.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.75px] border-[#111827] bg-white text-[#111827] transition-transform duration-200 group-hover:scale-[1.04] sm:h-8 sm:w-8">
+                    <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 20V11a6 6 0 0 1 12 0v9" />
                         <circle cx="12" cy="13.5" r="2.2" fill="#111827" stroke="none" />
                     </svg>
                 </span>
-                <span class="text-[0.95rem] font-extrabold tracking-[0.04em] text-[#111827] sm:text-[1rem]">SAKPINTU</span>
+                <span class="text-[0.875rem] font-extrabold tracking-[0.04em] text-[#111827] sm:text-[1rem]">SAKPINTU</span>
             </a>
 
             <!-- Centered Desktop Navigation (lg+ so 768px Tablet uses clean app bottom bar without clipping!) -->
@@ -65,29 +65,16 @@
                 @endforeach
             </nav>
 
-            <!-- Right Auth / Mobile Saka & Chat / Portal Actions -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Right Auth / Unified Saka & Chat / Portal Actions -->
+            <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 @if (! request()->routeIs('admin.*'))
                     <button
                         type="button"
-                        @click="$dispatch('open-saka-assistant')"
-                        aria-label="Buka Saka Pemandu Suara AI"
-                        class="inline-flex items-center gap-1.5 rounded-lg border border-[#00703C]/30 bg-[#E6F4EC] px-2.5 py-1.5 text-[0.74rem] font-bold text-[#005A30] hover:bg-[#00703C] hover:text-white lg:hidden"
-                    >
-                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                            <line x1="12" x2="12" y1="19" y2="22"/>
-                        </svg>
-                        <span>Saka</span>
-                    </button>
-                    <button
-                        type="button"
                         @click="$dispatch('open-sakpintu-chat')"
-                        aria-label="Buka Live Chat CS & AI"
-                        class="inline-flex items-center gap-1.5 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-[0.76rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] {{ request()->routeIs('maps', 'home') ? 'lg:hidden' : '2xl:hidden' }}"
+                        aria-label="Buka Asisten Saka AI & Live Chat CS"
+                        class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] md:gap-1.5 md:px-3 md:text-[0.78rem] lg:hidden"
                     >
-                        <i data-lucide="message-circle" class="h-3.5 w-3.5 text-[#00703C]"></i>
+                        <i data-lucide="message-circle" class="h-3.5 w-3.5 shrink-0 text-[#00703C]"></i>
                         <span>Chat</span>
                     </button>
                 @endif
@@ -98,13 +85,13 @@
                             type="button"
                             @click="profileOpen = !profileOpen"
                             aria-label="Menu akun"
-                            class="inline-flex items-center gap-2 rounded-full border border-black/12 bg-white py-1 pr-2.5 pl-1 text-[0.8rem] font-semibold text-[#111827] shadow-2xs transition-colors hover:border-[#111827]"
+                            class="inline-flex items-center gap-1.5 rounded-full border border-black/12 bg-white py-1 pr-2 pl-1 text-xs font-semibold text-[#111827] shadow-2xs transition-colors hover:border-[#111827] md:gap-2 md:pr-2.5 md:text-[0.8rem]"
                         >
-                            <span class="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#00703C] text-[0.72rem] font-extrabold text-white">
+                            <span class="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00703C] text-[0.68rem] font-extrabold text-white md:h-7 md:w-7 md:text-[0.72rem]">
                                 {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
                             </span>
-                            <span class="max-w-[5.25rem] truncate sm:max-w-[8rem]">{{ \Illuminate\Support\Str::words(auth()->user()->name, 1, '') }}</span>
-                            <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-[#6B7280] transition-transform" :class="profileOpen ? 'rotate-180' : ''"></i>
+                            <span class="max-w-[4.75rem] truncate sm:max-w-[8rem]">{{ \Illuminate\Support\Str::words(auth()->user()->name, 1, '') }}</span>
+                            <i data-lucide="chevron-down" class="h-3.5 w-3.5 shrink-0 text-[#6B7280] transition-transform" :class="profileOpen ? 'rotate-180' : ''"></i>
                         </button>
 
                         <div
@@ -147,10 +134,10 @@
                     <a
                         href="{{ route('login') }}"
                         data-ai-guide="nav-auth"
-                        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#111827] px-3.5 py-1.5 text-[0.78rem] font-semibold text-white transition-colors duration-150 hover:bg-black/85 sm:px-4 sm:py-2 sm:text-[0.8125rem]"
+                        class="inline-flex shrink-0 items-center justify-center gap-1 rounded-lg bg-[#111827] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-black/85 md:gap-1.5 md:px-4 md:py-2 md:text-[0.8125rem]"
                     >
-                        <i data-lucide="log-in" class="h-3.5 w-3.5"></i>
-                        Masuk
+                        <i data-lucide="log-in" class="h-3.5 w-3.5 shrink-0"></i>
+                        <span>Masuk</span>
                     </a>
                 @endauth
             </div>
@@ -387,10 +374,9 @@
         </div>
     </div>
 
-    <!-- Floating Live Chat Widget & Saka Live Voice Co-Pilot (Persistent across all citizen routes) -->
+    <!-- Unified Floating Saka AI & Live CS Widget (Bottom-Right across all citizen routes) -->
     @if (! request()->routeIs('admin.*'))
         @include('components.live-chat-widget')
-        @include('components.saka-live-assistant')
     @endif
 
     @stack('scripts')

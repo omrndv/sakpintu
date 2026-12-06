@@ -50,7 +50,7 @@ class User extends Authenticatable
 
     public function isCitizen(): bool
     {
-        return $this->role === 'citizen' || empty($this->role);
+        return in_array($this->role, ['citizen', 'warga', '', null], true);
     }
 
     public function isStaff(): bool

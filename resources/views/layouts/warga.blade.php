@@ -244,27 +244,15 @@
                     </h1>
                 </div>
 
-                <div class="flex items-center gap-1.5 sm:gap-2">
-                    <button
-                        type="button"
-                        @click="$dispatch('open-saka-assistant')"
-                        aria-label="Buka Saka Pemandu Suara AI"
-                        class="inline-flex items-center gap-1.5 rounded-xl border border-[#00703C]/30 bg-[#E6F4EC] px-2.5 py-1.5 text-[0.74rem] font-bold text-[#005A30] hover:bg-[#00703C] hover:text-white lg:hidden"
-                    >
-                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                            <line x1="12" x2="12" y1="19" y2="22"/>
-                        </svg>
-                        <span>Saka</span>
-                    </button>
+                <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
                     <button
                         type="button"
                         @click="$dispatch('open-sakpintu-chat')"
-                        class="inline-flex items-center gap-1.5 rounded-xl border border-black/12 bg-white px-2.5 py-1.5 text-[0.76rem] font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] sm:px-3"
+                        aria-label="Buka Asisten Saka AI & Live Chat CS"
+                        class="inline-flex shrink-0 items-center gap-1 rounded-xl border border-black/12 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] md:gap-1.5 md:px-3 md:text-[0.78rem]"
                     >
-                        <i data-lucide="message-circle" class="h-3.5 w-3.5 text-[#00703C]"></i>
-                        <span class="hidden sm:inline">Chat CS / AI</span>
+                        <i data-lucide="message-circle" class="h-3.5 w-3.5 shrink-0 text-[#00703C]"></i>
+                        <span class="hidden sm:inline">Saka AI &amp; CS</span>
                         <span class="sm:hidden">Chat</span>
                     </button>
                     @auth
@@ -408,7 +396,6 @@
     </div>
 
     @include('components.live-chat-widget')
-    @include('components.saka-live-assistant')
     @stack('scripts')
 </body>
 </html>

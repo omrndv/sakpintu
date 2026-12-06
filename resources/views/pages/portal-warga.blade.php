@@ -70,7 +70,7 @@
                         <div class="max-w-xl">
                             <div class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[0.72rem] font-semibold text-white/95 backdrop-blur-xs">
                                 <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
-                                <span>Semarang &amp; Sekitarnya · {{ auth()->check() ? 'Halo, ' . \Illuminate\Support\Str::words(auth()->user()->name, 1, '') : 'Mode Tamu' }}</span>
+                                <span class="truncate">Semarang &amp; Sekitarnya · {{ auth()->check() ? 'Halo, ' . auth()->user()->name : 'Mode Tamu' }}</span>
                             </div>
 
                             <h2 class="mt-3 text-[1.35rem] leading-[1.15] font-extrabold tracking-[-0.02em] sm:text-[1.75rem]">
