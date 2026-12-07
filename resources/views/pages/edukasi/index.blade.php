@@ -17,7 +17,7 @@
 @endphp
 
 <div
-    class="edu-page bg-white"
+    class="edu-page bg-[#FAFAF7]"
     x-data="sakpintuEducation({
         initialQuery: @js($initialQuery),
         initialCategory: @js($initialCategory),
@@ -28,26 +28,26 @@
     })"
 >
     {{-- A. Hero Editorial + Animated Vector Visual --}}
-    <section aria-labelledby="heading-edu-hero" class="border-b border-black/[0.06] bg-white pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <section aria-labelledby="heading-edu-hero" class="border-b border-[#17191A]/[0.08] bg-[#FAFAF7] pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+        <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+            <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
                 {{-- Editorial Copy (52% -> 6/12 on lg, first on mobile) --}}
                 <div class="lg:col-span-6">
-                    <p class="edu-hero-stagger edu-stagger-1 text-xs font-extrabold tracking-[0.1em] text-[#005A30] uppercase">
+                    <p class="edu-hero-stagger edu-stagger-1 text-[0.8125rem] font-medium text-[#005A30]">
                         PUSAT EDUKASI WARGA
                     </p>
-                    <h1 id="heading-edu-hero" class="edu-hero-stagger edu-stagger-2 mt-3 text-[2rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0B0C0C] sm:text-[2.75rem] lg:text-[3.25rem]">
-                        Warga cerdas, urusan publik <span class="edu-underline-accent">lebih mudah.</span>
+                    <h1 id="heading-edu-hero" class="edu-hero-stagger edu-stagger-2 mt-4 text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.03em] text-[#17191A] sm:text-[3rem] lg:text-[3.375rem]">
+                        Warga cerdas, urusan publik <span class="edu-underline-accent">lebih mudah</span>
                     </h1>
-                    <p class="edu-hero-stagger edu-stagger-3 mt-4 max-w-xl text-base leading-relaxed text-[#505A5F] sm:text-lg">
-                        Pahami prosedurnya, kenali hak Anda, dan persiapkan semuanya sebelum ke loket.
+                    <p class="edu-hero-stagger edu-stagger-3 mt-6 max-w-xl text-[1.0625rem] leading-[1.65] text-[#4F5659]">
+                        Pahami prosedurnya, kenali hak Anda, dan persiapkan semuanya sebelum berangkat ke loket.
                     </p>
 
-                    <div class="edu-hero-stagger edu-stagger-4 mt-7 flex flex-wrap items-center gap-3">
+                    <div class="edu-hero-stagger edu-stagger-4 mt-8 flex flex-wrap items-center gap-3.5">
                         <a
                             href="#katalog-edukasi"
                             data-ai-guide="edu-cta-learn"
-                            class="btn-gov min-h-[48px] w-full px-6 py-3 text-sm sm:w-auto sm:text-[0.95rem]"
+                            class="btn-gov min-h-[48px] w-full px-6 py-3 text-[0.9375rem] sm:w-auto"
                         >
                             <span>Mulai belajar</span>
                             <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
@@ -55,23 +55,23 @@
                         <a
                             href="#civic-quest"
                             data-ai-guide="edu-cta-simulator"
-                            class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#0B0C0C]/15 bg-white px-6 py-3 text-sm font-bold text-[#0B0C0C] transition-colors hover:border-[#00703C] hover:bg-[#E6F4EC] hover:text-[#005A30] sm:w-auto sm:text-[0.95rem]"
+                            class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg border border-[#17191A]/15 bg-white px-6 py-3 text-[0.9375rem] font-medium text-[#17191A] transition-colors hover:border-[#00703C]/40 hover:bg-[#EAF4EE]/50 hover:text-[#005A30] sm:w-auto"
                         >
                             <i data-lucide="play" class="h-4 w-4 text-[#00703C]" aria-hidden="true"></i>
                             <span>Coba simulasi</span>
                         </a>
                     </div>
 
-                    <div class="edu-hero-stagger edu-stagger-4 mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#505A5F]">
-                        <span class="inline-flex items-center gap-1.5">
+                    <div class="edu-hero-stagger edu-stagger-4 mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#17191A]/[0.08] pt-6 text-[0.8125rem] text-[#4F5659]">
+                        <span class="inline-flex items-center gap-2">
                             <i data-lucide="shield-check" class="h-4 w-4 text-[#00703C]" aria-hidden="true"></i>
                             Akses belajar tanpa login
                         </span>
-                        <span class="inline-flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-2">
                             <i data-lucide="file-check" class="h-4 w-4 text-[#00703C]" aria-hidden="true"></i>
                             {{ count($modules) }} modul terstruktur
                         </span>
-                        <span class="inline-flex items-center gap-1.5" x-show="studiedModules.length > 0" x-cloak>
+                        <span class="inline-flex items-center gap-2" x-show="studiedModules.length > 0" x-cloak>
                             <i data-lucide="circle-check" class="h-4 w-4 text-[#00703C]" aria-hidden="true"></i>
                             <span x-text="studiedModules.length + ' modul dipelajari'"></span>
                         </span>
@@ -87,22 +87,22 @@
     </section>
 
     {{-- B & D. Search, Category Filter & 13-Module Education Catalog --}}
-    <section id="katalog-edukasi" aria-labelledby="heading-katalog" class="py-12 sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="katalog-edukasi" aria-labelledby="heading-katalog" class="py-16 sm:py-20 lg:py-24">
+        <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <p class="text-xs font-bold tracking-[0.08em] text-[#005A30] uppercase">Katalog Materi Warga</p>
-                    <h2 id="heading-katalog" class="mt-2 text-2xl font-extrabold tracking-[-0.02em] text-[#0B0C0C] sm:text-3xl">
+                    <p class="text-[0.8125rem] font-medium text-[#005A30]">Katalog materi warga</p>
+                    <h2 id="heading-katalog" class="mt-2 text-[1.75rem] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.125rem]">
                         Cari topik atau layanan yang ingin dipahami
                     </h2>
                 </div>
-                <p class="text-xs font-semibold text-[#505A5F]" aria-live="polite">
-                    Menampilkan <span class="font-mono font-extrabold text-[#0B0C0C]" x-text="visibleCount">{{ count($modules) }}</span> dari {{ count($modules) }} modul edukasi
+                <p class="text-[0.8125rem] text-[#4F5659]" aria-live="polite">
+                    Menampilkan <span class="font-mono-num font-semibold text-[#17191A]" x-text="visibleCount">{{ count($modules) }}</span> dari {{ count($modules) }} modul edukasi
                 </p>
             </div>
 
             {{-- Real Search Bar --}}
-            <div class="mt-6 rounded-2xl border border-[#D8DDE0] bg-[#F3F2F1] p-3.5 sm:p-4">
+            <div class="mt-8 rounded-2xl border border-[#17191A]/[0.08] bg-[#F2F1EC] p-5 sm:p-6">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                     <div class="relative flex-1">
                         <label for="edu-search-input" class="sr-only">Cari materi edukasi layanan publik</label>
@@ -162,44 +162,44 @@
             </div>
 
             {{-- Module Cards Grid (SSR rendered for no-JS readability, filtered smoothly with Alpine) --}}
-            <div class="edu-catalog-grid mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="edu-catalog-grid mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                 @foreach ($modules as $mod)
                     <article
                         x-show="isModuleVisible('{{ $mod['slug'] }}')"
                         x-transition.opacity.duration.160ms
-                        class="edu-card group flex flex-col justify-between rounded-2xl border border-[#D8DDE0] bg-white p-5"
+                        class="edu-card card-spring group flex flex-col justify-between rounded-2xl border border-[#17191A]/[0.08] bg-white p-6"
                     >
                         <div>
                             <div class="flex items-start justify-between gap-3">
                                 <x-bento-icon :name="$mod['icon']" size="md" />
                                 <div class="flex flex-wrap items-center justify-end gap-1.5">
-                                    <span class="rounded-md bg-[#F3F2F1] px-2 py-0.5 text-[11px] font-semibold text-[#505A5F]">
+                                    <span class="rounded-md bg-[#F2F1EC] px-2.5 py-0.5 text-[0.75rem] font-medium text-[#4F5659]">
                                         {{ $mod['read_time'] }}
                                     </span>
                                     <span
                                         x-show="studiedModules.includes('{{ $mod['slug'] }}')"
                                         x-cloak
-                                        class="rounded-md bg-[#E6F4EC] px-2 py-0.5 text-[11px] font-bold text-[#005A30]"
+                                        class="rounded-md bg-[#EAF4EE] px-2.5 py-0.5 text-[0.75rem] font-medium text-[#005A30]"
                                     >
                                         Sudah dipelajari
                                     </span>
                                 </div>
                             </div>
 
-                            <p class="mt-4 text-[11px] font-bold tracking-[0.04em] text-[#005A30] uppercase">
+                            <p class="mt-5 text-[0.75rem] font-medium text-[#005A30]">
                                 {{ $mod['category_label'] }}
                             </p>
-                            <h3 class="mt-1 text-base font-extrabold leading-snug text-[#0B0C0C] group-hover:text-[#00703C]">
+                            <h3 class="mt-1.5 text-[1.0625rem] font-semibold leading-snug text-[#17191A] group-hover:text-[#00703C]">
                                 <a href="{{ route('edukasi.show', ['slug' => $mod['slug']]) }}" class="focus:outline-none">
                                     {{ $mod['title'] }}
                                 </a>
                             </h3>
-                            <p class="mt-2 text-sm leading-relaxed text-[#505A5F]">
+                            <p class="mt-2.5 text-[0.875rem] leading-relaxed text-[#4F5659]">
                                 {{ $mod['summary'] }}
                             </p>
                         </div>
 
-                        <div class="mt-5 flex items-center justify-between border-t border-black/[0.06] pt-3.5">
+                        <div class="mt-6 flex items-center justify-between border-t border-[#17191A]/[0.08] pt-4">
                             <a
                                 href="{{ route('edukasi.show', ['slug' => $mod['slug']]) }}"
                                 class="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-bold text-[#00703C] transition-colors hover:text-[#005A30]"

@@ -12,57 +12,137 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body x-data="{ moreSheetOpen: false }" class="min-h-dvh flex flex-col bg-white text-[#0B0C0C] selection:bg-[#FFDD00] selection:text-[#0B0C0C]">
+<body x-data="{ moreSheetOpen: false }" class="min-h-dvh flex flex-col bg-[#FAFAF7] text-[#17191A] selection:bg-[#FFDD00] selection:text-[#17191A]">
     <div id="scroll-progress-bar" class="no-print scroll-progress-bar" aria-hidden="true"></div>
     @php
-        $desktopNav = [
-            ['route' => 'home', 'label' => 'Beranda', 'guide' => 'nav-home'],
-            ['route' => 'dompet.ajaib', 'label' => 'Dompet Ajaib', 'guide' => 'nav-dompet'],
-            ['route' => 'diagnose', 'label' => 'Diagnosa', 'guide' => 'nav-diagnosa'],
-            ['route' => 'maps', 'label' => 'Peta', 'guide' => 'nav-peta'],
-            ['route' => 'inspector', 'label' => 'Cek Berkas', 'guide' => 'nav-berkas'],
-            ['route' => 'studio', 'label' => 'Surat A4', 'guide' => 'nav-surat'],
-            ['route' => 'radar', 'label' => 'Radar Pungli', 'guide' => 'nav-radar'],
-            ['route' => 'edukasi.index', 'match' => 'edukasi.*', 'label' => 'Edukasi', 'guide' => 'nav-edukasi'],
+        $toolsNav = [
+            ['route' => 'diagnose', 'label' => 'Diagnosa Syarat', 'desc' => 'Urutan syarat lintas-instansi', 'icon' => 'compass', 'guide' => 'nav-diagnosa'],
+            ['route' => 'inspector', 'label' => 'Cek Berkas', 'desc' => 'Deteksi blur & kompres ≤200KB', 'icon' => 'scan-eye', 'guide' => 'nav-berkas'],
+            ['route' => 'studio', 'label' => 'Studio Surat A4', 'desc' => 'Buat & cetak surat resmi gratis', 'icon' => 'file-text', 'guide' => 'nav-surat'],
+            ['route' => 'radar', 'label' => 'Radar Pungli', 'desc' => 'Cek selisih tarif & lapor warga', 'icon' => 'shield-alert', 'guide' => 'nav-radar'],
         ];
+        $toolsActive = request()->routeIs('diagnose', 'inspector', 'studio', 'radar');
         $mobilePrimaryNav = [
             ['route' => 'home', 'short' => 'Beranda', 'icon' => 'home'],
             ['route' => 'diagnose', 'short' => 'Diagnosa', 'icon' => 'compass'],
             ['route' => 'maps', 'short' => 'Peta', 'icon' => 'map-pin'],
             ['route' => 'inspector', 'short' => 'Berkas', 'icon' => 'scan-eye'],
         ];
-        $moreActive = request()->routeIs('edukasi.*', 'studio', 'radar', 'portal.warga', 'admin.*', 'login');
+        $moreActive = request()->routeIs('edukasi.*', 'dompet.ajaib', 'studio', 'radar', 'portal.warga', 'admin.*', 'login');
     @endphp
 
     <!-- Top Navigation Bar -->
-    <header class="no-print sticky top-0 z-40 border-b border-black/[0.08] bg-white/95 backdrop-blur-md">
-        <div class="mx-auto flex h-[calc(3.5rem-1px)] max-w-7xl items-center justify-between gap-1.5 px-3 sm:gap-2 sm:px-6 lg:h-[calc(4.5rem-1px)] lg:gap-4 lg:px-8">
+    <header class="no-print sticky top-0 z-40 border-b border-[#17191A]/[0.08] bg-[#FAFAF7]/95 backdrop-blur-md">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 sm:px-10 lg:h-[72px] lg:px-12">
             <!-- Brand -->
-            <a href="{{ route('home') }}" class="flex min-w-0 shrink-0 items-center gap-2 group sm:gap-2.5">
-                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-[1.75px] border-[#111827] bg-white text-[#111827] transition-transform duration-200 group-hover:scale-[1.04] sm:h-8 sm:w-8">
-                    <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="{{ route('home') }}" class="flex min-w-0 shrink-0 items-center gap-2.5 group">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#17191A] bg-white text-[#17191A]">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 20V11a6 6 0 0 1 12 0v9" />
-                        <circle cx="12" cy="13.5" r="2.2" fill="#111827" stroke="none" />
+                        <circle cx="12" cy="13.5" r="2.2" fill="#17191A" stroke="none" />
                     </svg>
                 </span>
-                <span class="text-[0.875rem] font-extrabold tracking-[0.04em] text-[#111827] sm:text-[1rem]">SAKPINTU</span>
+                <span class="text-[0.9375rem] font-semibold tracking-[0.02em] text-[#17191A]">SAKPINTU</span>
             </a>
 
-            <!-- Centered Desktop Navigation (lg+ so 768px Tablet uses clean app bottom bar without clipping!) -->
-            <nav aria-label="Navigasi utama" class="hidden items-center gap-0.5 lg:flex">
-                @foreach ($desktopNav as $item)
-                    @php $active = request()->routeIs($item['match'] ?? $item['route']); @endphp
-                    <a
-                        href="{{ route($item['route']) }}"
-                        data-ai-guide="{{ $item['guide'] }}"
-                        class="relative whitespace-nowrap rounded-lg px-3 py-2 text-[0.85rem] transition-colors duration-150 {{ $active ? 'font-semibold text-[#111827]' : 'font-medium text-[#6B7280] hover:text-[#111827]' }}"
+            <!-- Centered 5-Item Desktop Navigation (Clean IA: Beranda · Dompet Ajaib · Peta · Layanan ▾ · Edukasi) -->
+            <nav aria-label="Navigasi utama" class="hidden items-center gap-1 lg:flex">
+                @php
+                    $isHome = request()->routeIs('home');
+                    $isDompet = request()->routeIs('dompet.ajaib');
+                    $isMaps = request()->routeIs('maps');
+                    $isEdukasi = request()->routeIs('edukasi.*');
+                @endphp
+
+                <a
+                    href="{{ route('home') }}"
+                    data-ai-guide="nav-home"
+                    class="relative whitespace-nowrap rounded-lg px-3.5 py-2 text-[0.875rem] transition-colors duration-150 {{ $isHome ? 'font-semibold text-[#0B0C0C]' : 'font-medium text-[#505A5F] hover:text-[#0B0C0C]' }}"
+                >
+                    Beranda
+                    @if ($isHome)
+                        <span class="absolute inset-x-3 -bottom-[1.15rem] h-[2.5px] rounded-full bg-[#00703C]"></span>
+                    @endif
+                </a>
+
+                <a
+                    href="{{ route('dompet.ajaib') }}"
+                    data-ai-guide="nav-dompet"
+                    class="relative whitespace-nowrap rounded-lg px-3.5 py-2 text-[0.875rem] transition-colors duration-150 {{ $isDompet ? 'font-semibold text-[#0B0C0C]' : 'font-medium text-[#505A5F] hover:text-[#0B0C0C]' }}"
+                >
+                    Dompet Ajaib
+                    @if ($isDompet)
+                        <span class="absolute inset-x-3 -bottom-[1.15rem] h-[2.5px] rounded-full bg-[#00703C]"></span>
+                    @endif
+                </a>
+
+                <a
+                    href="{{ route('maps') }}"
+                    data-ai-guide="nav-peta"
+                    class="relative whitespace-nowrap rounded-lg px-3.5 py-2 text-[0.875rem] transition-colors duration-150 {{ $isMaps ? 'font-semibold text-[#0B0C0C]' : 'font-medium text-[#505A5F] hover:text-[#0B0C0C]' }}"
+                >
+                    Peta
+                    @if ($isMaps)
+                        <span class="absolute inset-x-3 -bottom-[1.15rem] h-[2.5px] rounded-full bg-[#00703C]"></span>
+                    @endif
+                </a>
+
+                <!-- Clean Dropdown: Layanan (Diagnosa, Cek Berkas, Surat A4, Radar Pungli) -->
+                <div
+                    x-data="{ toolsOpen: false }"
+                    @keydown.escape.window="toolsOpen = false"
+                    class="relative"
+                >
+                    <button
+                        type="button"
+                        @click="toolsOpen = !toolsOpen"
+                        :aria-expanded="toolsOpen.toString()"
+                        aria-haspopup="true"
+                        data-ai-guide="nav-tools"
+                        class="relative inline-flex items-center gap-1 whitespace-nowrap rounded-lg px-3.5 py-2 text-[0.875rem] transition-colors duration-150 {{ $toolsActive ? 'font-semibold text-[#0B0C0C]' : 'font-medium text-[#505A5F] hover:text-[#0B0C0C]' }}"
                     >
-                        {{ $item['label'] }}
-                        @if ($active)
-                            <span class="absolute inset-x-2.5 -bottom-[1.15rem] h-[2.5px] rounded-full bg-[#00703C]"></span>
+                        <span>Layanan</span>
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5 transition-transform duration-150" :class="toolsOpen ? 'rotate-180' : ''"></i>
+                        @if ($toolsActive)
+                            <span class="absolute inset-x-3 -bottom-[1.15rem] h-[2.5px] rounded-full bg-[#00703C]"></span>
                         @endif
-                    </a>
-                @endforeach
+                    </button>
+
+                    <div
+                        x-show="toolsOpen"
+                        x-cloak
+                        x-transition.opacity.duration.150ms
+                        @click.outside="toolsOpen = false"
+                        class="absolute left-1/2 mt-3 w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-black/10 bg-white p-2 shadow-xl"
+                    >
+                        @foreach ($toolsNav as $tool)
+                            @php $tActive = request()->routeIs($tool['route']); @endphp
+                            <a
+                                href="{{ route($tool['route']) }}"
+                                data-ai-guide="{{ $tool['guide'] }}"
+                                @click="toolsOpen = false"
+                                class="flex items-center gap-3 rounded-xl px-2.5 py-2.5 transition-colors {{ $tActive ? 'bg-[#E6F4EC] text-[#005A30]' : 'text-[#0B0C0C] hover:bg-[#F3F2F1]' }}"
+                            >
+                                <x-bento-icon :name="$tool['icon']" size="sm" />
+                                <div class="min-w-0">
+                                    <p class="truncate text-[0.84rem] font-bold leading-tight">{{ $tool['label'] }}</p>
+                                    <p class="truncate text-[0.7rem] {{ $tActive ? 'text-[#005A30]/80' : 'text-[#505A5F]' }}">{{ $tool['desc'] }}</p>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+
+                <a
+                    href="{{ route('edukasi.index') }}"
+                    data-ai-guide="nav-edukasi"
+                    class="relative whitespace-nowrap rounded-lg px-3.5 py-2 text-[0.875rem] transition-colors duration-150 {{ $isEdukasi ? 'font-semibold text-[#0B0C0C]' : 'font-medium text-[#505A5F] hover:text-[#0B0C0C]' }}"
+                >
+                    Edukasi
+                    @if ($isEdukasi)
+                        <span class="absolute inset-x-3 -bottom-[1.15rem] h-[2.5px] rounded-full bg-[#00703C]"></span>
+                    @endif
+                </a>
             </nav>
 
             <!-- Right Auth / Unified Saka & Chat / Portal Actions -->
@@ -72,10 +152,10 @@
                         type="button"
                         @click="$dispatch('open-sakpintu-chat')"
                         aria-label="Buka Asisten Saka AI & Live Chat CS"
-                        class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] md:gap-1.5 md:px-3 md:text-[0.78rem] lg:hidden"
+                        class="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] md:px-3 md:text-[0.78rem] lg:hidden"
                     >
                         <i data-lucide="message-circle" class="h-3.5 w-3.5 shrink-0 text-[#00703C]"></i>
-                        <span>Chat</span>
+                        <span>Saka AI</span>
                     </button>
                 @endif
                 @auth
@@ -152,22 +232,22 @@
 
     @unless ($isFullBleedMap)
     <!-- Editorial Footer -->
-    <footer class="no-print border-t border-black/[0.06] bg-paper pb-24 md:pb-16">
-        <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 md:py-14 lg:px-8">
-            <div class="hidden grid-cols-1 gap-10 md:grid md:grid-cols-12">
-                <div class="md:col-span-4 space-y-4">
-                    <h3 class="text-[1.125rem] font-semibold tracking-[-0.015em] text-[#111827]">Tetap Terhubung</h3>
-                    <p class="max-w-xs text-[0.8125rem] leading-relaxed text-[#6B7280]">
-                        Panduan kesiapan layanan publik lintas-instansi, peta instansi + radar pungli 4 warna, portal pelaporan transparan, dan live chat AI/CS.
+    <footer class="no-print border-t border-[#17191A]/[0.08] bg-[#FAFAF7] pb-28 md:pb-16">
+        <div class="mx-auto max-w-7xl px-6 py-14 sm:px-10 md:py-20 lg:px-12">
+            <div class="grid grid-cols-1 gap-12 md:grid-cols-12 lg:gap-16">
+                <div class="space-y-4 md:col-span-4">
+                    <h3 class="text-[1.0625rem] font-semibold tracking-[-0.015em] text-[#17191A]">Tetap terhubung</h3>
+                    <p class="max-w-xs text-[0.875rem] leading-relaxed text-[#4F5659]">
+                        Panduan kesiapan layanan publik lintas-instansi, peta radar pungli 4 warna, portal pelaporan transparan, dan live chat AI/CS.
                     </p>
-                    <div class="flex items-center gap-3 pt-1 text-[#0B0C0C]">
-                        <a href="https://www.lapor.go.id/" target="_blank" rel="noopener noreferrer" aria-label="SP4N-LAPOR" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/10 bg-white transition-colors hover:border-[#00703C] hover:bg-[#E6F4EC] hover:text-[#005A30]">
+                    <div class="flex items-center gap-2.5 pt-2 text-[#17191A]">
+                        <a href="https://www.lapor.go.id/" target="_blank" rel="noopener noreferrer" aria-label="SP4N-LAPOR" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#17191A]/10 bg-white transition-colors hover:border-[#00703C] hover:bg-[#EAF4EE] hover:text-[#005A30]">
                             <i data-lucide="shield-check" class="h-4 w-4"></i>
                         </a>
-                        <a href="https://ombudsman.go.id/" target="_blank" rel="noopener noreferrer" aria-label="Ombudsman RI" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/10 bg-white transition-colors hover:border-[#00703C] hover:bg-[#E6F4EC] hover:text-[#005A30]">
+                        <a href="https://ombudsman.go.id/" target="_blank" rel="noopener noreferrer" aria-label="Ombudsman RI" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#17191A]/10 bg-white transition-colors hover:border-[#00703C] hover:bg-[#EAF4EE] hover:text-[#005A30]">
                             <i data-lucide="scale" class="h-4 w-4"></i>
                         </a>
-                        <a href="{{ route('portal.warga') }}" aria-label="Portal Laporan" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/10 bg-white transition-colors hover:border-[#00703C] hover:bg-[#E6F4EC] hover:text-[#005A30]">
+                        <a href="{{ route('portal.warga') }}" aria-label="Portal Laporan" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#17191A]/10 bg-white transition-colors hover:border-[#00703C] hover:bg-[#EAF4EE] hover:text-[#005A30]">
                             <i data-lucide="ticket" class="h-4 w-4"></i>
                         </a>
                     </div>
@@ -175,60 +255,60 @@
 
                 <div class="grid grid-cols-2 gap-8 sm:grid-cols-4 md:col-span-8">
                     <div>
-                        <p class="text-[0.6875rem] font-semibold tracking-[0.08em] text-[#94A3B8] uppercase">Fitur</p>
-                        <ul class="mt-4 space-y-2.5 text-[0.8125rem] text-[#6B7280]">
-                            <li><a href="{{ route('diagnose') }}" class="transition-colors hover:text-[#111827]">Diagnosa Kasus</a></li>
-                            <li><a href="{{ route('maps') }}" class="transition-colors hover:text-[#111827]">Peta Instansi</a></li>
-                            <li><a href="{{ route('inspector') }}" class="transition-colors hover:text-[#111827]">Cek Foto Berkas</a></li>
-                            <li><a href="{{ route('studio') }}" class="transition-colors hover:text-[#111827]">Studio Surat A4</a></li>
-                            <li><a href="{{ route('radar') }}" class="transition-colors hover:text-[#111827]">Radar Anti-Pungli</a></li>
-                            <li><a href="{{ route('edukasi.index') }}" class="transition-colors hover:text-[#111827]">Pusat Edukasi</a></li>
+                        <p class="text-[0.8125rem] font-medium text-[#17191A]">Fitur</p>
+                        <ul class="mt-4 space-y-3 text-[0.875rem] text-[#4F5659]">
+                            <li><a href="{{ route('diagnose') }}" class="transition-colors hover:text-[#17191A]">Diagnosa Kasus</a></li>
+                            <li><a href="{{ route('maps') }}" class="transition-colors hover:text-[#17191A]">Peta Instansi</a></li>
+                            <li><a href="{{ route('inspector') }}" class="transition-colors hover:text-[#17191A]">Cek Foto Berkas</a></li>
+                            <li><a href="{{ route('studio') }}" class="transition-colors hover:text-[#17191A]">Studio Surat A4</a></li>
+                            <li><a href="{{ route('radar') }}" class="transition-colors hover:text-[#17191A]">Radar Anti-Pungli</a></li>
+                            <li><a href="{{ route('edukasi.index') }}" class="transition-colors hover:text-[#17191A]">Pusat Edukasi</a></li>
                         </ul>
                     </div>
 
                     <div>
-                        <p class="text-[0.6875rem] font-semibold tracking-[0.08em] text-[#94A3B8] uppercase">Portal</p>
-                        <ul class="mt-4 space-y-2.5 text-[0.8125rem] text-[#6B7280]">
-                            <li><a href="{{ route('portal.warga') }}" class="transition-colors hover:text-[#111827]">Portal Warga & Tiket</a></li>
-                            <li><a href="{{ route('admin.portal') }}" class="transition-colors hover:text-[#111827]">Portal Admin & CS</a></li>
-                            <li><a href="{{ route('login') }}" class="transition-colors hover:text-[#111827]">Masuk / Ganti Role</a></li>
+                        <p class="text-[0.8125rem] font-medium text-[#17191A]">Portal</p>
+                        <ul class="mt-4 space-y-3 text-[0.875rem] text-[#4F5659]">
+                            <li><a href="{{ route('portal.warga') }}" class="transition-colors hover:text-[#17191A]">Portal Warga &amp; Tiket</a></li>
+                            <li><a href="{{ route('admin.portal') }}" class="transition-colors hover:text-[#17191A]">Portal Admin &amp; CS</a></li>
+                            <li><a href="{{ route('login') }}" class="transition-colors hover:text-[#17191A]">Masuk / Ganti Role</a></li>
                         </ul>
                     </div>
 
                     <div>
-                        <p class="text-[0.6875rem] font-semibold tracking-[0.08em] text-[#94A3B8] uppercase">Pengawasan</p>
-                        <ul class="mt-4 space-y-2.5 text-[0.8125rem] text-[#6B7280]">
-                            <li><a href="{{ route('radar') }}#kalkulator-pungli" class="transition-colors hover:text-[#111827]">Kalkulator Pungli</a></li>
-                            <li><a href="https://www.lapor.go.id/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[#111827]">SP4N-LAPOR!</a></li>
-                            <li><a href="https://ombudsman.go.id/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[#111827]">Ombudsman RI</a></li>
+                        <p class="text-[0.8125rem] font-medium text-[#17191A]">Pengawasan</p>
+                        <ul class="mt-4 space-y-3 text-[0.875rem] text-[#4F5659]">
+                            <li><a href="{{ route('radar') }}#kalkulator-pungli" class="transition-colors hover:text-[#17191A]">Kalkulator Pungli</a></li>
+                            <li><a href="https://www.lapor.go.id/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[#17191A]">SP4N-LAPOR</a></li>
+                            <li><a href="https://ombudsman.go.id/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[#17191A]">Ombudsman RI</a></li>
                         </ul>
                     </div>
 
                     <div>
-                        <p class="text-[0.6875rem] font-semibold tracking-[0.08em] text-[#94A3B8] uppercase">Template Surat</p>
-                        <ul class="mt-4 space-y-2.5 text-[0.8125rem] text-[#6B7280]">
-                            <li><a href="{{ route('studio', ['template' => 'kehilangan']) }}" class="transition-colors hover:text-[#111827]">Surat Kehilangan</a></li>
-                            <li><a href="{{ route('studio', ['template' => 'kuasa']) }}" class="transition-colors hover:text-[#111827]">Surat Kuasa</a></li>
-                            <li><a href="{{ route('studio', ['template' => 'domisili']) }}" class="transition-colors hover:text-[#111827]">Surat Domisili</a></li>
-                            <li><a href="{{ route('studio', ['template' => 'perubahan']) }}" class="transition-colors hover:text-[#111827]">Perubahan Data</a></li>
+                        <p class="text-[0.8125rem] font-medium text-[#17191A]">Template surat</p>
+                        <ul class="mt-4 space-y-3 text-[0.875rem] text-[#4F5659]">
+                            <li><a href="{{ route('studio', ['template' => 'kehilangan']) }}" class="transition-colors hover:text-[#17191A]">Surat Kehilangan</a></li>
+                            <li><a href="{{ route('studio', ['template' => 'kuasa']) }}" class="transition-colors hover:text-[#17191A]">Surat Kuasa</a></li>
+                            <li><a href="{{ route('studio', ['template' => 'domisili']) }}" class="transition-colors hover:text-[#17191A]">Surat Domisili</a></li>
+                            <li><a href="{{ route('studio', ['template' => 'perubahan']) }}" class="transition-colors hover:text-[#17191A]">Perubahan Data</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
 
-            <div class="flex flex-col items-start justify-between gap-3 md:mt-12 md:flex-row md:items-center md:border-t md:border-black/[0.06] md:pt-6">
-                <a href="{{ route('home') }}" class="flex items-center gap-2">
-                    <span class="flex h-6 w-6 items-center justify-center rounded-full border-[1.5px] border-[#111827] bg-white text-[#111827]">
-                        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#17191A]/[0.08] pt-8 md:flex-row md:items-center">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full border-[1.5px] border-[#17191A] bg-white text-[#17191A]">
+                        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M6 20V11a6 6 0 0 1 12 0v9" />
-                            <circle cx="12" cy="13.5" r="2.2" fill="#111827" stroke="none" />
+                            <circle cx="12" cy="13.5" r="2.2" fill="#17191A" stroke="none" />
                         </svg>
                     </span>
-                    <span class="text-[0.8125rem] font-extrabold tracking-[0.04em] text-[#111827]">SAKPINTU</span>
+                    <span class="text-[0.875rem] font-semibold tracking-[0.02em] text-[#17191A]">SAKPINTU</span>
                 </a>
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.75rem] text-[#94A3B8]">
-                    <span>Privasi 100% di Perangkat</span>
-                    <span>Rujukan UU & PP Resmi</span>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8125rem] text-[#6E767A]">
+                    <span>Privasi 100% di perangkat</span>
+                    <span>Rujukan UU &amp; PP resmi</span>
                 </div>
             </div>
         </div>

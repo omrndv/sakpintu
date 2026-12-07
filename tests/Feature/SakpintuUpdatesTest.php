@@ -202,6 +202,6 @@ class SakpintuUpdatesTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('flex flex-col items-center justify-between gap-6 rounded-3xl bg-paper-band p-6 text-center sm:bg-transparent sm:p-0 md:items-start md:text-left lg:flex-row lg:items-center', false);
+            ->assertSee('flex flex-col items-center justify-between gap-8 rounded-2xl border border-[#17191A]/[0.08] bg-[#F2F1EC] p-8 text-center sm:p-12 md:items-start md:text-left lg:flex-row lg:items-center lg:p-14', false);
     }
 }

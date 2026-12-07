@@ -80,16 +80,16 @@
                     <a
                         href="{{ route('portal.warga') }}"
                         title="Ringkasan"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all {{ $isHomeOverview ? 'bg-[#0B0C0C] text-white font-bold shadow-xs' : 'text-[#505A5F] hover:bg-[#F3F2F1] hover:text-[#0B0C0C] font-medium' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all {{ $isHomeOverview ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium' }}"
                     >
                         <i data-lucide="layout-dashboard" class="h-4.5 w-4.5 shrink-0"></i>
-                        <span x-show="!sidebarCollapsed" class="truncate">Ringkasan</span>
+                        <span x-show="!sidebarCollapsed" class="truncate">Dashboard</span>
                     </a>
 
                     <a
                         href="{{ route('portal.warga', ['tab' => 'tiket']) }}"
                         title="Tiket Laporan"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all {{ $isTiket ? 'bg-[#0B0C0C] text-white font-bold shadow-xs' : 'text-[#505A5F] hover:bg-[#F3F2F1] hover:text-[#0B0C0C] font-medium' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all {{ $isTiket ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium' }}"
                     >
                         <i data-lucide="ticket" class="h-4.5 w-4.5 shrink-0"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Tiket Laporan</span>
@@ -98,19 +98,19 @@
                     <a
                         href="{{ route('portal.warga', ['tab' => 'lapor']) }}"
                         title="Buat Laporan"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all {{ $isLapor ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-[#505A5F] hover:bg-[#E6F4EC] hover:text-[#005A30] font-medium' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all {{ $isLapor ? 'acru-nav-active text-[#005A30]' : 'text-[#505A5F] hover:bg-[#E6F4EC] hover:text-[#005A30] font-medium' }}"
                     >
                         <i data-lucide="shield-alert" class="h-4.5 w-4.5 shrink-0"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Buat Laporan</span>
                     </a>
 
                     <div class="my-3 border-t border-black/[0.06]"></div>
-                    <p x-show="!sidebarCollapsed" class="px-3 pb-1 text-[0.65rem] font-bold tracking-[0.06em] text-[#6F777B] uppercase">Layanan di Dashboard</p>
+                    <p x-show="!sidebarCollapsed" class="px-3 pb-1 text-[0.65rem] font-bold tracking-[0.06em] text-[#6F777B] uppercase">Layanan Siap Loket</p>
 
                     <a
                         href="{{ route('portal.warga.dompet') }}"
                         title="Dompet Ajaib 3D"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isDompet ? 'bg-[#00703C] text-white font-bold' : 'text-[#505A5F] hover:bg-[#E6F4EC] hover:text-[#005A30] font-medium' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isDompet ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium' }}"
                     >
                         <i data-lucide="wallet" class="h-4 w-4 shrink-0"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Dompet Ajaib 3D</span>
@@ -119,16 +119,16 @@
                     <a
                         href="{{ route('portal.warga.maps') }}"
                         title="Peta & Navigasi"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isMaps ? 'bg-[#0B0C0C] text-white font-bold' : 'text-[#505A5F] hover:bg-[#F3F2F1] hover:text-[#0B0C0C] font-medium' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isMaps ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium' }}"
                     >
                         <i data-lucide="map-pin" class="h-4 w-4 shrink-0"></i>
-                        <span x-show="!sidebarCollapsed" class="truncate">Peta & Navigasi</span>
+                        <span x-show="!sidebarCollapsed" class="truncate">Peta &amp; Navigasi</span>
                     </a>
 
                     <a
                         href="{{ route('portal.warga.diagnose') }}"
                         title="Diagnosa Syarat"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isDiagnose ? 'bg-[#0B0C0C] text-white font-bold' : 'text-[#505A5F] hover:bg-[#F3F2F1] hover:text-[#0B0C0C] font-medium' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isDiagnose ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium' }}"
                     >
                         <i data-lucide="compass" class="h-4 w-4 shrink-0"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Diagnosa Syarat</span>
@@ -137,7 +137,7 @@
                     <a
                         href="{{ route('portal.warga.inspector') }}"
                         title="Cek Berkas"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isInspector ? 'bg-[#0B0C0C] text-white font-bold' : 'text-[#505A5F] hover:bg-[#F3F2F1] hover:text-[#0B0C0C] font-medium' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isInspector ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium' }}"
                     >
                         <i data-lucide="scan-eye" class="h-4 w-4 shrink-0"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Cek Berkas</span>
@@ -146,7 +146,7 @@
                     <a
                         href="{{ route('portal.warga.studio') }}"
                         title="Surat A4"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isStudio ? 'bg-[#0B0C0C] text-white font-bold' : 'text-[#505A5F] hover:bg-[#F3F2F1] hover:text-[#0B0C0C] font-medium' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isStudio ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium' }}"
                     >
                         <i data-lucide="file-text" class="h-4 w-4 shrink-0"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Surat A4</span>
@@ -155,7 +155,7 @@
                     <a
                         href="{{ route('portal.warga.radar') }}"
                         title="Radar Pungli"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isRadar ? 'bg-[#0B0C0C] text-white font-bold' : 'text-[#505A5F] hover:bg-[#F3F2F1] hover:text-[#0B0C0C] font-medium' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] transition-all {{ $isRadar ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium' }}"
                     >
                         <i data-lucide="shield-check" class="h-4 w-4 shrink-0"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Radar Pungli</span>
@@ -164,74 +164,65 @@
                     <a
                         href="{{ route('edukasi.index') }}"
                         title="Pusat Edukasi Warga"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] font-medium text-[#505A5F] transition-all hover:bg-[#E6F4EC] hover:text-[#005A30]"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.82rem] font-medium text-[#505A5F] transition-all hover:bg-[#F4F5F7] hover:text-[#0B0C0C]"
                     >
                         <i data-lucide="file-check" class="h-4 w-4 shrink-0"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Pusat Edukasi</span>
                     </a>
-
-                    <div class="my-3 border-t border-black/[0.06]"></div>
-
-                    <a href="{{ route('home') }}" title="Beranda Publik" class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8rem] font-medium text-[#94A3B8] hover:bg-[#F4F5F7] hover:text-[#111827]">
-                        <i data-lucide="external-link" class="h-4 w-4 shrink-0"></i>
-                        <span x-show="!sidebarCollapsed" class="truncate">Beranda Publik</span>
-                    </a>
                 </nav>
             </div>
 
-            <!-- Bottom User Card -->
-            <div class="border-t border-black/[0.06] p-3">
+            <!-- Bottom User Card + ACRU Collapse Sidebar Control -->
+            <div class="border-t border-black/[0.06] p-3 space-y-2">
                 @auth
                     <div class="flex items-center gap-2.5 rounded-xl bg-[#F4F5F7] p-2.5">
                         <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00703C] text-[0.78rem] font-extrabold text-white">
                             {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
                         </span>
                         <div x-show="!sidebarCollapsed" class="min-w-0 flex-1">
-                            <p class="truncate text-[0.78rem] font-bold text-[#111827]">{{ auth()->user()->name }}</p>
-                            <p class="truncate text-[0.66rem] text-[#6B7280]">{{ auth()->user()->role_label }}</p>
+                            <p class="truncate text-[0.78rem] font-bold text-[#0B0C0C]">{{ auth()->user()->name }}</p>
+                            <p class="truncate text-[0.66rem] text-[#505A5F]">{{ auth()->user()->role_label }}</p>
                         </div>
                     </div>
-                    <form action="{{ route('logout') }}" method="POST" class="mt-2">
+                    <form action="{{ route('logout') }}" method="POST">
                         @csrf
-                        <button type="submit" title="Keluar" class="flex w-full items-center justify-center gap-2 rounded-xl border border-black/12 py-2 text-[0.78rem] font-semibold text-[#6B7280] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700">
+                        <button type="submit" title="Keluar" class="flex w-full items-center justify-center gap-2 rounded-xl border border-black/10 py-2 text-[0.76rem] font-semibold text-[#505A5F] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700">
                             <i data-lucide="log-out" class="h-3.5 w-3.5 shrink-0"></i>
                             <span x-show="!sidebarCollapsed">Keluar</span>
                         </button>
                     </form>
                 @else
-                    <a href="{{ route('login', ['redirect' => request()->fullUrl()]) }}" title="Masuk Warga" class="btn-lime w-full py-2.5 text-[0.8rem]">
+                    <a href="{{ route('login', ['redirect' => request()->fullUrl()]) }}" title="Masuk Warga" class="btn-gov w-full py-2.5 text-[0.8rem]">
                         <i data-lucide="log-in" class="h-4 w-4 shrink-0"></i>
                         <span x-show="!sidebarCollapsed">Masuk Warga</span>
                     </a>
                 @endauth
+
+                <button
+                    type="button"
+                    @click="toggleSidebar()"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl px-2.5 py-2 text-[0.74rem] font-semibold text-[#6F777B] transition-colors hover:bg-[#F4F5F7] hover:text-[#0B0C0C]"
+                >
+                    <i x-show="!sidebarCollapsed" data-lucide="panel-left-close" class="h-4 w-4 shrink-0"></i>
+                    <i x-show="sidebarCollapsed" x-cloak data-lucide="panel-left-open" class="h-4 w-4 shrink-0"></i>
+                    <span x-show="!sidebarCollapsed">Ciutkan sidebar</span>
+                </button>
             </div>
         </aside>
 
         <!-- MAIN WORKSPACE -->
         <div class="flex min-w-0 flex-1 flex-col">
-            <!-- Slim Topbar (No Mobile Hamburger — Mobile uses Bottom Bar!) -->
+            <!-- ACRU-Style Clean Topbar (Quick Search + Quick Action + Profile) -->
             <header class="no-print sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-black/[0.06] bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:h-16">
-                <div class="flex items-center gap-3 min-w-0">
-                    <!-- Desktop Collapsible Sidebar Toggle -->
-                    <button
-                        type="button"
-                        @click="toggleSidebar()"
-                        :title="sidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'"
-                        aria-label="Buka atau tutup sidebar"
-                        class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/12 bg-white text-[#0B0C0C] transition-colors hover:bg-[#E6F4EC] hover:text-[#005A30] lg:inline-flex"
-                    >
-                        <i x-show="!sidebarCollapsed" data-lucide="panel-left-close" class="h-4.5 w-4.5"></i>
-                        <i x-show="sidebarCollapsed" x-cloak data-lucide="panel-left-open" class="h-4.5 w-4.5"></i>
-                    </button>
-
-                    <!-- Mobile Brand Logo (Tap to return smoothly to Landing Page with persistent session!) -->
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                    <!-- Mobile Brand Logo -->
                     <a
                         href="{{ route('home') }}"
                         @click.prevent="window.sakpintuGo('{{ route('home') }}')"
                         aria-label="Kembali ke Beranda SAKPINTU"
                         class="flex shrink-0 items-center gap-2 rounded-full transition-transform duration-150 active:scale-95 lg:hidden"
                     >
-                        <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#111827] bg-white text-[#111827]">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0B0C0C] bg-white text-[#0B0C0C]">
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M6 20V11a6 6 0 0 1 12 0v9" />
                                 <circle cx="12" cy="13.5" r="2.2" fill="#00703C" stroke="none" />
@@ -239,9 +230,22 @@
                         </span>
                     </a>
 
-                    <h1 class="truncate text-[1rem] font-bold tracking-[-0.02em] text-[#0B0C0C] sm:text-[1.15rem]">
+                    <h1 class="truncate text-[0.98rem] font-bold tracking-[-0.02em] text-[#0B0C0C] lg:hidden">
                         {{ $pageHeading }}
                     </h1>
+
+                    <!-- ACRU Desktop Quick Search -->
+                    <form action="{{ route('portal.warga.diagnose') }}" method="GET" class="hidden w-full max-w-sm lg:block">
+                        <div class="flex items-center gap-2 rounded-xl border border-black/[0.08] bg-[#F4F5F7] px-3 py-1.5 transition-colors focus-within:border-[#00703C] focus-within:bg-white">
+                            <i data-lucide="search" class="h-4 w-4 shrink-0 text-[#6F777B]"></i>
+                            <input
+                                type="text"
+                                name="q"
+                                placeholder="Cari cepat: KTP hilang, bikin SIM, Paspor..."
+                                class="w-full border-0 bg-transparent text-[0.82rem] text-[#0B0C0C] placeholder:text-[#6F777B] focus:outline-none focus:ring-0"
+                            >
+                        </div>
+                    </form>
                 </div>
 
                 <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -249,15 +253,22 @@
                         type="button"
                         @click="$dispatch('open-sakpintu-chat')"
                         aria-label="Buka Asisten Saka AI & Live Chat CS"
-                        class="inline-flex shrink-0 items-center gap-1 rounded-xl border border-black/12 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] md:gap-1.5 md:px-3 md:text-[0.78rem]"
+                        class="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl border border-black/10 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] md:px-3 md:text-[0.78rem]"
                     >
                         <i data-lucide="message-circle" class="h-3.5 w-3.5 shrink-0 text-[#00703C]"></i>
                         <span class="hidden sm:inline">Saka AI &amp; CS</span>
-                        <span class="sm:hidden">Chat</span>
+                        <span class="sm:hidden">Saka AI</span>
                     </button>
+                    <a
+                        href="{{ route('portal.warga', ['tab' => 'lapor']) }}"
+                        class="hidden items-center gap-1.5 rounded-xl bg-[#00703C] px-3.5 py-2 text-[0.78rem] font-bold text-white transition-colors hover:bg-[#005A30] sm:inline-flex"
+                    >
+                        <i data-lucide="shield-alert" class="h-3.5 w-3.5"></i>
+                        Buat Laporan
+                    </a>
                     @auth
                         @if (auth()->user()->isStaff())
-                            <a href="{{ route('admin.portal') }}" class="hidden rounded-xl bg-[#0B0C0C] px-3 py-1.5 text-[0.76rem] font-bold text-white hover:bg-[#00703C] sm:inline-flex">
+                            <a href="{{ route('admin.portal') }}" class="hidden rounded-xl bg-[#0B0C0C] px-3 py-2 text-[0.76rem] font-bold text-white hover:bg-[#00703C] md:inline-flex">
                                 Admin Panel
                             </a>
                         @endif

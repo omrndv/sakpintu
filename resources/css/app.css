@@ -9,13 +9,13 @@
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    --color-canvas: #FFFFFF;
-    --color-band: #F3F2F1;
+    --color-canvas: #FAFAF7;
+    --color-band: #F2F1EC;
     --color-surface: #FFFFFF;
-    --color-ink: #0B0C0C;
-    --color-ink-secondary: #505A5F;
-    --color-ink-muted: #6F777B;
-    --color-border: #D8DDE0;
+    --color-ink: #17191A;
+    --color-ink-secondary: #4F5659;
+    --color-ink-muted: #6E767A;
+    --color-border: #E2E1DC;
 
     --color-gov-green: #00703C;
     --color-gov-green-hover: #005A30;
@@ -37,6 +37,10 @@
         scrollbar-gutter: stable;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+    }
+
+    body, button, input, select, textarea {
+        font-family: var(--font-sans);
     }
 
     body {
@@ -95,83 +99,96 @@ input[type="search"]::-webkit-search-decoration {
     appearance: none;
 }
 
+select.appearance-none {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-image: none !important;
+}
+
 /* Prevent Alpine.js FOUC on hidden panels/modals/drawers */
 [x-cloak] {
     display: none !important;
 }
 
-/* Pure white GOV.UK canvas & crisp light-grey band (zero AI-slop grain) */
-.bg-paper {
+@layer components {
+    /* Warm archival paper canvas & stone band */
+    .bg-paper {
+        background-color: #FAFAF7;
+    }
+
+    .bg-paper-band {
+        background-color: #F2F1EC;
+    }
+
+    /* Primary institutional green CTA button (calm, tactile, zero shimmer) */
+    .btn-lime,
+    .btn-gov {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 0.625rem;
+        background-color: #00703C;
+        color: #FFFFFF;
+        font-weight: 500;
+        transition:
+            background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-lime:hover,
+    .btn-gov:hover {
+        background-color: #005A30;
+    }
+
+    .btn-lime:active,
+    .btn-gov:active {
+        transform: scale(0.98);
+    }
+
+    /* Quiet card hover lift (2px, neutral shadow) */
+    .card-spring {
+        transition:
+            transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-spring:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px -12px rgba(23, 25, 26, 0.12);
+    }
+
+    .card-spring:active {
+        transform: translateY(0) scale(0.99);
+    }
+}
+
+/* ACRU Bento Dashboard Clean Surface & Left-Bar Active Nav */
+.acru-card {
     background-color: #FFFFFF;
+    border: 1px solid rgba(11, 12, 12, 0.06);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgba(11, 12, 12, 0.03);
 }
 
-.bg-paper-band {
-    background-color: #F3F2F1;
-}
-
-/* Primary GOV.UK Green CTA Button (.btn-lime kept as alias for compatibility) */
-.btn-lime,
-.btn-gov {
+.acru-nav-active {
     position: relative;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    border-radius: 0.625rem;
-    background-color: #00703C;
-    color: #FFFFFF;
-    font-weight: 600;
-    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
-    transition:
-        background-color 180ms ease,
-        transform 360ms cubic-bezier(0.175, 0.885, 0.32, 1.275),
-        box-shadow 220ms ease;
+    background-color: #F4F5F7;
+    color: #0B0C0C;
+    font-weight: 700;
 }
 
-.btn-lime::after,
-.btn-gov::after {
+.acru-nav-active::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
-    transform: translateX(-120%);
-    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-    pointer-events: none;
-}
-
-.btn-lime:hover,
-.btn-gov:hover {
-    background-color: #005A30;
-    transform: translateY(-2px) scale(1.01);
-    box-shadow: 0 12px 24px -10px rgba(0, 112, 60, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.22);
-}
-
-.btn-lime:hover::after,
-.btn-gov:hover::after {
-    transform: translateX(120%);
-}
-
-.btn-lime:active,
-.btn-gov:active {
-    transform: translateY(0) scale(0.985);
-}
-
-/* Tactile Spring Hover Card (Threads / Apple Bento feel) */
-.card-spring {
-    transition:
-        transform 380ms cubic-bezier(0.175, 0.885, 0.32, 1.275),
-        box-shadow 260ms ease,
-        border-color 200ms ease;
-}
-
-.card-spring:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 38px -18px rgba(17, 24, 39, 0.2);
-}
-
-.card-spring:active {
-    transform: translateY(-1px) scale(0.99);
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 3px;
+    border-radius: 9999px;
+    background-color: #00703C;
 }
 
 /* Soft floating elevation card */

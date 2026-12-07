@@ -1,6 +1,6 @@
 {{-- Readiness Checklist & Curated FAQ --}}
 <section id="kesiapan-dan-faq" aria-labelledby="heading-checklist" class="edu-reveal border-t border-black/[0.07] bg-[#F3F2F1] py-14 sm:py-16">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {{-- Left Column: Readiness Checklist --}}
             <div class="lg:col-span-6">

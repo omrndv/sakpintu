@@ -13,33 +13,26 @@
         })"
         class="flex min-h-dvh w-full bg-[#F4F5F7]"
     >
-        <!-- DESKTOP-ONLY COLLAPSIBLE ADMIN SIDEBAR (Hidden on Mobile — Mobile uses Fixed Bottom Bar!) -->
+        <!-- DESKTOP-ONLY COLLAPSIBLE ADMIN SIDEBAR (ACRU Clean White Sidebar!) -->
         <aside
             :class="sidebarCollapsed ? 'w-[4.75rem]' : 'w-64'"
-            class="sticky top-0 hidden h-dvh shrink-0 flex-col justify-between border-r border-black/[0.08] bg-[#111827] text-white transition-all duration-300 ease-out lg:flex"
+            class="sticky top-0 hidden h-dvh shrink-0 flex-col justify-between border-r border-black/[0.07] bg-white text-[#0B0C0C] transition-all duration-300 ease-out lg:flex"
         >
-            <!-- Top: Brand + Collapse Button -->
+            <!-- Top: Brand -->
             <div class="flex flex-col overflow-hidden">
-                <div class="flex h-16 items-center justify-between border-b border-white/10 px-4">
+                <div class="flex h-16 items-center justify-between border-b border-black/[0.06] px-4">
                     <a href="{{ route('admin.portal') }}" class="flex items-center gap-2.5 overflow-hidden">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F4EC] text-[#005A30] font-extrabold text-[0.95rem]">
-                            S
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#0B0C0C] bg-white text-[#0B0C0C]">
+                            <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 20V11a6 6 0 0 1 12 0v9" />
+                                <circle cx="12" cy="13.5" r="2.2" fill="#00703C" stroke="none" />
+                            </svg>
                         </span>
                         <div x-show="!sidebarCollapsed" x-transition.opacity.duration.150ms class="min-w-0 leading-tight">
-                            <span class="block truncate text-[0.92rem] font-extrabold tracking-[0.04em] text-white">SAKPINTU</span>
-                            <span class="block truncate text-[0.65rem] font-semibold tracking-[0.06em] text-white uppercase">Admin Panel</span>
+                            <span class="block truncate text-[0.94rem] font-extrabold tracking-[0.04em] text-[#0B0C0C]">SAKPINTU</span>
+                            <span class="block truncate text-[0.65rem] font-semibold tracking-[0.06em] text-[#005A30] uppercase">Admin Panel</span>
                         </div>
                     </a>
-
-                    <!-- Mobile Close Button -->
-                    <button
-                        type="button"
-                        @click="mobileSidebarOpen = false"
-                        aria-label="Tutup sidebar"
-                        class="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white lg:hidden"
-                    >
-                        <i data-lucide="x" class="h-4.5 w-4.5"></i>
-                    </button>
                 </div>
 
                 <!-- Navigation Menu -->
@@ -47,19 +40,19 @@
                     <button
                         type="button"
                         @click="switchTab('overview')"
-                        title="Ringkasan"
-                        :class="tab === 'overview' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                        title="Dashboard"
+                        :class="tab === 'overview' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
                         class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                     >
                         <i data-lucide="layout-dashboard" class="h-4.5 w-4.5 shrink-0"></i>
-                        <span x-show="!sidebarCollapsed" class="truncate">Ringkasan</span>
+                        <span x-show="!sidebarCollapsed" class="truncate">Dashboard</span>
                     </button>
 
                     <button
                         type="button"
                         @click="switchTab('tiket')"
                         title="Tiket Pelaporan"
-                        :class="tab === 'tiket' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                        :class="tab === 'tiket' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
                         class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                     >
                         <span class="flex items-center gap-3 min-w-0">
@@ -68,8 +61,7 @@
                         </span>
                         <span
                             x-show="!sidebarCollapsed"
-                            :class="tab === 'tiket' ? 'bg-[#111827] text-white' : 'bg-white/15 text-white'"
-                            class="font-mono-num shrink-0 rounded-full px-2 py-0.5 text-[0.68rem] font-bold"
+                            class="font-mono-num shrink-0 rounded-full bg-[#0B0C0C] px-2 py-0.5 text-[0.68rem] font-bold text-white"
                         >
                             {{ $tickets->count() }}
                         </span>
@@ -80,7 +72,7 @@
                             type="button"
                             @click="openChatTab()"
                             title="Live Chat CS"
-                            :class="tab === 'chat' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                            :class="tab === 'chat' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
                             class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                         >
                             <span class="flex items-center gap-3 min-w-0">
@@ -89,7 +81,7 @@
                             </span>
                             <span
                                 x-show="waitingCount > 0 && !sidebarCollapsed"
-                                class="shrink-0 rounded-full bg-red-500 px-2 py-0.5 text-[0.65rem] font-bold text-white"
+                                class="shrink-0 rounded-full bg-[#D4351C] px-2 py-0.5 text-[0.65rem] font-bold text-white"
                                 x-text="waitingCount"
                             ></span>
                         </button>
@@ -100,37 +92,37 @@
                             type="button"
                             @click="switchTab('instansi')"
                             title="Radar Peta"
-                            :class="tab === 'instansi' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                            :class="tab === 'instansi' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
                             class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                         >
                             <span class="flex items-center gap-3 min-w-0">
                                 <i data-lucide="map-pin" class="h-4.5 w-4.5 shrink-0"></i>
                                 <span x-show="!sidebarCollapsed" class="truncate">Radar Peta</span>
                             </span>
-                            <span x-show="!sidebarCollapsed" class="font-mono-num text-[0.68rem] opacity-70">{{ $offices->count() }}</span>
+                            <span x-show="!sidebarCollapsed" class="font-mono-num text-[0.68rem] text-[#6F777B]">{{ $offices->count() }}</span>
                         </button>
 
                         <button
                             type="button"
                             @click="switchTab('users')"
                             title="Role & Akun"
-                            :class="tab === 'users' ? 'bg-[#00703C] text-white font-bold shadow-xs' : 'text-white/75 hover:bg-white/10 hover:text-white font-medium'"
+                            :class="tab === 'users' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
                             class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
                         >
                             <span class="flex items-center gap-3 min-w-0">
                                 <i data-lucide="users" class="h-4.5 w-4.5 shrink-0"></i>
-                                <span x-show="!sidebarCollapsed" class="truncate">Role & Akun</span>
+                                <span x-show="!sidebarCollapsed" class="truncate">Role &amp; Akun</span>
                             </span>
-                            <span x-show="!sidebarCollapsed" class="font-mono-num text-[0.68rem] opacity-70">{{ $users->count() }}</span>
+                            <span x-show="!sidebarCollapsed" class="font-mono-num text-[0.68rem] text-[#6F777B]">{{ $users->count() }}</span>
                         </button>
                     @endif
 
-                    <div class="my-3 border-t border-white/10"></div>
+                    <div class="my-3 border-t border-black/[0.06]"></div>
 
                     <a
                         href="{{ route('home') }}"
                         title="Lihat Web Publik"
-                        class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.82rem] font-medium text-white/65 transition-colors hover:bg-white/10 hover:text-white"
+                        class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.82rem] font-medium text-[#505A5F] transition-colors hover:bg-[#F4F5F7] hover:text-[#0B0C0C]"
                     >
                         <i data-lucide="external-link" class="h-4 w-4 shrink-0"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Web Publik Warga</span>
@@ -138,28 +130,37 @@
                 </nav>
             </div>
 
-            <!-- Bottom: User Identity + Logout -->
-            <div class="border-t border-white/10 p-3">
-                <div class="flex items-center gap-2.5 rounded-xl bg-white/[0.06] p-2.5">
-                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E6F4EC] text-[0.78rem] font-extrabold text-[#005A30]">
+            <!-- Bottom: User Identity + Logout + ACRU Collapse -->
+            <div class="border-t border-black/[0.06] p-3 space-y-2">
+                <div class="flex items-center gap-2.5 rounded-xl bg-[#F4F5F7] p-2.5">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00703C] text-[0.78rem] font-extrabold text-white">
                         {{ strtoupper(mb_substr($user->name, 0, 1)) }}
                     </span>
                     <div x-show="!sidebarCollapsed" class="min-w-0 flex-1">
-                        <p class="truncate text-[0.78rem] font-bold text-white">{{ $user->name }}</p>
-                        <p class="truncate text-[0.66rem] text-white/60">{{ $user->role_label }}</p>
+                        <p class="truncate text-[0.78rem] font-bold text-[#0B0C0C]">{{ $user->name }}</p>
+                        <p class="truncate text-[0.66rem] text-[#505A5F]">{{ $user->role_label }}</p>
                     </div>
                 </div>
-                <form action="{{ route('logout') }}" method="POST" class="mt-2">
+                <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button
                         type="submit"
                         title="Keluar"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 py-2 text-[0.78rem] font-semibold text-white/85 transition-colors hover:bg-red-600 hover:border-red-600 hover:text-white"
+                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-black/10 py-2 text-[0.76rem] font-semibold text-[#505A5F] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
                     >
                         <i data-lucide="log-out" class="h-3.5 w-3.5 shrink-0"></i>
                         <span x-show="!sidebarCollapsed">Keluar</span>
                     </button>
                 </form>
+                <button
+                    type="button"
+                    @click="toggleSidebar()"
+                    class="flex w-full items-center justify-center gap-2 rounded-xl px-2.5 py-2 text-[0.74rem] font-semibold text-[#6F777B] transition-colors hover:bg-[#F4F5F7] hover:text-[#0B0C0C]"
+                >
+                    <i x-show="!sidebarCollapsed" data-lucide="panel-left-close" class="h-4 w-4 shrink-0"></i>
+                    <i x-show="sidebarCollapsed" x-cloak data-lucide="panel-left-open" class="h-4 w-4 shrink-0"></i>
+                    <span x-show="!sidebarCollapsed">Ciutkan sidebar</span>
+                </button>
             </div>
         </aside>
 
@@ -235,59 +236,111 @@
                     </div>
                 @endif
 
-                <!-- SECTION 0: OVERVIEW / RINGKASAN -->
-                <section x-show="tab === 'overview'" x-transition.opacity.duration.150ms class="space-y-5">
-                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-                        <div class="card-spring rounded-2xl border border-black/[0.06] bg-white p-4">
-                            <p class="text-[0.68rem] font-semibold text-[#6B7280] uppercase">Total Tiket</p>
-                            <p class="font-mono-num mt-1.5 text-[1.65rem] font-bold text-[#111827]">{{ $stats['total_tickets'] }}</p>
-                        </div>
-                        <div class="card-spring rounded-2xl border border-black/[0.06] bg-white p-4">
-                            <p class="text-[0.68rem] font-semibold text-[#6B7280] uppercase">Menunggu CS</p>
-                            <p class="font-mono-num mt-1.5 text-[1.65rem] font-bold text-amber-700">{{ $stats['pending_cs'] }}</p>
-                        </div>
-                        <div class="card-spring rounded-2xl border border-black/[0.06] bg-white p-4">
-                            <p class="text-[0.68rem] font-semibold text-[#6B7280] uppercase">Di Instansi</p>
-                            <p class="font-mono-num mt-1.5 text-[1.65rem] font-bold text-[#111827]">{{ $stats['in_agency'] }}</p>
-                        </div>
-                        <div class="card-spring rounded-2xl border border-[#00703C] bg-[#00703C] p-4 text-white">
-                            <p class="text-[0.68rem] font-semibold text-white/80 uppercase">
-                                {{ $user->isCs() || $user->isSuperAdmin() ? 'Antrean Chat' : 'Tiket Selesai' }}
-                            </p>
-                            <p class="font-mono-num mt-1.5 text-[1.65rem] font-bold text-white">
-                                {{ $user->isCs() || $user->isSuperAdmin() ? $waitingChatCount : $stats['resolved'] }}
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Quick Shortcuts -->
-                    <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                        <div class="rounded-2xl border border-black/[0.06] bg-white p-5 lg:col-span-7">
-                            <div class="flex items-center justify-between">
-                                <h2 class="text-[0.95rem] font-bold text-[#111827]">Tiket Terbaru</h2>
-                                <button type="button" @click="switchTab('tiket')" class="text-[0.78rem] font-semibold text-[#111827] underline decoration-[#00703C] decoration-2 underline-offset-4">
-                                    Lihat semua →
-                                </button>
-                            </div>
-                            <ul class="mt-3.5 divide-y divide-black/[0.06]">
-                                @forelse ($tickets->take(4) as $t)
-                                    <li class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
-                                        <div class="min-w-0">
-                                            <div class="flex items-center gap-2">
-                                                <span class="font-mono-num text-[0.72rem] font-bold text-[#111827]">{{ $t->ticket_code }}</span>
-                                                <span class="rounded-full px-2 py-0.5 text-[0.65rem] font-bold {{ $t->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($t->status === 'submitted' ? 'bg-amber-100 text-amber-900' : 'bg-[#F3F2F1] text-[#111827]') }}">{{ $t->status_label }}</span>
+                <!-- SECTION 0: ACRU BENTO OVERVIEW / RINGKASAN -->
+                <section x-show="tab === 'overview'" x-transition.opacity.duration.150ms class="space-y-4">
+                    @php
+                        $resolveRate = $stats['total_tickets'] > 0
+                            ? (int) round(($stats['resolved'] / $stats['total_tickets']) * 100)
+                            : 100;
+                        $adminBars = [
+                            ['day' => 'Sen', 'h' => 38, 'active' => false],
+                            ['day' => 'Sel', 'h' => 52, 'active' => false],
+                            ['day' => 'Rab', 'h' => 64, 'active' => false],
+                            ['day' => 'Kam', 'h' => 88, 'active' => true],
+                            ['day' => 'Jum', 'h' => 58, 'active' => false],
+                            ['day' => 'Sab', 'h' => 34, 'active' => false],
+                            ['day' => 'Min', 'h' => 26, 'active' => false],
+                        ];
+                    @endphp
+                    <div class="grid grid-cols-1 gap-4 xl:grid-cols-12">
+                        <!-- Left 8 cols: Main Chart + 3 Vertical KPIs + Semicircle Gauge -->
+                        <div class="space-y-4 xl:col-span-8">
+                            <div class="acru-card p-5">
+                                <div class="grid grid-cols-1 gap-6 md:grid-cols-12">
+                                    <div class="md:col-span-8">
+                                        <div class="flex items-start justify-between gap-2">
+                                            <div>
+                                                <p class="text-[0.72rem] font-semibold text-[#505A5F]">Konsol Pengawasan · {{ $user->role_label }}</p>
+                                                <h2 class="font-mono-num mt-0.5 text-[1.7rem] leading-tight font-extrabold tracking-[-0.03em] text-[#0B0C0C]">
+                                                    {{ $stats['total_tickets'] }} <span class="text-[0.95rem] font-bold text-[#00703C]">Tiket Masuk</span>
+                                                </h2>
                                             </div>
-                                            <p class="mt-0.5 truncate text-[0.8rem] text-[#6B7280]">{{ $t->office_name }} · {{ $t->city }}</p>
+                                            <span class="rounded-full bg-[#E6F4EC] px-2.5 py-1 text-[0.68rem] font-bold text-[#005A30]">Live WIB</span>
                                         </div>
-                                        <span class="font-mono-num shrink-0 text-[0.8rem] font-bold text-red-700">+Rp {{ number_format($t->pungli_delta, 0, ',', '.') }}</span>
-                                    </li>
-                                @empty
-                                    <li class="py-6 text-center text-[0.82rem] text-[#6B7280]">Belum ada tiket masuk.</li>
-                                @endforelse
-                            </ul>
+
+                                        <div class="mt-5 flex h-32 items-end justify-between gap-2.5">
+                                            @foreach ($adminBars as $bar)
+                                                <div class="flex flex-1 flex-col items-center gap-1.5">
+                                                    <div class="flex h-24 w-full items-end justify-center">
+                                                        <div class="w-full max-w-[36px] rounded-xl {{ $bar['active'] ? 'bg-gradient-to-t from-[#00703C] to-[#84CC16]' : 'bg-[#F0F2F4]' }}" style="height: {{ $bar['h'] }}%;"></div>
+                                                    </div>
+                                                    <span class="text-[0.66rem] font-semibold text-[#6F777B]">{{ $bar['day'] }}</span>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+
+                                    <div class="flex flex-row justify-between gap-3 border-t border-black/[0.06] pt-4 md:col-span-4 md:flex-col md:border-t-0 md:border-l md:pt-0 md:pl-5">
+                                        <div>
+                                            <p class="text-[0.7rem] font-semibold text-[#6F777B]">Menunggu CS</p>
+                                            <p class="font-mono-num mt-0.5 text-[1.45rem] font-extrabold text-amber-700">{{ $stats['pending_cs'] }}</p>
+                                        </div>
+                                        <div class="md:border-t md:border-black/[0.05] md:pt-3">
+                                            <p class="text-[0.7rem] font-semibold text-[#6F777B]">Di Instansi</p>
+                                            <p class="font-mono-num mt-0.5 text-[1.45rem] font-extrabold text-[#0B0C0C]">{{ $stats['in_agency'] }}</p>
+                                        </div>
+                                        <div class="md:border-t md:border-black/[0.05] md:pt-3">
+                                            <p class="text-[0.7rem] font-semibold text-[#6F777B]">{{ $user->isCs() || $user->isSuperAdmin() ? 'Antrean Chat' : 'Tiket Selesai' }}</p>
+                                            <p class="font-mono-num mt-0.5 text-[1.45rem] font-extrabold text-[#005A30]">{{ $user->isCs() || $user->isSuperAdmin() ? $waitingChatCount : $stats['resolved'] }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="acru-card p-5">
+                                <div class="flex items-center justify-between">
+                                    <h2 class="text-[0.95rem] font-bold text-[#0B0C0C]">Tiket Terbaru</h2>
+                                    <button type="button" @click="switchTab('tiket')" class="text-[0.78rem] font-bold text-[#005A30] hover:underline">
+                                        Lihat semua →
+                                    </button>
+                                </div>
+                                <ul class="mt-3.5 divide-y divide-black/[0.06]">
+                                    @forelse ($tickets->take(4) as $t)
+                                        <li class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-2">
+                                                    <span class="font-mono-num text-[0.72rem] font-bold text-[#0B0C0C]">{{ $t->ticket_code }}</span>
+                                                    <span class="rounded-full px-2 py-0.5 text-[0.65rem] font-bold {{ $t->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($t->status === 'submitted' ? 'bg-amber-100 text-amber-900' : 'bg-[#F3F2F1] text-[#0B0C0C]') }}">{{ $t->status_label }}</span>
+                                                </div>
+                                                <p class="mt-0.5 truncate text-[0.8rem] text-[#505A5F]">{{ $t->office_name }} · {{ $t->city }}</p>
+                                            </div>
+                                            <span class="font-mono-num shrink-0 text-[0.8rem] font-extrabold text-[#D4351C]">+Rp {{ number_format($t->pungli_delta, 0, ',', '.') }}</span>
+                                        </li>
+                                    @empty
+                                        <li class="py-6 text-center text-[0.82rem] text-[#6F777B]">Belum ada tiket masuk.</li>
+                                    @endforelse
+                                </ul>
+                            </div>
                         </div>
 
-                        <div class="rounded-2xl border border-black/[0.06] bg-white p-5 lg:col-span-5 space-y-3">
+                        <!-- Right 4 cols: Semicircle Resolution Gauge + Quick Shortcuts -->
+                        <div class="space-y-4 xl:col-span-4">
+                            <div class="acru-card flex flex-col items-center p-5 text-center">
+                                <div class="w-full text-left">
+                                    <h3 class="text-[0.88rem] font-bold text-[#0B0C0C]">Tingkat Tindak Lanjut</h3>
+                                    <p class="text-[0.7rem] text-[#6F777B]">Rasio tiket selesai</p>
+                                </div>
+                                <svg class="mt-2 h-24 w-40" viewBox="0 0 180 100" fill="none" aria-hidden="true">
+                                    <path d="M 18 88 A 72 72 0 0 1 162 88" stroke="#F0F2F4" stroke-width="16" stroke-linecap="round"/>
+                                    <path d="M 18 88 A 72 72 0 0 1 132 30" stroke="#00703C" stroke-width="16" stroke-linecap="round"/>
+                                </svg>
+                                <div class="-mt-10">
+                                    <p class="font-mono-num text-[1.45rem] font-extrabold text-[#0B0C0C]">{{ $resolveRate }}%</p>
+                                    <p class="text-[0.68rem] font-semibold text-[#005A30]">{{ $stats['resolved'] }}/{{ $stats['total_tickets'] }} Tuntas</p>
+                                </div>
+                            </div>
+
+                            <div class="acru-card p-5 space-y-3">
                             <h2 class="text-[0.95rem] font-bold text-[#111827]">Aksi Cepat</h2>
                             <button type="button" @click="switchTab('tiket')" class="flex w-full items-center justify-between rounded-xl border border-black/[0.08] bg-[#F3F2F1] px-4 py-3 text-[0.84rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">
                                 <span class="flex items-center gap-2.5"><i data-lucide="ticket" class="h-4 w-4"></i> Proses Tiket Pelaporan</span>
@@ -309,6 +362,7 @@
                                     <i data-lucide="chevron-right" class="h-4 w-4"></i>
                                 </button>
                             @endif
+                            </div>
                         </div>
                     </div>
                 </section>

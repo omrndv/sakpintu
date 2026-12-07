@@ -3,10 +3,11 @@
 @section('title', 'Radar Anti-Pungli & Cek Tarif Resmi — SAKPINTU')
 
 @section('content')
-    <section class="border-b border-black/[0.06] bg-paper-band">
-        <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-            <h1 class="text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#111827] sm:text-[1.85rem]">
-                Radar Anti-Pungli & Cek Tarif Resmi
+    <section class="border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
+        <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+            <p class="text-[0.8125rem] font-medium text-[#005A30]">Transparansi tarif layanan</p>
+            <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                Radar Anti-Pungli &amp; Cek Tarif Resmi
             </h1>
         </div>
     </section>
@@ -19,7 +20,7 @@
                 if (window.location.hash === '#kalkulator-pungli') this.activeTab = 'kalkulator';
             }
         }"
-        class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8 space-y-6"
+        class="mx-auto max-w-7xl space-y-8 px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
     >
         <!-- Flash Messages -->
         @if (session('report_success'))
@@ -80,26 +81,26 @@
             ])->values()), '{{ $selectedSlug }}')"
             class="overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-2xs"
         >
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-[#F3F2F1] px-4 py-3.5 sm:px-6 sm:py-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#17191A]/[0.08] bg-[#F2F1EC]/70 px-6 py-5 sm:px-8">
                 <div>
-                    <h2 class="text-[1rem] font-bold text-[#111827]">Kalkulator Cek Pungli</h2>
-                    <p class="text-[0.78rem] text-[#6B7280]">Masukkan nominal yang diminta di loket untuk cek selisihnya.</p>
+                    <h2 class="text-[1.0625rem] font-semibold text-[#17191A]">Kalkulator Cek Pungli</h2>
+                    <p class="mt-0.5 text-[0.8125rem] text-[#4F5659]">Masukkan nominal yang diminta di loket untuk cek selisihnya terhadap tarif resmi.</p>
                 </div>
                 <button
                     type="button"
                     @click="simulatePungli()"
-                    class="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-[0.75rem] font-semibold text-red-700 hover:bg-red-100"
+                    class="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-[0.8125rem] font-medium text-red-700 transition-colors hover:bg-red-100"
                 >
                     Coba Simulasi Pungli
                 </button>
             </div>
 
-            <div data-ai-guide="radar-calculator-form" class="grid grid-cols-1 divide-y divide-black/[0.06] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+            <div data-ai-guide="radar-calculator-form" class="grid grid-cols-1 divide-y divide-[#17191A]/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
                 <!-- Left (5 cols): Inputs -->
-                <div class="space-y-4 p-4 sm:p-6 lg:col-span-5">
+                <div class="space-y-5 p-6 sm:p-8 lg:col-span-5">
                     <div>
-                        <label class="block text-[0.78rem] font-semibold text-[#111827]">Jenis Layanan Publik</label>
-                        <select x-model="selectedSlug" class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2.5 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                        <label class="block text-[0.8125rem] font-medium text-[#17191A]">Jenis layanan publik</label>
+                        <select x-model="selectedSlug" class="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#17191A]/15 bg-white px-3.5 py-2.5 text-[0.875rem] text-[#17191A] transition-colors focus:border-[#00703C] focus:outline-none">
                             <template x-for="srv in services" :key="srv.slug">
                                 <option :value="srv.slug" x-text="srv.short_name + ' — ' + srv.agency"></option>
                             </template>
@@ -135,25 +136,25 @@
                     </div>
                 </div>
 
-                <!-- Right (7 cols): Instant Verdict & SP4N-LAPOR! Draft (Natural flow, no vertical void) -->
-                <div class="space-y-4 p-4 sm:p-6 lg:col-span-7">
-                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                        <div class="rounded-xl border border-black/[0.06] bg-[#F3F2F1] p-3 sm:p-3.5">
-                            <p class="text-[0.65rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">Tarif Resmi</p>
-                            <p class="font-mono-num mt-1 text-[0.95rem] font-bold text-emerald-700 sm:text-[1.2rem]" x-text="formatRp(currentService()?.official_fee || 0)"></p>
+                <!-- Right (7 cols): Instant Verdict & SP4N-LAPOR! Draft -->
+                <div class="space-y-5 p-6 sm:p-8 lg:col-span-7">
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <div class="rounded-xl border border-[#17191A]/[0.06] bg-[#FAFAF7] p-4">
+                            <p class="text-[0.75rem] text-[#6E767A]">Tarif resmi</p>
+                            <p class="font-mono-num mt-1.5 text-[1rem] font-semibold text-[#005A30] sm:text-[1.25rem]" x-text="formatRp(currentService()?.official_fee || 0)"></p>
                         </div>
-                        <div class="rounded-xl border border-black/[0.06] bg-[#F3F2F1] p-3 sm:p-3.5">
-                            <p class="text-[0.65rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">Diminta</p>
-                            <p class="font-mono-num mt-1 text-[0.95rem] font-bold text-[#111827] sm:text-[1.2rem]" x-text="formatRp(amountAsked || 0)"></p>
+                        <div class="rounded-xl border border-[#17191A]/[0.06] bg-[#FAFAF7] p-4">
+                            <p class="text-[0.75rem] text-[#6E767A]">Diminta</p>
+                            <p class="font-mono-num mt-1.5 text-[1rem] font-semibold text-[#17191A] sm:text-[1.25rem]" x-text="formatRp(amountAsked || 0)"></p>
                         </div>
                         <div
-                            :class="delta() > 0 ? 'border-red-200 bg-red-50' : 'border-emerald-200 bg-[#E6F4EC]'"
-                            class="rounded-xl border p-3 sm:p-3.5"
+                            :class="delta() > 0 ? 'border-red-200 bg-red-50' : 'border-[#00703C]/20 bg-[#EAF4EE]'"
+                            class="rounded-xl border p-4"
                         >
-                            <p class="text-[0.65rem] font-semibold tracking-[0.04em] uppercase" :class="delta() > 0 ? 'text-red-700' : 'text-[#111827]'">
-                                <span x-text="delta() > 0 ? 'Selisih Pungli' : 'Status'"></span>
+                            <p class="text-[0.75rem]" :class="delta() > 0 ? 'text-red-700' : 'text-[#005A30]'">
+                                <span x-text="delta() > 0 ? 'Selisih pungli' : 'Status'"></span>
                             </p>
-                            <p class="font-mono-num mt-1 text-[0.95rem] font-bold sm:text-[1.2rem]" :class="delta() > 0 ? 'text-red-700' : 'text-emerald-800'" x-text="delta() > 0 ? '+' + formatRp(delta()) : 'Resmi'"></p>
+                            <p class="font-mono-num mt-1.5 text-[1rem] font-semibold sm:text-[1.25rem]" :class="delta() > 0 ? 'text-red-700' : 'text-[#005A30]'" x-text="delta() > 0 ? '+' + formatRp(delta()) : 'Resmi'"></p>
                         </div>
                     </div>
 

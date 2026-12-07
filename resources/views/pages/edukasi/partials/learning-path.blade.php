@@ -1,6 +1,6 @@
 {{-- Featured Learning Path: Persiapan sebelum ke loket --}}
 <section id="jalur-belajar" aria-labelledby="heading-jalur-belajar" class="edu-reveal border-y border-black/[0.07] bg-[#F3F2F1] py-12 sm:py-16">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div class="max-w-2xl">
                 <p class="text-xs font-bold tracking-[0.08em] text-[#005A30] uppercase">Jalur Belajar Utama</p>

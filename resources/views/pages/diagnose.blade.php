@@ -42,41 +42,42 @@
             })->values()->all()
             : [];
     @endphp
-    <!-- Compact Top Search Header (No AI Slop, Slim on Mobile) -->
-    <section class="no-print border-b border-black/[0.06] bg-paper-band">
-        <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+    <!-- Editorial Top Search Header -->
+    <section class="no-print border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
+        <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
             @unless ($isWargaPortal)
-                <h1 class="text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#111827] sm:text-[1.85rem]">
+                <p class="text-[0.8125rem] font-medium text-[#005A30]">Diagnosa lintas-instansi</p>
+                <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
                     Diagnosa Urusan &amp; Lembar Siap ke Loket
                 </h1>
             @endunless
 
-            <form action="{{ $diagnoseAction }}" method="GET" class="{{ $isWargaPortal ? '' : 'mt-3.5 sm:mt-4' }} max-w-3xl">
+            <form action="{{ $diagnoseAction }}" method="GET" class="{{ $isWargaPortal ? '' : 'mt-6' }} max-w-3xl">
                 <input type="hidden" name="kota" value="{{ $city }}">
-                <div class="flex flex-col gap-2 rounded-xl border border-black/12 bg-white p-1.5 shadow-[0_8px_24px_-12px_rgba(17,24,39,0.12)] focus-within:border-[#00703C] focus-within:ring-2 focus-within:ring-[#00703C]/15 sm:flex-row sm:items-center">
-                    <div class="flex flex-1 items-center gap-2.5 px-3" data-ai-guide="diagnose-search-input">
-                        <i data-lucide="search" class="h-4.5 w-4.5 shrink-0 text-[#94A3B8]"></i>
+                <div class="flex flex-col gap-2 rounded-xl border border-[#17191A]/15 bg-white p-2 shadow-[0_2px_12px_rgba(23,25,26,0.04)] focus-within:border-[#00703C] sm:flex-row sm:items-center">
+                    <div class="flex flex-1 items-center gap-3 px-3" data-ai-guide="diagnose-search-input">
+                        <i data-lucide="search" class="h-4 w-4 shrink-0 text-[#6E767A]"></i>
                         <input
                             type="text"
                             name="q"
                             value="{{ $query }}"
-                            placeholder="Misal: Dompet hilang, buat SIM, Paspor..."
-                            class="w-full appearance-none border-0 bg-transparent py-2 text-[16px] text-[#111827] placeholder:text-[#94A3B8] focus:outline-none focus:ring-0 sm:text-[0.9rem]"
+                            placeholder="Misal: Dompet hilang, buat SIM, Paspor"
+                            class="w-full appearance-none border-0 bg-transparent py-2 text-[16px] text-[#17191A] placeholder:text-[#6E767A] focus:outline-none focus:ring-0 sm:text-[0.9375rem]"
                         >
                     </div>
                     <button
                         type="submit"
                         data-ai-guide="diagnose-search-submit"
-                        class="btn-lime shrink-0 px-5 py-2.5 text-[0.875rem]"
+                        class="btn-gov min-h-[44px] shrink-0 px-5 py-2.5 text-[0.9375rem]"
                     >
                         Cari Syarat
-                        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                        <i data-lucide="arrow-right" class="h-4 w-4"></i>
                     </button>
                 </div>
             </form>
 
             <!-- Instant Quick Diagnosis Chips -->
-            <div data-ai-guide="diagnose-quick-chips" class="mt-3 flex flex-wrap items-center gap-1.5">
+            <div data-ai-guide="diagnose-quick-chips" class="mt-4 flex flex-wrap items-center gap-2">
                 @foreach ([
                     'Dompet hilang' => 'dompet hilang',
                     'Buat SIM C' => 'Buat SIM C baru',
@@ -86,7 +87,7 @@
                 ] as $label => $chipQuery)
                     <a
                         href="{{ route($isWargaPortal ? 'portal.warga.diagnose' : 'diagnose', ['q' => $chipQuery, 'kota' => $city]) }}"
-                        class="rounded-full border px-3 py-1 text-[0.72rem] font-semibold transition-colors {{ mb_strtolower($query) === mb_strtolower($chipQuery) ? 'border-[#00703C] bg-[#00703C] text-white' : 'border-black/10 bg-white text-[#111827] hover:border-[#00703C] hover:bg-[#E6F4EC] hover:text-[#005A30]' }}"
+                        class="rounded-lg border px-3.5 py-1.5 text-[0.8125rem] font-medium transition-colors {{ mb_strtolower($query) === mb_strtolower($chipQuery) ? 'border-[#00703C] bg-[#00703C] text-white' : 'border-[#17191A]/12 bg-white text-[#17191A] hover:border-[#00703C]/40 hover:bg-[#EAF4EE]/60 hover:text-[#005A30]' }}"
                     >
                         {{ $label }}
                     </a>
@@ -101,7 +102,7 @@
             diagnoseUrl: @js($diagnoseAction),
             chain: @js($chainPayload),
         })"
-        class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8"
+        class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
     >
         @if ($result && $result['chain']->isNotEmpty())
             @php
@@ -119,16 +120,16 @@
             @endphp
 
             <!-- City & Document Correction Bar (Preserves shared checklist progress!) -->
-            <div class="no-print mb-5 rounded-2xl border border-black/[0.08] bg-white p-4">
-                <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div class="no-print mb-6 rounded-2xl border border-[#17191A]/[0.08] bg-white p-5 sm:p-6">
+                <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Dokumen Terpilih:</span>
+                        <span class="text-[0.8125rem] font-medium text-[#6E767A]">Dokumen terpilih:</span>
                         @foreach ($docToggleOptions as $opt)
                             @php $isSelected = in_array($opt['slug'], $activeSlugs, true); @endphp
                             <button
                                 type="button"
                                 @click="toggleDocumentSlug('{{ $opt['slug'] }}')"
-                                class="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[0.76rem] font-semibold transition-colors {{ $isSelected ? 'border-[#00703C] bg-[#E6F4EC] text-[#005A30]' : 'border-black/12 bg-[#F3F2F1] text-[#505A5F] hover:text-[#111827]' }}"
+                                class="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[0.8125rem] font-medium transition-colors {{ $isSelected ? 'border-[#00703C]/30 bg-[#EAF4EE] text-[#005A30]' : 'border-[#17191A]/12 bg-[#FAFAF7] text-[#4F5659] hover:text-[#17191A]' }}"
                             >
                                 <span>{{ $isSelected ? '✓' : '+' }}</span>
                                 {{ $opt['label'] }}
@@ -136,18 +137,44 @@
                         @endforeach
                     </div>
 
-                    <div class="flex items-center gap-2">
-                        <label for="diagnose-city-select" class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Wilayah:</label>
-                        <select
-                            id="diagnose-city-select"
-                            x-model="city"
-                            @change="onCityChange()"
-                            class="rounded-lg border border-black/15 bg-[#F3F2F1] px-2.5 py-1.5 text-[0.78rem] font-semibold text-[#111827] focus:border-[#111827] focus:outline-none"
-                        >
-                            @foreach ($cities as $c)
-                                <option value="{{ $c }}">{{ $c }}</option>
-                            @endforeach
-                        </select>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-[0.8125rem] font-medium text-[#6E767A]">Wilayah:</span>
+                        <div x-data="{ cityOpen: false }" @keydown.escape.window="cityOpen = false" class="relative">
+                            <button
+                                type="button"
+                                @click="cityOpen = !cityOpen"
+                                :aria-expanded="cityOpen.toString()"
+                                aria-haspopup="listbox"
+                                aria-label="Pilih wilayah"
+                                class="inline-flex min-h-[38px] items-center justify-between gap-2.5 rounded-lg border border-[#17191A]/15 bg-[#FAFAF7] px-3 py-1.5 text-[0.8125rem] font-medium text-[#17191A] transition-colors hover:border-[#17191A]/30 focus:border-[#00703C] focus:outline-none"
+                            >
+                                <span x-text="city"></span>
+                                <i data-lucide="chevron-down" class="h-3.5 w-3.5 shrink-0 text-[#6E767A] transition-transform duration-150" :class="cityOpen ? 'rotate-180' : ''"></i>
+                            </button>
+
+                            <div
+                                x-show="cityOpen"
+                                x-cloak
+                                x-transition.opacity.duration.150ms
+                                @click.outside="cityOpen = false"
+                                role="listbox"
+                                class="absolute right-0 z-30 mt-2 w-40 overflow-hidden rounded-xl border border-[#17191A]/12 bg-white p-1.5 shadow-lg"
+                            >
+                                @foreach ($cities as $c)
+                                    <button
+                                        type="button"
+                                        role="option"
+                                        @click="city = @js($c); cityOpen = false; onCityChange()"
+                                        :aria-selected="(city === @js($c)).toString()"
+                                        :class="city === @js($c) ? 'bg-[#EAF4EE] text-[#005A30] font-medium' : 'text-[#17191A] hover:bg-[#F2F1EC]'"
+                                        class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left text-[0.8125rem] transition-colors"
+                                    >
+                                        <span>{{ $c }}</span>
+                                        <i x-show="city === @js($c)" data-lucide="check" class="h-3.5 w-3.5 text-[#00703C]"></i>
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -194,22 +221,22 @@
             @endif
 
             <!-- 2-COLUMN MEJA PERSIAPAN WARGA (Left 8: Checklist Stages | Right 4: Sticky Lembar Siap ke Loket) -->
-            <div class="no-print grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-                <div class="space-y-4 lg:col-span-8">
+            <div class="no-print grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+                <div class="space-y-6 lg:col-span-8">
 
             <!-- Compact Summary Strip -->
-            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/[0.08] bg-white p-4">
-                <div class="flex items-center gap-4 sm:gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#17191A]/[0.08] bg-white p-5 sm:p-6">
+                <div class="flex items-center gap-5 sm:gap-8">
                     <div>
-                        <p class="text-[0.68rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">Urutan</p>
-                        <p class="font-mono-num text-[1.05rem] font-bold text-[#111827] sm:text-[1.2rem]">
+                        <p class="text-[0.75rem] text-[#6E767A]">Urutan</p>
+                        <p class="font-mono-num mt-0.5 text-[1.125rem] font-semibold text-[#17191A] sm:text-[1.25rem]">
                             {{ $chain->count() }} Tahap
                         </p>
                     </div>
-                    <div class="h-7 w-px bg-black/10"></div>
+                    <div class="h-8 w-px bg-[#17191A]/10"></div>
                     <div>
-                        <p class="text-[0.68rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">Total Tarif Resmi</p>
-                        <p class="font-mono-num text-[1.05rem] font-bold sm:text-[1.2rem] {{ $result['total_official_fee'] === 0 ? 'text-emerald-700' : 'text-[#111827]' }}">
+                        <p class="text-[0.75rem] text-[#6E767A]">Total tarif resmi</p>
+                        <p class="font-mono-num mt-0.5 text-[1.125rem] font-semibold sm:text-[1.25rem] {{ $result['total_official_fee'] === 0 ? 'text-[#005A30]' : 'text-[#17191A]' }}">
                             {{ $result['total_official_fee'] === 0 ? 'Rp 0 (Gratis)' : 'Rp ' . number_format($result['total_official_fee'], 0, ',', '.') }}
                         </p>
                     </div>

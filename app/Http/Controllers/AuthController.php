@@ -27,6 +27,21 @@ class AuthController extends Controller
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
+    public function showRegister(): Response|RedirectResponse
+    {
+        if (Auth::check() && ! session()->has('errors')) {
+            $user = Auth::user();
+
+            return redirect()->to($user->isStaff() ? route('admin.portal') : route('portal.warga'));
+        }
+
+        return response()
+            ->view('pages.auth-register', [
+                'googleOAuthConfigured' => $this->isGoogleOAuthConfigured(),
+            ])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+    }
+
     public function login(Request $request): RedirectResponse
     {
         $request->merge([

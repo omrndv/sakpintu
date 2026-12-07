@@ -16,13 +16,13 @@
     @toggle-saka-voice.window="toggleLiveVoice()"
     class="no-print fixed right-3 bottom-[4.75rem] z-[9996] max-w-[calc(100vw-1.5rem)] lg:right-5 lg:bottom-5"
 >
-    <!-- 1. COMPACT FLOATING LAUNCHER PILL (Bottom-Right, Mobile & Desktop) -->
+    <!-- 1. COMPACT FLOATING LAUNCHER PILL (Desktop lg+ only — Mobile uses dedicated top-bar Saka AI trigger so zero content/buttons are ever blocked!) -->
     <button
         x-show="!panelOpen && !guidingActive"
         type="button"
         @click="openPanel()"
         aria-label="Buka Asisten AI Saka & Live Chat CS"
-        class="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#0B0C0C]/15 bg-[#0B0C0C] px-2.5 py-1.5 text-white shadow-[0_12px_28px_-10px_rgba(11,12,12,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005A30] active:scale-[0.98] md:gap-2.5 md:py-2 md:pr-4 md:pl-2"
+        class="group hidden max-w-full items-center gap-2.5 rounded-full border border-[#0B0C0C]/15 bg-[#0B0C0C] py-2 pr-4 pl-2 text-white shadow-[0_12px_28px_-10px_rgba(11,12,12,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005A30] active:scale-[0.98] lg:inline-flex"
     >
         <!-- Compact Saka 3D Avatar -->
         <span class="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#00703C] p-1 md:h-8 md:w-8">
@@ -131,12 +131,8 @@
                                 <rect x="8.5" y="13" width="19" height="11.5" rx="5.5" fill="#0B1F17"/>
                                 <circle class="saka-eye" cx="14.2" cy="17.8" :r="state === 'listening' ? 2.1 : 1.7" :fill="state === 'thinking' ? '#93C5FD' : '#6EE7B7'"/>
                                 <circle class="saka-eye" cx="21.8" cy="17.8" :r="state === 'listening' ? 2.1 : 1.7" :fill="state === 'thinking' ? '#93C5FD' : '#6EE7B7'"/>
-                                <template x-if="state === 'speaking'">
-                                    <rect class="saka-mouth-speaking" x="14.8" y="20.4" width="6.4" height="2.6" rx="1.3" fill="#34D399"/>
-                                </template>
-                                <template x-if="state !== 'speaking'">
-                                    <path d="M15 21.4C16.3 22.5 19.7 22.5 21 21.4" stroke="#A7F3D0" stroke-width="1.5" stroke-linecap="round"/>
-                                </template>
+                                <rect x-show="state === 'speaking'" class="saka-mouth-speaking" x="14.8" y="20.4" width="6.4" height="2.6" rx="1.3" fill="#34D399"/>
+                                <path x-show="state !== 'speaking'" d="M15 21.4C16.3 22.5 19.7 22.5 21 21.4" stroke="#A7F3D0" stroke-width="1.5" stroke-linecap="round"/>
                             </svg>
                         </div>
                     </template>

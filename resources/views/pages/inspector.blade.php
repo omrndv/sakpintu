@@ -3,15 +3,18 @@
 @section('title', 'Inspektor & Kompresor Berkas On-Device — SAKPINTU')
 
 @section('content')
-    <section class="border-b border-black/[0.06] bg-paper-band">
-        <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <h1 class="text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#111827] sm:text-[1.85rem]">
-                    Cek & Kompres Foto Berkas
-                </h1>
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-[0.72rem] font-semibold text-[#111827] shadow-2xs">
-                    <i data-lucide="shield-check" class="h-3.5 w-3.5 text-[#00703C]"></i>
-                    100% Lokal di Perangkat
+    <section class="border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
+        <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <p class="text-[0.8125rem] font-medium text-[#005A30]">Inspektor berkas on-device</p>
+                    <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                        Cek &amp; Kompres Foto Berkas
+                    </h1>
+                </div>
+                <span class="inline-flex items-center gap-2 rounded-lg border border-[#17191A]/10 bg-white px-3.5 py-2 text-[0.8125rem] font-medium text-[#17191A]">
+                    <i data-lucide="shield-check" class="h-4 w-4 text-[#00703C]"></i>
+                    100% lokal di perangkat
                 </span>
             </div>
         </div>
@@ -22,7 +25,7 @@
             itemId: @js($itemId),
             returnTo: @js($returnTo),
         })"
-        class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
+        class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
     >
         @if ($contextService || $returnTo)
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1D70B8] bg-[#E8F1FA]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
@@ -42,29 +45,29 @@
             </div>
         @endif
 
-        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <!-- Left (7 cols): Upload FIRST on mobile (iLovePDF style), Preset right below -->
-            <div class="flex flex-col gap-4 lg:col-span-7">
+            <div class="flex flex-col gap-6 lg:col-span-7">
                 <!-- Portal Preset Selector (2nd on mobile, 1st on desktop) -->
-                <div data-ai-guide="inspector-presets" class="order-2 rounded-2xl border border-black/[0.08] bg-white p-4 sm:order-1">
-                    <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Target Standar Portal</p>
-                    <div class="mt-2.5 grid grid-cols-3 gap-2">
+                <div data-ai-guide="inspector-presets" class="order-2 rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:order-1">
+                    <p class="text-[0.8125rem] font-medium text-[#4F5659]">Target standar portal</p>
+                    <div class="mt-3.5 grid grid-cols-3 gap-3">
                         <template x-for="preset in presets" :key="preset.id">
                             <button
                                 type="button"
                                 @click="selectPreset(preset.id)"
-                                :class="activePreset === preset.id ? 'border-[#00703C] bg-[#E6F4EC] text-[#005A30]' : 'border-black/10 bg-[#F3F2F1] text-[#6B7280] hover:text-[#111827]'"
-                                class="rounded-xl border px-2 py-2 text-center transition-colors sm:px-3 sm:text-left"
+                                :class="activePreset === preset.id ? 'border-[#00703C] bg-[#EAF4EE] text-[#005A30]' : 'border-[#17191A]/10 bg-[#FAFAF7] text-[#4F5659] hover:text-[#17191A]'"
+                                class="rounded-xl border px-3 py-3 text-center transition-colors sm:px-4 sm:text-left"
                             >
-                                <span class="block text-[0.74rem] font-bold leading-tight sm:text-[0.82rem]" x-text="preset.name"></span>
-                                <span class="font-mono-num mt-0.5 block text-[0.68rem] opacity-80" x-text="'≤' + preset.maxKb + ' KB'"></span>
+                                <span class="block text-[0.8125rem] font-semibold leading-tight sm:text-[0.875rem]" x-text="preset.name"></span>
+                                <span class="font-mono-num mt-1 block text-[0.75rem] opacity-80" x-text="'≤' + preset.maxKb + ' KB'"></span>
                             </button>
                         </template>
                     </div>
                 </div>
 
                 <!-- Upload / Preview Box (1st on mobile — instant iLovePDF feel!) -->
-                <div class="order-1 rounded-2xl border border-black/[0.08] bg-white p-4 sm:order-2 sm:p-5">
+                <div class="order-1 rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:order-2 sm:p-8">
                     <div
                         x-show="!previewUrl"
                         @dragover.prevent="dragging = true"
@@ -135,17 +138,17 @@
                 </div>
             </div>
 
-            <!-- Right (5 cols): Unified Ink/Lime Quality Panel + Auto-Compressor -->
-            <aside class="space-y-4 lg:col-span-5">
-                <div class="rounded-2xl border border-black/[0.08] bg-white p-5">
-                    <div class="flex items-center justify-between border-b border-black/[0.06] pb-4">
-                        <h2 class="text-[0.95rem] font-bold text-[#111827]">Hasil Inspeksi Kualitas</h2>
+            <!-- Right (5 cols): Unified Quality Panel + Auto-Compressor -->
+            <aside class="space-y-6 lg:col-span-5">
+                <div class="rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:p-7">
+                    <div class="flex items-center justify-between border-b border-[#17191A]/[0.08] pb-4">
+                        <h2 class="text-[1.0625rem] font-semibold text-[#17191A]">Hasil inspeksi kualitas</h2>
                         <span
                             x-show="analysis"
                             x-cloak
-                            :class="analysis?.ready ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-amber-100 text-amber-900'"
-                            class="rounded-full px-2.5 py-0.5 text-[0.72rem] font-bold"
-                            x-text="analysis?.ready ? 'Siap Unggah' : 'Perlu Perbaikan'"
+                            :class="analysis?.ready ? 'bg-[#EAF4EE] text-[#005A30]' : 'bg-amber-100 text-amber-900'"
+                            class="rounded-md px-2.5 py-1 text-[0.75rem] font-medium"
+                            x-text="analysis?.ready ? 'Siap unggah' : 'Perlu perbaikan'"
                         ></span>
                     </div>
 

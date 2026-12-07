@@ -3,9 +3,10 @@
 @section('title', 'Studio Surat Resmi A4 — SAKPINTU')
 
 @section('content')
-    <section class="no-print border-b border-black/[0.06] bg-paper-band">
-        <div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-            <h1 class="text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#111827] sm:text-[1.85rem]">
+    <section class="no-print border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
+        <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+            <p class="text-[0.8125rem] font-medium text-[#005A30]">Studio dokumen resmi</p>
+            <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
                 Buat Surat Resmi A4
             </h1>
         </div>
@@ -13,7 +14,7 @@
 
     <div
         x-data="{ ...letterStudio('{{ $initialTemplate }}'), mobileTab: 'form' }"
-        class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8"
+        class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
     >
         @if ($contextService)
             <div class="no-print mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#1D70B8] bg-[#E8F1FA]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
@@ -44,32 +45,32 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             <!-- Left (5 cols): Form Controls -->
             <div
                 :class="mobileTab === 'form' ? 'block' : 'hidden lg:block'"
-                class="no-print space-y-4 lg:col-span-5"
+                class="no-print space-y-6 lg:col-span-5"
             >
                 <!-- Template Picker -->
-                <div data-ai-guide="studio-template-picker" class="rounded-2xl border border-black/[0.08] bg-white p-4">
-                    <div class="flex items-center justify-between">
-                        <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Pilih Jenis Surat</p>
+                <div data-ai-guide="studio-template-picker" class="rounded-2xl border border-[#17191A]/[0.08] bg-white p-6">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-[0.8125rem] font-medium text-[#4F5659]">Pilih jenis surat</p>
                         <button
                             type="button"
                             data-ai-guide="studio-fill-example"
                             @click="fillExample()"
-                            class="rounded-lg border border-black/12 bg-[#F3F2F1] px-2.5 py-1 text-[0.72rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]"
+                            class="rounded-lg border border-[#17191A]/12 bg-[#FAFAF7] px-3 py-1.5 text-[0.75rem] font-medium text-[#17191A] transition-colors hover:border-[#00703C]/40 hover:bg-[#EAF4EE] hover:text-[#005A30]"
                         >
                             Isi contoh otomatis
                         </button>
                     </div>
-                    <div class="mt-2.5 grid grid-cols-2 gap-2">
+                    <div class="mt-3.5 grid grid-cols-2 gap-2.5">
                         <template x-for="tpl in templates" :key="tpl.id">
                             <button
                                 type="button"
                                 @click="template = tpl.id"
-                                :class="template === tpl.id ? 'border-[#111827] bg-[#111827] text-white' : 'border-black/10 bg-[#F3F2F1] text-[#6B7280] hover:text-[#111827]'"
-                                class="rounded-xl border px-3 py-2.5 text-left text-[0.78rem] font-semibold transition-colors"
+                                :class="template === tpl.id ? 'border-[#17191A] bg-[#17191A] text-white' : 'border-[#17191A]/10 bg-[#FAFAF7] text-[#4F5659] hover:text-[#17191A]'"
+                                class="rounded-xl border px-3.5 py-2.5 text-left text-[0.8125rem] font-medium transition-colors"
                                 x-text="tpl.label"
                             ></button>
                         </template>
@@ -77,8 +78,8 @@
                 </div>
 
                 <!-- Data Pemohon Form -->
-                <div class="rounded-2xl border border-black/[0.08] bg-white p-4 sm:p-5 space-y-4">
-                    <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Data Pemohon</p>
+                <div class="space-y-5 rounded-2xl border border-[#17191A]/[0.08] bg-white p-6">
+                    <p class="text-[0.8125rem] font-medium text-[#4F5659]">Data pemohon</p>
 
                     <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div class="sm:col-span-2">

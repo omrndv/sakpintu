@@ -191,7 +191,7 @@
                     x-model="selectedCity"
                     @change="onCityChange()"
                     aria-label="Pilih kota"
-                    class="shrink-0 rounded-full border border-black/10 bg-white/95 px-2.5 py-1 text-[0.7rem] font-bold text-[#111827] shadow-xs backdrop-blur-md focus:outline-none"
+                    class="shrink-0 rounded-full border border-[#17191A]/12 bg-white/95 px-3 py-1.5 text-[0.75rem] font-medium text-[#17191A] shadow-xs backdrop-blur-md focus:outline-none"
                 >
                     <option value="Semua">Semua Kota</option>
                     <template x-for="c in cities" :key="c">
@@ -215,7 +215,7 @@
                 x-transition:enter-end="opacity-100 translate-y-0"
                 class="pointer-events-auto rounded-2xl border border-black/10 bg-white/98 p-2.5 shadow-xl backdrop-blur-md md:hidden"
             >
-                <p class="mb-2 px-1 text-[0.68rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Saran Urusan Cepat</p>
+                <p class="mb-2 px-1 text-[0.75rem] font-medium text-[#6E767A]">Saran urusan cepat</p>
                 <div class="flex flex-wrap gap-1.5">
                     @foreach ($goalChips as $chip)
                         <button
@@ -282,34 +282,68 @@
         <!-- ===================================================================== -->
         <!-- TOP-RIGHT FLOATING ACTION BAR & RADAR LEGEND (Desktop / iPad md+)     -->
         <!-- ===================================================================== -->
-        <div class="pointer-events-none absolute top-4 right-4 z-[440] hidden flex-col items-end gap-2 md:flex">
-            <div class="pointer-events-auto flex items-center gap-2">
+        <div class="pointer-events-none absolute top-5 right-6 z-[440] hidden flex-col items-end gap-2.5 md:flex">
+            <div class="pointer-events-auto flex items-center gap-2.5">
                 <button
                     type="button"
                     @click="locateUser()"
-                    :class="gpsActive ? 'bg-[#111827] text-white border-[#111827]' : 'bg-white/95 text-[#111827] border-black/10 hover:border-[#111827]'"
-                    class="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-[0.78rem] font-bold shadow-md backdrop-blur-md transition-colors"
+                    :class="gpsActive ? 'bg-[#17191A] text-white border-[#17191A]' : 'bg-white/95 text-[#17191A] border-[#17191A]/12 hover:border-[#17191A]/30'"
+                    class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-3.5 py-2 text-[0.8125rem] font-medium shadow-md backdrop-blur-md transition-colors"
                 >
                     <i data-lucide="crosshair" class="h-3.5 w-3.5" :class="gpsLoading ? 'animate-spin' : ''"></i>
                     <span x-text="gpsLoading ? 'Mencari GPS...' : (gpsActive ? 'GPS Aktif' : 'GPS Saya')"></span>
                 </button>
 
-                <select
-                    x-model="selectedCity"
-                    @change="onCityChange()"
-                    aria-label="Pilih kota"
-                    class="rounded-xl border border-black/10 bg-white/95 px-3 py-2 text-[0.78rem] font-bold text-[#111827] shadow-md backdrop-blur-md focus:border-[#111827] focus:outline-none"
-                >
-                    <option value="Semua">Semua Kota</option>
-                    <template x-for="c in cities" :key="c">
-                        <option :value="c" x-text="c"></option>
-                    </template>
-                </select>
+                <div x-data="{ cityOpen: false }" @keydown.escape.window="cityOpen = false" class="relative">
+                    <button
+                        type="button"
+                        @click="cityOpen = !cityOpen"
+                        :aria-expanded="cityOpen.toString()"
+                        aria-haspopup="listbox"
+                        aria-label="Pilih kota"
+                        class="inline-flex min-h-[40px] items-center justify-between gap-2.5 rounded-xl border border-[#17191A]/12 bg-white/95 px-3.5 py-2 text-[0.8125rem] font-medium text-[#17191A] shadow-md backdrop-blur-md transition-colors hover:border-[#17191A]/30 focus:outline-none"
+                    >
+                        <span x-text="selectedCity === 'Semua' ? 'Semua Kota' : selectedCity"></span>
+                        <i data-lucide="chevron-down" class="h-3.5 w-3.5 shrink-0 text-[#6E767A] transition-transform duration-150" :class="cityOpen ? 'rotate-180' : ''"></i>
+                    </button>
+
+                    <div
+                        x-show="cityOpen"
+                        x-cloak
+                        x-transition.opacity.duration.150ms
+                        @click.outside="cityOpen = false"
+                        role="listbox"
+                        class="absolute right-0 z-50 mt-2 w-44 overflow-hidden rounded-xl border border-[#17191A]/12 bg-white p-1.5 shadow-xl"
+                    >
+                        <button
+                            type="button"
+                            role="option"
+                            @click="selectedCity = 'Semua'; cityOpen = false; onCityChange()"
+                            :class="selectedCity === 'Semua' ? 'bg-[#EAF4EE] text-[#005A30] font-medium' : 'text-[#17191A] hover:bg-[#F2F1EC]'"
+                            class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left text-[0.8125rem] transition-colors"
+                        >
+                            <span>Semua Kota</span>
+                            <i x-show="selectedCity === 'Semua'" data-lucide="check" class="h-3.5 w-3.5 text-[#00703C]"></i>
+                        </button>
+                        <template x-for="c in cities" :key="c">
+                            <button
+                                type="button"
+                                role="option"
+                                @click="selectedCity = c; cityOpen = false; onCityChange()"
+                                :class="selectedCity === c ? 'bg-[#EAF4EE] text-[#005A30] font-medium' : 'text-[#17191A] hover:bg-[#F2F1EC]'"
+                                class="flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left text-[0.8125rem] transition-colors"
+                            >
+                                <span x-text="c"></span>
+                                <i x-show="selectedCity === c" data-lucide="check" class="h-3.5 w-3.5 text-[#00703C]"></i>
+                            </button>
+                        </template>
+                    </div>
+                </div>
 
                 <a
                     href="{{ route('portal.warga', ['tab' => 'lapor']) }}"
                     data-ai-guide="peta-lapor-button"
-                    class="btn-lime rounded-xl px-3.5 py-2 text-[0.78rem] shadow-md"
+                    class="btn-gov min-h-[40px] rounded-xl px-4 py-2 text-[0.8125rem] shadow-md"
                 >
                     <i data-lucide="shield-alert" class="h-3.5 w-3.5"></i>
                     Lapor Pungli

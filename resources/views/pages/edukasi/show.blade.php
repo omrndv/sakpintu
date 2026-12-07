@@ -4,10 +4,10 @@
 
 @section('content')
 <div
-    class="edu-page bg-white py-8 sm:py-12"
+    class="edu-page bg-[#FAFAF7] py-10 sm:py-14 lg:py-16"
     x-data="sakpintuEducationDetail({ slug: @js($module['slug']) })"
 >
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         {{-- Breadcrumb & Back to Catalog --}}
         <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] pb-4 text-xs font-semibold text-[#505A5F]">
             <ol class="flex flex-wrap items-center gap-1.5">
@@ -24,19 +24,19 @@
         </nav>
 
         {{-- Header Block --}}
-        <header class="mt-6 max-w-3xl">
-            <div class="flex flex-wrap items-center gap-3">
+        <header class="mt-8 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-3.5">
                 <x-bento-icon :name="$module['icon']" size="md" />
                 <div>
-                    <p class="text-xs font-bold tracking-[0.06em] text-[#005A30] uppercase">{{ $module['category_label'] }}</p>
-                    <p class="mt-0.5 text-xs font-semibold text-[#6F777B]">Estimasi baca {{ $module['read_time'] }} • Akses publik tanpa login</p>
+                    <p class="text-[0.8125rem] font-medium text-[#005A30]">{{ $module['category_label'] }}</p>
+                    <p class="mt-0.5 text-[0.75rem] text-[#6E767A]">Estimasi baca {{ $module['read_time'] }} · Akses publik tanpa login</p>
                 </div>
             </div>
 
-            <h1 class="mt-4 text-2xl font-extrabold leading-tight tracking-[-0.025em] text-[#0B0C0C] sm:text-4xl">
+            <h1 class="mt-5 text-[1.875rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[#17191A] sm:text-[2.5rem]">
                 {{ $module['title'] }}
             </h1>
-            <p class="mt-3 text-base leading-relaxed text-[#505A5F] sm:text-lg">
+            <p class="mt-4 text-[1.0625rem] leading-[1.65] text-[#4F5659]">
                 {{ $module['summary'] }}
             </p>
 

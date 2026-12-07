@@ -1,6 +1,6 @@
 {{-- Civic Quest: Interactive Scenario Simulator (Synthetic Data Only) --}}
 <section id="civic-quest" aria-labelledby="heading-civic-quest" class="edu-reveal py-14 sm:py-16">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div class="max-w-2xl">
                 <p class="text-xs font-bold tracking-[0.08em] text-[#005A30] uppercase">Civic Quest — Simulasi Interaktif</p>
