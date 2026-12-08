@@ -29,8 +29,10 @@
             ['route' => 'inspector', 'short' => 'Berkas', 'icon' => 'scan-eye'],
         ];
         $moreActive = request()->routeIs('edukasi.*', 'dompet.ajaib', 'studio', 'radar', 'portal.warga', 'admin.*', 'login');
+        $isFullBleedMap = request()->routeIs('maps');
     @endphp
 
+    @unless ($isFullBleedMap)
     <!-- Top Navigation Bar -->
     <header class="no-print sticky top-0 z-40 border-b border-[#17191A]/[0.08] bg-[#FAFAF7]/95 backdrop-blur-md">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 sm:px-10 lg:h-[72px] lg:px-12">
@@ -145,19 +147,8 @@
                 </a>
             </nav>
 
-            <!-- Right Auth / Unified Saka & Chat / Portal Actions -->
+            <!-- Right Auth / Portal Actions -->
             <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-                @if (! request()->routeIs('admin.*'))
-                    <button
-                        type="button"
-                        @click="$dispatch('open-sakpintu-chat')"
-                        aria-label="Buka Asisten Saka AI & Live Chat CS"
-                        class="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B0C0C] hover:bg-[#E6F4EC] hover:text-[#005A30] md:px-3 md:text-[0.78rem] lg:hidden"
-                    >
-                        <i data-lucide="message-circle" class="h-3.5 w-3.5 shrink-0 text-[#00703C]"></i>
-                        <span>Saka AI</span>
-                    </button>
-                @endif
                 @auth
                     <!-- Sleek Profile Avatar Dropdown (No exposed Logout or competing lime CTA!) -->
                     <div x-data="{ profileOpen: false }" class="relative">
@@ -223,8 +214,8 @@
             </div>
         </div>
     </header>
+    @endunless
 
-    @php $isFullBleedMap = request()->routeIs('maps'); @endphp
     <!-- Main Workspace -->
     <main class="flex-1 {{ $isFullBleedMap ? 'pb-0' : 'pb-24 lg:pb-0' }}">
         @yield('content')
@@ -315,6 +306,7 @@
     </footer>
     @endunless
 
+    @unless ($isFullBleedMap)
     <!-- App-Like Mobile/Tablet Fixed Bottom Navigation Bar -->
     <nav
         aria-label="Navigasi aplikasi mobile"
@@ -351,6 +343,7 @@
             </button>
         </div>
     </nav>
+    @endunless
 
     <!-- Mobile "Lainnya" Bottom Sheet (Swipe down, wheel-overscroll, click handle/×/backdrop to close) -->
     <div

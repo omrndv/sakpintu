@@ -56,74 +56,391 @@ const CARD_SPECS = [
     },
 ];
 
+function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+}
+
+function drawBlurredText(ctx, text, x, y, font, color, blurPx = 8) {
+    ctx.save();
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.filter = `blur(${blurPx}px)`;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+}
+
+function drawBlurredPortrait(ctx, x, y, w, h, bgColor) {
+    ctx.save();
+    roundRectPath(ctx, x, y, w, h, 14);
+    ctx.clip();
+
+    // Official red/blue photo background
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(x, y, w, h);
+
+    // Realistic portrait silhouette blurred for privacy
+    ctx.filter = 'blur(9px)';
+    // Shoulders / formal batik/shirt collar
+    ctx.fillStyle = '#1E293B';
+    ctx.beginPath();
+    ctx.ellipse(x + w / 2, y + h + 12, w * 0.48, h * 0.38, 0, Math.PI, 0);
+    ctx.fill();
+    // Neck
+    ctx.fillStyle = '#D9A78B';
+    ctx.fillRect(x + w * 0.39, y + h * 0.56, w * 0.22, h * 0.16);
+    // Head / Face
+    ctx.fillStyle = '#E6B89C';
+    ctx.beginPath();
+    ctx.ellipse(x + w / 2, y + h * 0.42, w * 0.24, h * 0.23, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Hair
+    ctx.fillStyle = '#17191A';
+    ctx.beginPath();
+    ctx.ellipse(x + w / 2, y + h * 0.27, w * 0.25, h * 0.14, 0, Math.PI, 0);
+    ctx.fill();
+    ctx.restore();
+
+    // Subtle frosted privacy badge over photo bottom
+    ctx.save();
+    roundRectPath(ctx, x + 8, y + h - 28, w - 16, 20, 6);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('PRIVASI BLUR', x + w / 2, y + h - 14);
+    ctx.restore();
+
+    // Crisp border
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+    ctx.lineWidth = 3;
+    roundRectPath(ctx, x, y, w, h, 14);
+    ctx.stroke();
+}
+
+function drawGuillocheWaves(ctx, w, h, strokeColor) {
+    ctx.save();
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < 8; i++) {
+        ctx.beginPath();
+        const baseY = 90 + i * 38;
+        for (let x = 0; x <= w; x += 24) {
+            const y = baseY + Math.sin(x * 0.015 + i * 0.65) * 18;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+    }
+    ctx.restore();
+}
+
 function createCardTexture(spec) {
+    const W = 1024;
+    const H = 640;
     const canvas = document.createElement('canvas');
-    canvas.width = 512;
-    canvas.height = 320;
+    canvas.width = W;
+    canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Card background gradient
-    const grad = ctx.createLinearGradient(0, 0, 0, 320);
-    grad.addColorStop(0, spec.bgTop);
-    grad.addColorStop(0.36, spec.bgTop);
-    grad.addColorStop(0.37, spec.bgBottom);
-    grad.addColorStop(1, spec.bgBottom);
-    ctx.fillStyle = grad;
+    ctx.save();
+    roundRectPath(ctx, 0, 0, W, H, 36);
+    ctx.clip();
 
-    // Rounded rectangle
-    const r = 24;
-    ctx.beginPath();
-    ctx.moveTo(r, 0);
-    ctx.lineTo(512 - r, 0);
-    ctx.quadraticCurveTo(512, 0, 512, r);
-    ctx.lineTo(512, 320 - r);
-    ctx.quadraticCurveTo(512, 320, 512 - r, 320);
-    ctx.lineTo(r, 320);
-    ctx.quadraticCurveTo(0, 320, 0, 320 - r);
-    ctx.lineTo(0, r);
-    ctx.quadraticCurveTo(0, 0, r, 0);
-    ctx.closePath();
-    ctx.fill();
+    if (spec.key === 'ktp') {
+        // Authentic Indonesian e-KTP Cyan-Sky Blue Security Background
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#7DD3FC');
+        bg.addColorStop(0.45, '#BAE6FD');
+        bg.addColorStop(1, '#38BDF8');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
 
-    // Header text
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(spec.label, 28, 56);
+        drawGuillocheWaves(ctx, W, H, 'rgba(2, 132, 199, 0.16)');
 
-    ctx.fillStyle = 'rgba(255,255,255,0.82)';
-    ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(spec.sub, 28, 86);
+        // Top official header
+        ctx.fillStyle = '#0C4A6E';
+        ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('PROVINSI JAWA TENGAH', W / 2, 58);
+        ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('KOTA SEMARANG', W / 2, 92);
 
-    // Chip / Emblem
-    ctx.fillStyle = spec.key === 'atm' ? '#FBBF24' : 'rgba(255,255,255,0.28)';
-    ctx.fillRect(422, 30, 58, 44);
+        // Divider line
+        ctx.strokeStyle = 'rgba(12, 74, 110, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(44, 112);
+        ctx.lineTo(W - 44, 112);
+        ctx.stroke();
 
-    // Body details
-    ctx.fillStyle = spec.textColor;
-    ctx.font = '700 22px "JetBrains Mono", monospace';
-    ctx.fillText(spec.number, 28, 178);
+        // Field labels (left) + blurred sensitive values
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '800 25px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('NIK', 48, 164);
+        ctx.fillText(':', 248, 164);
+        drawBlurredText(ctx, '3374 0812 0598 0001', 270, 164, '700 30px "JetBrains Mono", monospace', '#0F172A', 9);
 
-    // Subtle skeleton data bars
-    ctx.fillStyle = spec.textColor === '#FFFFFF' ? 'rgba(255,255,255,0.28)' : 'rgba(11,12,12,0.16)';
-    ctx.fillRect(28, 206, 230, 14);
-    ctx.fillRect(28, 232, 165, 14);
-    ctx.fillRect(28, 258, 195, 14);
+        const rows = [
+            ['Nama', 'CONTOH NAMA WARGA'],
+            ['Tempat/Tgl Lahir', 'SEMARANG, 12-05-1998'],
+            ['Jenis Kelamin', 'LAKI-LAKI    Gol. Darah: O'],
+            ['Alamat', 'JL. PEMUDA NO. 148'],
+            ['RT/RW', '003 / 007'],
+            ['Kel/Desa', 'SEKAYU'],
+            ['Kecamatan', 'SEMARANG TENGAH'],
+            ['Berlaku Hingga', 'SEUMUR HIDUP'],
+        ];
 
-    // Portrait frame on right
-    ctx.fillStyle = spec.textColor === '#FFFFFF' ? 'rgba(255,255,255,0.16)' : 'rgba(11,12,12,0.08)';
-    ctx.fillRect(364, 146, 114, 140);
-    ctx.fillStyle = spec.textColor === '#FFFFFF' ? 'rgba(255,255,255,0.4)' : 'rgba(11,12,12,0.22)';
-    ctx.beginPath();
-    ctx.arc(421, 194, 24, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(421, 272, 40, Math.PI, 0);
-    ctx.fill();
+        rows.forEach(([label, val], idx) => {
+            const y = 216 + idx * 46;
+            ctx.fillStyle = '#0F172A';
+            ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(label, 48, y);
+            ctx.fillText(':', 248, y);
+            if (label === 'Berlaku Hingga') {
+                ctx.fillStyle = '#0C4A6E';
+                ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(val, 270, y);
+            } else {
+                drawBlurredText(ctx, val, 270, y, '700 20px "Plus Jakarta Sans", sans-serif', '#0F172A', 7);
+            }
+        });
 
-    // Subtle border
-    ctx.strokeStyle = 'rgba(11,12,12,0.15)';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(2, 2, 508, 316);
+        // Red-background official pasfoto (blurred face)
+        drawBlurredPortrait(ctx, 738, 150, 232, 290, '#DC2626');
+
+        // City date + blurred signature under portrait
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('KOTA SEMARANG', 854, 474);
+        ctx.font = '600 16px "JetBrains Mono", monospace';
+        ctx.fillText('08-12-2026', 854, 498);
+        drawBlurredText(ctx, 'Ttd. Pemilik', 804, 548, 'italic 700 26px serif', '#0F172A', 6);
+    } else if (spec.key === 'sim') {
+        // Authentic Indonesian Smart SIM (Korlantas Polri) Red-White Design
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(0, 0, W, H);
+        drawGuillocheWaves(ctx, W, H, 'rgba(185, 28, 28, 0.08)');
+
+        // Top Red Header Band
+        const headerGrad = ctx.createLinearGradient(0, 0, W, 0);
+        headerGrad.addColorStop(0, '#991B1B');
+        headerGrad.addColorStop(0.65, '#DC2626');
+        headerGrad.addColorStop(1, '#7F1D1D');
+        ctx.fillStyle = headerGrad;
+        ctx.fillRect(0, 0, W, 146);
+
+        // White-gold crest circle on top-left
+        ctx.fillStyle = 'rgba(255,255,255,0.2)';
+        ctx.beginPath();
+        ctx.arc(88, 73, 42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FDE047';
+        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('RI', 88, 82);
+
+        // Header Titles
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('KEPOLISIAN NEGARA REPUBLIK INDONESIA', 152, 58);
+        ctx.fillStyle = '#FEE2E2';
+        ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('SURAT IZIN MENGEMUDI · DRIVING LICENSE', 152, 92);
+        ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('INDONESIA', 152, 122);
+
+        // Big "C" Badge on top-right
+        roundRectPath(ctx, W - 148, 28, 104, 90, 18);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.fillStyle = '#B91C1C';
+        ctx.font = '800 58px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('C', W - 96, 94);
+
+        // Blue-background SIM portrait on left (blurred face)
+        drawBlurredPortrait(ctx, 48, 182, 224, 282, '#1D4ED8');
+
+        // SIM Number + Blurred Holder Details on right
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#991B1B';
+        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('NO. SIM', 310, 210);
+        drawBlurredText(ctx, '9805-1208-000412', 410, 210, '700 26px "JetBrains Mono", monospace', '#0F172A', 8);
+
+        const simRows = [
+            ['1. NAMA', 'CONTOH PEMEGANG SIM'],
+            ['2. TTL', 'SEMARANG, 12-05-1998'],
+            ['3. GOL. DARAH', 'O  ·  PRIA'],
+            ['4. ALAMAT', 'JL. SENDANGGUWO SELATAN'],
+            ['5. PEKERJAAN', 'KARYAWAN SWASTA'],
+            ['6. BERLAKU', '12-05-2031 · POLRESTABES'],
+        ];
+        simRows.forEach(([lbl, val], idx) => {
+            const y = 264 + idx * 52;
+            ctx.fillStyle = '#475569';
+            ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(lbl, 310, y);
+            drawBlurredText(ctx, val, 470, y, '700 20px "Plus Jakarta Sans", sans-serif', '#0F172A', 7);
+        });
+
+        // Bottom security stripe
+        ctx.fillStyle = '#DC2626';
+        ctx.fillRect(0, H - 28, W, 28);
+    } else if (spec.key === 'stnk') {
+        // Authentic Indonesian STNK Security Cream-Teal Document Style
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#F0FDFA');
+        bg.addColorStop(0.5, '#CCFBF1');
+        bg.addColorStop(1, '#99F6E4');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        drawGuillocheWaves(ctx, W, H, 'rgba(15, 118, 110, 0.16)');
+
+        // Header Band
+        ctx.fillStyle = '#115E59';
+        ctx.fillRect(0, 0, W, 128);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SURAT TANDA NOMOR KENDARAAN BERMOTOR', W / 2, 58);
+        ctx.fillStyle = '#CCFBF1';
+        ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('KEPOLISIAN NEGARA REPUBLIK INDONESIA · SAMSAT', W / 2, 94);
+
+        // License Plate Highlight Box (blurred)
+        roundRectPath(ctx, 48, 160, 420, 82, 16);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = '#0F766E';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0F766E';
+        ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('NOMOR REGISTRASI', 70, 188);
+        drawBlurredText(ctx, 'H 4281 BGA', 70, 228, '800 34px "JetBrains Mono", monospace', '#0F172A', 8);
+
+        // Vehicle & Owner Blurred Info
+        const stnkRows = [
+            ['NAMA PEMILIK', 'CONTOH PEMILIK KENDARAAN'],
+            ['ALAMAT', 'JL. SETIABUDI BANYUMANIK'],
+            ['MERK / TYPE', 'HONDA · SEPEDA MOTOR 150CC'],
+            ['NO. RANGKA', 'MH1JM9110PK004821'],
+            ['NO. MESIN', 'JM91E-1004821'],
+            ['BERLAKU S/D', '08 DESEMBER 2030'],
+        ];
+        stnkRows.forEach(([lbl, val], idx) => {
+            const y = 290 + idx * 50;
+            ctx.fillStyle = '#134E4A';
+            ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(lbl, 48, y);
+            ctx.fillText(':', 240, y);
+            drawBlurredText(ctx, val, 262, y, '700 20px "JetBrains Mono", monospace', '#0F172A', 7);
+        });
+
+        // Official Samsat Validation Stamp on right
+        ctx.save();
+        ctx.strokeStyle = 'rgba(15, 118, 110, 0.45)';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(856, 360, 96, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#0F766E';
+        ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SAMSAT', 856, 352);
+        ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('TERVALIDASI', 856, 380);
+        ctx.restore();
+    } else {
+        // Authentic Indonesian Bank ATM / JKN-KIS Dual-Tone Chip Card
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#062D23');
+        bg.addColorStop(0.55, '#0F3D2E');
+        bg.addColorStop(1, '#111827');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        drawGuillocheWaves(ctx, W, H, 'rgba(16, 185, 129, 0.14)');
+
+        // Top Brand Strip
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('ATM DEBIT · KARTU JKN', 56, 86);
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('BANK NASIONAL & BPJS KESEHATAN', 56, 120);
+
+        // EMV Gold Chip
+        roundRectPath(ctx, 56, 182, 122, 92, 16);
+        const chipGrad = ctx.createLinearGradient(56, 182, 178, 274);
+        chipGrad.addColorStop(0, '#FDE68A');
+        chipGrad.addColorStop(0.5, '#F59E0B');
+        chipGrad.addColorStop(1, '#B45309');
+        ctx.fillStyle = chipGrad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(120, 53, 15, 0.55)';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(86, 182, 62, 92);
+        ctx.beginPath();
+        ctx.moveTo(56, 228);
+        ctx.lineTo(178, 228);
+        ctx.stroke();
+
+        // Blurred Card Number (last 4 digits visible)
+        drawBlurredText(ctx, '5289  4102  8834', 56, 378, '700 42px "JetBrains Mono", monospace', '#FFFFFF', 10);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 42px "JetBrains Mono", monospace';
+        ctx.fillText('4821', 540, 378);
+
+        // Blurred Cardholder Name + Valid Thru
+        ctx.fillStyle = 'rgba(255,255,255,0.68)';
+        ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('PEMEGANG KARTU', 56, 466);
+        drawBlurredText(ctx, 'CONTOH NAMA NASABAH', 56, 512, '700 28px "Plus Jakarta Sans", sans-serif', '#FFFFFF', 8);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.68)';
+        ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('VALID THRU', 690, 466);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 26px "JetBrains Mono", monospace';
+        ctx.fillText('12/29', 690, 512);
+
+        // Contactless / GPN emblem badge
+        roundRectPath(ctx, W - 166, 48, 114, 58, 12);
+        ctx.fillStyle = 'rgba(255,255,255,0.14)';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('GPN', W - 109, 85);
+    }
+
+    // Subtle card edge rim
+    ctx.strokeStyle = 'rgba(23, 25, 26, 0.16)';
+    ctx.lineWidth = 6;
+    roundRectPath(ctx, 3, 3, W - 6, H - 6, 34);
+    ctx.stroke();
+    ctx.restore();
 
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;

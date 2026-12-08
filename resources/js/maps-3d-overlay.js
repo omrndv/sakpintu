@@ -9,9 +9,10 @@ if (typeof maplibregl.setWorkerUrl === 'function') {
 const OPENFREEMAP_LIBERTY = 'https://tiles.openfreemap.org/styles/liberty';
 
 export class Sakpintu3DMap {
-    constructor(container, { onOfficeClick } = {}) {
+    constructor(container, { onOfficeClick, onRotate } = {}) {
         this.container = container;
         this.onOfficeClick = onOfficeClick;
+        this.onRotate = onRotate;
         this.map = null;
         this.loaded = false;
         this.markers = [];
@@ -42,7 +43,16 @@ export class Sakpintu3DMap {
                     this.setRouteGeoJson(this.pendingRoute);
                     this.pendingRoute = null;
                 }
+                this.onRotate?.(this.map.getBearing(), this.map.getPitch());
                 resolve();
+            });
+
+            this.map.on('rotate', () => {
+                this.onRotate?.(this.map.getBearing(), this.map.getPitch());
+            });
+
+            this.map.on('pitch', () => {
+                this.onRotate?.(this.map.getBearing(), this.map.getPitch());
             });
 
             setTimeout(() => {
@@ -137,6 +147,19 @@ export class Sakpintu3DMap {
 
     zoomOut() {
         this.map?.zoomOut();
+    }
+
+    resetNorth() {
+        if (!this.map) return;
+        this.map.easeTo({
+            bearing: 0,
+            pitch: 0,
+            duration: 500,
+        });
+    }
+
+    getBearing() {
+        return this.map ? this.map.getBearing() : 0;
     }
 
     resize() {

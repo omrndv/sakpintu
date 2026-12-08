@@ -21,6 +21,11 @@ class MapController extends Controller
         'Bandung' => ['lat' => -6.9175, 'lng' => 107.6191],
         'Surabaya' => ['lat' => -7.2575, 'lng' => 112.7521],
         'Yogyakarta' => ['lat' => -7.7956, 'lng' => 110.3695],
+        'Medan' => ['lat' => 3.5952, 'lng' => 98.6722],
+        'Makassar' => ['lat' => -5.1477, 'lng' => 119.4327],
+        'Denpasar' => ['lat' => -8.6705, 'lng' => 115.2126],
+        'Balikpapan' => ['lat' => -1.2379, 'lng' => 116.8529],
+        'Jayapura' => ['lat' => -2.5916, 'lng' => 140.6690],
     ];
 
     public function index(Request $request): View

@@ -207,12 +207,14 @@ select.appearance-none {
     font-variant-numeric: tabular-nums;
 }
 
-.scrollbar-none {
+.scrollbar-none,
+.no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
 
-.scrollbar-none::-webkit-scrollbar {
+.scrollbar-none::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
     display: none;
 }
 

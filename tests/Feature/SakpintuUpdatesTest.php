@@ -204,4 +204,32 @@ class SakpintuUpdatesTest extends TestCase
             ->assertOk()
             ->assertSee('flex flex-col items-center justify-between gap-8 rounded-2xl border border-[#17191A]/[0.08] bg-[#F2F1EC] p-8 text-center sm:p-12 md:items-start md:text-left lg:flex-row lg:items-center lg:p-14', false);
     }
+
+    public function test_redesigned_maps_has_north_reset_separate_nav_board_no_duplicate_gps_and_indonesia_offices(): void
+    {
+        $this->get('/peta')
+            ->assertOk()
+            ->assertSee('Mode Navigasi Aktif')
+            ->assertSee('Reset arah utara')
+            ->assertSee('Denyut Loket Live')
+            ->assertSee('Peringatan Lapangan Live')
+            ->assertSee('data-ai-guide="peta-search-input"', false)
+            ->assertSee('data-ai-guide="peta-gps-button"', false)
+            ->assertSee('data-ai-guide="peta-layer-button"', false)
+            ->assertDontSee('GPS Saya');
+
+        // Verify multi-city Indonesian public office coverage (e.g. Medan, Makassar, Denpasar, Balikpapan, Jayapura)
+        foreach (['Medan', 'Makassar', 'Denpasar', 'Balikpapan', 'Jayapura'] as $city) {
+            $res = $this->getJson('/api/peta/search?city='.urlencode($city).'&q=ingin+buat+sim');
+            $res->assertOk()
+                ->assertJsonStructure(['offices', 'journey']);
+            $this->assertNotEmpty($res->json('offices'), "Expected seeded offices in {$city}");
+            $this->assertNotEmpty($res->json('journey.steps'), "Expected SIM journey steps in {$city}");
+        }
+
+        // Verify local office photo assets exist
+        foreach (['mpp.jpg', 'satpas.jpg', 'dukcapil.jpg', 'polsek.jpg', 'imigrasi.jpg', 'klinik.jpg'] as $img) {
+            $this->assertFileExists(public_path('images/offices/'.$img));
+        }
+    }
 }
