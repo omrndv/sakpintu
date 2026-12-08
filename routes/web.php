@@ -6,6 +6,8 @@ use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CitizenPortalController;
 use App\Http\Controllers\DompetAjaibController;
 use App\Http\Controllers\EducationController;
+use App\Http\Controllers\FamilyCareController;
+use App\Http\Controllers\LoketPulseController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\SakaAssistantController;
 use App\Http\Controllers\SakpintuController;
@@ -40,6 +42,26 @@ Route::get('/peta', [MapController::class, 'index'])->name('maps');
 Route::get('/api/peta/search', [MapController::class, 'search'])
     ->middleware('throttle:60,1')
     ->name('maps.search');
+
+// Denyut Loket Live: crowd-sourced counter telemetry (blanko habis / server eror / antre / calo)
+Route::get('/api/loket-pulse', [LoketPulseController::class, 'index'])
+    ->middleware('throttle:60,1')
+    ->name('loket.pulse.index');
+Route::post('/api/loket-pulse', [LoketPulseController::class, 'store'])
+    ->middleware('throttle:12,1')
+    ->name('loket.pulse.store');
+
+// Titip Urus & Saka Bahasa Ibu: no-login elderly-friendly family packet
+Route::post('/api/paket-keluarga', [FamilyCareController::class, 'store'])
+    ->middleware('throttle:15,1')
+    ->name('family.store');
+Route::get('/paket-keluarga/{token}', [FamilyCareController::class, 'show'])
+    ->where('token', '[a-z0-9\-]{8,40}')
+    ->name('family.show');
+Route::post('/api/paket-keluarga/{token}/ping', [FamilyCareController::class, 'ping'])
+    ->where('token', '[a-z0-9\-]{8,40}')
+    ->middleware('throttle:20,1')
+    ->name('family.ping');
 
 // Auth & Role Switcher
 Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');

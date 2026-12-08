@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             SakpintuSeeder::class,
             PublicOfficeSeeder::class,
+            SuperGongSeeder::class,
         ]);
 
         if (app()->isLocal() || config('app.debug') || filter_var(env('SAKPINTU_DEMO_LOGIN', false), FILTER_VALIDATE_BOOLEAN)) {

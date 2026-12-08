@@ -252,6 +252,23 @@
                             ['day' => 'Min', 'h' => 26, 'active' => false],
                         ];
                     @endphp
+                    @if (! empty($loketAlerts))
+                        <div class="rounded-2xl border border-red-200 bg-red-50 p-4 sm:p-5" data-ai-guide="admin-loket-alerts">
+                            <p class="text-[0.72rem] font-bold tracking-[0.04em] text-red-800 uppercase">Denyut loket live: butuh perhatian instansi</p>
+                            <ul class="mt-2 space-y-2">
+                                @foreach (array_slice($loketAlerts, 0, 6) as $loketAlert)
+                                    <li class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-100 bg-white px-3.5 py-2.5">
+                                        <div class="min-w-0">
+                                            <p class="text-[0.85rem] font-bold text-[#17191A]">{{ $loketAlert['office_name'] }} ({{ $loketAlert['city'] }})</p>
+                                            <p class="text-[0.75rem] text-[#4F5659]">{{ $loketAlert['status_label'] }} · {{ $loketAlert['active_reports'] }} laporan warga, {{ $loketAlert['gps_verified_reports'] }} terverifikasi GPS · {{ $loketAlert['last_updated'] }}</p>
+                                        </div>
+                                        <span class="shrink-0 rounded-lg bg-red-100 px-2.5 py-1 text-[0.72rem] font-bold text-red-900">Stok blanko: {{ $loketAlert['blanko_status'] }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                            <p class="mt-2 text-[0.72rem] text-[#6E767A]">Laporan warga berlaku 3 jam dan bersifat indikatif. Verifikasi langsung di lokasi sebelum mengambil tindakan.</p>
+                        </div>
+                    @endif
                     <div class="grid grid-cols-1 gap-4 xl:grid-cols-12">
                         <!-- Left 8 cols: Main Chart + 3 Vertical KPIs + Semicircle Gauge -->
                         <div class="space-y-4 xl:col-span-8">

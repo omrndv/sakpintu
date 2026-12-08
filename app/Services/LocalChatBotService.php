@@ -25,7 +25,7 @@ class LocalChatBotService
 
         // 1. Immediate human escalation intent (always deterministic)
         if ($this->matchesAny($q, ['cs', 'admin', 'manusia', 'agen', 'petugas', 'orang asli', 'hubungkan', 'operator'])) {
-            return "Siap! Kalau ingin langsung ngobrol dengan CS manusia, silakan klik tombol **\"Chat dengan Agen (CS)\"** di bagian atas kotak chat ini ya. Tim CS kami akan langsung masuk menggantikan saya.";
+            return 'Siap! Kalau ingin langsung ngobrol dengan CS manusia, silakan klik tombol **"Chat dengan Agen (CS)"** di bagian atas kotak chat ini ya. Tim CS kami akan langsung masuk menggantikan saya.';
         }
 
         // 2. Try Gemini API grounded with verified catalog & office counts
@@ -74,12 +74,12 @@ class LocalChatBotService
 
         // Photo inspection / compression
         if ($this->matchesAny($q, ['foto', 'kompres', 'buram', 'kb', 'berkas', 'unggah', 'upload', 'mpaspor', 'm-paspor'])) {
-            return "Untuk mengecek ketajaman dan mengompres foto KTP/KK/Pasfoto agar lolos portal M-Paspor, IKD, atau OSS (≤200 KB), buka menu **Cek Berkas**. Semua proses berjalan 100% di HP/browser Anda tanpa pernah diunggah ke server.";
+            return 'Untuk mengecek ketajaman dan mengompres foto KTP/KK/Pasfoto agar lolos portal M-Paspor, IKD, atau OSS (≤200 KB), buka menu **Cek Berkas**. Semua proses berjalan 100% di HP/browser Anda tanpa pernah diunggah ke server.';
         }
 
         // Official A4 letter generator
         if ($this->matchesAny($q, ['surat', 'kehilangan', 'kuasa', 'domisili', 'pdf', 'cetak', 'a4'])) {
-            return "Anda bisa membuat Surat Pernyataan Kehilangan, Surat Kuasa, Surat Domisili, atau Perubahan Data secara gratis di menu **Studio Surat**. Tinggal isi data, cek pratinjau kertas A4, lalu cetak atau simpan PDF.";
+            return 'Anda bisa membuat Surat Pernyataan Kehilangan, Surat Kuasa, Surat Domisili, atau Perubahan Data secara gratis di menu **Studio Surat**. Tinggal isi data, cek pratinjau kertas A4, lalu cetak atau simpan PDF.';
         }
 
         // Specific service lookup from database (SIM, KTP, KK, Paspor, SKCK, STNK, NIB)

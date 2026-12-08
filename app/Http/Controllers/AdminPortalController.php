@@ -7,6 +7,7 @@ use App\Models\ChatSession;
 use App\Models\PublicOffice;
 use App\Models\PungliTicket;
 use App\Models\User;
+use App\Services\LoketTelemetryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -40,6 +41,7 @@ class AdminPortalController extends Controller
             'waitingChatCount' => $waitingChatCount,
             'offices' => $offices,
             'users' => $users,
+            'loketAlerts' => app(LoketTelemetryService::class)->cityAlerts(),
             'stats' => [
                 'total_tickets' => $tickets->count(),
                 'pending_cs' => $tickets->where('status', 'submitted')->count(),

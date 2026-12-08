@@ -56,6 +56,6 @@ class CivicService extends Model
             return 'Rp 0 (Gratis)';
         }
 
-        return 'Rp ' . number_format($this->official_fee, 0, ',', '.');
+        return 'Rp '.number_format($this->official_fee, 0, ',', '.');
     }
 }

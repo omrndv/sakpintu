@@ -483,6 +483,156 @@ select.appearance-none {
     animation: sakaSpeakMouth 260ms ease-in-out infinite;
 }
 
+/* ==================== SAKA FLOATING LAUNCHER (MELAYANG + STROKE SHADOW + HIDUP) ==================== */
+@keyframes sakaLauncherFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -6px, 0);
+    }
+}
+
+@keyframes sakaShadowBreathe {
+    0%, 100% {
+        transform: scaleX(1) scaleY(1);
+        opacity: 0.42;
+    }
+    50% {
+        transform: scaleX(0.88) scaleY(0.84);
+        opacity: 0.22;
+    }
+}
+
+@keyframes sakaEyeGlance {
+    0%, 34%, 66%, 100% {
+        transform: translateX(0) scaleY(1);
+    }
+    40%, 49% {
+        transform: translateX(1.15px) scaleY(1);
+    }
+    55%, 62% {
+        transform: translateX(-1.05px) scaleY(1);
+    }
+    93%, 97% {
+        transform: translateX(0) scaleY(0.12);
+    }
+}
+
+@keyframes sakaAntennaPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.32);
+        opacity: 0.72;
+    }
+}
+
+@keyframes sakaWaveBar {
+    0%, 100% {
+        transform: scaleY(0.42);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes sakaTeaserBob {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -3px, 0);
+    }
+}
+
+.saka-launcher-float {
+    animation: sakaLauncherFloat 3.6s ease-in-out infinite;
+    will-change: transform;
+}
+
+.saka-launcher-shell:hover .saka-launcher-float,
+.saka-launcher-shell:focus-within .saka-launcher-float {
+    animation-play-state: paused;
+}
+
+.saka-launcher-ground-shadow {
+    background: radial-gradient(closest-side, rgba(11, 12, 12, 0.38) 0%, rgba(0, 90, 48, 0.16) 55%, rgba(11, 12, 12, 0) 100%);
+    animation: sakaShadowBreathe 3.6s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+.saka-launcher-backplate {
+    transform: translate3d(4px, 5px, 0);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+}
+
+.saka-launcher-pill {
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 16px 32px -12px rgba(11, 12, 12, 0.42);
+    transition:
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 200ms ease,
+        box-shadow 220ms ease;
+    will-change: transform;
+}
+
+.saka-launcher-pill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.16) 46%, transparent 66%);
+    transform: translateX(-115%);
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.saka-launcher-shell:hover .saka-launcher-pill {
+    transform: translate3d(-2px, -3px, 0);
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.96),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 22px 38px -12px rgba(0, 90, 48, 0.45);
+}
+
+.saka-launcher-shell:hover .saka-launcher-pill::after {
+    transform: translateX(115%);
+}
+
+.saka-launcher-shell:hover .saka-launcher-backplate {
+    transform: translate3d(5px, 6px, 0);
+}
+
+.saka-launcher-shell:active .saka-launcher-pill {
+    transform: translate3d(3px, 4px, 0) scale(0.985);
+}
+
+.saka-eye-live {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: sakaEyeGlance 5.2s ease-in-out infinite;
+}
+
+.saka-antenna-dot {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: sakaAntennaPulse 2.2s ease-in-out infinite;
+}
+
+.saka-wave-bar {
+    transform-origin: center;
+    animation: sakaWaveBar 1.25s ease-in-out infinite;
+}
+
+.saka-teaser-bob {
+    animation: sakaTeaserBob 4.2s ease-in-out infinite;
+}
+
 /* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
     .animate-fade-up,
@@ -494,7 +644,13 @@ select.appearance-none {
     .saka-spotlight-ring,
     .saka-spotlight-arrow svg,
     .saka-eye,
-    .saka-mouth-speaking {
+    .saka-mouth-speaking,
+    .saka-launcher-float,
+    .saka-launcher-ground-shadow,
+    .saka-eye-live,
+    .saka-antenna-dot,
+    .saka-wave-bar,
+    .saka-teaser-bob {
         animation: none !important;
         stroke-dashoffset: 0 !important;
     }
@@ -646,6 +802,28 @@ select.appearance-none {
 
 .edu-page .edu-progress-fill {
     transition: width 360ms var(--edu-ease-std);
+}
+
+/* Denyut Loket Live: pin pulse (transform + opacity only, finite-friendly) */
+@keyframes loketPulseRing {
+    0% { transform: scale(0.9); opacity: 0.55; }
+    80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+.loket-pulse-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    pointer-events: none;
+    animation: loketPulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loket-pulse-ring {
+        animation: none;
+        opacity: 0.25;
+        transform: scale(1.6);
+    }
 }
 
 /* Official A4 Paper Print Styling for Studio Surat */

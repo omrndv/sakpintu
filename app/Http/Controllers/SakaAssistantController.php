@@ -18,6 +18,8 @@ class SakaAssistantController extends Controller
         '/inspektor-berkas',
         '/studio-surat',
         '/radar-transparansi',
+        '/edukasi',
+        '/paket-keluarga/demo-lansia-mpp',
         '/portal-warga',
         '/portal-warga/dompet-ajaib',
         '/portal-warga/peta',
@@ -60,9 +62,33 @@ class SakaAssistantController extends Controller
             ->map(fn ($r) => '- '.($r['path'] ?? '/').' ('.($r['name'] ?? '').'): '.($r['purpose'] ?? ''))
             ->implode("\n");
 
+        if ($routesText === '') {
+            $routesText = implode("\n", [
+                '- / (Beranda): Halaman utama pencarian layanan SAKPINTU.',
+                '- /dompet-ajaib (Dompet Ajaib 3D): Simulasi kasus dompet hilang dan urutan dokumen.',
+                '- /diagnosa (Diagnosa Syarat): Cek syarat dokumen lintas instansi, tarif resmi, dan buat paket Titip Urus keluarga.',
+                '- /peta (Peta & Denyut Loket Live): Peta instansi, kondisi blanko/antrean live, dan pilihan rute.',
+                '- /inspektor-berkas (Cek Berkas): Periksa ketajaman dan kompres foto dokumen lokal.',
+                '- /studio-surat (Studio Surat A4): Buat dan cetak draf surat resmi gratis.',
+                '- /radar-transparansi (Radar Pungli): Kalkulator selisih tarif dan transparansi instansi.',
+                '- /edukasi (Pusat Edukasi Warga): Belajar prosedur, hak warga, dan simulasi Civic Quest.',
+                '- /paket-keluarga/demo-lansia-mpp (Mode Lansia & Suara Bahasa Ibu): Panduan huruf besar tanpa login dengan suara Jawa, Sunda, atau Indonesia.',
+                '- /portal-warga (Portal Warga): Kirim laporan pungli dan pantau tiket.',
+            ]);
+        }
+
         $targetsText = collect($registry['targets'] ?? [])
             ->map(fn ($t) => '- id="'.($t['id'] ?? '').'" di '.($t['path'] ?? '/').' ('.($t['label'] ?? '').'): '.($t['desc'] ?? ''))
             ->implode("\n");
+
+        if ($targetsText === '') {
+            $targetsText = implode("\n", [
+                '- id="peta-live-alerts" di /peta (Peringatan Lapangan Live): Peringatan blanko habis, server eror, atau calo serta tombol alihkan rute.',
+                '- id="peta-denyut-card" di /peta (Denyut Loket Live): Kondisi antrean, waktu emas, dan tombol kirim denyut 1 ketuk.',
+                '- id="diagnose-family-packet" di /diagnosa (Titip Urus Keluarga): Buat tautan Mode Lansia untuk orang tua.',
+                '- id="family-voice-card" di /paket-keluarga/demo-lansia-mpp (Suara Saka Bahasa Ibu): Putar suara panduan Jawa, Sunda, atau Indonesia.',
+            ]);
+        }
 
         $systemInstruction = <<<PROMPT
 Kamu adalah **Saka**, karakter pemandu AI suara interaktif (Live Co-Pilot) di aplikasi **SAKPINTU** (Satu Pintu Kesiapan Layanan Publik Indonesia).
@@ -391,6 +417,40 @@ PROMPT;
                                 'badgeText' => 'Langkah 2',
                             ],
                         ],
+                    ],
+                ]],
+            ];
+        }
+
+        if (str_contains($q, 'lansia') || str_contains($q, 'orang tua') || str_contains($q, 'titip urus') || str_contains($q, 'bahasa jawa') || str_contains($q, 'bahasa sunda') || str_contains($q, 'krama')) {
+            return [
+                'reply' => 'Ini mode khusus orang tua dan lansia! Tulisannya besar, dan Saka bisa membacakan panduan dalam Bahasa Jawa, Sunda, atau Indonesia.',
+                'tool_calls' => [[
+                    'name' => 'focus_and_highlight',
+                    'args' => [
+                        'path' => '/paket-keluarga/demo-lansia-mpp',
+                        'targetId' => 'family-voice-card',
+                        'title' => 'Suara Saka Bahasa Ibu',
+                        'instruction' => 'Pilih Jawa, Sunda, atau Indonesia di kanan atas, lalu tekan tombol hijau untuk mendengar panduan suara Saka.',
+                        'badgeText' => 'Mode Lansia',
+                        'position' => 'bottom',
+                    ],
+                ]],
+            ];
+        }
+
+        if (str_contains($q, 'blanko') || str_contains($q, 'denyut') || str_contains($q, 'antre') || str_contains($q, 'ramai') || str_contains($q, 'sepi') || str_contains($q, 'reroute')) {
+            return [
+                'reply' => 'Ayo cek Denyut Loket Live di Peta dulu supaya tidak zonk! Kamu bisa lihat laporan blanko habis, antrean, dan kirim sinyal 1 ketuk.',
+                'tool_calls' => [[
+                    'name' => 'focus_and_highlight',
+                    'args' => [
+                        'path' => '/peta',
+                        'targetId' => 'peta-live-alerts',
+                        'title' => 'Pantau Denyut Loket Live',
+                        'instruction' => 'Lihat peringatan kondisi lapangan warga di sini atau klik titik instansi untuk kirim denyut lokasi.',
+                        'badgeText' => 'Denyut Live',
+                        'position' => 'bottom',
                     ],
                 ]],
             ];

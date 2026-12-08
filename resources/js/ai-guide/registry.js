@@ -46,6 +46,11 @@ export const SAKPINTU_ROUTES = [
         purpose: 'Belajar prosedur layanan publik lintas instansi, hak warga, keamanan digital, checklist kesiapan, serta simulasi Civic Quest tanpa login.',
     },
     {
+        path: '/paket-keluarga/demo-lansia-mpp',
+        name: 'Titip Urus & Saka Bahasa Ibu',
+        purpose: 'Tautan tanpa login dengan huruf besar kontras tinggi, suara Saka dalam Bahasa Jawa/Sunda/Indonesia, dan kartu Tunjukkan ke Petugas untuk orang tua.',
+    },
+    {
         path: '/portal-warga',
         name: 'Dashboard Portal Warga',
         purpose: 'Pusat kontrol warga login untuk melacak tiket laporan pungli, mengakses 6 layanan cepat, dan membuat laporan resmi baru.',
@@ -94,6 +99,11 @@ export const SAKPINTU_TARGETS = [
     { id: 'peta-gps-button', path: '/peta', label: 'Tombol GPS Saya', desc: 'Deteksi posisi Anda saat ini untuk jarak & rute akurat.' },
     { id: 'peta-layer-button', path: '/peta', label: 'Ganti Mode Peta', desc: 'Pilih tampilan peta Default, Satelit, atau 3D.' },
     { id: 'peta-lapor-button', path: '/peta', label: 'Tombol Lapor Pungli', desc: 'Buka formulir pelaporan pungli resmi.' },
+    { id: 'peta-live-alerts', path: '/peta', label: 'Peringatan Lapangan Live', desc: 'Daftar loket yang dilaporkan warga sedang blanko habis, server eror, atau ada calo, lengkap dengan saran alihkan ke kantor lain.' },
+    { id: 'peta-denyut-card', path: '/peta', label: 'Denyut Loket Live', desc: 'Kondisi loket terpilih: perkiraan antre, stok blanko, waktu emas berangkat, dan tombol kirim denyut 1 ketuk.' },
+    { id: 'diagnose-family-packet', path: '/diagnosa', label: 'Titip Urus untuk Keluarga', desc: 'Buat tautan tanpa login berisi panduan besar dan suara Saka berbahasa Jawa, Sunda, atau Indonesia untuk orang tua.' },
+    { id: 'family-voice-card', path: '/paket-keluarga/demo-lansia-mpp', label: 'Kartu Suara Saka Bahasa Ibu', desc: 'Mendengarkan panduan loket dengan Bahasa Jawa Krama, Sunda Halus, atau Indonesia.' },
+    { id: 'family-show-card', path: '/paket-keluarga/demo-lansia-mpp', label: 'Tunjukkan ke Petugas Loket', desc: 'Membuka layar huruf besar berisi tujuan permohonan, tarif resmi, dan dasar hukum.' },
 
     // Inspektor Berkas (/inspektor-berkas)
     { id: 'inspector-upload-btn', path: '/inspektor-berkas', label: 'Pilih Foto Berkas', desc: 'Unggah atau foto KTP/KK/pasfoto untuk diperiksa & dikompres lokal.' },

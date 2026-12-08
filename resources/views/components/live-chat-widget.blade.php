@@ -14,37 +14,118 @@
     @open-sakpintu-chat.window="openPanel()"
     @open-saka-assistant.window="openPanel('ai')"
     @toggle-saka-voice.window="toggleLiveVoice()"
-    class="no-print fixed right-3 bottom-[4.75rem] z-[9996] max-w-[calc(100vw-1.5rem)] lg:right-5 lg:bottom-5"
+    class="no-print fixed right-3 bottom-[4.75rem] z-[9996] max-w-[calc(100vw-1.5rem)] lg:right-7 lg:bottom-7"
 >
-    <!-- 1. COMPACT FLOATING LAUNCHER PILL (Desktop lg+ only — Mobile uses dedicated top-bar Saka AI trigger so zero content/buttons are ever blocked!) -->
-    <button
+    <!-- 1. COMPACT FLOATING LAUNCHER + PROACTIVE TEASER (Desktop lg+ only — Mobile uses top-bar Saka AI trigger so zero content/buttons are ever blocked!) -->
+    <div
         x-show="!panelOpen && !guidingActive"
-        type="button"
-        @click="openPanel()"
-        aria-label="Buka Asisten AI Saka & Live Chat CS"
-        class="group hidden max-w-full items-center gap-2.5 rounded-full border border-[#0B0C0C]/15 bg-[#0B0C0C] py-2 pr-4 pl-2 text-white shadow-[0_12px_28px_-10px_rgba(11,12,12,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#005A30] active:scale-[0.98] lg:inline-flex"
+        class="hidden flex-col items-end lg:flex"
     >
-        <!-- Compact Saka 3D Avatar -->
-        <span class="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#00703C] p-1 md:h-8 md:w-8">
-            <svg class="h-full w-full overflow-visible" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <rect x="4" y="6" width="28" height="24" rx="11" fill="#10B981" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
-                <rect x="9" y="12.5" width="18" height="11.5" rx="5.5" fill="#0B1F17"/>
-                <circle class="saka-eye" cx="14.5" cy="17.5" r="1.7" fill="#6EE7B7"/>
-                <circle class="saka-eye" cx="21.5" cy="17.5" r="1.7" fill="#6EE7B7"/>
-                <path d="M15.2 21.2C16.2 22.3 19.8 22.3 20.8 21.2" stroke="#A7F3D0" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            <span class="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0B0C0C] bg-emerald-400"></span>
-        </span>
-
-        <div class="min-w-0 text-left leading-tight">
-            <span class="block truncate text-xs font-bold tracking-[-0.01em] text-white md:text-[0.8rem]">Saka AI &amp; CS</span>
-            <span class="hidden text-[0.65rem] font-medium text-white/75 md:block">Suara, Chat &amp; Agen</span>
+        <!-- Floating Speech-Bubble Teaser (Makes Saka feel alive & invites user interaction) -->
+        <div
+            x-show="teaserVisible && !teaserDismissed"
+            x-cloak
+            x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+            x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95"
+            class="saka-teaser-bob relative mb-3 mr-1"
+        >
+            <div class="flex max-w-[264px] items-start gap-2 rounded-2xl border-[1.5px] border-[#0B0C0C] bg-white py-2 pr-2 pl-3 text-[#0B0C0C] shadow-[3px_4px_0_#00703C,0_12px_26px_-10px_rgba(11,12,12,0.22)]">
+                <button
+                    type="button"
+                    @click="openPanel()"
+                    class="group flex min-w-0 flex-1 items-start gap-2 text-left"
+                >
+                    <span class="mt-1.5 relative flex h-2 w-2 shrink-0">
+                        <span class="absolute inline-flex h-full w-full animate-ping motion-reduce:animate-none rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-[#00703C]"></span>
+                    </span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block text-[0.73rem] font-semibold leading-snug text-[#17191A] transition-colors group-hover:text-[#005A30]" x-text="teaserPrompts[teaserIndex]"></span>
+                        <span class="mt-0.5 inline-flex items-center gap-1 text-[0.65rem] font-bold text-[#00703C]">
+                            Klik untuk tanya Saka
+                            <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                        </span>
+                    </span>
+                </button>
+                <button
+                    type="button"
+                    @click.stop="dismissTeaser()"
+                    aria-label="Tutup sapaan Saka"
+                    class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[#6E767A] transition-colors hover:bg-[#F2F1EC] hover:text-[#0B0C0C]"
+                >
+                    <i data-lucide="x" class="h-3 w-3"></i>
+                </button>
+            </div>
+            <!-- Crisp Stroked Speech-Bubble Tail -->
+            <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -bottom-[6px] right-8 h-3 w-3 rotate-45 border-r-[1.5px] border-b-[1.5px] border-[#0B0C0C] bg-white"
+            ></span>
         </div>
 
-        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-white md:h-7 md:w-7">
-            <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
-        </span>
-    </button>
+        <!-- Levitating Pill Wrapper with Ground Shadow & Offset Stroke-Shadow Backplate -->
+        <div class="saka-launcher-shell relative inline-flex flex-col items-center pb-2.5">
+            <div class="saka-launcher-float relative inline-flex">
+                <!-- Offset Stroke-Shadow Layer Behind Pill -->
+                <span
+                    aria-hidden="true"
+                    class="saka-launcher-backplate pointer-events-none absolute inset-0 rounded-full border-[1.5px] border-[#0B0C0C] bg-[#00703C]"
+                ></span>
+
+                <!-- Interactive Foreground Pill -->
+                <button
+                    type="button"
+                    @click="openPanel()"
+                    aria-label="Buka Asisten AI Saka & Live Chat CS"
+                    class="saka-launcher-pill group relative inline-flex max-w-full items-center gap-2.5 overflow-hidden rounded-full border-[1.5px] border-[#0B0C0C] bg-[#0B0C0C] py-2 pr-3.5 pl-2 text-white hover:bg-[#14171A]"
+                >
+                    <!-- Expressive 3D Saka Avatar (Antenna + Glancing/Blinking Eyes + Online Status) -->
+                    <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-emerald-300/35 bg-[#00703C] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
+                        <svg class="h-full w-full overflow-visible" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                            <path d="M18 3.2V6.4" stroke="#ECFDF5" stroke-width="2" stroke-linecap="round"/>
+                            <circle class="saka-antenna-dot" cx="18" cy="2.6" r="2" fill="#6EE7B7"/>
+                            <rect x="4" y="6.8" width="28" height="23.2" rx="10.5" fill="#10B981" stroke="rgba(255,255,255,0.9)" stroke-width="1.2"/>
+                            <rect x="8.8" y="13" width="18.4" height="11.5" rx="5.5" fill="#0B1F17"/>
+                            <circle class="saka-eye-live" cx="14.4" cy="17.6" r="1.75" fill="#6EE7B7"/>
+                            <circle class="saka-eye-live" cx="21.6" cy="17.6" r="1.75" fill="#6EE7B7"/>
+                            <path d="M15.2 21.4C16.3 22.5 19.7 22.5 20.8 21.4" stroke="#A7F3D0" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="absolute -right-0.5 -bottom-0.5 flex h-3 w-3 items-center justify-center">
+                            <span class="absolute inline-flex h-full w-full animate-ping motion-reduce:animate-none rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex h-2.5 w-2.5 rounded-full border-2 border-[#0B0C0C] bg-emerald-400"></span>
+                        </span>
+                    </span>
+
+                    <div class="min-w-0 text-left leading-tight">
+                        <span class="flex items-center gap-1.5 text-[0.8125rem] font-bold tracking-[-0.01em] text-white">
+                            <span class="truncate">Saka AI &amp; CS</span>
+                        </span>
+                        <span class="mt-0.5 block text-[0.66rem] font-medium text-emerald-200/90">Suara, Chat &amp; Agen</span>
+                    </div>
+
+                    <!-- Lively Voice/Chat Badge -->
+                    <span class="ml-0.5 flex h-7 shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/12 px-2 text-emerald-300 transition-colors duration-200 group-hover:border-emerald-400/40 group-hover:bg-[#00703C] group-hover:text-white">
+                        <span class="flex h-3 items-center gap-[2px]" aria-hidden="true">
+                            <span class="saka-wave-bar h-2 w-[2px] rounded-full bg-current" style="animation-delay: 0ms;"></span>
+                            <span class="saka-wave-bar h-3 w-[2px] rounded-full bg-current" style="animation-delay: 180ms;"></span>
+                            <span class="saka-wave-bar h-2 w-[2px] rounded-full bg-current" style="animation-delay: 360ms;"></span>
+                        </span>
+                        <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Breathing Ground Shadow Underneath (Makes the pill visibly float!) -->
+            <span
+                aria-hidden="true"
+                class="saka-launcher-ground-shadow pointer-events-none absolute -bottom-0.5 left-1/2 h-2.5 w-[86%] -translate-x-1/2 rounded-full blur-[3px]"
+            ></span>
+        </div>
+    </div>
 
     <!-- 2. FLOATING MINI VOICE PILL (Active while Spotlight Guide is running) -->
     <div

@@ -6,6 +6,7 @@ use App\Models\CivicService;
 use App\Models\RuleSuggestion;
 use App\Models\TransparencyReport;
 use App\Services\CivicDiagnosisService;
+use App\Services\LoketTelemetryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -73,6 +74,7 @@ class SakpintuController extends Controller
             'city' => $city,
             'cities' => self::PILOT_CITIES,
             'result' => $result,
+            'loketAlerts' => app(LoketTelemetryService::class)->cityAlerts($city),
         ]);
     }
 

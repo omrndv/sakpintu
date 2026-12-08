@@ -284,6 +284,10 @@
                                 Pantau Tiket
                             </a>
                         </div>
+                        <a href="{{ route('family.show', ['token' => 'demo-lansia-mpp']) }}" class="mt-2.5 flex min-h-[38px] items-center justify-between rounded-xl border border-[#00703C]/20 bg-[#EAF4EE]/60 px-3 py-2 text-[0.74rem] font-semibold text-[#005A30] hover:bg-[#EAF4EE]">
+                            <span>Titip Urus · Mode Lansia Bahasa Ibu</span>
+                            <i data-lucide="chevron-right" class="h-3.5 w-3.5 shrink-0"></i>
+                        </a>
                     </div>
 
                     <!-- 2. RIWAYAT TIKET TERBARU -->

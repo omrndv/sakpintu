@@ -9,6 +9,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -159,7 +160,7 @@ class AuthController extends Controller
     public function redirectToGoogle(): RedirectResponse
     {
         if ($this->isGoogleOAuthConfigured()) {
-            $socialiteClass = \Laravel\Socialite\Facades\Socialite::class;
+            $socialiteClass = Socialite::class;
 
             return $socialiteClass::driver('google')->redirect();
         }
@@ -177,7 +178,7 @@ class AuthController extends Controller
         }
 
         try {
-            $socialiteClass = \Laravel\Socialite\Facades\Socialite::class;
+            $socialiteClass = Socialite::class;
             $googleUser = $socialiteClass::driver('google')->user();
             $email = strtolower(trim((string) $googleUser->getEmail()));
             $name = trim((string) ($googleUser->getName() ?: Str::before($email, '@')));
@@ -264,7 +265,7 @@ class AuthController extends Controller
 
     private function isGoogleOAuthConfigured(): bool
     {
-        return class_exists(\Laravel\Socialite\Facades\Socialite::class)
+        return class_exists(Socialite::class)
             && filled(config('services.google.client_id'))
             && filled(config('services.google.client_secret'));
     }

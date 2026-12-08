@@ -189,6 +189,100 @@
                 @endif
             </div>
 
+            <!-- Denyut Loket Live: relevant field alerts for the diagnosed chain -->
+            @php
+                $chainCategories = $chain->pluck('category')->map(fn ($c) => mb_strtolower((string) $c))->all();
+                $relevantOfficeTypes = [];
+                foreach ($chainCategories as $cat) {
+                    if (str_contains($cat, 'kependudukan')) {
+                        $relevantOfficeTypes[] = 'dukcapil';
+                    }
+                    if (str_contains($cat, 'imigrasi')) {
+                        $relevantOfficeTypes[] = 'imigrasi';
+                    }
+                    if (str_contains($cat, 'kepolisian')) {
+                        $relevantOfficeTypes[] = 'satpas';
+                        $relevantOfficeTypes[] = 'polsek';
+                    }
+                }
+                $relevantLoketAlerts = collect($loketAlerts ?? [])
+                    ->filter(fn ($a) => in_array($a['office_type'], $relevantOfficeTypes, true) && $a['status'] !== 'ada_calo')
+                    ->values();
+            @endphp
+            @foreach ($relevantLoketAlerts as $loketAlert)
+                <div class="no-print mb-4 rounded-2xl border border-red-200 bg-red-50 p-4 sm:p-5" data-ai-guide="diagnose-live-alert">
+                    <p class="text-[0.75rem] font-bold tracking-[0.04em] text-red-800 uppercase">Peringatan lapangan live</p>
+                    <p class="mt-1 text-[0.9375rem] font-semibold text-[#17191A]">
+                        {{ $loketAlert['office_name'] }}: {{ $loketAlert['status_label'] }}
+                        ({{ $loketAlert['active_reports'] }} laporan warga, {{ $loketAlert['last_updated'] }}).
+                    </p>
+                    @if ($loketAlert['alternative'])
+                        <p class="mt-1 text-[0.8125rem] text-[#4F5659]">
+                            Pertimbangkan dulu ke {{ $loketAlert['alternative']['name'] }}, perkiraan antre {{ $loketAlert['alternative']['estimated_wait_minutes'] }} menit.
+                        </p>
+                    @endif
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <a href="{{ route($mapsRouteName) }}" class="btn-gov min-h-[44px] px-4 py-2 text-[0.8125rem]">Cek kondisi di peta</a>
+                    </div>
+                </div>
+            @endforeach
+
+            <!-- Titip Urus: shareable no-login packet for parents / family -->
+            <div
+                x-data="familyPacketForm({ storeUrl: @js(route('family.store')), serviceSlug: @js($firstService->slug), city: @js($city) })"
+                class="no-print mb-6 rounded-2xl border border-[#17191A]/[0.08] bg-white p-5 sm:p-6"
+                data-ai-guide="diagnose-family-packet"
+            >
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h2 class="text-[1.0625rem] font-semibold text-[#17191A]">Titip urus untuk orang tua atau keluarga</h2>
+                        <p class="mt-1 text-[0.8125rem] leading-relaxed text-[#4F5659]">Buat tautan tanpa login berisi panduan besar dan suara Saka dalam bahasa pilihan. Kirim lewat WhatsApp.</p>
+                    </div>
+                    <button type="button" @click="open = !open" :aria-expanded="open.toString()" class="min-h-[40px] shrink-0 rounded-lg border border-[#17191A]/15 bg-white px-3 text-[0.8125rem] font-semibold hover:bg-[#F2F1EC]" x-text="open ? 'Tutup' : 'Siapkan paket'"></button>
+                </div>
+
+                <form x-show="open" x-cloak @submit.prevent="submit()" class="mt-4 space-y-3">
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        <label class="block text-[0.8125rem] font-medium text-[#17191A]">
+                            Sapaan penerima
+                            <input type="text" x-model="recipient" maxlength="100" placeholder="Contoh: Ibu Siti" class="mt-1 min-h-[44px] w-full rounded-lg border border-[#17191A]/15 bg-white px-3 text-[16px] focus:border-[#00703C]">
+                        </label>
+                        <label class="block text-[0.8125rem] font-medium text-[#17191A]">
+                            Nomor WhatsApp keluarga (opsional)
+                            <input type="tel" x-model="phone" inputmode="numeric" maxlength="16" placeholder="628123456789" class="mt-1 min-h-[44px] w-full rounded-lg border border-[#17191A]/15 bg-white px-3 text-[16px] focus:border-[#00703C]">
+                        </label>
+                    </div>
+                    <div>
+                        <p class="text-[0.8125rem] font-medium text-[#17191A]">Bahasa suara Saka</p>
+                        <div class="mt-1 flex flex-wrap gap-2">
+                            <template x-for="opt in languages" :key="opt.code">
+                                <button type="button" @click="language = opt.code" :aria-pressed="(language === opt.code).toString()" class="min-h-[40px] rounded-lg border px-3 text-[0.8125rem] font-semibold transition-colors" :class="language === opt.code ? 'border-[#00703C] bg-[#00703C] text-white' : 'border-[#17191A]/15 bg-white text-[#17191A] hover:bg-[#F2F1EC]'" x-text="opt.label"></button>
+                            </template>
+                        </div>
+                    </div>
+                    <label class="block text-[0.8125rem] font-medium text-[#17191A]">
+                        Pesan singkat (opsional)
+                        <input type="text" x-model="notes" maxlength="300" placeholder="Contoh: Masuk pintu utama lalu ambil nomor antrean" class="mt-1 min-h-[44px] w-full rounded-lg border border-[#17191A]/15 bg-white px-3 text-[16px] focus:border-[#00703C]">
+                    </label>
+
+                    <p x-show="error" x-cloak role="alert" class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[0.8125rem] font-medium text-red-900" x-text="error"></p>
+
+                    <button type="submit" :disabled="loading" class="btn-gov min-h-[44px] px-5 py-2.5 text-[0.9375rem] disabled:opacity-60">
+                        <span x-text="loading ? 'Membuat paket...' : 'Buat tautan paket'"></span>
+                    </button>
+                </form>
+
+                <div x-show="resultUrl" x-cloak class="mt-4 rounded-xl border border-[#00703C]/30 bg-[#EAF4EE] p-4" role="status" aria-live="polite">
+                    <p class="text-[0.8125rem] font-semibold text-[#005A30]">Paket siap dikirim</p>
+                    <p class="mt-1 break-all font-mono-num text-[0.8125rem] text-[#17191A]" x-text="resultUrl"></p>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn-gov min-h-[44px] px-4 py-2 text-[0.8125rem]">Kirim lewat WhatsApp</a>
+                        <button type="button" @click="copyLink()" class="min-h-[44px] rounded-xl border border-[#17191A]/15 bg-white px-4 text-[0.8125rem] font-semibold hover:bg-[#F2F1EC]" x-text="copied ? 'Tautan tersalin' : 'Salin tautan'"></button>
+                        <a :href="resultUrl" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center rounded-xl border border-[#17191A]/15 bg-white px-4 text-[0.8125rem] font-semibold hover:bg-[#F2F1EC]">Lihat tampilan orang tua</a>
+                    </div>
+                </div>
+            </div>
+
             <!-- Compact Context Alert (Collapsible on Mobile) -->
             @if (! empty($result['alerts']))
                 <div class="no-print mb-4 space-y-2 animate-fade-up">
@@ -692,6 +786,18 @@
             </div>
         @endif
 
+        @if (! ($result && $result['chain']->isNotEmpty()) && $query === '')
+            <div class="no-print mb-6 flex flex-col justify-between gap-3 rounded-2xl border border-[#17191A]/[0.08] bg-white p-5 sm:flex-row sm:items-center">
+                <div>
+                    <p class="text-[0.95rem] font-semibold text-[#17191A]">Menyiapkan berkas untuk orang tua atau keluarga?</p>
+                    <p class="mt-0.5 text-[0.8125rem] text-[#4F5659]">Pilih layanan di bawah untuk membuat tautan khusus Mode Lansia tanpa login, atau coba contohnya sekarang.</p>
+                </div>
+                <a href="{{ route('family.show', ['token' => 'demo-lansia-mpp']) }}" class="inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-xl border border-[#00703C] bg-[#EAF4EE] px-4 py-2 text-[0.8125rem] font-semibold text-[#005A30] hover:bg-[#00703C] hover:text-white transition-colors">
+                    Lihat Contoh Mode Lansia
+                </a>
+            </div>
+        @endif
+
         <!-- Quick Service Picker (Balanced 2-col grid -> 10 items = 5 full rows, stays inside active shell!) -->
         <div data-ai-guide="diagnose-verified-list" class="no-print {{ $result && $result['chain']->isNotEmpty() ? 'mt-8 border-t border-black/[0.06] pt-6 sm:mt-10 sm:pt-8' : 'mt-2' }}">
             <h2 class="text-[0.95rem] font-bold text-[#111827]">Pilih langsung layanan terverifikasi:</h2>
@@ -846,6 +952,71 @@
 <script>
     document.addEventListener('alpine:init', () => {
         const LOKET_SHEET_KEY = 'sakpintu.loket_sheet.v1';
+
+        Alpine.data('familyPacketForm', (cfg = {}) => ({
+            open: false,
+            loading: false,
+            error: '',
+            recipient: '',
+            phone: '',
+            notes: '',
+            language: 'jv',
+            resultUrl: '',
+            whatsappUrl: '',
+            copied: false,
+            languages: [
+                { code: 'jv', label: 'Jawa Krama' },
+                { code: 'su', label: 'Sunda Halus' },
+                { code: 'id', label: 'Indonesia' },
+            ],
+
+            async submit() {
+                if (this.loading) return;
+                this.loading = true;
+                this.error = '';
+                this.resultUrl = '';
+                try {
+                    const res = await fetch(cfg.storeUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                        },
+                        body: JSON.stringify({
+                            service_slug: cfg.serviceSlug,
+                            city: cfg.city,
+                            recipient_name: this.recipient,
+                            family_phone: this.phone.replace(/[^0-9+]/g, ''),
+                            language: this.language,
+                            notes: this.notes,
+                        }),
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) {
+                        const firstError = data?.errors ? Object.values(data.errors)[0]?.[0] : null;
+                        this.error = firstError || data?.message || 'Paket belum bisa dibuat. Coba lagi.';
+                        return;
+                    }
+                    this.resultUrl = data.url;
+                    this.whatsappUrl = data.whatsapp_url;
+                } catch (e) {
+                    this.error = 'Koneksi bermasalah. Paket belum dibuat.';
+                } finally {
+                    this.loading = false;
+                }
+            },
+
+            async copyLink() {
+                try {
+                    await navigator.clipboard.writeText(this.resultUrl);
+                    this.copied = true;
+                    setTimeout(() => { this.copied = false; }, 2200);
+                } catch (e) {
+                    this.error = 'Salin otomatis tidak didukung. Tekan lama pada tautan untuk menyalin.';
+                }
+            },
+        }));
 
         Alpine.data('diagnoseWorkspace', (cfg = {}) => ({
             city: cfg.city || 'Semarang',

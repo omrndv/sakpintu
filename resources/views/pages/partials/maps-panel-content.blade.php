@@ -1,3 +1,33 @@
+<!-- 0. LIVE LOKET ALERTS (Denyut Loket Live: blanko habis / server eror / calo) -->
+<template x-if="alerts.length > 0 && !selectedOffice && !journey">
+    <div class="space-y-2 border-b border-black/[0.08] bg-red-50/60 p-3.5" data-ai-guide="peta-live-alerts">
+        <p class="text-[0.7rem] font-bold tracking-[0.04em] text-red-800 uppercase">Peringatan Lapangan Live</p>
+        <template x-for="alert in alerts.slice(0, 3)" :key="alert.office_id">
+            <div class="rounded-xl border border-red-200 bg-white p-3">
+                <p class="text-[0.8rem] font-bold leading-snug text-[#111827]">
+                    <span x-text="alert.office_name"></span>:
+                    <span class="text-red-700" x-text="alert.status_label"></span>
+                </p>
+                <p class="mt-0.5 text-[0.7rem] text-[#505A5F]">
+                    <span x-text="alert.active_reports + ' laporan warga'"></span>
+                    <span x-show="alert.gps_verified_reports > 0" x-text="' · ' + alert.gps_verified_reports + ' terverifikasi GPS'"></span>
+                    <span x-text="' · ' + alert.last_updated"></span>
+                </p>
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                    <template x-if="alert.alternative">
+                        <button type="button" @click="rerouteToAlternative(alert.alternative)" class="btn-gov touch-manipulation min-h-[40px] px-3 py-2 text-[0.75rem]">
+                            <span x-text="'Alihkan ke ' + alert.alternative.name"></span>
+                        </button>
+                    </template>
+                    <button type="button" @click="openAlertOffice(alert)" class="touch-manipulation min-h-[40px] rounded-xl border border-black/12 bg-white px-3 py-2 text-[0.75rem] font-bold text-[#111827] hover:bg-[#F3F2F1]">
+                        Lihat detail loket
+                    </button>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>
+
 <!-- A. SELECTED OFFICE DETAIL CARD (Shown first on top when selected, even inside a multi-step journey!) -->
 <template x-if="selectedOffice">
     <div class="border-b border-black/[0.08] bg-white p-3.5 space-y-3">
@@ -34,6 +64,65 @@
                 <span x-text="selectedOffice.opening_hours"></span>
             </div>
         </div>
+
+        <!-- Denyut Loket Live: real-time telemetry, golden hours, and 1-tap citizen pulse -->
+        <template x-if="selectedOffice.telemetry">
+            <div class="space-y-3 rounded-xl border p-3" :class="telemetryToneClasses(selectedOffice.telemetry.tone)" data-ai-guide="peta-denyut-card">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <p class="text-[0.66rem] font-bold tracking-[0.04em] uppercase opacity-80">Denyut Loket Live</p>
+                        <p class="text-[0.95rem] font-extrabold leading-tight" x-text="selectedOffice.telemetry.status_label"></p>
+                    </div>
+                    <span class="font-mono-num shrink-0 rounded-lg bg-white/80 px-2 py-1 text-[0.78rem] font-bold text-[#111827]" x-text="'± ' + selectedOffice.telemetry.estimated_wait_minutes + ' mnt'"></span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-[0.72rem]">
+                    <div class="rounded-lg bg-white/80 p-2">
+                        <p class="text-[0.62rem] font-bold uppercase text-[#6B7280]">Stok blanko</p>
+                        <p class="mt-0.5 font-bold text-[#111827]" x-text="selectedOffice.telemetry.blanko_status"></p>
+                    </div>
+                    <div class="rounded-lg bg-white/80 p-2">
+                        <p class="text-[0.62rem] font-bold uppercase text-[#6B7280]">Laporan warga</p>
+                        <p class="mt-0.5 font-bold text-[#111827]" x-text="selectedOffice.telemetry.active_reports + ' (' + selectedOffice.telemetry.gps_verified_reports + ' GPS)'"></p>
+                    </div>
+                </div>
+                <p class="text-[0.68rem] opacity-80" x-text="'Diperbarui: ' + selectedOffice.telemetry.last_updated"></p>
+
+                <template x-if="selectedOffice.telemetry.needs_reroute && selectedOffice.telemetry.alternative">
+                    <div class="rounded-lg bg-white p-2.5">
+                        <p class="text-[0.74rem] font-bold text-[#111827]" x-text="'Saran: alihkan ke ' + selectedOffice.telemetry.alternative.name"></p>
+                        <button type="button" @click="rerouteToAlternative(selectedOffice.telemetry.alternative)" class="btn-gov touch-manipulation mt-2 min-h-[40px] w-full px-3 py-2 text-[0.76rem]">Alihkan rute ke alternatif</button>
+                    </div>
+                </template>
+
+                <div>
+                    <div class="mb-1.5 flex items-center justify-between text-[0.68rem] font-bold text-[#111827]">
+                        <span>Waktu emas berangkat</span>
+                        <span class="text-[#005A30]">Pilih batang hijau</span>
+                    </div>
+                    <div class="grid h-14 grid-cols-7 items-end gap-1">
+                        <template x-for="slot in selectedOffice.telemetry.golden_hours" :key="slot.hour">
+                            <div class="flex h-full flex-col items-center justify-end gap-0.5">
+                                <div class="w-full rounded-t" :style="'height:' + slot.load + '%'" :class="slot.level === 'best' ? 'bg-[#00703C]' : (slot.level === 'moderate' ? 'bg-amber-500' : 'bg-red-500')"></div>
+                                <span class="font-mono-num text-[0.6rem] text-[#505A5F]" x-text="slot.hour"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="border-t border-black/10 pt-2.5">
+                    <p class="mb-1.5 text-[0.7rem] font-bold text-[#111827]">Sedang di lokasi? Kirim denyut 1 ketuk</p>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button type="button" :disabled="pulseSending" @click="sendPulse('lancar')" class="touch-manipulation min-h-[42px] rounded-lg border border-[#00703C]/30 bg-white px-2 py-2 text-[0.72rem] font-bold text-[#005A30] hover:bg-[#E6F4EC] disabled:opacity-60">Lancar</button>
+                        <button type="button" :disabled="pulseSending" @click="sendPulse('padat')" class="touch-manipulation min-h-[42px] rounded-lg border border-amber-300 bg-white px-2 py-2 text-[0.72rem] font-bold text-amber-800 hover:bg-amber-50 disabled:opacity-60">Antre padat</button>
+                        <button type="button" :disabled="pulseSending" @click="sendPulse('blanko_habis')" class="touch-manipulation min-h-[42px] rounded-lg border border-red-300 bg-white px-2 py-2 text-[0.72rem] font-bold text-red-800 hover:bg-red-50 disabled:opacity-60">Blanko habis</button>
+                        <button type="button" :disabled="pulseSending" @click="sendPulse('server_eror')" class="touch-manipulation min-h-[42px] rounded-lg border border-red-300 bg-white px-2 py-2 text-[0.72rem] font-bold text-red-800 hover:bg-red-50 disabled:opacity-60">Server eror</button>
+                        <button type="button" :disabled="pulseSending" @click="sendPulse('ada_calo')" class="touch-manipulation col-span-2 min-h-[42px] rounded-lg border border-black/20 bg-white px-2 py-2 text-[0.72rem] font-bold text-[#111827] hover:bg-[#F3F2F1] disabled:opacity-60">Ada calo di sekitar loket</button>
+                    </div>
+                    <p class="mt-1.5 text-[0.64rem] leading-snug text-[#505A5F]">Laporan berlaku 3 jam. Aktifkan GPS Saya agar denyut terhitung terverifikasi (maks. 500 m dari loket).</p>
+                </div>
+            </div>
+        </template>
 
         <!-- Primary Action + Lihat Rute + Compact Utility Buttons -->
         <div class="flex flex-wrap items-center gap-2">

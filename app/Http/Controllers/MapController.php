@@ -2,13 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LoketPulse;
 use App\Models\PublicOffice;
+use App\Services\LoketTelemetryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class MapController extends Controller
 {
+    public function __construct(
+        private readonly LoketTelemetryService $telemetry
+    ) {}
+
     private const CITY_CENTERS = [
         'Semarang' => ['lat' => -6.9932, 'lng' => 110.4203],
         'Jakarta' => ['lat' => -6.2088, 'lng' => 106.8456],
@@ -33,11 +39,30 @@ class MapController extends Controller
             ->sortBy('dist')
             ->values();
 
+        $cityOfficeModels = $offices->pluck('model');
+        $pulsesByOffice = LoketPulse::active()
+            ->whereIn('public_office_id', $cityOfficeModels->pluck('id'))
+            ->latest('created_at')
+            ->get()
+            ->groupBy('public_office_id');
+
+        $initialOffices = $offices->map(function (array $item) use ($pulsesByOffice, $cityOfficeModels) {
+            $payload = $item['model']->toMapPayload($item['dist']);
+            $payload['telemetry'] = $this->telemetry->summarizeOffice(
+                $item['model'],
+                $pulsesByOffice->get($item['model']->id, collect()),
+                $cityOfficeModels
+            );
+
+            return $payload;
+        })->values();
+
         return view('pages.maps', [
             'cities' => $cities,
             'cityCenters' => self::CITY_CENTERS,
             'initialQuery' => $initialQuery,
-            'initialOffices' => $offices->map(fn (array $item) => $item['model']->toMapPayload($item['dist']))->values(),
+            'initialOffices' => $initialOffices,
+            'initialAlerts' => $this->telemetry->cityAlerts($defaultCity),
         ]);
     }
 
@@ -101,10 +126,30 @@ class MapController extends Controller
             return true;
         })->values();
 
+        $allOfficeModels = $filtered->pluck('model');
+        $pulsesByOffice = LoketPulse::active()
+            ->whereIn('public_office_id', $allOfficeModels->pluck('id'))
+            ->latest('created_at')
+            ->get()
+            ->groupBy('public_office_id');
+
+        $payloads = $filtered->map(function (array $item) use ($pulsesByOffice, $allOffices) {
+            $payload = $item['model']->toMapPayload($item['distance_km']);
+            $sameCity = $allOffices->where('city', $item['model']->city);
+            $payload['telemetry'] = $this->telemetry->summarizeOffice(
+                $item['model'],
+                $pulsesByOffice->get($item['model']->id, collect()),
+                $sameCity
+            );
+
+            return $payload;
+        })->values();
+
         return response()->json([
             'reference' => ['lat' => $refLat, 'lng' => $refLng],
             'journey' => $journey,
-            'offices' => $filtered->map(fn (array $item) => $item['model']->toMapPayload($item['distance_km']))->values(),
+            'offices' => $payloads,
+            'alerts' => $this->telemetry->cityAlerts($city !== '' ? $city : 'Semarang'),
         ]);
     }
 

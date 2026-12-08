@@ -8,6 +8,7 @@ import { SakaSpotlightEngine } from './spotlightEngine';
 import { SakaVoicePipeline } from './voicePipeline';
 
 const STORAGE_KEY = 'sakpintu.saka.state.v2';
+const TEASER_DISMISSED_KEY = 'sakpintu.saka.teaserDismissed';
 const CHAT_TOKEN_KEY = 'sakpintu_chat_token';
 const CHAT_USER_KEY = 'sakpintu_chat_user_id';
 
@@ -73,6 +74,17 @@ export function registerSakaAssistant(Alpine) {
             csPollTimer: null,
             csBusy: false,
 
+            // Proactive Launcher Teaser Bubble State
+            teaserDismissed: false,
+            teaserVisible: false,
+            teaserIndex: 0,
+            teaserTimer: null,
+            teaserPrompts: [
+                'Bingung syarat KTP atau SIM?',
+                'Cek tarif resmi & hindari pungli',
+                'Tanya atau ngobrol langsung dengan Saka',
+            ],
+
             init() {
                 // Prevent inheriting a stale chat session when user logs in / registers as a different account
                 try {
@@ -130,6 +142,38 @@ export function registerSakaAssistant(Alpine) {
                 });
 
                 this.hydratePersistentState();
+                this.initTeaserBubble();
+            },
+
+            initTeaserBubble() {
+                try {
+                    if (sessionStorage.getItem(TEASER_DISMISSED_KEY) === '1') {
+                        this.teaserDismissed = true;
+                        return;
+                    }
+                } catch {}
+
+                setTimeout(() => {
+                    if (this.teaserDismissed || this.panelOpen || this.guidingActive) return;
+                    this.teaserVisible = true;
+                    if (this.teaserTimer) clearInterval(this.teaserTimer);
+                    this.teaserTimer = setInterval(() => {
+                        if (this.panelOpen || this.guidingActive || this.teaserDismissed) return;
+                        this.teaserIndex = (this.teaserIndex + 1) % this.teaserPrompts.length;
+                    }, 5200);
+                }, 1400);
+            },
+
+            dismissTeaser() {
+                this.teaserDismissed = true;
+                this.teaserVisible = false;
+                if (this.teaserTimer) {
+                    clearInterval(this.teaserTimer);
+                    this.teaserTimer = null;
+                }
+                try {
+                    sessionStorage.setItem(TEASER_DISMISSED_KEY, '1');
+                } catch {}
             },
 
             savePersistentState(extra = {}) {

@@ -22,7 +22,9 @@
             cityCenters: @js($cityCenters),
             initialQuery: @js($initialQuery),
             initialOffices: @js($initialOffices),
+            initialAlerts: @js($initialAlerts ?? []),
             searchUrl: '{{ route('maps.search') }}',
+            pulseUrl: '{{ route('loket.pulse.store') }}',
             officePhotos: {
                 mpp: '{{ asset('images/offices/mpp.jpg') }}',
                 satpas: '{{ asset('images/offices/satpas.jpg') }}',
@@ -58,6 +60,22 @@
                 </div>
             </div>
         @endif
+
+        <!-- Denyut Loket Live toast -->
+        <div
+            x-show="pulseToast"
+            x-cloak
+            x-transition.opacity.duration.150ms
+            role="status"
+            aria-live="polite"
+            class="pointer-events-none absolute inset-x-4 top-20 z-[470] flex justify-center md:top-24"
+        >
+            <div
+                class="pointer-events-auto max-w-md rounded-xl border px-4 py-2.5 text-[0.8rem] font-semibold shadow-lg backdrop-blur-md"
+                :class="pulseToast?.kind === 'error' ? 'border-red-200 bg-red-50/95 text-red-900' : 'border-emerald-200 bg-emerald-50/95 text-emerald-900'"
+                x-text="pulseToast?.message"
+            ></div>
+        </div>
 
         <!-- ===================================================================== -->
         <!-- CLEAN WHITE LIVE NAVIGATION HUD (Top-Center Floating, Zero Black Box) -->
@@ -562,6 +580,10 @@
                 selectedCity: 'Semarang',
                 radarFilter: 'all',
                 offices: config.initialOffices || [],
+                alerts: config.initialAlerts || [],
+                pulseSending: false,
+                pulseToast: null,
+                pulseToastTimer: null,
                 journey: null,
                 selectedOffice: null,
                 officePhotos: config.officePhotos || {},
@@ -881,6 +903,13 @@
                         const res = await fetch(`${config.searchUrl}?${params.toString()}`);
                         const data = await res.json();
                         this.offices = data.offices || [];
+                        this.alerts = data.alerts || [];
+                        if (this.selectedOffice) {
+                            const fresh = this.offices.find((o) => o.id === this.selectedOffice.id);
+                            if (fresh?.telemetry) {
+                                this.selectedOffice = { ...this.selectedOffice, telemetry: fresh.telemetry };
+                            }
+                        }
                         this.journey = data.journey || null;
                         if (this.journey) {
                             this.desktopPanelOpen = true;
@@ -910,6 +939,99 @@
                     this.searchFocused = false;
                     routeLayer?.clearLayers();
                     this.runSearch({ openMobileResult: false });
+                },
+
+                telemetryToneClasses(tone) {
+                    if (tone === 'critical') return 'border-red-200 bg-red-50 text-red-900';
+                    if (tone === 'warning') return 'border-amber-200 bg-amber-50 text-amber-900';
+                    return 'border-[#00703C]/25 bg-[#EAF4EE] text-[#005A30]';
+                },
+
+                telemetryPinColor(office) {
+                    const tone = office?.telemetry?.tone;
+                    if (tone === 'critical') return '#DC2626';
+                    if (tone === 'warning') return '#D97706';
+                    return null;
+                },
+
+                showPulseToast(message, kind = 'ok') {
+                    clearTimeout(this.pulseToastTimer);
+                    this.pulseToast = { message, kind };
+                    this.pulseToastTimer = setTimeout(() => { this.pulseToast = null; }, 4200);
+                },
+
+                async sendPulse(pulseType) {
+                    if (!this.selectedOffice || this.pulseSending) return;
+                    this.pulseSending = true;
+
+                    const payload = {
+                        public_office_id: this.selectedOffice.id,
+                        pulse_type: pulseType,
+                    };
+                    if (this.gpsActive) {
+                        payload.lat = this.userLat;
+                        payload.lng = this.userLng;
+                    }
+
+                    try {
+                        const res = await fetch(config.pulseUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                            },
+                            body: JSON.stringify(payload),
+                        });
+
+                        if (!res.ok) {
+                            this.showPulseToast(res.status === 429 ? 'Terlalu sering mengirim denyut. Coba lagi sebentar.' : 'Denyut belum bisa dikirim. Coba lagi.', 'error');
+                            return;
+                        }
+
+                        const data = await res.json();
+                        const officeId = data.office_id;
+                        this.offices = this.offices.map((o) => (o.id === officeId ? { ...o, telemetry: data.telemetry } : o));
+                        if (this.selectedOffice?.id === officeId) {
+                            this.selectedOffice = { ...this.selectedOffice, telemetry: data.telemetry };
+                        }
+                        this.alerts = data.alerts || [];
+                        this.renderMapPins();
+                        this.showPulseToast(
+                            data.gps_verified
+                                ? 'Terima kasih. Denyut terverifikasi GPS dan langsung memperbarui radar.'
+                                : (this.gpsActive ? 'Denyut tercatat, tetapi posisi Anda lebih dari 500 m dari lokasi.' : 'Denyut tercatat. Aktifkan GPS Saya agar terhitung terverifikasi.'),
+                            'ok'
+                        );
+                    } catch (e) {
+                        this.showPulseToast('Koneksi bermasalah. Denyut belum terkirim.', 'error');
+                    } finally {
+                        this.pulseSending = false;
+                        this.$nextTick(() => window.refreshLucideIcons?.());
+                    }
+                },
+
+                rerouteToAlternative(alt) {
+                    if (!alt) return;
+                    const target = this.offices.find((o) => o.id === alt.id) || {
+                        id: alt.id,
+                        name: alt.name,
+                        address: alt.address,
+                        lat: alt.lat,
+                        lng: alt.lng,
+                        radar_level: 'green',
+                        radar_label: 'Hijau · Bersih',
+                        clean_rate: 90,
+                        opening_hours: '',
+                        type: 'mpp',
+                    };
+                    this.focusOffice(target);
+                    this.loadRoutePreview(target, false);
+                },
+
+                openAlertOffice(alert) {
+                    const target = this.offices.find((o) => o.id === alert.office_id);
+                    if (target) this.focusOffice(target);
                 },
 
                 closeSelectedOffice() {
@@ -983,7 +1105,8 @@
                         : this.offices;
 
                     officesToPlot.forEach((office) => {
-                        const color = this.pinColorHex(office.radar_level);
+                        const color = this.telemetryPinColor(office) || this.pinColorHex(office.radar_level);
+                        const livePulse = Boolean(this.telemetryPinColor(office));
                         const stepNum = journeyStepByOfficeId[office.id];
                         const ring = office.radar_level === 'black'
                             ? 'box-shadow:0 0 0 4px rgba(220,38,38,0.45),0 6px 14px rgba(0,0,0,0.35);'
@@ -993,11 +1116,15 @@
                             ? `<div style="width:32px;height:32px;border-radius:9999px;background:${color};color:#FFFFFF;border:2.5px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;${ring}">${stepNum}</div>`
                             : `<div style="width:24px;height:24px;border-radius:9999px;background:${color};border:2.5px solid #FFFFFF;display:flex;align-items:center;justify-content:center;${ring}"><span style="width:7px;height:7px;border-radius:9999px;background:#FFFFFF;"></span></div>`;
 
+                        const size = stepNum ? 32 : 24;
+                        const pulseRing = livePulse
+                            ? `<span class="loket-pulse-ring" style="background:${color};"></span>`
+                            : '';
                         const icon = L.divIcon({
                             className: 'sakpintu-pin-icon',
-                            html,
-                            iconSize: stepNum ? [32, 32] : [24, 24],
-                            iconAnchor: stepNum ? [16, 16] : [12, 12],
+                            html: `<div style="position:relative;width:${size}px;height:${size}px;">${pulseRing}${html}</div>`,
+                            iconSize: [size, size],
+                            iconAnchor: [size / 2, size / 2],
                         });
 
                         const marker = L.marker([office.lat, office.lng], { icon })
