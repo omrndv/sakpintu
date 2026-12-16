@@ -29,7 +29,7 @@ export const INSTITUTIONS = {
     gerbang: {
         key: 'gerbang',
         short: 'Gerbang SAKPINTU',
-        fullName: 'Gerbang SAKPINTU — Pintu Masuk Layanan',
+        fullName: 'Gerbang SAKPINTU - Pintu Masuk Layanan',
         category: 'Pusat Navigasi Warga',
         pos: [0, 0, 2.35],
         fee: 'Rp 0 (Gratis)',

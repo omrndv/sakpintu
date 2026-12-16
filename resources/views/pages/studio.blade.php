@@ -1,6 +1,6 @@
 @extends(request()->routeIs('portal.warga.*') ? 'layouts.warga' : 'layouts.app')
 
-@section('title', 'Studio Surat Resmi A4 — SAKPINTU')
+@section('title', 'Studio Surat Resmi A4 - SAKPINTU')
 
 @section('content')
     <section class="no-print border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">

@@ -355,7 +355,7 @@ export class Map3DController {
                 const pct = Math.round(((idx + 1) / (totalSteps + 1)) * 100);
                 onCaption?.({
                     badge: `TAHAP ${step.order} · ${step.eta_start} WIB`,
-                    title: `${step.title} — ${step.office.name}`,
+                    title: `${step.title} - ${step.office.name}`,
                     body: `${step.fee} • Estimasi ~${step.duration_min} menit`,
                     warning: step.radar_warning,
                     progress: pct,
@@ -371,7 +371,7 @@ export class Map3DController {
             this.fitAll(waypoints);
             onCaption?.({
                 badge: 'PRATINJAU SELESAI',
-                title: 'Rute siap dijalankan — Penuhkan lagi dompetmu!',
+                title: 'Rute siap dijalankan - Penuhkan lagi dompetmu!',
                 body: 'Lanjut ke Mode Satu Jempol saat Anda sudah mulai berangkat.',
                 warning: null,
                 progress: 100,

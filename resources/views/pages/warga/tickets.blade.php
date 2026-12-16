@@ -1,6 +1,6 @@
 @extends('layouts.warga')
 
-@section('title', 'Tiket Laporan & Pengaduan — SAKPINTU')
+@section('title', 'Tiket Laporan & Pengaduan - SAKPINTU')
 
 @section('content')
     @php
@@ -260,7 +260,7 @@
                             </div>
 
                             <h2 class="mt-3 text-[1rem] leading-snug font-bold text-[#111827]">
-                                {{ $ticket->office_name }} — {{ $ticket->city }}
+                                {{ $ticket->office_name }} - {{ $ticket->city }}
                             </h2>
                             <p class="mt-1 text-[0.82rem] text-[#6B7280]">
                                 {{ $ticket->service?->short_name ?? 'Layanan Publik' }} • {{ $ticket->created_at->translatedFormat('d M Y') }}

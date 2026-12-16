@@ -124,7 +124,7 @@ class CitizenPortalController extends Controller
 
         $evidencePath = null;
         if ($request->hasFile('evidence')) {
-            // Store ticket evidence on private local disk — never expose citizen documents publicly
+            // Store ticket evidence on private local disk - never expose citizen documents publicly
             $evidencePath = $request->file('evidence')->store('ticket-evidence', 'local');
         }
 

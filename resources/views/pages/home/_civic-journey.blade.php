@@ -1,4 +1,4 @@
-{{-- SECTION 04: INTERACTIVE CIVIC JOURNEY — Connected Administrative Pathway --}}
+{{-- SECTION 04: INTERACTIVE CIVIC JOURNEY - Connected Administrative Pathway --}}
 @php
     $svcBySlug = $services->keyBy('slug');
     $getSvc = fn (string $slug, array $fallback) => [
@@ -76,7 +76,7 @@
                     Satu alur jelas, tanpa bolak-balik antar loket
                 </h2>
                 <p class="mt-3 text-[1rem] leading-relaxed text-[#4C635B]">
-                    SAKPINTU merangkai ketergantungan antar-instansi dari data aturan resmi—sehingga Anda tahu persis kantor mana yang harus didatangi lebih dulu.
+                    SAKPINTU merangkai ketergantungan antar-instansi dari data aturan resmi - sehingga Anda tahu persis kantor mana yang harus didatangi lebih dulu.
                 </p>
             </div>
 

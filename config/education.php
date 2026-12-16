@@ -138,7 +138,7 @@ return [
             'secondary_label' => 'Lihat Rantai di Diagnosa',
             'steps' => [
                 [
-                    'prompt' => 'Langkah 1 — Tindakan darurat dalam 15 menit pertama:',
+                    'prompt' => 'Langkah 1 - Tindakan darurat dalam 15 menit pertama:',
                     'options' => [
                         [
                             'id' => 'a',
@@ -161,7 +161,7 @@ return [
                     ],
                 ],
                 [
-                    'prompt' => 'Langkah 2 — Urutan kunjungan instansi yang paling tepat agar tidak ditolak loket:',
+                    'prompt' => 'Langkah 2 - Urutan kunjungan instansi yang paling tepat agar tidak ditolak loket:',
                     'options' => [
                         [
                             'id' => 'a',
@@ -198,7 +198,7 @@ return [
             'secondary_label' => 'Pelajari Alur Tiket Portal Warga',
             'steps' => [
                 [
-                    'prompt' => 'Langkah 1 — Respons paling aman dan terukur di lokasi:',
+                    'prompt' => 'Langkah 1 - Respons paling aman dan terukur di lokasi:',
                     'options' => [
                         [
                             'id' => 'a',
@@ -221,7 +221,7 @@ return [
                     ],
                 ],
                 [
-                    'prompt' => 'Langkah 2 — Setelah memastikan biaya tersebut tidak sesuai aturan resmi, apa tindak lanjut yang tepat?',
+                    'prompt' => 'Langkah 2 - Setelah memastikan biaya tersebut tidak sesuai aturan resmi, apa tindak lanjut yang tepat?',
                     'options' => [
                         [
                             'id' => 'a',
@@ -252,7 +252,7 @@ return [
             'secondary_label' => 'Buka Studio Surat A4',
             'steps' => [
                 [
-                    'prompt' => 'Langkah 1 — Perbaikan utama sebelum memotret ulang berkas:',
+                    'prompt' => 'Langkah 1 - Perbaikan utama sebelum memotret ulang berkas:',
                     'options' => [
                         [
                             'id' => 'a',
@@ -269,7 +269,7 @@ return [
                     ],
                 ],
                 [
-                    'prompt' => 'Langkah 2 — Cara paling aman menyesuaikan ukuran file sesuai batas portal:',
+                    'prompt' => 'Langkah 2 - Cara paling aman menyesuaikan ukuran file sesuai batas portal:',
                     'options' => [
                         [
                             'id' => 'a',
@@ -436,7 +436,7 @@ return [
                     'status' => 'Sumber primer pemerintah',
                 ],
                 [
-                    'title' => 'SIGNAL — Samsat Digital Nasional',
+                    'title' => 'SIGNAL - Samsat Digital Nasional',
                     'url' => 'https://samsatdigital.id/',
                     'scope' => 'Kanal resmi pengesahan STNK tahunan dan pembayaran PKB/SWDKLLJ secara digital.',
                     'status' => 'Sumber primer pemerintah',
@@ -528,7 +528,7 @@ return [
             'governance_note' => 'Persyaratan lanjutan (seperti Sertifikat Standar, PIRT, atau izin lingkungan) bergantung pada klasifikasi risiko KBLI dan lokasi usaha sesuai ketentuan OSS Berbasis Risiko.',
             'sources' => [
                 [
-                    'title' => 'OSS — Online Single Submission (Kementerian Investasi/BKPM)',
+                    'title' => 'OSS - Online Single Submission (Kementerian Investasi/BKPM)',
                     'url' => 'https://oss.go.id/',
                     'scope' => 'Portal resmi pendaftaran NIB, pencarian KBLI, dan panduan perizinan berbasis risiko.',
                     'status' => 'Sumber primer pemerintah',
@@ -580,7 +580,7 @@ return [
                     'status' => 'Sumber primer pemerintah',
                 ],
                 [
-                    'title' => 'Polri — Layanan SPKT',
+                    'title' => 'Polri - Layanan SPKT',
                     'url' => 'https://polri.go.id/',
                     'scope' => 'Penerbitan Surat Tanda Penerimaan Laporan Kehilangan (STPLK).',
                     'status' => 'Sumber primer pemerintah',
@@ -750,7 +750,7 @@ return [
                 'Buka halaman Peta lalu ketik kebutuhan Anda (misalnya "buat SIM" atau "dompet hilang") atau pilih nama kantor secara langsung.',
                 'Klik pin atau kartu kantor untuk membaca foto lokasi, alamat, jam layanan indikatif, dan memilih moda perjalanan (Motor, Mobil, atau Jalan Kaki) sebelum memulai rute.',
                 'Izin lokasi (GPS) bersifat opsional dan hanya diminta saat Anda menekan tombol deteksi lokasi di halaman Peta. Anda tetap bisa memilih kota secara manual tanpa mengaktifkan GPS.',
-                'Pahami legenda 4 warna Radar: Hijau (90–100% — relatif bersih), Kuning (70–89% — waspada), Merah (40–69% — rawan keluhan), Hitam (<40% — perlu perhatian khusus).',
+                'Pahami legenda 4 warna Radar: Hijau (90–100% - relatif bersih), Kuning (70–89% - waspada), Merah (40–69% - rawan keluhan), Hitam (<40% - perlu perhatian khusus).',
             ],
             'checklist' => [
                 'Sudah memeriksa alamat dan jam operasional kantor tujuan',
@@ -809,7 +809,7 @@ return [
                 'Menggunakan kata sandi yang sama di banyak portal layanan.',
             ],
             'security_tips' => [
-                'Aktivasi resmi Identitas Kependudukan Digital (IKD) dilakukan melalui aplikasi resmi dan verifikasi langsung bersama petugas Dukcapil — tidak pernah melalui file .apk dari WhatsApp.',
+                'Aktivasi resmi Identitas Kependudukan Digital (IKD) dilakukan melalui aplikasi resmi dan verifikasi langsung bersama petugas Dukcapil - tidak pernah melalui file .apk dari WhatsApp.',
                 'Jika ragu atas sebuah pesan layanan publik, konfirmasi lewat situs resmi instansi atau tanyakan panduan verifikasi melalui CS/AI SAKPINTU.',
             ],
             'governance_note' => 'Panduan keamanan digital ini bersifat edukasi pencegahan umum. Apabila sudah terlanjur mengalami penipuan finansial atau kebocoran akun, segera hubungi bank terkait dan laporkan ke kepolisian.',
@@ -866,13 +866,13 @@ return [
             'governance_note' => 'Portal Warga dan Portal Admin SAKPINTU mendukung simulasi penuh alur verifikasi tiket layanan publik. Pengiriman tiket memerlukan login sesuai kontrol akses existing.',
             'sources' => [
                 [
-                    'title' => 'SP4N-LAPOR! — Pengaduan Pelayanan Publik Nasional',
+                    'title' => 'SP4N-LAPOR! - Pengaduan Pelayanan Publik Nasional',
                     'url' => 'https://www.lapor.go.id/',
                     'scope' => 'Kanal pengaduan resmi pemerintah Indonesia dengan pelacakan ID laporan.',
                     'status' => 'Sumber primer pemerintah',
                 ],
                 [
-                    'title' => 'Ombudsman RI — Tata Cara Pengaduan',
+                    'title' => 'Ombudsman RI - Tata Cara Pengaduan',
                     'url' => 'https://ombudsman.go.id/',
                     'scope' => 'Mekanisme pelaporan dugaan maladministrasi pelayanan publik.',
                     'status' => 'Sumber primer pemerintah',

@@ -1,7 +1,7 @@
 /**
  * SAKPINTU UI Action & Route Registry
  * Maps every route, interactive element (`data-ai-guide`), and curated multi-step guided workflows
- * for Saka — Live Voice AI Co-Pilot & Agentic Guided Navigation.
+ * for Saka - Live Voice AI Co-Pilot & Agentic Guided Navigation.
  */
 
 export const SAKPINTU_ROUTES = [

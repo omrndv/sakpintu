@@ -1,6 +1,6 @@
 @extends(request()->routeIs('portal.warga.*') ? 'layouts.warga' : 'layouts.app')
 
-@section('title', 'Peta Layanan Publik & Radar Pungli — SAKPINTU')
+@section('title', 'Peta Layanan Publik & Radar Pungli - SAKPINTU')
 
 @section('content')
     @vite(['resources/js/leaflet-bundle.js', 'resources/js/maps-3d-overlay.js'])

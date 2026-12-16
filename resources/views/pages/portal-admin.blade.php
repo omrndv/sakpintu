@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin Panel — SAKPINTU')
+@section('title', 'Admin Panel - SAKPINTU')
 
 @section('content')
     <div
@@ -182,7 +182,7 @@
             <!-- Clean Admin Topbar -->
             <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-black/[0.06] bg-white/95 px-4 backdrop-blur-md sm:px-6">
                 <div class="flex items-center gap-3 min-w-0">
-                    <!-- Mobile Brand Badge (No Hamburger — Mobile uses Bottom Bar!) -->
+                    <!-- Mobile Brand Badge (No Hamburger - Mobile uses Bottom Bar!) -->
                     <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#111827] text-[0.75rem] font-extrabold text-white lg:hidden">S</span>
 
                     <div class="min-w-0">
@@ -604,7 +604,7 @@
                     </section>
                 @endif
 
-                <!-- SECTION 3: SUPER ADMIN — RADAR PETA -->
+                <!-- SECTION 3: SUPER ADMIN - RADAR PETA -->
                 @if ($user->isSuperAdmin())
                     <section
                         x-show="tab === 'instansi'"
@@ -671,7 +671,7 @@
                         </div>
                     </section>
 
-                    <!-- SECTION 4: SUPER ADMIN — ROLE & AKUN -->
+                    <!-- SECTION 4: SUPER ADMIN - ROLE & AKUN -->
                     <section x-show="tab === 'users'" x-cloak x-transition.opacity.duration.150ms class="space-y-3">
                         @foreach ($users as $u)
                             @php

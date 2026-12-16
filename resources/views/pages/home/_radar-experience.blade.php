@@ -67,7 +67,7 @@
                 <p class="mt-3 flex items-start gap-2 text-[0.78rem] leading-relaxed text-[#5E756D]">
                     <i data-lucide="info" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087F5B]"></i>
                     <span>
-                        Skor Radar merangkum laporan warga terverifikasi CS serta data simulasi demonstrasi kota percontohan—bukan pemantauan resmi pemerintah secara langsung.
+                        Skor Radar merangkum laporan warga terverifikasi CS serta data simulasi demonstrasi kota percontohan - bukan pemantauan resmi pemerintah secara langsung.
                     </span>
                 </p>
             </div>

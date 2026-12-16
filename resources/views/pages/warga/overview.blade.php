@@ -1,6 +1,6 @@
 @extends('layouts.warga')
 
-@section('title', 'Dashboard Warga — SAKPINTU')
+@section('title', 'Dashboard Warga - SAKPINTU')
 
 @section('content')
     @php
@@ -127,7 +127,7 @@
             </div>
         </section>
 
-        <!-- BAND 1B: 7 QUICK SHORTCUTS (Mobile/Tablet or when Desktop Sidebar is Collapsed — zero desktop flash) -->
+        <!-- BAND 1B: 7 QUICK SHORTCUTS (Mobile/Tablet or when Desktop Sidebar is Collapsed - zero desktop flash) -->
         <section
             aria-label="Layanan Cepat Warga"
             data-ai-guide="portal-services-grid"

@@ -41,7 +41,7 @@ function addBeaconRing(group, radius, y, colorHex) {
 }
 
 /**
- * 1. GERBANG SAKPINTU — Signature Sculpted Open Civic Gateway
+ * 1. GERBANG SAKPINTU - Signature Sculpted Open Civic Gateway
  */
 function buildGateway(mats) {
     const g = new THREE.Group();
@@ -107,7 +107,7 @@ function buildGateway(mats) {
 }
 
 /**
- * 2. MAL PELAYANAN PUBLIK (MPP) — Flagship Terraced Atrium Center
+ * 2. MAL PELAYANAN PUBLIK (MPP) - Flagship Terraced Atrium Center
  */
 function buildMPP(mats) {
     const g = new THREE.Group();
@@ -158,7 +158,7 @@ function buildMPP(mats) {
 }
 
 /**
- * 3. POLSEK (SPKT & SKCK) — Portico Station with Slanted Civic Roof
+ * 3. POLSEK (SPKT & SKCK) - Portico Station with Slanted Civic Roof
  */
 function buildPolsek(mats) {
     const g = new THREE.Group();
@@ -199,7 +199,7 @@ function buildPolsek(mats) {
 }
 
 /**
- * 4. DISDUKCAPIL — Layered Modern Limestone & Vertical Louver Hall
+ * 4. DISDUKCAPIL - Layered Modern Limestone & Vertical Louver Hall
  */
 function buildDukcapil(mats) {
     const g = new THREE.Group();
@@ -237,7 +237,7 @@ function buildDukcapil(mats) {
 }
 
 /**
- * 5. SATPAS SIM — Horizontal Pavilion + Practice Track Arc
+ * 5. SATPAS SIM - Horizontal Pavilion + Practice Track Arc
  */
 function buildSatpas(mats) {
     const g = new THREE.Group();
@@ -274,7 +274,7 @@ function buildSatpas(mats) {
 }
 
 /**
- * 6. SAMSAT — Drive-Thru Civic Canopy & Service Wing
+ * 6. SAMSAT - Drive-Thru Civic Canopy & Service Wing
  */
 function buildSamsat(mats) {
     const g = new THREE.Group();
@@ -305,7 +305,7 @@ function buildSamsat(mats) {
 }
 
 /**
- * 7. IMIGRASI — Colonnaded Civic Hall with Brass Arch Crest
+ * 7. IMIGRASI - Colonnaded Civic Hall with Brass Arch Crest
  */
 function buildImigrasi(mats) {
     const g = new THREE.Group();

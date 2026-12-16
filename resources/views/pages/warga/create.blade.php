@@ -1,6 +1,6 @@
 @extends('layouts.warga')
 
-@section('title', 'Buat Tiket Laporan Resmi — SAKPINTU')
+@section('title', 'Buat Tiket Laporan Resmi - SAKPINTU')
 
 @section('content')
     <div
@@ -142,7 +142,7 @@
                                 class="mt-1.5 h-11 w-full rounded-xl border border-black/15 bg-white px-3.5 text-[0.875rem] text-[#111827] focus:border-[#0B5338] focus:outline-none"
                             >
                                 @foreach ($services as $srv)
-                                    <option value="{{ $srv->id }}" @selected(old('civic_service_id') == $srv->id)>{{ $srv->short_name }} — Resmi {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}</option>
+                                    <option value="{{ $srv->id }}" @selected(old('civic_service_id') == $srv->id)>{{ $srv->short_name }} - Resmi {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}</option>
                                 @endforeach
                             </select>
                             @error('civic_service_id') <p class="mt-1 text-[0.74rem] text-red-600">{{ $message }}</p> @enderror
@@ -275,15 +275,15 @@
                     <ol class="space-y-3 text-[0.84rem] text-[#4B5563]">
                         <li class="flex items-start gap-3">
                             <span class="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B5338] text-[0.72rem] font-bold text-white">1</span>
-                            <span><strong class="text-[#111827]">Tiket Terbit</strong> — Dapat kode lacak unik</span>
+                            <span><strong class="text-[#111827]">Tiket Terbit</strong> - Dapat kode lacak unik</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B5338] text-[0.72rem] font-bold text-white">2</span>
-                            <span><strong class="text-[#111827]">Verifikasi 1×24 Jam</strong> — Bukti dicek tim CS</span>
+                            <span><strong class="text-[#111827]">Verifikasi 1×24 Jam</strong> - Bukti dicek tim CS</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B5338] text-[0.72rem] font-bold text-white">3</span>
-                            <span><strong class="text-[#111827]">Tindak Lanjut</strong> — Diteruskan ke instansi berwenang</span>
+                            <span><strong class="text-[#111827]">Tindak Lanjut</strong> - Diteruskan ke instansi berwenang</span>
                         </li>
                     </ol>
                 </div>

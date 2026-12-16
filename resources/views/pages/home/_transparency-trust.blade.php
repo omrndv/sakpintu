@@ -18,7 +18,7 @@
                     Berbasis aturan resmi, ramah semua usia
                 </h2>
                 <p class="mt-4 text-[1rem] leading-[1.75] text-[#4C635B]">
-                    SAKPINTU tidak menggantikan loket instansi pemerintah. Kami hadir sebagai alat bantu kesiapan warga—lengkap dengan pemandu <strong class="text-[#142B24]">Saka AI &amp; Agen CS</strong>, <strong class="text-[#142B24]">Paket Keluarga</strong> tanpa login untuk orang tua, dan <strong class="text-[#142B24]">Mode Nyaman</strong>.
+                    SAKPINTU tidak menggantikan loket instansi pemerintah. Kami hadir sebagai alat bantu kesiapan warga - lengkap dengan pemandu <strong class="text-[#142B24]">Saka AI &amp; Agen CS</strong>, <strong class="text-[#142B24]">Paket Keluarga</strong> tanpa login untuk orang tua, dan <strong class="text-[#142B24]">Mode Nyaman</strong>.
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-3">

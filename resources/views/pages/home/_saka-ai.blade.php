@@ -1,4 +1,4 @@
-{{-- SECTION 08: SAKA AI EXPERIENCE — Friendly Mature Civic Assistant + Live Widget Trigger --}}
+{{-- SECTION 08: SAKA AI EXPERIENCE - Friendly Mature Civic Assistant + Live Widget Trigger --}}
 <section
     data-reveal
     x-data="sakaShowcase()"

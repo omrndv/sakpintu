@@ -44,7 +44,7 @@
                         ],
                         [
                             'q' => 'Bagaimana perbedaan Mode Interaktif dan Mode Nyaman?',
-                            'a' => 'Mode Interaktif menampilkan kota layanan 3D dan animasi panduan secara penuh. Mode Nyaman memperbesar ukuran teks, memperbesar tombol sentuh, menyederhanakan tampilan, dan menonaktifkan animasi bergerak—dengan seluruh fungsi layanan yang tetap setara.',
+                            'a' => 'Mode Interaktif menampilkan kota layanan 3D dan animasi panduan secara penuh. Mode Nyaman memperbesar ukuran teks, memperbesar tombol sentuh, menyederhanakan tampilan, dan menonaktifkan animasi bergerak - dengan seluruh fungsi layanan yang tetap setara.',
                         ],
                         [
                             'q' => 'Apakah foto KTP atau KK saya aman di fitur Cek Foto Berkas?',

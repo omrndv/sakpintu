@@ -1,6 +1,6 @@
 @extends(request()->routeIs('portal.warga.*') ? 'layouts.warga' : 'layouts.app')
 
-@section('title', 'Diagnosa Urusan & Syarat Berkas — SAKPINTU')
+@section('title', 'Diagnosa Urusan & Syarat Berkas - SAKPINTU')
 
 @section('content')
     @php
@@ -567,7 +567,7 @@
                         <ol class="space-y-2.5">
                             @foreach ($service->steps as $stepIdx => $stepText)
                                 @php
-                                    $parts = preg_split('/[:.—-]\s+/', $stepText, 2);
+                                    $parts = preg_split('/[:.-]\s+/', $stepText, 2);
                                     $stepTitle = $parts[0] ?? $stepText;
                                     $stepBody = $parts[1] ?? null;
                                 @endphp
@@ -710,7 +710,7 @@
                             </ul>
                             @if ($chain->contains(fn ($s) => str_contains(mb_strtolower($s->fee_note ?? ''), 'belum termasuk') || str_contains(mb_strtolower($s->fee_note ?? ''), 'ditambah')))
                                 <p class="border-t border-black/[0.06] pt-2 text-[0.7rem] leading-snug text-amber-900">
-                                    Catatan: biaya pendukung non-PNBP (mis. tes kesehatan/psikologi klinik) belum ditetapkan seragam negara — konfirmasi tarif di loket.
+                                    Catatan: biaya pendukung non-PNBP (mis. tes kesehatan/psikologi klinik) belum ditetapkan seragam negara - konfirmasi tarif di loket.
                                 </p>
                             @endif
                         </div>
@@ -743,7 +743,7 @@
             <section id="loket-print-sheet" class="hidden print:block print-sheet space-y-4 text-black">
                 <div class="border-b-2 border-black pb-3">
                     <div class="flex items-baseline justify-between">
-                        <strong class="text-[16pt] font-extrabold tracking-tight">SAKPINTU — Lembar Siap ke Loket</strong>
+                        <strong class="text-[16pt] font-extrabold tracking-tight">SAKPINTU - Lembar Siap ke Loket</strong>
                         <span class="text-[9pt]">Persiapan Pribadi Warga</span>
                     </div>
                     <p class="mt-1 text-[9.5pt]" x-text="`Wilayah: ${city} · Dicetak: ${printedAtWib()} · Progres: ${totalChecked()} dari ${totalItems()} siap`"></p>
@@ -1060,7 +1060,7 @@
                     }
                 } catch {
                     this.storageAvailable = false;
-                    this.feedbackMessage = 'Penyimpanan perangkat dibatasi — Anda tetap bisa mencentang dan mencetak pada sesi ini.';
+                    this.feedbackMessage = 'Penyimpanan perangkat dibatasi - Anda tetap bisa mencentang dan mencetak pada sesi ini.';
                 }
             },
 

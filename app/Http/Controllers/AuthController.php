@@ -263,7 +263,7 @@ class AuthController extends Controller
     }
 
     /**
-     * 1-Click Demo Login — strictly gated by config('sakpintu.demo_login').
+     * 1-Click Demo Login - strictly gated by config('sakpintu.demo_login').
      * Staff accounts are NEVER allowed to sign in through the demo endpoint.
      */
     public function demoLogin(Request $request): RedirectResponse

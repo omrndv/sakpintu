@@ -1,5 +1,5 @@
 /**
- * SAKPINTU Pusat Edukasi Warga — Alpine Components & Scoped Motion
+ * SAKPINTU Pusat Edukasi Warga - Alpine Components & Scoped Motion
  * Namespace storage: sakpintu:education:v1 (synthetic learning progress only; zero PII).
  */
 

@@ -1,11 +1,11 @@
 /* ============================================================================
- * SAKPINTU — THE LIVING CIVIC CITY DESIGN SYSTEM
+ * SAKPINTU - THE LIVING CIVIC CITY DESIGN SYSTEM
  * Three-Layer Architecture: Primitive -> Semantic -> Component Tokens
  * Includes Adaptive Mode Interaktif / Mode Nyaman & Motion Choreography
  * ========================================================================== */
 
 :root {
-    /* 1. Primitive Palette — Architectural Civic World */
+    /* 1. Primitive Palette - Architectural Civic World */
     --civic-forest-950: #04251D;
     --civic-forest-900: #073D30;
     --civic-forest-800: #0A5442;

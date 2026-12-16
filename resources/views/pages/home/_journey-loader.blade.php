@@ -1,4 +1,4 @@
-{{-- Signature Loading Experience — The Civic Journey (Tied to Real Readiness Signals) --}}
+{{-- Signature Loading Experience - The Civic Journey (Tied to Real Readiness Signals) --}}
 <div
     x-data="civicJourneyLoader()"
     x-show="visible"

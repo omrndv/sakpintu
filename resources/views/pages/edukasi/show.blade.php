@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $module['title'] . ' — Pusat Edukasi SAKPINTU')
+@section('title', $module['title'] . ' - Pusat Edukasi SAKPINTU')
 
 @section('content')
 <div

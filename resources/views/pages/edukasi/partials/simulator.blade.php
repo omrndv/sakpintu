@@ -3,7 +3,7 @@
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div class="max-w-2xl">
-                <p class="text-xs font-bold tracking-[0.08em] text-[#005A30] uppercase">Civic Quest — Simulasi Interaktif</p>
+                <p class="text-xs font-bold tracking-[0.08em] text-[#005A30] uppercase">Civic Quest - Simulasi Interaktif</p>
                 <h2 id="heading-civic-quest" class="mt-2 text-2xl font-extrabold tracking-[-0.02em] text-[#0B0C0C] sm:text-3xl">
                     Latih keputusan sebelum menghadapi loket nyata
                 </h2>

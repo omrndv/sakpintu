@@ -1,6 +1,6 @@
 @extends(request()->routeIs('portal.warga.*') ? 'layouts.warga' : 'layouts.app')
 
-@section('title', 'Radar Anti-Pungli & Cek Tarif Resmi — SAKPINTU')
+@section('title', 'Radar Anti-Pungli & Cek Tarif Resmi - SAKPINTU')
 
 @section('content')
     <section class="border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
@@ -102,7 +102,7 @@
                         <label class="block text-[0.8125rem] font-medium text-[#17191A]">Jenis layanan publik</label>
                         <select x-model="selectedSlug" class="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#17191A]/15 bg-white px-3.5 py-2.5 text-[0.875rem] text-[#17191A] transition-colors focus:border-[#00703C] focus:outline-none">
                             <template x-for="srv in services" :key="srv.slug">
-                                <option :value="srv.slug" x-text="srv.short_name + ' — ' + srv.agency"></option>
+                                <option :value="srv.slug" x-text="srv.short_name + ' - ' + srv.agency"></option>
                             </template>
                         </select>
                     </div>
@@ -394,11 +394,11 @@
                         <div>
                             <label class="block text-[0.78rem] font-semibold text-[#111827]">Rating Layanan</label>
                             <select name="rating" class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
-                                <option value="5">5 — Sangat Baik</option>
-                                <option value="4" selected>4 — Baik</option>
-                                <option value="3">3 — Cukup</option>
-                                <option value="2">2 — Kurang</option>
-                                <option value="1">1 — Buruk / Pungli</option>
+                                <option value="5">5 - Sangat Baik</option>
+                                <option value="4" selected>4 - Baik</option>
+                                <option value="3">3 - Cukup</option>
+                                <option value="2">2 - Kurang</option>
+                                <option value="1">1 - Buruk / Pungli</option>
                             </select>
                         </div>
                     </div>

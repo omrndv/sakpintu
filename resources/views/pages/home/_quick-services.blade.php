@@ -1,4 +1,4 @@
-{{-- SECTION 03: COMPACT HAIRLINE SERVICE INDEX — "Apa yang ingin Anda urus hari ini?" --}}
+{{-- SECTION 03: COMPACT HAIRLINE SERVICE INDEX - "Apa yang ingin Anda urus hari ini?" --}}
 <section
     data-reveal
     x-data="{ activeCategory: 'Semua' }"

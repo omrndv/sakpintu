@@ -1,6 +1,6 @@
 @extends('layouts.warga')
 
-@section('title', $module['title'] . ' — Pusat Edukasi SAKPINTU')
+@section('title', $module['title'] . ' - Pusat Edukasi SAKPINTU')
 
 @section('content')
     <div class="mx-auto w-full max-w-5xl space-y-5 p-4 sm:p-6">

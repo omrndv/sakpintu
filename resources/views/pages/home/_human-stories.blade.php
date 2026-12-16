@@ -27,7 +27,7 @@
             'id' => 'keluarga',
             'tag' => 'Orang Tua & Keluarga',
             'title' => 'Membantu orang tua ke loket dengan tenang',
-            'desc' => 'Anak menyiapkan Paket Keluarga tanpa login—orang tua cukup dengar panduan suara Bahasa Ibu & tunjukkan kartu besar ke petugas.',
+            'desc' => 'Anak menyiapkan Paket Keluarga tanpa login - orang tua cukup dengar panduan suara Bahasa Ibu & tunjukkan kartu besar ke petugas.',
             'image' => asset('images/offices/dukcapil.jpg'),
             'alt' => 'Ilustrasi kunjungan layanan Dukcapil bersama keluarga',
             'steps' => ['Siapkan tautan Paket Keluarga tanpa login', 'Aktifkan panduan suara Bahasa Ibu', 'Gunakan Mode Nyaman huruf besar'],

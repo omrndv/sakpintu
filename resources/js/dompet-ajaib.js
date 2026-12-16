@@ -222,7 +222,7 @@ window.dompetAjaibApp = function (config) {
                 if (idx >= steps.length) {
                     this.futureCaption = {
                         badge: 'PRATINJAU SELESAI',
-                        title: 'Rute siap dijalankan — Penuhkan lagi dompetmu!',
+                        title: 'Rute siap dijalankan - Penuhkan lagi dompetmu!',
                         body: 'Klik Mulai Jalan untuk masuk Mode Satu Jempol.',
                         warning: null,
                         progress: 100,
@@ -234,7 +234,7 @@ window.dompetAjaibApp = function (config) {
                 this.activeStepIndex = idx;
                 this.futureCaption = {
                     badge: `TAHAP ${s.order} · ${s.eta_start} WIB`,
-                    title: `${s.title} — ${s.office.name}`,
+                    title: `${s.title} - ${s.office.name}`,
                     body: `${s.fee} • Estimasi ~${s.duration_min} menit`,
                     warning: s.radar_warning,
                     progress: Math.round(((idx + 1) / steps.length) * 100),
@@ -299,7 +299,7 @@ window.dompetAjaibApp = function (config) {
                 this.flyingCardNotice = `Kartu ${step.card_label} terbang kembali ke dompet!`;
                 this.animateMiniSlot(step.card_key);
             } else {
-                this.flyingCardNotice = `${step.card_label} beres — tahap berikutnya terbuka!`;
+                this.flyingCardNotice = `${step.card_label} beres - tahap berikutnya terbuka!`;
             }
 
             this.replanNotice = '';

@@ -19,7 +19,7 @@
                 </span>
                 <div>
                     <h2 class="text-[1rem] font-semibold text-[#17191A]">Lanjutkan dengan Google</h2>
-                    <p class="text-[0.75rem] text-[#6E767A]">Simulasi Google OAuth lokal — tersimpan ke SQLite</p>
+                    <p class="text-[0.75rem] text-[#6E767A]">Simulasi Google OAuth lokal - tersimpan ke SQLite</p>
                 </div>
             </div>
             <button

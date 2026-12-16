@@ -1,6 +1,6 @@
 @extends(request()->routeIs('portal.warga.*') ? 'layouts.warga' : 'layouts.app')
 
-@section('title', 'Inspektor & Kompresor Berkas On-Device — SAKPINTU')
+@section('title', 'Inspektor & Kompresor Berkas On-Device - SAKPINTU')
 
 @section('content')
     <section class="border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
@@ -66,7 +66,7 @@
                     </div>
                 </div>
 
-                <!-- Upload / Preview Box (1st on mobile — instant iLovePDF feel!) -->
+                <!-- Upload / Preview Box (1st on mobile - instant iLovePDF feel!) -->
                 <div class="order-1 rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:order-2 sm:p-8">
                     <div
                         x-show="!previewUrl"
@@ -488,9 +488,9 @@
                         statusLabel: ready
                             ? `Lolos (${actualKb} KB · ${this.currentPreset().name})`
                             : (!this.analysis.sharpnessOk
-                                ? 'Foto buram — perlu ambil ulang'
+                                ? 'Foto buram - perlu ambil ulang'
                                 : (!this.analysis.lightingOk
-                                    ? `${this.analysis.lightingLabel} — perbaiki cahaya`
+                                    ? `${this.analysis.lightingLabel} - perbaiki cahaya`
                                     : `Ukuran ${actualKb} KB > ${this.currentPreset().maxKb} KB`)),
                         checkedAt: new Date().toISOString(),
                     };

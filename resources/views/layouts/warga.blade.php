@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard Warga — SAKPINTU')</title>
+    <title>@yield('title', 'Dashboard Warga - SAKPINTU')</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230B0C0C'/%3E%3Cpath d='M10 22V13a6 6 0 0 1 12 0v9' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='15' r='2.5' fill='%2300703C'/%3E%3C/svg%3E">
     <script>
         if (localStorage.getItem('sakpintu_warga_sidebar_collapsed') === '1') {
@@ -66,16 +66,15 @@
                     <a
                         href="{{ route('home') }}"
                         @click.prevent="window.sakpintuGo('{{ route('home') }}')"
-                        title="SAKPINTU — Beranda Publik"
+                        title="SAKPINTU - Beranda Publik"
                         class="group flex min-w-0 items-center gap-2.5 overflow-hidden transition-transform duration-150 active:scale-95"
                         :class="sidebarCollapsed ? 'mx-auto' : ''"
                     >
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-[#FAFAF7] text-[#111827] transition-colors group-hover:border-[#0B5338]/30 group-hover:bg-[#EDF7F2]">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M6 20V11a6 6 0 0 1 12 0v9" />
-                                <circle cx="12" cy="13.5" r="2.2" fill="#0B5338" stroke="none" />
-                            </svg>
-                        </span>
+                        <img
+                            src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
+                            alt="Logo SAKPINTU"
+                            class="h-8 w-8 shrink-0 rounded-lg object-contain transition-transform duration-150 group-hover:scale-105"
+                        >
                         <div x-show="!sidebarCollapsed" class="min-w-0 leading-tight">
                             <span class="block truncate text-[0.9rem] font-bold tracking-[0.03em] text-[#111827]">SAKPINTU</span>
                             <span class="block truncate text-[0.68rem] font-medium text-[#6B7280]">Portal Warga</span>

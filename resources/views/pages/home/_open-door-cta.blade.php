@@ -1,4 +1,4 @@
-{{-- SECTION 11: THE OPEN DOOR — Signature Architectural Closing CTA --}}
+{{-- SECTION 11: THE OPEN DOOR - Signature Architectural Closing CTA --}}
 <section data-reveal class="bg-white pt-4 pb-24 sm:pb-32 lg:pb-36">
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div class="civic-door-cta civic-kawung-dark relative overflow-hidden rounded-3xl border border-[#073D30]/20 bg-gradient-to-br from-[#063228] via-[#073D30] to-[#0B5A45] p-10 text-center text-white shadow-[0_28px_60px_-22px_rgba(7,61,48,0.45)] sm:p-14 md:text-left lg:p-16">
@@ -37,7 +37,7 @@
                             Satu pintu, langkah lebih pasti.
                         </h2>
                         <p class="mt-2.5 text-[0.96rem] leading-relaxed text-[#E5F5ED]/90">
-                            Mulai persiapan berkas Anda sekarang—ketahui syarat, tarif resmi negara, dan loket terbersih sebelum berangkat.
+                            Mulai persiapan berkas Anda sekarang - ketahui syarat, tarif resmi negara, dan loket terbersih sebelum berangkat.
                         </p>
                     </div>
                 </div>

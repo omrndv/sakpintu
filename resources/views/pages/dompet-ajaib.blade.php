@@ -1,6 +1,6 @@
 @extends($isWargaShell ? 'layouts.warga' : 'layouts.app')
 
-@section('title', 'Dompet Ajaib 3D — Penuhkan Lagi Dompetmu | SAKPINTU')
+@section('title', 'Dompet Ajaib 3D - Penuhkan Lagi Dompetmu | SAKPINTU')
 
 @section('content')
     @vite(['resources/js/dompet-ajaib.js'])
@@ -136,7 +136,7 @@
 
                         <!-- 2D Simple Mode Stage (Accessible for Elderly & Low-End Phones) -->
                         <div x-show="simpleMode2D" x-cloak class="bg-[#FAFAF7] p-6 sm:p-8">
-                            <p class="text-[0.9375rem] font-medium text-[#17191A]">Mode sederhana 2D — ketuk kartu yang hilang atau rusak</p>
+                            <p class="text-[0.9375rem] font-medium text-[#17191A]">Mode sederhana 2D - ketuk kartu yang hilang atau rusak</p>
                             <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <template x-for="c in cardCatalog" :key="c.key">
                                     <button
@@ -194,7 +194,7 @@
                             <p class="mt-1 text-[0.8125rem] text-[#4F5659]">Ketuk minimal 1 kartu yang hilang atau rusak untuk menyusun rute otomatis.</p>
                         </div>
 
-                        <!-- Clean Dependency Timeline (Uniform 2-Row Card Layout — Zero Uneven Fee Wrapping) -->
+                        <!-- Clean Dependency Timeline (Uniform 2-Row Card Layout - Zero Uneven Fee Wrapping) -->
                         <div x-show="plan.steps && plan.steps.length > 0" class="relative mt-6 space-y-3">
                             <template x-for="(step, idx) in plan.steps" :key="step.id">
                                 <div class="relative flex items-start gap-3.5">
@@ -308,7 +308,7 @@
                         <!-- 2D Fallback List View (Simple Mode) -->
                         <div x-show="simpleMode2D" x-cloak class="p-6">
                             <div class="flex items-center justify-between gap-3">
-                                <p class="text-[0.9375rem] font-semibold text-[#17191A]">Peta sederhana 2D — alur misi (<span x-text="city"></span>)</p>
+                                <p class="text-[0.9375rem] font-semibold text-[#17191A]">Peta sederhana 2D - alur misi (<span x-text="city"></span>)</p>
                                 <button type="button" @click="startPutarMasaDepan2D()" class="btn-gov px-3.5 py-2 text-[0.8125rem]">Putar Pratinjau</button>
                             </div>
                             <div x-show="futureCaption" class="mt-4 rounded-xl border border-[#00703C]/25 bg-[#FAFAF7] p-4">
@@ -326,7 +326,7 @@
                                     <span class="text-[0.875rem] font-medium text-[#17191A]">
                                         Slider waktu: <span class="font-mono-num text-[#005A30]" x-text="`${String(currentHour).padStart(2, '0')}:00 WIB`"></span>
                                     </span>
-                                    <span class="hidden text-[0.8125rem] text-[#6E767A] sm:inline" x-text="`— ${skyMoodLabel()}`"></span>
+                                    <span class="hidden text-[0.8125rem] text-[#6E767A] sm:inline" x-text="`- ${skyMoodLabel()}`"></span>
                                 </div>
                                 <button
                                     type="button"

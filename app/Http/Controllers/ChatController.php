@@ -123,7 +123,7 @@ class ChatController extends Controller
                 'chat_session_id' => $session->id,
                 'sender_type' => 'system',
                 'sender_name' => 'Sistem',
-                'body' => 'Permintaan diteruskan ke antrean Agen CS. Asisten AI dijeda — riwayat percakapan Anda tetap terlihat agar Agen CS memahami konteks masalah Anda.',
+                'body' => 'Permintaan diteruskan ke antrean Agen CS. Asisten AI dijeda - riwayat percakapan Anda tetap terlihat agar Agen CS memahami konteks masalah Anda.',
             ]);
         }
 

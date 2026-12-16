@@ -137,7 +137,7 @@
                                 Cek &amp; Kompres Foto Berkas
                             </h3>
                             <p class="mt-4 text-[0.95rem] leading-[1.75] text-[#E6DFD3]">
-                                Deteksi foto buram (Laplacian blur) dan kompres otomatis ≤200KB langsung di browser via HTML5 Canvas—foto KTP Anda tidak pernah diunggah ke server.
+                                Deteksi foto buram (Laplacian blur) dan kompres otomatis ≤200KB langsung di browser via HTML5 Canvas - foto KTP Anda tidak pernah diunggah ke server.
                             </p>
                             <div class="mt-8">
                                 <a
@@ -183,7 +183,7 @@
                                 Studio Surat Resmi A4
                             </h3>
                             <p class="mt-4 text-[0.95rem] leading-[1.75] text-[#E6DFD3]">
-                                Susun surat pernyataan rapi standar A4 siap cetak atau simpan PDF gratis—tanpa perlu membayar jasa pengetikan di sekitar kantor layanan.
+                                Susun surat pernyataan rapi standar A4 siap cetak atau simpan PDF gratis - tanpa perlu membayar jasa pengetikan di sekitar kantor layanan.
                             </p>
                             <div class="mt-5 flex flex-wrap gap-2">
                                 <button type="button" @click="letterTemplate = 'kehilangan'" class="rounded-lg px-3 py-1.5 text-[0.78rem] font-semibold transition-colors" :class="letterTemplate === 'kehilangan' ? 'bg-white text-[#1F1812]' : 'bg-white/10 text-[#E6DFD3] hover:bg-white/20'">Kehilangan</button>
@@ -272,7 +272,7 @@
                                 Edukasi &amp; Titip Urus Keluarga
                             </h3>
                             <p class="mt-4 text-[0.95rem] leading-[1.75] text-[#E6DFD3]">
-                                {{ $stats['education_modules'] ?? 13 }} modul hak warga, simulasi Civic Quest, dan paket tautan huruf besar ramah orang tua tanpa login—dilengkapi suara Bahasa Indonesia, Jawa, &amp; Sunda.
+                                {{ $stats['education_modules'] ?? 13 }} modul hak warga, simulasi Civic Quest, dan paket tautan huruf besar ramah orang tua tanpa login - dilengkapi suara Bahasa Indonesia, Jawa, &amp; Sunda.
                             </p>
                         </div>
 

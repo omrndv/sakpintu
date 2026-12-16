@@ -64,7 +64,7 @@ class CivicDiagnosisService
                     $alerts[] = [
                         'type' => 'rule',
                         'title' => 'Aturan Kritis SIM Lewat Masa Berlaku',
-                        'message' => 'SIM yang terlambat diperpanjang meski 1 hari tidak dapat diperpanjang melalui SINAR/SIM Keliling — wajib mengikuti penerbitan SIM Baru di Satpas.',
+                        'message' => 'SIM yang terlambat diperpanjang meski 1 hari tidak dapat diperpanjang melalui SINAR/SIM Keliling - wajib mengikuti penerbitan SIM Baru di Satpas.',
                     ];
                 }
             } elseif (str_contains($normalized, 'perpanjang')) {
@@ -122,7 +122,7 @@ class CivicDiagnosisService
                     $alerts[] = [
                         'type' => 'rule',
                         'title' => 'Aturan Kritis SIM Lewat Masa Berlaku',
-                        'message' => 'SIM yang terlambat diperpanjang meski 1 hari tidak dapat diperpanjang melalui SINAR/SIM Keliling — wajib mengikuti penerbitan SIM Baru di Satpas.',
+                        'message' => 'SIM yang terlambat diperpanjang meski 1 hari tidak dapat diperpanjang melalui SINAR/SIM Keliling - wajib mengikuti penerbitan SIM Baru di Satpas.',
                     ];
                 }
             }
