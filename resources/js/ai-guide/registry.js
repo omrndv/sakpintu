@@ -125,7 +125,7 @@ export const SAKPINTU_TARGETS = [
     { id: 'portal-services-grid', path: '/portal-warga', label: 'Layanan Siap Pakai', desc: 'Akses 6 fitur utama Sakpintu langsung dari Dashboard Warga.' },
 
     // Auth (/masuk)
-    { id: 'auth-demo-warga', path: '/masuk', label: 'Masuk sebagai Warga', desc: 'Login demo 1-klik sebagai Warga untuk navigasi & lacak tiket.' },
+    { id: 'auth-email-form', path: '/masuk', label: 'Form Masuk Akun', desc: 'Form email dan kata sandi untuk masuk ke Portal Warga atau Admin.' },
     { id: 'auth-email-form', path: '/masuk', label: 'Form Login Email', desc: 'Masuk atau daftar akun warga menggunakan email dan kata sandi.' },
 ];
 

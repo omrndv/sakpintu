@@ -147,11 +147,14 @@ class ChatController extends Controller
 
     private function resolveSession(Request $request, bool $createIfMissing): ?ChatSession
     {
-        $token = $request->input('token') ?: $request->query('token') ?: $request->session()->get('sakpintu_chat_token');
+        $token = $request->header('X-Chat-Token') ?: $request->input('token') ?: $request->session()->get('sakpintu_chat_token');
 
         $session = null;
         if ($token) {
             $session = ChatSession::where('session_token', $token)->first();
+            if ($session && $session->user_id !== null && $session->user_id !== auth()->id()) {
+                abort(403, 'Anda tidak berwenang mengakses sesi chat ini.');
+            }
         }
 
         if (! $session && auth()->check()) {

@@ -6,16 +6,13 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Masuk — SAKPINTU</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230B5338'/%3E%3Cpath d='M10 22V13a6 6 0 0 1 12 0v9' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='15' r='2.5' fill='%23E8F5EF'/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="h-dvh max-h-dvh overflow-hidden bg-[#EDF7F2] text-[#111827] antialiased selection:bg-[#0E6245] selection:text-white lg:h-auto lg:max-h-none lg:min-h-dvh lg:overflow-visible">
     @php
         $openGoogleModalInitially = request()->boolean('google_modal') || $errors->has('google_name') || $errors->has('google_email');
         $googleOAuthReady = (bool) ($googleOAuthConfigured ?? false);
-        $demoAllowed = app()->isLocal() || config('app.debug') || filter_var(env('SAKPINTU_DEMO_LOGIN', false), FILTER_VALIDATE_BOOLEAN);
+        $demoAllowed = (bool) config('sakpintu.demo_login', false);
     @endphp
 
     <div
@@ -33,7 +30,7 @@
         style="background: radial-gradient(circle at 12% 14%, #F6FCF9 0%, #EDF7F2 50%, #E1F2EA 100%);"
     >
         <!-- Main Split-Screen Card (Desktop) / Single-Viewport Hero + White Sheet (Mobile) -->
-        <div class="relative flex h-full max-h-full w-full flex-col justify-between overflow-hidden bg-white lg:grid lg:h-auto lg:max-h-none lg:max-w-[1080px] lg:grid-cols-[1.16fr_1fr] lg:rounded-3xl lg:border lg:border-[#0B5338]/10 lg:shadow-[0_28px_70px_-24px_rgba(11,83,56,0.18)]">
+        <div class="relative flex h-full max-h-full w-full flex-col justify-between overflow-hidden bg-white lg:grid lg:h-auto lg:max-h-none lg:max-w-[1160px] lg:grid-cols-[1.16fr_1fr] lg:rounded-3xl lg:border lg:border-[#0B5338]/10 lg:shadow-[0_28px_70px_-24px_rgba(11,83,56,0.18)]">
 
             <!-- ================================================================= -->
             <!-- LEFT COLUMN (Desktop) / COMPACT ~22% HEADER (Mobile)              -->
@@ -218,7 +215,7 @@
                     <!-- Soft emerald atmospheric tint -->
                     <div class="absolute inset-0 bg-[#0E6245]/20 mix-blend-color"></div>
                     <!-- Smooth top-to-bottom fade into panel background -->
-                    <div class="absolute inset-0 bg-gradient-to-b from-[#E3F3EB] via-[#DFF1E8]/55 to-[#0B5338]/20 lg:from-[#E5F4EC] lg:via-[#E5F4EC]/55 lg:to-[#0B5338]/25"></div>
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#DFF1E8] via-[#DFF1E8]/85 to-[#0B5338]/20 lg:from-[#E5F4EC] lg:via-[#E5F4EC]/55 lg:to-[#0B5338]/25"></div>
                 </div>
             </section>
 
@@ -230,7 +227,7 @@
             >
 
                 <!-- Top-Right Pill: Mode Demo Cepat Instansi -->
-                <div class="relative flex justify-end">
+                <div class="relative mx-auto flex w-full max-w-[360px] justify-end">
                     @if ($demoAllowed)
                         <div class="relative">
                             <button
@@ -277,33 +274,12 @@
                                     </button>
                                 </div>
 
-                                <div class="mt-3 grid grid-cols-2 gap-2">
+                                <div class="mt-3">
                                     <form action="{{ route('login.demo') }}" method="POST">
                                         @csrf
-                                        <input type="hidden" name="role" value="cs">
-                                        <button type="submit" class="w-full rounded-xl border border-gray-200 bg-[#FAFCFB] px-2.5 py-2 text-[0.74rem] font-semibold text-[#111827] transition-colors hover:border-[#0E6245]/40 hover:bg-[#E8F5EF] hover:text-[#0B5338]">
-                                            CS / Moderator
-                                        </button>
-                                    </form>
-                                    <form action="{{ route('login.demo') }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="role" value="polisi">
-                                        <button type="submit" class="w-full rounded-xl border border-gray-200 bg-[#FAFCFB] px-2.5 py-2 text-[0.74rem] font-semibold text-[#111827] transition-colors hover:border-[#0E6245]/40 hover:bg-[#E8F5EF] hover:text-[#0B5338]">
-                                            Polisi / Propam
-                                        </button>
-                                    </form>
-                                    <form action="{{ route('login.demo') }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="role" value="pemda">
-                                        <button type="submit" class="w-full rounded-xl border border-gray-200 bg-[#FAFCFB] px-2.5 py-2 text-[0.74rem] font-semibold text-[#111827] transition-colors hover:border-[#0E6245]/40 hover:bg-[#E8F5EF] hover:text-[#0B5338]">
-                                            Pemda / Dukcapil
-                                        </button>
-                                    </form>
-                                    <form action="{{ route('login.demo') }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="role" value="super_admin">
-                                        <button type="submit" class="w-full rounded-xl bg-[#0B5338] px-2.5 py-2 text-[0.74rem] font-semibold text-white transition-colors hover:bg-[#0E6245]">
-                                            Super Admin
+                                        <input type="hidden" name="role" value="citizen">
+                                        <button type="submit" class="w-full rounded-xl bg-[#0B5338] px-3 py-2 text-[0.76rem] font-semibold text-white transition-colors hover:bg-[#0E6245]">
+                                            Masuk Demo Warga
                                         </button>
                                     </form>
                                 </div>
@@ -313,11 +289,11 @@
                 </div>
 
                 <!-- Centered Login Form Container -->
-                <div class="mx-auto my-auto w-full max-w-[360px]">
+                <div class="mx-auto mt-5 mb-auto w-full max-w-[360px] sm:mt-6 lg:my-auto">
                     <!-- Mobile Left-Aligned Heading (No Redundant SAKPINTU) -->
                     <div class="text-left lg:hidden">
                         <h1 class="text-[1.4rem] leading-tight font-extrabold tracking-[-0.02em] text-[#111827] sm:text-[1.55rem]">
-                            Masuk ke Akun
+                            Selamat Datang
                         </h1>
                         <p class="mt-1 text-[0.8rem] text-[#4B5563]">
                             Silakan masuk untuk mengakses layanan publik
@@ -348,9 +324,9 @@
                         @csrf
                         <input type="hidden" name="auth_mode" value="login">
 
-                        <!-- Email / Username Input -->
+                        <!-- Email Input -->
                         <div>
-                            <label for="login-email" class="sr-only">Email atau username</label>
+                            <label for="login-email" class="sr-only">Email</label>
                             <div class="relative">
                                 <span class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#6B7280]">
                                     <svg class="h-[17px] w-[17px] lg:h-[18px] lg:w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -365,7 +341,7 @@
                                     value="{{ old('email') }}"
                                     required
                                     autocomplete="email"
-                                    placeholder="Email atau username"
+                                    placeholder="Email"
                                     class="h-[44px] w-full rounded-xl border border-[#D1E7DD] bg-white py-2 pr-4 pl-10 text-[15px] text-[#111827] placeholder:text-[#9CA3AF] transition-colors focus:border-[#0E6245] focus:ring-2 focus:ring-[#0E6245]/15 focus:outline-none sm:h-[46px] lg:h-auto lg:min-h-[48px] lg:border-[#D1D5DB] lg:py-2.5 lg:pl-11 lg:text-[0.9rem]"
                                 >
                             </div>
@@ -387,8 +363,7 @@
                                     name="password"
                                     required
                                     autocomplete="current-password"
-                                    :placeholder="isMobile ? '••••••••' : 'Password'"
-                                    placeholder="••••••••"
+                                    placeholder="Password"
                                     class="h-[44px] w-full rounded-xl border border-[#D1E7DD] bg-white py-2 pr-11 pl-10 text-[15px] text-[#111827] placeholder:text-[#9CA3AF] transition-colors focus:border-[#0E6245] focus:ring-2 focus:ring-[#0E6245]/15 focus:outline-none sm:h-[46px] lg:h-auto lg:min-h-[48px] lg:border-[#D1D5DB] lg:py-2.5 lg:pl-11 lg:text-[0.9rem]"
                                 >
                                 <button
@@ -411,6 +386,21 @@
                             </div>
                         </div>
 
+                        <!-- Remember Me -->
+                        <div class="flex items-center justify-between pt-0.5">
+                            <label for="login-remember" class="inline-flex cursor-pointer items-center gap-2 text-[0.8rem] font-medium text-[#4B5563]">
+                                <input
+                                    id="login-remember"
+                                    type="checkbox"
+                                    name="remember"
+                                    value="1"
+                                    @checked(old('remember'))
+                                    class="h-4 w-4 rounded border-[#D1D5DB] text-[#0B5338] accent-[#0B5338]"
+                                >
+                                <span>Ingat saya</span>
+                            </label>
+                        </div>
+
                         <!-- Primary Submit CTA -->
                         <button
                             type="submit"
@@ -424,6 +414,7 @@
                         </button>
                     </form>
 
+                    @if ($googleOAuthReady || $demoAllowed)
                     <!-- Horizontal Divider ("atau") -->
                     <div class="my-3 flex items-center gap-3 text-[0.76rem] text-[#6B7280] sm:my-3.5 lg:my-5 lg:text-[0.8rem]">
                         <span class="h-px flex-1 bg-gray-200"></span>
@@ -459,6 +450,7 @@
                             </svg>
                             <span>Masuk dengan Google</span>
                         </button>
+                    @endif
                     @endif
 
                     <!-- Register Link -->

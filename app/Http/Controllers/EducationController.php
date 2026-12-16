@@ -50,4 +50,39 @@ class EducationController extends Controller
             ),
         ]);
     }
+
+    public function wargaIndex(Request $request): View
+    {
+        $initialQuery = trim((string) $request->query('q', ''));
+        $initialCategory = trim((string) $request->query('kategori', 'semua'));
+
+        $categories = $this->catalog->categories();
+        $validCategoryIds = array_column($categories, 'id');
+        if (! in_array($initialCategory, $validCategoryIds, true)) {
+            $initialCategory = 'semua';
+        }
+
+        return view('pages.warga.edukasi', [
+            'categories' => $categories,
+            'modules' => $this->catalog->modules(),
+            'initialQuery' => $initialQuery,
+            'initialCategory' => $initialCategory,
+        ]);
+    }
+
+    public function wargaShow(string $slug): View
+    {
+        $module = $this->catalog->findModuleBySlug($slug);
+
+        abort_if($module === null, 404);
+
+        return view('pages.warga.edukasi-show', [
+            'module' => $module,
+            'relatedModules' => $this->catalog->relatedModules(
+                $module['slug'],
+                $module['category'],
+                3
+            ),
+        ]);
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\ChatMessage;
 use App\Models\ChatSession;
 use App\Models\CivicService;
@@ -15,61 +16,53 @@ class Phase3PortalSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Seed 5 Multi-Role Accounts
-        $citizen = User::updateOrCreate(
-            ['email' => 'warga@sakpintu.id'],
-            [
-                'name' => 'Budi Santoso',
-                'password' => Hash::make('password'),
-                'role' => 'citizen',
-                'agency_type' => null,
-                'agency_name' => null,
-            ]
-        );
+        // 1. Seed 5 Multi-Role Accounts (explicit forceFill because role/agency are excluded from $fillable)
+        $seedUser = function (string $email, array $attributes): User {
+            $user = User::firstOrNew(['email' => $email]);
+            $user->forceFill($attributes)->save();
 
-        $cs = User::updateOrCreate(
-            ['email' => 'cs@sakpintu.id'],
-            [
-                'name' => 'Rina Pratiwi (CS)',
-                'password' => Hash::make('password'),
-                'role' => 'cs',
-                'agency_type' => null,
-                'agency_name' => 'Tim CS & Verifikasi SAKPINTU',
-            ]
-        );
+            return $user;
+        };
 
-        $polisi = User::updateOrCreate(
-            ['email' => 'polisi@sakpintu.id'],
-            [
-                'name' => 'AKP Hendra (Propam)',
-                'password' => Hash::make('password'),
-                'role' => 'agency',
-                'agency_type' => 'polisi',
-                'agency_name' => 'Kepolisian / Propam',
-            ]
-        );
+        $citizen = $seedUser('warga@sakpintu.id', [
+            'name' => 'Budi Santoso',
+            'password' => Hash::make('password'),
+            'role' => UserRole::Citizen->value,
+            'agency_type' => null,
+            'agency_name' => null,
+        ]);
 
-        $pemda = User::updateOrCreate(
-            ['email' => 'pemda@sakpintu.id'],
-            [
-                'name' => 'Dina Lestari (Inspektorat)',
-                'password' => Hash::make('password'),
-                'role' => 'agency',
-                'agency_type' => 'pemda',
-                'agency_name' => 'Pemda / Disdukcapil',
-            ]
-        );
+        $cs = $seedUser('cs@sakpintu.id', [
+            'name' => 'Rina Pratiwi (CS)',
+            'password' => Hash::make('password'),
+            'role' => UserRole::Cs->value,
+            'agency_type' => null,
+            'agency_name' => 'Tim CS & Verifikasi SAKPINTU',
+        ]);
 
-        User::updateOrCreate(
-            ['email' => 'admin@sakpintu.id'],
-            [
-                'name' => 'Super Admin SAKPINTU',
-                'password' => Hash::make('password'),
-                'role' => 'super_admin',
-                'agency_type' => null,
-                'agency_name' => 'Administrator Sistem',
-            ]
-        );
+        $polisi = $seedUser('polisi@sakpintu.id', [
+            'name' => 'AKP Hendra (Propam)',
+            'password' => Hash::make('password'),
+            'role' => UserRole::Agency->value,
+            'agency_type' => 'polisi',
+            'agency_name' => 'Kepolisian / Propam',
+        ]);
+
+        $pemda = $seedUser('pemda@sakpintu.id', [
+            'name' => 'Dina Lestari (Inspektorat)',
+            'password' => Hash::make('password'),
+            'role' => UserRole::Agency->value,
+            'agency_type' => 'pemda',
+            'agency_name' => 'Pemda / Disdukcapil',
+        ]);
+
+        $seedUser('admin@sakpintu.id', [
+            'name' => 'Super Admin SAKPINTU',
+            'password' => Hash::make('password'),
+            'role' => UserRole::SuperAdmin->value,
+            'agency_type' => null,
+            'agency_name' => 'Administrator Sistem',
+        ]);
 
         // 2. Seed Realistic Pungli Tickets across stages
         $ktpService = CivicService::where('slug', 'ktp-hilang')->first();

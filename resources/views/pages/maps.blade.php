@@ -786,7 +786,7 @@
                                 </div>
 
                                 <a
-                                    href="{{ route('portal.warga', ['tab' => 'lapor']) }}"
+                                    href="{{ route('portal.warga.create') }}"
                                     data-ai-guide="peta-lapor-button"
                                     class="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#0B5338] px-3.5 py-1.5 text-[0.78rem] font-semibold text-white shadow-sm transition-colors hover:bg-[#0E6245]"
                                 >
@@ -1114,7 +1114,7 @@
                 <!-- Mobile Instansi Terdekat Header -->
                 <div class="mb-2.5 flex items-center justify-between">
                     <h2 class="text-[0.9rem] font-bold text-[#0F172A]">Instansi Terdekat</h2>
-                    <a href="{{ route('portal.warga', ['tab' => 'lapor']) }}" class="inline-flex items-center gap-1 rounded-lg bg-[#FFF5F5] px-2.5 py-1 text-[0.7rem] font-bold text-red-700">
+                    <a href="{{ route('portal.warga.create') }}" class="inline-flex items-center gap-1 rounded-lg bg-[#FFF5F5] px-2.5 py-1 text-[0.7rem] font-bold text-red-700">
                         <i data-lucide="shield-alert" class="h-3 w-3"></i>
                         Lapor Pungli
                     </a>

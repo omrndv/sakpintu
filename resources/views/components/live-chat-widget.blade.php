@@ -19,10 +19,10 @@
     @open-saka-assistant.window="openPanel('ai')"
     @toggle-saka-voice.window="toggleLiveVoice()"
     :class="panelOpen ? 'z-[9996]' : 'z-40'"
-    class="no-print fixed right-4 bottom-[4.75rem] max-w-[95vw] sm:right-6 sm:bottom-6 lg:right-6 lg:bottom-6"
+    class="no-print fixed right-4 bottom-[4.75rem] max-w-[95vw] sm:right-6 lg:right-6 lg:bottom-6"
 >
     @unless ($isMapsPage)
-        <!-- 1. CLEAN SINGLE FLOATING PILL BUTTON (General Pages Only — Hidden on /peta) -->
+        <!-- 1. CLEAN SINGLE FLOATING LAUNCHER (Compact 48px FAB on Mobile to avoid overlap, Full Pill on sm+) -->
         <div
             x-show="!panelOpen && !guidingActive"
             class="flex items-center justify-end"
@@ -31,7 +31,8 @@
                 type="button"
                 @click="openPanel()"
                 aria-label="Tanya Saka AI & Live Chat CS"
-                class="group inline-flex items-center gap-2.5 rounded-full bg-[#0B5338] px-3.5 py-2.5 text-white shadow-lg shadow-[#0B5338]/25 transition-all duration-200 hover:bg-[#083F2A] hover:shadow-xl active:scale-[0.98] sm:px-4 sm:py-2.5"
+                title="Tanya Saka AI & Live Chat CS"
+                class="group inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0B5338] text-white shadow-lg shadow-[#0B5338]/25 ring-2 ring-white/90 transition-all duration-200 hover:bg-[#083F2A] hover:shadow-xl active:scale-[0.98] sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-2.5 sm:ring-0"
             >
                 <!-- Left: Bright Green Saka Robot Avatar + Online Indicator Dot -->
                 <span class="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#10B981] p-1 shadow-xs">
@@ -46,13 +47,13 @@
                     <span class="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0B5338] bg-[#34D399]"></span>
                 </span>
 
-                <!-- Center: Crisp Single-Line Label -->
-                <span class="whitespace-nowrap text-[0.8125rem] font-semibold tracking-[-0.01em] text-white sm:text-sm">
+                <!-- Center: Crisp Single-Line Label (sm+ only so mobile CTA/metrics stay unobstructed) -->
+                <span class="hidden whitespace-nowrap text-[0.8125rem] font-semibold tracking-[-0.01em] text-white sm:inline sm:text-sm">
                     Tanya Saka AI
                 </span>
 
-                <!-- Right: Thin Translucent White Soundwave Icon -->
-                <svg class="h-4 w-4 shrink-0 text-white/75 transition-colors group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <!-- Right: Thin Translucent White Soundwave Icon (sm+ only) -->
+                <svg class="hidden h-4 w-4 shrink-0 text-white/75 transition-colors group-hover:text-white sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M2 10v3"/>
                     <path d="M6 6v11"/>
                     <path d="M10 3v18"/>
@@ -134,12 +135,12 @@
         >
             <div data-sheet-handle class="mx-auto mb-2 h-1 w-9 cursor-grab rounded-full bg-white/30 lg:hidden"></div>
 
-            <div class="flex items-center justify-between gap-3">
-                <!-- Sisi Kiri: Avatar Bulat + Judul Utuh Satu Baris + Subjudul -->
-                <div class="flex min-w-0 items-center gap-3">
+            <div class="flex items-center justify-between gap-2 sm:gap-3">
+                <!-- Sisi Kiri: Avatar Bulat + Judul Truncate Aman + Subjudul -->
+                <div class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                     <template x-if="mode === 'ai'">
                         <div
-                            class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-emerald-500/20 p-1.5 shadow-xs transition-transform"
+                            class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-emerald-500/20 p-1 shadow-xs transition-transform sm:h-11 sm:w-11 sm:p-1.5"
                             :class="state === 'listening' ? 'scale-105 ring-2 ring-emerald-200/80' : (state === 'speaking' ? 'scale-[1.03] ring-2 ring-white/70' : '')"
                         >
                             <svg class="h-full w-full overflow-visible" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -152,37 +153,37 @@
                                 <rect x-show="state === 'speaking'" class="saka-mouth-speaking" x="14.8" y="20.4" width="6.4" height="2.4" rx="1.2" fill="#34D399"/>
                             </svg>
                             <!-- Online Active Dot -->
-                            <span class="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-[#22C55E] ring-2 ring-[#0B5338]"></span>
+                            <span class="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full bg-[#22C55E] ring-2 ring-[#0B5338] sm:h-3 sm:w-3"></span>
                         </div>
                     </template>
                     <template x-if="mode === 'cs'">
-                        <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-emerald-500/20 text-white">
-                            <i data-lucide="headphones" class="h-5 w-5"></i>
-                            <span class="absolute right-0 bottom-0 h-3 w-3 rounded-full bg-[#22C55E] ring-2 ring-[#0F172A]"></span>
+                        <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 bg-emerald-500/20 text-white sm:h-11 sm:w-11">
+                            <i data-lucide="headphones" class="h-4 w-4 sm:h-5 sm:w-5"></i>
+                            <span class="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full bg-[#22C55E] ring-2 ring-[#0F172A] sm:h-3 sm:w-3"></span>
                         </span>
                     </template>
 
-                    <div class="min-w-0 leading-tight">
+                    <div class="min-w-0 flex-1 pr-1 leading-tight">
                         <p
-                            class="whitespace-nowrap text-[15px] leading-tight font-bold text-white"
+                            class="truncate text-[14px] leading-tight font-bold text-white sm:text-[15px]"
                             x-text="mode === 'cs' ? (csSession?.assigned_cs_name || 'Agen CS SAKPINTU') : 'Saka · Asisten AI SAKPINTU'"
                         ></p>
                         <p
-                            class="mt-0.5 text-xs text-emerald-100/85"
+                            class="mt-0.5 truncate text-[11px] text-emerald-100/85 sm:text-xs"
                             x-text="mode === 'ai' && state === 'idle' ? 'Asisten AI & Suara Aktif' : stateLabel()"
                         ></p>
                     </div>
                 </div>
 
                 <!-- Sisi Kanan: Pill Suara + Bulat Reset + Bulat Tutup (X) -->
-                <div class="flex shrink-0 items-center gap-2">
+                <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
                     <button
                         x-show="mode === 'ai'"
                         type="button"
                         @click="toggleLiveVoice()"
                         :title="handsFree ? 'Matikan Mode Suara Live' : 'Aktifkan Mode Suara Live'"
                         :class="handsFree ? 'border-red-300 bg-red-500 text-white' : 'border-white/30 bg-white/5 text-white hover:bg-white/15'"
-                        class="flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
+                        class="flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium transition-colors sm:px-3 sm:text-xs"
                     >
                         <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>

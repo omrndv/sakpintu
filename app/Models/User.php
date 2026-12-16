@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -15,9 +16,6 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
-        'agency_type',
-        'agency_name',
     ];
 
     protected $hidden = [
@@ -35,37 +33,34 @@ class User extends Authenticatable
 
     public function isSuperAdmin(): bool
     {
-        return $this->role === 'super_admin';
+        return $this->role === UserRole::SuperAdmin->value;
     }
 
     public function isCs(): bool
     {
-        return $this->role === 'cs';
+        return $this->role === UserRole::Cs->value;
     }
 
     public function isAgency(): bool
     {
-        return $this->role === 'agency';
+        return $this->role === UserRole::Agency->value;
     }
 
     public function isCitizen(): bool
     {
-        return in_array($this->role, ['citizen', 'warga', '', null], true);
+        return $this->role === UserRole::Citizen->value || $this->role === null || $this->role === '';
     }
 
     public function isStaff(): bool
     {
-        return in_array($this->role, ['super_admin', 'cs', 'agency'], true);
+        return in_array($this->role, UserRole::staffValues(), true);
     }
 
     public function getRoleLabelAttribute(): string
     {
-        return match ($this->role) {
-            'super_admin' => 'Super Admin',
-            'cs' => 'CS / Moderator',
-            'agency' => $this->agency_name ?: 'Instansi Pengawas',
-            default => 'Warga',
-        };
+        $enum = UserRole::tryFrom((string) $this->role) ?? UserRole::Citizen;
+
+        return $enum->label($this->agency_name);
     }
 
     public function pungliTickets(): HasMany

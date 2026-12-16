@@ -80,7 +80,7 @@
                 <i data-lucide="external-link" class="h-4 w-4"></i>
             </a>
             <a
-                :href="'{{ route('portal.warga') }}?tab=lapor&office_id=' + selectedOffice.id"
+                :href="'{{ route('portal.warga.create') }}?office_id=' + selectedOffice.id"
                 title="Lapor Pungli di lokasi ini"
                 aria-label="Lapor Pungli"
                 class="touch-manipulation flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-red-700 transition-colors hover:bg-red-100"

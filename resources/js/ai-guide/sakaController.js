@@ -473,10 +473,10 @@ export function registerSakaAssistant(Alpine) {
                         headers: {
                             'Content-Type': 'application/json',
                             'X-CSRF-TOKEN': this.csrfToken,
+                            'X-Chat-Token': this.csToken || '',
                             Accept: 'application/json',
                         },
                         body: JSON.stringify({
-                            token: this.csToken,
                             context_summary: this.buildAiContextSummary(),
                         }),
                     });
@@ -511,9 +511,10 @@ export function registerSakaAssistant(Alpine) {
                         headers: {
                             'Content-Type': 'application/json',
                             'X-CSRF-TOKEN': this.csrfToken,
+                            'X-Chat-Token': this.csToken || '',
                             Accept: 'application/json',
                         },
-                        body: JSON.stringify({ token: this.csToken }),
+                        body: JSON.stringify({}),
                     });
                     const data = await res.json();
                     this.applyCsPayload(data);
@@ -553,9 +554,13 @@ export function registerSakaAssistant(Alpine) {
             async pollCs() {
                 if (!this.panelOpen || this.mode !== 'cs' || !this.csToken || document.hidden) return;
                 try {
-                    const res = await fetch(`${this.csPollUrl}?token=${encodeURIComponent(this.csToken)}`, {
-                        headers: { Accept: 'application/json' },
+                    const res = await fetch(this.csPollUrl, {
+                        headers: {
+                            Accept: 'application/json',
+                            'X-Chat-Token': this.csToken,
+                        },
                     });
+                    if (!res.ok) return;
                     const data = await res.json();
                     this.applyCsPayload(data);
                 } catch {}
@@ -573,9 +578,10 @@ export function registerSakaAssistant(Alpine) {
                         headers: {
                             'Content-Type': 'application/json',
                             'X-CSRF-TOKEN': this.csrfToken,
+                            'X-Chat-Token': this.csToken || '',
                             Accept: 'application/json',
                         },
-                        body: JSON.stringify({ body, token: this.csToken }),
+                        body: JSON.stringify({ body }),
                     });
                     const data = await res.json();
                     this.applyCsPayload(data);
@@ -604,9 +610,10 @@ export function registerSakaAssistant(Alpine) {
                             headers: {
                                 'Content-Type': 'application/json',
                                 'X-CSRF-TOKEN': this.csrfToken,
+                                'X-Chat-Token': this.csToken || '',
                                 Accept: 'application/json',
                             },
-                            body: JSON.stringify({ token: this.csToken }),
+                            body: JSON.stringify({}),
                         });
                         const data = await res.json();
                         if (data?.session?.token) {

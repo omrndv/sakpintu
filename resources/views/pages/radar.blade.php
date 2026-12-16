@@ -209,7 +209,7 @@
                             <button
                                 type="button"
                                 @click="activeTab = 'lapor'"
-                                class="btn-lime px-4 py-2.5 text-[0.8rem]"
+                                class="btn-gov px-4 py-2.5 text-[0.8rem]"
                             >
                                 Catat di Radar
                             </button>
@@ -346,7 +346,7 @@
                 <p class="text-[0.82rem] text-[#111827]">
                     <strong>Butuh tindak lanjut resmi ke Propam / Inspektorat + kode pelacakan?</strong> Gunakan form tiket resmi di Portal Warga.
                 </p>
-                <a href="{{ route('portal.warga', ['tab' => 'lapor']) }}" class="rounded-lg bg-[#111827] px-3.5 py-2 text-[0.78rem] font-semibold text-white hover:bg-black/85">
+                <a href="{{ route('portal.warga.create') }}" class="rounded-lg bg-[#111827] px-3.5 py-2 text-[0.78rem] font-semibold text-white hover:bg-black/85">
                     Buat Tiket Resmi →
                 </a>
             </div>
@@ -408,7 +408,7 @@
                         <textarea name="notes" rows="2" placeholder="Ceritakan singkat alur, ketepatan tarif, atau kendala di loket..." class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none"></textarea>
                     </div>
 
-                    <button type="submit" class="btn-lime w-full py-3 text-[0.875rem]">
+                    <button type="submit" class="btn-gov w-full py-3 text-[0.875rem]">
                         Simpan Laporan Anonim
                         <i data-lucide="chevron-right" class="h-4 w-4"></i>
                     </button>

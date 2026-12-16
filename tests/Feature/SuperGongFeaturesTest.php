@@ -209,7 +209,9 @@ class SuperGongFeaturesTest extends TestCase
             ->assertOk()
             ->assertSee('Lihat Contoh Mode Lansia');
 
-        $this->get('/portal-warga')
+        $citizen = \App\Models\User::factory()->create(['role' => 'citizen']);
+
+        $this->actingAs($citizen)->get('/portal-warga')
             ->assertOk()
             ->assertSee('Titip Urus');
     }

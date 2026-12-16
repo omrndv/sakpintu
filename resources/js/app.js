@@ -1,18 +1,21 @@
 import Alpine from 'alpinejs';
 import { registerSakaAssistant } from './ai-guide/sakaController';
 import { registerEducationCenter } from './edukasi';
+import { registerCivicCity } from './civic-city';
 import {
     createIcons,
     AlertTriangle,
     ArrowRight,
     ArrowUpRight,
     Bike,
+    BookOpen,
     Bot,
     Briefcase,
     Building2,
     Car,
     Check,
     ChevronDown,
+    ChevronLeft,
     ChevronRight,
     ChevronUp,
     CircleCheck,
@@ -20,6 +23,7 @@ import {
     Compass,
     Copy,
     Crosshair,
+    DoorOpen,
     Download,
     ExternalLink,
     Eye,
@@ -29,6 +33,7 @@ import {
     GitBranch,
     Globe,
     Headphones,
+    HeartHandshake,
     Home,
     Image,
     Info,
@@ -44,12 +49,14 @@ import {
     Menu,
     MessageCircle,
     MessageSquarePlus,
+    Mic,
     Minimize2,
     MoreHorizontal,
     Navigation,
     PanelLeftClose,
     PanelLeftOpen,
     Play,
+    Plus,
     Printer,
     RotateCcw,
     Route,
@@ -60,10 +67,12 @@ import {
     Shield,
     ShieldAlert,
     ShieldCheck,
+    SlidersHorizontal,
     Ticket,
     UploadCloud,
     User,
     Users,
+    Volume2,
     Wallet,
     X,
 } from 'lucide';
@@ -75,12 +84,14 @@ const iconSet = {
     ArrowRight,
     ArrowUpRight,
     Bike,
+    BookOpen,
     Bot,
     Briefcase,
     Building2,
     Car,
     Check,
     ChevronDown,
+    ChevronLeft,
     ChevronRight,
     ChevronUp,
     CircleCheck,
@@ -88,6 +99,7 @@ const iconSet = {
     Compass,
     Copy,
     Crosshair,
+    DoorOpen,
     Download,
     ExternalLink,
     Eye,
@@ -97,6 +109,7 @@ const iconSet = {
     GitBranch,
     Globe,
     Headphones,
+    HeartHandshake,
     Home,
     Image,
     Info,
@@ -112,12 +125,14 @@ const iconSet = {
     Menu,
     MessageCircle,
     MessageSquarePlus,
+    Mic,
     Minimize2,
     MoreHorizontal,
     Navigation,
     PanelLeftClose,
     PanelLeftOpen,
     Play,
+    Plus,
     Printer,
     RotateCcw,
     Route,
@@ -128,10 +143,12 @@ const iconSet = {
     Shield,
     ShieldAlert,
     ShieldCheck,
+    SlidersHorizontal,
     Ticket,
     UploadCloud,
     User,
     Users,
+    Volume2,
     Wallet,
     X,
 };
@@ -307,10 +324,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     registerSakaAssistant(Alpine);
     registerEducationCenter(Alpine);
+    registerCivicCity(Alpine);
     Alpine.start();
     window.refreshLucideIcons();
 
-    // Scroll-triggered blur-to-sharp reveal observer
+    // Scroll-triggered crisp reveal observer (generous rootMargin so sections never lag blank)
     const revealNodes = document.querySelectorAll('[data-reveal]');
     if (revealNodes.length > 0 && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
@@ -323,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
             },
-            { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+            { threshold: 0.02, rootMargin: '0px 0px 90px 0px' }
         );
         revealNodes.forEach((el) => io.observe(el));
     } else {

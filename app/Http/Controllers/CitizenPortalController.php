@@ -7,6 +7,7 @@ use App\Models\PublicOffice;
 use App\Models\PungliTicket;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -14,20 +15,44 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CitizenPortalController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
-        $services = CivicService::orderBy('priority_order')->get();
-        $offices = PublicOffice::orderBy('city')->orderBy('name')->get();
+        $tab = (string) $request->query('tab', '');
         $lookupCode = strtoupper(trim((string) $request->query('kode', '')));
         $selectedOfficeId = $request->query('office_id');
 
-        $tickets = collect();
-        if (auth()->check()) {
-            $tickets = PungliTicket::with(['service', 'office', 'csHandler', 'agencyHandler'])
-                ->where('user_id', auth()->id())
-                ->latest()
-                ->get();
+        if ($tab === 'tiket' || $lookupCode !== '') {
+            return redirect()->route('portal.warga.tickets', array_filter([
+                'kode' => $lookupCode !== '' ? $lookupCode : null,
+            ]));
         }
+
+        if ($tab === 'lapor' || filled($selectedOfficeId)) {
+            return redirect()->route('portal.warga.create', array_filter([
+                'office_id' => filled($selectedOfficeId) ? $selectedOfficeId : null,
+            ]));
+        }
+
+        $offices = PublicOffice::orderBy('city')->orderBy('name')->get(['id', 'name', 'city', 'clean_rate']);
+        $tickets = PungliTicket::with(['service', 'office'])
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->get();
+
+        return view('pages.warga.overview', [
+            'offices' => $offices,
+            'tickets' => $tickets,
+        ]);
+    }
+
+    public function tickets(Request $request): View
+    {
+        $lookupCode = strtoupper(trim((string) $request->query('kode', '')));
+
+        $tickets = PungliTicket::with(['service', 'office', 'csHandler', 'agencyHandler'])
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->get();
 
         $lookedUpTicket = null;
         if ($lookupCode !== '') {
@@ -36,17 +61,45 @@ class CitizenPortalController extends Controller
                 ->first();
         }
 
-        return view('pages.portal-warga', [
-            'services' => $services,
-            'offices' => $offices,
+        return view('pages.warga.tickets', [
             'tickets' => $tickets,
             'lookupCode' => $lookupCode,
             'lookedUpTicket' => $lookedUpTicket,
-            'selectedOfficeId' => $selectedOfficeId,
+        ]);
+    }
+
+    public function create(Request $request): View
+    {
+        return view('pages.warga.create', [
+            'services' => CivicService::orderBy('priority_order')->get(),
+            'offices' => PublicOffice::orderBy('city')->orderBy('name')->get(),
+            'selectedOfficeId' => $request->query('office_id'),
         ]);
     }
 
     public function storeTicket(Request $request): RedirectResponse
+    {
+        $ticket = $this->createTicket($request);
+
+        return redirect()
+            ->route('portal.warga.tickets', ['kode' => $ticket->ticket_code])
+            ->with('ticket_success', "Tiket {$ticket->ticket_code} berhasil dikirim! Skor Radar Peta akan diperbarui otomatis setelah diverifikasi CS.");
+    }
+
+    /**
+     * Public anonymous ticket submission endpoint (POST /lapor, throttled).
+     */
+    public function storePublicTicket(Request $request): RedirectResponse
+    {
+        $ticket = $this->createTicket($request);
+
+        return redirect()
+            ->route('radar')
+            ->with('ticket_success', "Laporan anonim dengan kode {$ticket->ticket_code} berhasil dikirim! Skor Radar Peta akan diperbarui setelah diverifikasi CS.")
+            ->with('ticket_code', $ticket->ticket_code);
+    }
+
+    private function createTicket(Request $request): PungliTicket
     {
         $validated = $request->validate([
             'reporter_name' => ['required', 'string', 'max:100'],
@@ -81,7 +134,7 @@ class CitizenPortalController extends Controller
         }
 
         // Security / Anti-Spam: DO NOT lower PublicOffice clean_rate before CS verifies the ticket!
-        $ticket = PungliTicket::create([
+        return PungliTicket::create([
             'ticket_code' => $code,
             'user_id' => auth()->id(),
             'reporter_name' => $validated['reporter_name'],
@@ -97,10 +150,6 @@ class CitizenPortalController extends Controller
             'evidence_path' => $evidencePath,
             'status' => 'submitted',
         ]);
-
-        return redirect()
-            ->route('portal.warga', ['kode' => $ticket->ticket_code])
-            ->with('ticket_success', "Tiket {$ticket->ticket_code} berhasil dikirim! Skor Radar Peta akan diperbarui otomatis setelah diverifikasi CS.");
     }
 
     /**
@@ -110,6 +159,8 @@ class CitizenPortalController extends Controller
     {
         $user = auth()->user();
         abort_unless($user, 403, 'Masuk terlebih dahulu untuk melihat lampiran bukti.');
+
+        Gate::forUser($user)->authorize('viewEvidence', $ticket);
 
         $canView = ($ticket->user_id !== null && $ticket->user_id === $user->id)
             || $user->isCs()

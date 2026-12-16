@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './civic-city.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -6,7 +7,8 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
     --color-canvas: #FAFAF7;
@@ -14,7 +16,7 @@
     --color-surface: #FFFFFF;
     --color-ink: #17191A;
     --color-ink-secondary: #4F5659;
-    --color-ink-muted: #6E767A;
+    --color-ink-muted: #525B60;
     --color-border: #E2E1DC;
 
     --color-gov-green: #00703C;
@@ -50,7 +52,8 @@
         overflow-wrap: break-word;
     }
 
-    h1, h2, h3 {
+    h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
         text-wrap: balance;
     }
 
@@ -63,34 +66,17 @@
         cursor: pointer;
     }
 
-    :is(a, button, summary, [tabindex]):focus-visible {
-        outline: 2px solid #00703C;
+    :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--color-gov-green);
         outline-offset: 2px;
         box-shadow: 0 0 0 4px rgba(0, 112, 60, 0.15);
     }
 
-    input[type="checkbox"]:focus-visible,
-    input[type="radio"]:focus-visible {
-        outline: 2px solid #00703C;
-        outline-offset: 2px;
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        -webkit-tap-highlight-color: transparent;
     }
-}
-
-/* Unlayered hard override: never draw browser/Chromium black focus ring on text/search/select/textarea */
-input:not([type="checkbox"]):not([type="radio"]),
-input:not([type="checkbox"]):not([type="radio"]):focus,
-input:not([type="checkbox"]):not([type="radio"]):focus-visible,
-select,
-select:focus,
-select:focus-visible,
-textarea:focus,
-textarea:focus-visible {
-    outline: 0 !important;
-    outline-style: none !important;
-    outline-width: 0 !important;
-    outline-offset: 0 !important;
-    box-shadow: none !important;
-    -webkit-tap-highlight-color: transparent;
 }
 
 input[type="search"]::-webkit-search-cancel-button,
@@ -104,6 +90,35 @@ select.appearance-none {
     -moz-appearance: none !important;
     appearance: none !important;
     background-image: none !important;
+}
+
+/* Reserve exact box for Lucide <i> placeholders before JS replaces them with <svg> */
+[data-lucide] {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Prevent sidebar FOUC / layout jump before Alpine boots */
+html.sidebar-is-collapsed .sakpintu-sidebar-aside {
+    width: 4.5rem;
+}
+
+html.sidebar-is-collapsed .sakpintu-sidebar-aside [x-show="!sidebarCollapsed"],
+html.sidebar-is-collapsed .sakpintu-sidebar-label {
+    display: none !important;
+}
+
+html.sidebar-is-collapsed .sakpintu-sidebar-aside nav a,
+html.sidebar-is-collapsed .sakpintu-sidebar-aside nav button {
+    justify-content: center;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+    html.sidebar-is-collapsed .warga-collapsed-shortcuts {
+        display: block;
+    }
 }
 
 /* Prevent Alpine.js FOUC on hidden panels/modals/drawers */
@@ -122,7 +137,6 @@ select.appearance-none {
     }
 
     /* Primary institutional green CTA button (calm, tactile, zero shimmer) */
-    .btn-lime,
     .btn-gov {
         display: inline-flex;
         align-items: center;
@@ -137,12 +151,10 @@ select.appearance-none {
             transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .btn-lime:hover,
     .btn-gov:hover {
         background-color: #005A30;
     }
 
-    .btn-lime:active,
     .btn-gov:active {
         transform: scale(0.98);
     }
@@ -175,20 +187,20 @@ select.appearance-none {
 
 .acru-nav-active {
     position: relative;
-    background-color: #F4F5F7;
-    color: #0B0C0C;
-    font-weight: 700;
+    background-color: #EDF7F2;
+    color: #083D29;
+    font-weight: 600;
 }
 
 .acru-nav-active::before {
     content: '';
     position: absolute;
     left: 0;
-    top: 22%;
-    bottom: 22%;
+    top: 20%;
+    bottom: 20%;
     width: 3px;
     border-radius: 9999px;
-    background-color: #00703C;
+    background-color: #0B5338;
 }
 
 /* Soft floating elevation card */
@@ -199,7 +211,13 @@ select.appearance-none {
 }
 
 .font-mono-num {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.015em;
+}
+
+.font-code {
+    font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
 }
 
@@ -295,22 +313,19 @@ select.appearance-none {
 .delay-150 { animation-delay: 160ms; }
 .delay-225 { animation-delay: 240ms; }
 
-/* 2. Scroll-triggered reveal (activated by IntersectionObserver in app.js) */
+/* 2. Scroll-triggered reveal (activated by IntersectionObserver in app.js — crisp, zero blur for readability) */
 [data-reveal] {
     opacity: 0;
-    transform: translateY(22px) scale(0.98);
-    filter: blur(4px);
+    transform: translateY(12px);
     transition:
-        opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
-        filter 560ms cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, opacity;
 }
 
 [data-reveal].is-visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: translateY(0);
 }
 
 /* 3. Ambient gentle float for hero KPI cards & doodles */
@@ -325,6 +340,17 @@ select.appearance-none {
 
 .animate-float-delayed {
     animation: floatGentle 5.8s ease-in-out 1.2s infinite;
+}
+
+/* Very calm floating animation for Hero 3D Wallet accent (elderly-friendly) */
+@keyframes heroWalletFloat {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+    50% { transform: translate3d(0, -8px, 0) rotate(-1.5deg); }
+}
+
+.hero-wallet-float {
+    animation: heroWalletFloat 6.8s ease-in-out infinite;
+    will-change: transform;
 }
 
 /* 4. Hand-drawn SVG brush & squiggle draw-in */
@@ -640,6 +666,7 @@ select.appearance-none {
     .animate-fade-up,
     .animate-float-slow,
     .animate-float-delayed,
+    .hero-wallet-float,
     .animate-draw-stroke,
     .bento-icon-float,
     .bento-icon-glow,
@@ -671,8 +698,7 @@ select.appearance-none {
     }
 
     .card-spring,
-    .btn-lime,
-    .btn-lime::after {
+    .btn-gov {
         transition: none !important;
         transform: none !important;
     }
@@ -708,10 +734,10 @@ select.appearance-none {
     --edu-ease-std: cubic-bezier(0.2, 0, 0, 1);
 }
 
-.edu-page :is(a, button, input, summary, [tabindex]):focus-visible {
-    outline: 3px solid #0B0C0C !important;
-    outline-offset: 2px !important;
-    box-shadow: 0 0 0 5px #FFDD00 !important;
+.edu-page :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-gov-green);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(0, 112, 60, 0.15);
 }
 
 .edu-page .edu-underline-accent {

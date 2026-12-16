@@ -340,7 +340,7 @@
                     @if ($result['suggested_letter'])
                         <a
                             href="{{ route($studioRouteName, ['template' => $result['suggested_letter'], 'layanan' => $firstService->slug]) }}"
-                            class="btn-lime px-3.5 py-2 text-[0.78rem]"
+                            class="btn-gov px-3.5 py-2 text-[0.78rem]"
                         >
                             <i data-lucide="file-text" class="h-3.5 w-3.5"></i>
                             Buat Surat A4
@@ -644,7 +644,7 @@
 
                         <a
                             href="{{ route('radar', ['layanan' => $service->slug]) }}#kalkulator-pungli"
-                            class="btn-lime w-full py-3 text-[0.85rem] sm:w-auto sm:px-5"
+                            class="btn-gov w-full py-3 text-[0.85rem] sm:w-auto sm:px-5"
                         >
                             Diminta Biaya Tidak Wajar? Cek di Kalkulator Pungli
                             <i data-lucide="chevron-right" class="h-4 w-4"></i>
@@ -719,7 +719,7 @@
                             <button
                                 type="button"
                                 @click="printLoketSheet()"
-                                class="btn-lime w-full py-3 text-[0.86rem]"
+                                class="btn-gov w-full py-3 text-[0.86rem]"
                             >
                                 <i data-lucide="printer" class="h-4 w-4"></i>
                                 Cetak Lembar ke Loket
@@ -932,7 +932,7 @@
                 </div>
 
                 <div class="mt-5 flex items-center gap-2">
-                    <a href="{{ route($inspectorRouteName, ['return_to' => $currentReturnTo]) }}" class="btn-lime flex-1 py-2.5 text-[0.82rem]">
+                    <a href="{{ route($inspectorRouteName, ['return_to' => $currentReturnTo]) }}" class="btn-gov flex-1 py-2.5 text-[0.82rem]">
                         Cek Kualitas Foto Saya
                     </a>
                     <button

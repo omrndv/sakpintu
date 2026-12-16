@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
             SuperGongSeeder::class,
         ]);
 
-        if (app()->isLocal() || config('app.debug') || filter_var(env('SAKPINTU_DEMO_LOGIN', false), FILTER_VALIDATE_BOOLEAN)) {
+        if (config('sakpintu.demo_login', false)) {
             $this->call(Phase3PortalSeeder::class);
         }
     }

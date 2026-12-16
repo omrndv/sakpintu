@@ -151,7 +151,7 @@
                             <button
                                 type="button"
                                 @click="mobileTab = 'preview'; window.scrollTo({ top: 0, behavior: 'smooth' })"
-                                class="btn-lime w-full py-2.5 text-[0.85rem]"
+                                class="btn-gov w-full py-2.5 text-[0.85rem]"
                             >
                                 Lihat Pratinjau A4
                                 <i data-lucide="chevron-right" class="h-4 w-4"></i>
@@ -162,7 +162,7 @@
                                 type="button"
                                 data-ai-guide="studio-print-btn"
                                 @click="window.print()"
-                                class="btn-lime w-full py-3 text-[0.875rem]"
+                                class="btn-gov w-full py-3 text-[0.875rem]"
                             >
                                 <i data-lucide="printer" class="h-4 w-4"></i>
                                 Cetak / Simpan PDF (A4)
@@ -182,7 +182,7 @@
                     <button
                         type="button"
                         @click="window.print()"
-                        class="btn-lime px-4 py-2 text-[0.8rem] lg:hidden"
+                        class="btn-gov px-4 py-2 text-[0.8rem] lg:hidden"
                     >
                         <i data-lucide="printer" class="h-4 w-4"></i>
                         Cetak / Simpan PDF

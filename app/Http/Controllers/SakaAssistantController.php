@@ -565,14 +565,14 @@ PROMPT;
 
         if (str_contains($q, 'masuk') || str_contains($q, 'login') || str_contains($q, 'daftar') || str_contains($q, 'akun') || str_contains($q, 'dashboard') || str_contains($q, 'tiket')) {
             return [
-                'reply' => 'Yuk masuk ke Portal Warga! Kamu bisa langsung coba 1-klik tombol Masuk sebagai Warga di sini untuk akses navigasi live dan pelacakan tiket.',
+                'reply' => 'Yuk masuk ke Portal Warga! Silakan isi email dan kata sandi akun Anda di form masuk ini untuk melacak tiket dan layanan cepat.',
                 'tool_calls' => [[
                     'name' => 'focus_and_highlight',
                     'args' => [
                         'path' => '/masuk',
-                        'targetId' => 'auth-demo-warga',
+                        'targetId' => 'auth-email-form',
                         'title' => 'Masuk Portal Warga',
-                        'instruction' => 'Klik tombol ini untuk langsung masuk sebagai Warga dan melihat ringkasan tiket serta layanan cepat.',
+                        'instruction' => 'Masukkan email dan kata sandi Anda di form ini untuk masuk ke Portal Warga.',
                         'badgeText' => 'Portal Warga',
                         'position' => 'bottom',
                     ],

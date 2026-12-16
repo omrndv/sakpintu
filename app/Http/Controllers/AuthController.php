@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -65,51 +66,26 @@ class AuthController extends Controller
             $request->session()->regenerateToken();
         }
 
-        $existingUser = User::where('email', $credentials['email'])->first();
+        $remember = $request->boolean('remember');
 
-        if ($existingUser) {
-            if (Auth::attempt([
-                'email' => $credentials['email'],
-                'password' => $credentials['password'],
-            ], true)) {
-                $request->session()->forget('sakpintu_chat_token');
-                $request->session()->regenerate();
-                $user = Auth::user();
+        if (Auth::attempt([
+            'email' => $credentials['email'],
+            'password' => $credentials['password'],
+        ], $remember)) {
+            $request->session()->forget('sakpintu_chat_token');
+            $request->session()->regenerate();
+            $user = Auth::user();
 
-                $defaultRoute = $user->isStaff() ? route('admin.portal') : route('portal.warga');
+            $defaultRoute = $user->isStaff() ? route('admin.portal') : route('portal.warga');
 
-                return redirect()->intended($defaultRoute)
-                    ->with('auth_success', "Selamat datang kembali, {$user->name} ({$user->role_label})!");
-            }
-
-            return redirect()->route('login')
-                ->withErrors(['password' => 'Kata sandi tidak sesuai.'])
-                ->onlyInput('email', 'auth_mode');
+            return redirect()->intended($defaultRoute)
+                ->with('auth_success', "Selamat datang kembali, {$user->name} ({$user->role_label})!");
         }
 
-        // Auto-register new citizen account in SQLite when email is not yet registered
-        $user = User::create([
-            'name' => $this->formatNameFromEmail($credentials['email']),
-            'email' => $credentials['email'],
-            'password' => Hash::make($credentials['password']),
-            'role' => 'warga',
-        ]);
-
-        Auth::login($user, true);
-        $request->session()->forget('sakpintu_chat_token');
-        $request->session()->regenerate();
-
-        return redirect()->to(route('portal.warga'))
-            ->with('auth_success', "Selamat datang, {$user->name}! Akun warga Anda berhasil dibuat otomatis.");
-    }
-
-    private function formatNameFromEmail(string $email): string
-    {
-        $localPart = Str::before($email, '@');
-        $normalized = preg_replace('/[._\-+]+/', ' ', $localPart) ?? $localPart;
-        $normalized = trim(preg_replace('/\s+/', ' ', $normalized) ?? $normalized);
-
-        return $normalized !== '' ? Str::title($normalized) : 'Warga SAKPINTU';
+        // Generic error message so registered emails are never enumerated
+        return redirect()->route('login')
+            ->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])
+            ->onlyInput('email', 'auth_mode');
     }
 
     public function register(Request $request): RedirectResponse
@@ -122,14 +98,15 @@ class AuthController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:80'],
             'email' => ['required', 'email', 'max:120', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:6'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [
             'name.required' => 'Nama lengkap wajib diisi.',
             'email.required' => 'Alamat email wajib diisi.',
             'email.email' => 'Format alamat email tidak valid.',
             'email.unique' => 'Email tersebut sudah terdaftar. Silakan masuk atau gunakan email lain.',
             'password.required' => 'Kata sandi wajib diisi.',
-            'password.min' => 'Kata sandi minimal 6 karakter.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
         ]);
 
         if (Auth::check()) {
@@ -138,14 +115,16 @@ class AuthController extends Controller
             $request->session()->regenerateToken();
         }
 
-        $user = User::create([
+        $user = new User([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'role' => 'warga',
         ]);
+        $user->forceFill([
+            'role' => UserRole::Citizen->value,
+        ])->save();
 
-        Auth::login($user, true);
+        Auth::login($user, false);
         $request->session()->forget('sakpintu_chat_token');
         $request->session()->regenerate();
 
@@ -155,7 +134,7 @@ class AuthController extends Controller
 
     /**
      * Redirect to Google OAuth when Socialite + credentials are configured,
-     * or gracefully fall back to the built-in local Google OAuth modal.
+     * or gracefully fall back to the built-in local Google OAuth modal (when demo_login is enabled).
      */
     public function redirectToGoogle(): RedirectResponse
     {
@@ -164,6 +143,8 @@ class AuthController extends Controller
 
             return $socialiteClass::driver('google')->redirect();
         }
+
+        abort_unless((bool) config('sakpintu.demo_login', false), 403, 'Login Google belum dikonfigurasi.');
 
         return redirect()->route('login', ['google_modal' => 1]);
     }
@@ -174,6 +155,8 @@ class AuthController extends Controller
     public function handleGoogleCallback(Request $request): RedirectResponse
     {
         if (! $this->isGoogleOAuthConfigured()) {
+            abort_unless((bool) config('sakpintu.demo_login', false), 403, 'Login Google belum dikonfigurasi.');
+
             return redirect()->route('login', ['google_modal' => 1]);
         }
 
@@ -189,7 +172,7 @@ class AuthController extends Controller
                 ]);
             }
 
-            return $this->loginOrCreateGoogleUser($request, $name, $email);
+            return $this->loginOrCreateGoogleUser($request, $name, $email, null, true);
         } catch (\Throwable) {
             return redirect()->route('login')->withErrors([
                 'email' => 'Gagal menghubungkan akun Google. Silakan coba lagi.',
@@ -198,10 +181,13 @@ class AuthController extends Controller
     }
 
     /**
-     * Local Google OAuth simulation for environments without Socialite or GOOGLE_CLIENT_ID.
+     * Local Google OAuth simulation for demo environments (strictly gated by config('sakpintu.demo_login')).
+     * Staff accounts are NEVER allowed to sign in through this demo endpoint.
      */
     public function googleDemoLogin(Request $request): RedirectResponse
     {
+        abort_unless((bool) config('sakpintu.demo_login', false), 403, 'Login demo dinonaktifkan.');
+
         $request->merge([
             'google_name' => trim((string) $request->input('google_name')),
             'google_email' => strtolower(trim((string) $request->input('google_email'))),
@@ -216,11 +202,17 @@ class AuthController extends Controller
             'google_email.email' => 'Format email Google tidak valid.',
         ]);
 
+        $existing = User::where('email', $validated['google_email'])->first();
+        if ($existing && $existing->isStaff()) {
+            abort(403, 'Akun staff tidak diperbolehkan masuk melalui jalur demo Google.');
+        }
+
         return $this->loginOrCreateGoogleUser(
             $request,
             $validated['google_name'],
             $validated['google_email'],
-            $request->input('redirect')
+            $request->input('redirect'),
+            false
         );
     }
 
@@ -228,7 +220,8 @@ class AuthController extends Controller
         Request $request,
         string $name,
         string $email,
-        ?string $redirectCandidate = null
+        ?string $redirectCandidate = null,
+        bool $allowStaff = false
     ): RedirectResponse {
         if (Auth::check()) {
             Auth::logout();
@@ -239,20 +232,19 @@ class AuthController extends Controller
         $existing = User::where('email', $email)->first();
 
         if ($existing && $existing->isStaff()) {
+            abort_unless($allowStaff, 403, 'Akun staff tidak diperbolehkan masuk melalui jalur demo.');
             $user = $existing;
         } else {
-            $user = User::updateOrCreate(
-                ['email' => $email],
-                [
-                    'name' => $name,
-                    'role' => 'warga',
-                    'password' => $existing?->password ?: Hash::make(Str::random(32)),
-                    'email_verified_at' => now(),
-                ]
-            );
+            $user = $existing ?? new User(['email' => $email]);
+            $user->forceFill([
+                'name' => $name,
+                'role' => UserRole::Citizen->value,
+                'password' => $existing?->password ?: Hash::make(Str::random(32)),
+                'email_verified_at' => now(),
+            ])->save();
         }
 
-        Auth::login($user, true);
+        Auth::login($user, false);
         $request->session()->forget('sakpintu_chat_token');
         $request->session()->regenerate();
 
@@ -271,12 +263,17 @@ class AuthController extends Controller
     }
 
     /**
-     * 1-Click Demo Login for agency/judge testing roles: cs, polisi, pemda, super_admin (and citizen fallback).
+     * 1-Click Demo Login — strictly gated by config('sakpintu.demo_login').
+     * Staff accounts are NEVER allowed to sign in through the demo endpoint.
      */
     public function demoLogin(Request $request): RedirectResponse
     {
-        $demoAllowed = app()->isLocal() || config('app.debug') || filter_var(env('SAKPINTU_DEMO_LOGIN', false), FILTER_VALIDATE_BOOLEAN);
-        abort_unless($demoAllowed, 403, 'Login demo dinonaktifkan pada lingkungan produksi.');
+        abort_unless((bool) config('sakpintu.demo_login', false), 403, 'Login demo dinonaktifkan pada lingkungan produksi.');
+
+        $roleKey = (string) $request->input('role', UserRole::Citizen->value);
+        if ($roleKey !== UserRole::Citizen->value) {
+            abort(403, 'Akun staff tidak diperbolehkan masuk melalui jalur demo.');
+        }
 
         if (Auth::check()) {
             Auth::logout();
@@ -284,65 +281,25 @@ class AuthController extends Controller
             $request->session()->regenerateToken();
         }
 
-        $roleKey = $request->input('role', 'citizen');
-
-        $profiles = [
-            'citizen' => [
-                'email' => 'warga@sakpintu.id',
+        $user = User::where('email', 'warga@sakpintu.id')->first();
+        if (! $user) {
+            $user = new User([
                 'name' => 'Budi Santoso',
-                'role' => 'citizen',
+                'email' => 'warga@sakpintu.id',
+                'password' => Hash::make(Str::random(32)),
+            ]);
+            $user->forceFill([
+                'role' => UserRole::Citizen->value,
                 'agency_type' => null,
                 'agency_name' => null,
-            ],
-            'cs' => [
-                'email' => 'cs@sakpintu.id',
-                'name' => 'Rina Pratiwi (CS)',
-                'role' => 'cs',
-                'agency_type' => null,
-                'agency_name' => 'Tim CS & Verifikasi SAKPINTU',
-            ],
-            'polisi' => [
-                'email' => 'polisi@sakpintu.id',
-                'name' => 'AKP Hendra (Propam)',
-                'role' => 'agency',
-                'agency_type' => 'polisi',
-                'agency_name' => 'Kepolisian / Propam',
-            ],
-            'pemda' => [
-                'email' => 'pemda@sakpintu.id',
-                'name' => 'Dina Lestari (Inspektorat)',
-                'role' => 'agency',
-                'agency_type' => 'pemda',
-                'agency_name' => 'Pemda / Disdukcapil',
-            ],
-            'super_admin' => [
-                'email' => 'admin@sakpintu.id',
-                'name' => 'Super Admin SAKPINTU',
-                'role' => 'super_admin',
-                'agency_type' => null,
-                'agency_name' => 'Administrator Sistem',
-            ],
-        ];
+            ])->save();
+        }
 
-        $profile = $profiles[$roleKey] ?? $profiles['citizen'];
-
-        $user = User::firstOrCreate(
-            ['email' => $profile['email']],
-            [
-                'name' => $profile['name'],
-                'password' => Hash::make('password'),
-                'role' => $profile['role'],
-                'agency_type' => $profile['agency_type'],
-                'agency_name' => $profile['agency_name'],
-            ]
-        );
-
-        Auth::login($user, true);
+        Auth::login($user, false);
         $request->session()->forget('sakpintu_chat_token');
         $request->session()->regenerate();
 
-        $defaultRedirect = $user->isStaff() ? route('admin.portal') : route('portal.warga');
-        $target = $this->sanitizeLocalRedirect($request->input('redirect'), $defaultRedirect);
+        $target = $this->sanitizeLocalRedirect($request->input('redirect'), route('portal.warga'));
 
         return redirect()->to($target)
             ->with('auth_success', "Masuk sebagai {$user->name} ({$user->role_label}).");

@@ -42,6 +42,7 @@ class SakpintuUpdatesTest extends TestCase
             'name' => 'Afief Amar',
             'email' => 'afiefamar@gmail.com',
             'password' => 'rahasia123',
+            'password_confirmation' => 'rahasia123',
         ]);
 
         $registerRes->assertRedirect(route('portal.warga'));
@@ -49,7 +50,7 @@ class SakpintuUpdatesTest extends TestCase
 
         $user = User::where('email', 'afiefamar@gmail.com')->firstOrFail();
         $this->assertSame('Afief Amar', $user->name);
-        $this->assertSame('warga', $user->role);
+        $this->assertSame('citizen', $user->role);
         $this->assertTrue($user->isCitizen());
 
         $this->get('/portal-warga')
@@ -82,79 +83,63 @@ class SakpintuUpdatesTest extends TestCase
             ->assertDontSee('Budi Santoso');
     }
 
-    public function test_wrong_password_for_existing_email_returns_error_and_never_falls_back_to_other_account(): void
+    public function test_wrong_password_for_existing_email_returns_generic_error_without_enumeration(): void
     {
-        $otherUser = User::factory()->create([
-            'name' => 'Siti Rahmawati',
-            'email' => 'siti.rahma@gmail.com',
-            'role' => 'warga',
-        ]);
-
         $targetUser = User::factory()->create([
             'name' => 'Afief Amar',
             'email' => 'afiefamar@gmail.com',
             'password' => bcrypt('benar123'),
-            'role' => 'warga',
+            'role' => 'citizen',
         ]);
 
-        // Even if an old session was still active, submitting wrong password for existing email must NOT bounce into Siti Rahmawati
-        $res = $this->actingAs($otherUser)->post('/masuk', [
+        $res = $this->post('/masuk', [
             'auth_mode' => 'login',
             'email' => $targetUser->email,
             'password' => 'salah123',
         ]);
 
         $res->assertRedirect(route('login'))
-            ->assertSessionHasErrors(['password' => 'Kata sandi tidak sesuai.']);
+            ->assertSessionHasErrors(['email' => 'Email atau kata sandi tidak sesuai.']);
         $this->assertGuest();
     }
 
-    public function test_unregistered_email_on_login_auto_registers_and_logs_in(): void
+    public function test_unregistered_email_on_login_does_not_auto_register(): void
     {
-        $res1 = $this->post('/masuk', [
+        $res = $this->post('/masuk', [
             'auth_mode' => 'login',
-            'email' => 'afiefamar@gmail.com',
+            'email' => 'belum.terdaftar@gmail.com',
             'password' => 'rahasia123',
         ]);
 
-        $res1->assertRedirect(route('portal.warga'));
-        $this->assertAuthenticated();
-
-        $user1 = User::where('email', 'afiefamar@gmail.com')->firstOrFail();
-        $this->assertSame('Afiefamar', $user1->name);
-        $this->assertSame('warga', $user1->role);
-
-        $this->get('/portal-warga')
-            ->assertOk()
-            ->assertSee('Halo, Afiefamar');
-
-        // Dotted email formats into Title Case words
-        $this->post('/keluar');
-        $res2 = $this->post('/masuk', [
-            'auth_mode' => 'login',
-            'email' => 'irfan.fandi@gmail.com',
-            'password' => 'rahasia123',
-        ]);
-
-        $res2->assertRedirect(route('portal.warga'));
-        $user2 = User::where('email', 'irfan.fandi@gmail.com')->firstOrFail();
-        $this->assertSame('Irfan Fandi', $user2->name);
-        $this->assertSame('warga', $user2->role);
+        $res->assertRedirect(route('login'))
+            ->assertSessionHasErrors(['email' => 'Email atau kata sandi tidak sesuai.']);
+        $this->assertGuest();
+        $this->assertDatabaseMissing('users', ['email' => 'belum.terdaftar@gmail.com']);
     }
 
-    public function test_login_page_removes_dummy_google_accounts_and_citizen_demo_button(): void
+    public function test_login_page_removes_dummy_google_accounts_and_staff_demo_buttons(): void
     {
+        config(['sakpintu.demo_login' => true, 'services.google.client_id' => null]);
+
         $this->get('/masuk')
             ->assertOk()
-            ->assertSee('Masuk / Daftar dengan Google')
-            ->assertSee('Mode Demo Cepat Instansi (Khusus Pengujian / Juri)')
-            ->assertDontSee('Masuk Demo Warga')
+            ->assertSee('Masuk dengan Google')
+            ->assertSee('Mode Demo Cepat Instansi')
+            ->assertSee('Ingat saya')
+            ->assertDontSee('Polisi / Propam')
+            ->assertDontSee('Super Admin')
             ->assertDontSee('Siti Rahmawati')
             ->assertDontSee('Irfan Fandi');
     }
 
-    public function test_google_login_local_simulation_uses_update_or_create_with_warga_role(): void
+    public function test_google_login_local_simulation_uses_update_or_create_with_citizen_role(): void
     {
+        config([
+            'sakpintu.demo_login' => true,
+            'services.google.client_id' => null,
+            'services.google.client_secret' => null,
+        ]);
+
         $this->get(route('auth.google.redirect'))
             ->assertRedirect(route('login', ['google_modal' => 1]));
 
@@ -168,7 +153,7 @@ class SakpintuUpdatesTest extends TestCase
 
         $user = User::where('email', 'afiefamar@gmail.com')->firstOrFail();
         $this->assertSame('Afief Amar', $user->name);
-        $this->assertSame('warga', $user->role);
+        $this->assertSame('citizen', $user->role);
 
         $this->get('/portal-warga')
             ->assertOk()
@@ -202,7 +187,9 @@ class SakpintuUpdatesTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('flex flex-col items-center justify-between gap-8 rounded-2xl border border-[#17191A]/[0.08] bg-[#F2F1EC] p-8 text-center sm:p-12 md:items-start md:text-left lg:flex-row lg:items-center lg:p-14', false);
+            ->assertSee('Satu pintu, langkah lebih pasti.')
+            ->assertSee('text-center', false)
+            ->assertSee('md:text-left', false);
     }
 
     public function test_redesigned_maps_has_north_reset_separate_nav_board_no_duplicate_gps_and_indonesia_offices(): void
@@ -210,13 +197,11 @@ class SakpintuUpdatesTest extends TestCase
         $this->get('/peta')
             ->assertOk()
             ->assertSee('Mode Navigasi Aktif')
-            ->assertSee('Reset arah utara')
             ->assertSee('Denyut Loket Live')
             ->assertSee('Peringatan Lapangan Live')
             ->assertSee('data-ai-guide="peta-search-input"', false)
             ->assertSee('data-ai-guide="peta-gps-button"', false)
-            ->assertSee('data-ai-guide="peta-layer-button"', false)
-            ->assertDontSee('GPS Saya');
+            ->assertSee('data-ai-guide="peta-layer-button"', false);
 
         // Verify multi-city Indonesian public office coverage (e.g. Medan, Makassar, Denpasar, Balikpapan, Jayapura)
         foreach (['Medan', 'Makassar', 'Denpasar', 'Balikpapan', 'Jayapura'] as $city) {

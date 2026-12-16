@@ -26,6 +26,7 @@
     $resolvedTone = $tone ?? ($defaultTones[$name] ?? 'emerald');
 
     $sizeClasses = match ($size) {
+        'xs' => 'h-7 w-7 rounded-[0.625rem] p-1',
         'sm' => 'h-9 w-9 rounded-[0.8rem] p-1.5',
         'lg' => 'h-14 w-14 rounded-[1.15rem] p-2.5',
         default => 'h-10 w-10 rounded-[0.9rem] p-1.5',

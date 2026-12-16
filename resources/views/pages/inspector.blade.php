@@ -82,7 +82,7 @@
                             KTP, KK, Pasfoto, atau Surat (JPG/PNG/WEBP). Langsung dicek & dikompres lokal di perangkat Anda.
                         </p>
                         <div class="mt-5 flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
-                            <label data-ai-guide="inspector-upload-btn" class="btn-lime w-full cursor-pointer px-6 py-3 text-[0.875rem] sm:w-auto">
+                            <label data-ai-guide="inspector-upload-btn" class="btn-gov w-full cursor-pointer px-6 py-3 text-[0.875rem] sm:w-auto">
                                 <i data-lucide="image" class="h-4 w-4"></i>
                                 Pilih Foto Berkas
                                 <input type="file" accept="image/*" @change="handleFileInput($event)" class="hidden">
@@ -227,7 +227,7 @@
                                 type="button"
                                 @click="compressForPortal()"
                                 :disabled="compressing"
-                                class="btn-lime w-full py-2.5 text-[0.85rem] disabled:opacity-50"
+                                class="btn-gov w-full py-2.5 text-[0.85rem] disabled:opacity-50"
                             >
                                 <i data-lucide="file-check" class="h-4 w-4"></i>
                                 <span x-text="compressing ? 'Mengoptimalkan...' : 'Kompres Siap Unggah (≤ ' + currentPreset().maxKb + ' KB)'"></span>

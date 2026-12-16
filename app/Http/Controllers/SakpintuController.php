@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\CivicService;
+use App\Models\PublicOffice;
 use App\Models\RuleSuggestion;
 use App\Models\TransparencyReport;
 use App\Services\CivicDiagnosisService;
+use App\Services\EducationCatalogService;
 use App\Services\LoketTelemetryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,15 +32,41 @@ class SakpintuController extends Controller
         $avgWait = (int) round(TransparencyReport::where('status', 'verified')->avg('wait_minutes') ?? 35);
         $freeServicesCount = $services->where('official_fee', 0)->count();
 
+        $allOffices = PublicOffice::query()
+            ->orderByDesc('clean_rate')
+            ->get();
+
+        $officesByCity = [];
+        foreach (self::PILOT_CITIES as $city) {
+            $cityOffices = $allOffices
+                ->where('city', $city)
+                ->sortBy(fn (PublicOffice $office) => $office->type === 'klinik_sim' ? 1 : 0)
+                ->take(4)
+                ->values()
+                ->map(fn (PublicOffice $office) => $office->toMapPayload())
+                ->all();
+
+            if (! empty($cityOffices)) {
+                $officesByCity[$city] = $cityOffices;
+            }
+        }
+
+        $educationModulesCount = count(app(EducationCatalogService::class)->modules());
+
         return view('pages.home', [
             'services' => $services,
             'categories' => $categories,
+            'pilotCities' => self::PILOT_CITIES,
+            'officesByCity' => $officesByCity,
             'stats' => [
                 'services_count' => $services->count(),
                 'free_count' => $freeServicesCount,
                 'clean_rate' => $cleanRate,
                 'avg_wait' => $avgWait,
                 'total_reports' => $totalReports,
+                'offices_count' => $allOffices->count() ?: 24,
+                'cities_count' => $allOffices->pluck('city')->unique()->count() ?: count(self::PILOT_CITIES),
+                'education_modules' => $educationModulesCount,
             ],
         ]);
     }

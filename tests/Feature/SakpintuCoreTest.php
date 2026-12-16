@@ -49,7 +49,7 @@ class SakpintuCoreTest extends TestCase
 
     public function test_demo_login_prevents_open_redirect(): void
     {
-        config(['app.debug' => true]);
+        config(['sakpintu.demo_login' => true]);
 
         $response = $this->post('/masuk-demo', [
             'role' => 'citizen',
@@ -85,14 +85,22 @@ class SakpintuCoreTest extends TestCase
         Storage::disk('local')->assertExists($ticket->evidence_path);
         Storage::disk('public')->assertMissing($ticket->evidence_path);
 
-        // Unauthenticated lookup hides raw chronology
+        // Unauthenticated lookup redirects to login; other citizen lookup hides raw chronology
         auth()->logout();
-        $this->get('/portal-warga?kode='.$ticket->ticket_code)
+        $this->get('/portal-warga/tiket?kode='.$ticket->ticket_code)
+            ->assertRedirect(route('login'));
+
+        // Legacy query string redirects cleanly to /portal-warga/tiket
+        $this->actingAs($otherCitizen)->get('/portal-warga?kode='.$ticket->ticket_code)
+            ->assertRedirect(route('portal.warga.tickets', ['kode' => $ticket->ticket_code]));
+
+        $this->actingAs($otherCitizen)->get('/portal-warga/tiket?kode='.$ticket->ticket_code)
             ->assertOk()
             ->assertDontSee('Diminta biaya tambahan tidak resmi di loket.');
 
-        // Guest & other citizen cannot view evidence
-        $this->get(route('ticket.evidence', $ticket))->assertForbidden();
+        // Guest redirects to login & other citizen cannot view evidence
+        auth()->logout();
+        $this->get(route('ticket.evidence', $ticket))->assertRedirect(route('login'));
         $this->actingAs($otherCitizen)->get(route('ticket.evidence', $ticket))->assertForbidden();
 
         // Owner & CS can view evidence
@@ -181,7 +189,7 @@ class SakpintuCoreTest extends TestCase
         // Citizen cannot access admin portal; CS & Super Admin can
         $citizen = User::where('email', 'warga@sakpintu.id')->firstOrFail();
         $cs = User::where('email', 'cs@sakpintu.id')->firstOrFail();
-        $this->actingAs($citizen)->get('/admin')->assertRedirect(route('portal.warga'));
+        $this->actingAs($citizen)->get('/admin')->assertForbidden();
         $this->actingAs($cs)->get('/admin')->assertOk();
     }
 }

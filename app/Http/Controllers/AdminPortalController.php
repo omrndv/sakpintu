@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\UserRole;
 use App\Models\ChatMessage;
 use App\Models\ChatSession;
 use App\Models\PublicOffice;
@@ -11,6 +12,7 @@ use App\Services\LoketTelemetryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AdminPortalController extends Controller
@@ -148,8 +150,12 @@ class AdminPortalController extends Controller
         $user = auth()->user();
         abort_unless($user && $user->isSuperAdmin(), 403);
 
+        if ($targetUser->is($user)) {
+            return back()->withErrors(['role' => 'Anda tidak dapat mengubah role akun Anda sendiri.']);
+        }
+
         $validated = $request->validate([
-            'role' => ['required', 'in:citizen,cs,agency,super_admin'],
+            'role' => ['required', Rule::in(UserRole::values())],
             'agency_type' => ['nullable', 'in:polisi,pemda,imigrasi,ombudsman'],
         ]);
 
@@ -160,19 +166,19 @@ class AdminPortalController extends Controller
             'ombudsman' => 'Ombudsman RI',
         ];
 
-        $agencyType = $validated['role'] === 'agency' ? ($validated['agency_type'] ?: 'ombudsman') : null;
+        $agencyType = $validated['role'] === UserRole::Agency->value ? ($validated['agency_type'] ?: 'ombudsman') : null;
         $agencyName = match ($validated['role']) {
-            'agency' => $agencyLabels[$agencyType] ?? 'Instansi Pengawas',
-            'cs' => 'Tim CS & Verifikasi SAKPINTU',
-            'super_admin' => 'Administrator Sistem',
+            UserRole::Agency->value => $agencyLabels[$agencyType] ?? 'Instansi Pengawas',
+            UserRole::Cs->value => 'Tim CS & Verifikasi SAKPINTU',
+            UserRole::SuperAdmin->value => 'Administrator Sistem',
             default => null,
         };
 
-        $targetUser->update([
+        $targetUser->forceFill([
             'role' => $validated['role'],
             'agency_type' => $agencyType,
             'agency_name' => $agencyName,
-        ]);
+        ])->save();
 
         return back()->with('admin_success', "Role untuk {$targetUser->name} diperbarui menjadi {$targetUser->fresh()->role_label}.");
     }

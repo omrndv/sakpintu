@@ -59,7 +59,7 @@ export class SakaSpotlightEngine {
                 <h4 id="saka-card-title" class="mt-2 text-[0.94rem] font-bold leading-snug text-[#111827]"></h4>
                 <p id="saka-card-desc" class="mt-1 text-[0.78rem] leading-relaxed text-[#505A5F]"></p>
                 <div class="mt-3.5 flex flex-wrap items-center gap-1.5">
-                    <button type="button" id="saka-btn-next" class="btn-lime px-3.5 py-1.5 text-[0.75rem]">Lanjut</button>
+                    <button type="button" id="saka-btn-next" class="btn-gov px-3.5 py-1.5 text-[0.75rem]">Lanjut</button>
                     <button type="button" id="saka-btn-repeat" class="rounded-lg border border-black/12 bg-[#F3F2F1] px-2.5 py-1.5 text-[0.74rem] font-semibold text-[#111827] hover:bg-[#E6F4EC] hover:text-[#005A30]">Ulangi Suara</button>
                     <button type="button" id="saka-btn-close" class="ml-auto rounded-lg px-2 py-1.5 text-[0.74rem] font-semibold text-[#6B7280] hover:bg-black/5 hover:text-[#111827]">Tutup</button>
                 </div>

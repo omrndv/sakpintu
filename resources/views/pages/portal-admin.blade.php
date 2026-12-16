@@ -13,55 +13,57 @@
         })"
         class="flex min-h-dvh w-full bg-[#F4F5F7]"
     >
-        <!-- DESKTOP-ONLY COLLAPSIBLE ADMIN SIDEBAR (ACRU Clean White Sidebar!) -->
+        <!-- DESKTOP-ONLY COLLAPSIBLE ADMIN SIDEBAR (Editorial & Clean, Zero FOUC) -->
         <aside
-            :class="sidebarCollapsed ? 'w-[4.75rem]' : 'w-64'"
-            class="sticky top-0 hidden h-dvh shrink-0 flex-col justify-between border-r border-black/[0.07] bg-white text-[#0B0C0C] transition-all duration-300 ease-out lg:flex"
+            :class="[sidebarCollapsed ? 'w-[4.5rem]' : 'w-64', sidebarAnimating ? 'transition-[width] duration-200 ease-out' : '']"
+            class="sakpintu-sidebar-aside sticky top-0 hidden h-dvh w-64 shrink-0 flex-col justify-between border-r border-black/[0.06] bg-white text-[#111827] lg:flex"
         >
-            <!-- Top: Brand -->
-            <div class="flex flex-col overflow-hidden">
-                <div class="flex h-16 items-center justify-between border-b border-black/[0.06] px-4">
-                    <a href="{{ route('admin.portal') }}" class="flex items-center gap-2.5 overflow-hidden">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#0B0C0C] bg-white text-[#0B0C0C]">
-                            <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Top: Brand + Collapse Toggle -->
+            <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+                <div class="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-black/[0.06] px-3.5">
+                    <a href="{{ route('admin.portal') }}" class="group flex min-w-0 items-center gap-2.5 overflow-hidden" :class="sidebarCollapsed ? 'mx-auto' : ''">
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-[#FAFAF7] text-[#111827] transition-colors group-hover:border-[#0B5338]/30 group-hover:bg-[#EDF7F2]">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M6 20V11a6 6 0 0 1 12 0v9" />
-                                <circle cx="12" cy="13.5" r="2.2" fill="#00703C" stroke="none" />
+                                <circle cx="12" cy="13.5" r="2.2" fill="#0B5338" stroke="none" />
                             </svg>
                         </span>
-                        <div x-show="!sidebarCollapsed" x-transition.opacity.duration.150ms class="min-w-0 leading-tight">
-                            <span class="block truncate text-[0.94rem] font-extrabold tracking-[0.04em] text-[#0B0C0C]">SAKPINTU</span>
-                            <span class="block truncate text-[0.65rem] font-semibold tracking-[0.06em] text-[#005A30] uppercase">Admin Panel</span>
+                        <div x-show="!sidebarCollapsed" class="min-w-0 leading-tight">
+                            <span class="block truncate text-[0.9rem] font-bold tracking-[0.03em] text-[#111827]">SAKPINTU</span>
+                            <span class="block truncate text-[0.68rem] font-medium text-[#6B7280]">Admin Panel</span>
                         </div>
                     </a>
                 </div>
 
                 <!-- Navigation Menu -->
-                <nav aria-label="Menu Admin" class="mt-4 flex-1 space-y-1 px-2.5">
+                <nav aria-label="Menu Admin" class="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
+                    <p x-show="!sidebarCollapsed" class="px-3 pb-1.5 text-[0.68rem] font-semibold tracking-wider text-[#9CA3AF] uppercase">Konsol</p>
+
                     <button
                         type="button"
                         @click="switchTab('overview')"
                         title="Dashboard"
-                        :class="tab === 'overview' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
-                        class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
+                        :class="[tab === 'overview' ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]', sidebarCollapsed ? 'justify-center px-2' : 'px-3']"
+                        class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors"
                     >
-                        <i data-lucide="layout-dashboard" class="h-4.5 w-4.5 shrink-0"></i>
-                        <span x-show="!sidebarCollapsed" class="truncate">Dashboard</span>
+                        <i data-lucide="layout-dashboard" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
+                        <span x-show="!sidebarCollapsed" class="truncate">Ringkasan</span>
                     </button>
 
                     <button
                         type="button"
                         @click="switchTab('tiket')"
                         title="Tiket Pelaporan"
-                        :class="tab === 'tiket' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
-                        class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
+                        :class="[tab === 'tiket' ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]', sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-3']"
+                        class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors"
                     >
-                        <span class="flex items-center gap-3 min-w-0">
-                            <i data-lucide="ticket" class="h-4.5 w-4.5 shrink-0"></i>
+                        <span class="flex min-w-0 items-center gap-3">
+                            <i data-lucide="ticket" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                             <span x-show="!sidebarCollapsed" class="truncate">Tiket Laporan</span>
                         </span>
                         <span
                             x-show="!sidebarCollapsed"
-                            class="font-mono-num shrink-0 rounded-full bg-[#0B0C0C] px-2 py-0.5 text-[0.68rem] font-bold text-white"
+                            class="font-mono-num shrink-0 rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[0.68rem] font-semibold text-[#374151]"
                         >
                             {{ $tickets->count() }}
                         </span>
@@ -72,11 +74,11 @@
                             type="button"
                             @click="openChatTab()"
                             title="Live Chat CS"
-                            :class="tab === 'chat' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
-                            class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
+                            :class="[tab === 'chat' ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]', sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-3']"
+                            class="flex w-full items-center gap-2 rounded-xl py-2 text-[0.8125rem] transition-colors"
                         >
-                            <span class="flex items-center gap-3 min-w-0">
-                                <i data-lucide="headphones" class="h-4.5 w-4.5 shrink-0"></i>
+                            <span class="flex min-w-0 items-center gap-3">
+                                <i data-lucide="headphones" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                                 <span x-show="!sidebarCollapsed" class="truncate">Live Chat CS</span>
                             </span>
                             <span
@@ -88,79 +90,90 @@
                     @endif
 
                     @if ($user->isSuperAdmin())
+                        <div class="my-3 border-t border-black/[0.05]"></div>
+                        <p x-show="!sidebarCollapsed" class="px-3 pb-1.5 text-[0.68rem] font-semibold tracking-wider text-[#9CA3AF] uppercase">Manajemen</p>
+
                         <button
                             type="button"
                             @click="switchTab('instansi')"
                             title="Radar Peta"
-                            :class="tab === 'instansi' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
-                            class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
+                            :class="[tab === 'instansi' ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]', sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-3']"
+                            class="flex w-full items-center gap-2 rounded-xl py-2 text-[0.8125rem] transition-colors"
                         >
-                            <span class="flex items-center gap-3 min-w-0">
-                                <i data-lucide="map-pin" class="h-4.5 w-4.5 shrink-0"></i>
+                            <span class="flex min-w-0 items-center gap-3">
+                                <i data-lucide="map-pin" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                                 <span x-show="!sidebarCollapsed" class="truncate">Radar Peta</span>
                             </span>
-                            <span x-show="!sidebarCollapsed" class="font-mono-num text-[0.68rem] text-[#6F777B]">{{ $offices->count() }}</span>
+                            <span x-show="!sidebarCollapsed" class="font-mono-num text-[0.68rem] text-[#6B7280]">{{ $offices->count() }}</span>
                         </button>
 
                         <button
                             type="button"
                             @click="switchTab('users')"
                             title="Role & Akun"
-                            :class="tab === 'users' ? 'acru-nav-active' : 'text-[#505A5F] hover:bg-[#F4F5F7] hover:text-[#0B0C0C] font-medium'"
-                            class="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[0.84rem] transition-all"
+                            :class="[tab === 'users' ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]', sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-3']"
+                            class="flex w-full items-center gap-2 rounded-xl py-2 text-[0.8125rem] transition-colors"
                         >
-                            <span class="flex items-center gap-3 min-w-0">
-                                <i data-lucide="users" class="h-4.5 w-4.5 shrink-0"></i>
+                            <span class="flex min-w-0 items-center gap-3">
+                                <i data-lucide="users" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                                 <span x-show="!sidebarCollapsed" class="truncate">Role &amp; Akun</span>
                             </span>
-                            <span x-show="!sidebarCollapsed" class="font-mono-num text-[0.68rem] text-[#6F777B]">{{ $users->count() }}</span>
+                            <span x-show="!sidebarCollapsed" class="font-mono-num text-[0.68rem] text-[#6B7280]">{{ $users->count() }}</span>
                         </button>
                     @endif
 
-                    <div class="my-3 border-t border-black/[0.06]"></div>
+                    <div class="my-3 border-t border-black/[0.05]"></div>
 
                     <a
                         href="{{ route('home') }}"
-                        title="Lihat Web Publik"
-                        class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[0.82rem] font-medium text-[#505A5F] transition-colors hover:bg-[#F4F5F7] hover:text-[#0B0C0C]"
+                        title="Web Publik Warga"
+                        :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
+                        class="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] font-medium text-[#6B7280] transition-colors hover:bg-[#F6F8F7] hover:text-[#111827]"
                     >
-                        <i data-lucide="external-link" class="h-4 w-4 shrink-0"></i>
+                        <i data-lucide="external-link" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Web Publik Warga</span>
                     </a>
                 </nav>
             </div>
 
-            <!-- Bottom: User Identity + Logout + ACRU Collapse -->
-            <div class="border-t border-black/[0.06] p-3 space-y-2">
-                <div class="flex items-center gap-2.5 rounded-xl bg-[#F4F5F7] p-2.5">
-                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#00703C] text-[0.78rem] font-extrabold text-white">
-                        {{ strtoupper(mb_substr($user->name, 0, 1)) }}
-                    </span>
-                    <div x-show="!sidebarCollapsed" class="min-w-0 flex-1">
-                        <p class="truncate text-[0.78rem] font-bold text-[#0B0C0C]">{{ $user->name }}</p>
-                        <p class="truncate text-[0.66rem] text-[#505A5F]">{{ $user->role_label }}</p>
+            <!-- Floating Middle-Edge Toggle (Always centered on right sidebar seam) -->
+            <button
+                type="button"
+                @click="toggleSidebar()"
+                :title="sidebarCollapsed ? 'Perluas sidebar' : 'Ciutkan sidebar'"
+                :aria-label="sidebarCollapsed ? 'Perluas sidebar' : 'Ciutkan sidebar'"
+                class="absolute top-1/2 -right-3.5 z-40 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-black/12 bg-white text-[#4B5563] shadow-sm transition-all hover:border-[#0B5338]/35 hover:bg-[#EDF7F2] hover:text-[#0B5338]"
+            >
+                <span class="inline-flex transition-transform duration-200" :class="sidebarCollapsed ? 'rotate-180' : ''">
+                    <i data-lucide="chevron-left" class="h-3.5 w-3.5"></i>
+                </span>
+            </button>
+
+            <!-- Compact 1-Row User Footer -->
+            <div class="shrink-0 border-t border-black/[0.06] p-3">
+                <div class="flex items-center justify-between gap-2 rounded-xl px-1.5 py-1" :class="sidebarCollapsed ? 'flex-col gap-2 px-0' : ''">
+                    <div class="flex min-w-0 items-center gap-2.5">
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0B5338] text-[0.75rem] font-bold text-white">
+                            {{ strtoupper(mb_substr($user->name, 0, 1)) }}
+                        </span>
+                        <div x-show="!sidebarCollapsed" class="min-w-0">
+                            <p class="truncate text-[0.78rem] font-semibold text-[#111827]">{{ $user->name }}</p>
+                            <p class="truncate text-[0.66rem] text-[#6B7280]">{{ $user->role_label }}</p>
+                        </div>
                     </div>
+
+                    <form action="{{ route('logout') }}" method="POST" class="shrink-0">
+                        @csrf
+                        <button
+                            type="submit"
+                            title="Keluar"
+                            aria-label="Keluar"
+                            class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#6B7280] transition-colors hover:bg-red-50 hover:text-red-700"
+                        >
+                            <i data-lucide="log-out" class="h-4 w-4 stroke-[1.75]"></i>
+                        </button>
+                    </form>
                 </div>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button
-                        type="submit"
-                        title="Keluar"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-black/10 py-2 text-[0.76rem] font-semibold text-[#505A5F] transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
-                    >
-                        <i data-lucide="log-out" class="h-3.5 w-3.5 shrink-0"></i>
-                        <span x-show="!sidebarCollapsed">Keluar</span>
-                    </button>
-                </form>
-                <button
-                    type="button"
-                    @click="toggleSidebar()"
-                    class="flex w-full items-center justify-center gap-2 rounded-xl px-2.5 py-2 text-[0.74rem] font-semibold text-[#6F777B] transition-colors hover:bg-[#F4F5F7] hover:text-[#0B0C0C]"
-                >
-                    <i x-show="!sidebarCollapsed" data-lucide="panel-left-close" class="h-4 w-4 shrink-0"></i>
-                    <i x-show="sidebarCollapsed" x-cloak data-lucide="panel-left-open" class="h-4 w-4 shrink-0"></i>
-                    <span x-show="!sidebarCollapsed">Ciutkan sidebar</span>
-                </button>
             </div>
         </aside>
 
@@ -172,18 +185,6 @@
                     <!-- Mobile Brand Badge (No Hamburger — Mobile uses Bottom Bar!) -->
                     <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#111827] text-[0.75rem] font-extrabold text-white lg:hidden">S</span>
 
-                    <!-- Desktop Collapsible Sidebar Toggle -->
-                    <button
-                        type="button"
-                        @click="toggleSidebar()"
-                        :title="sidebarCollapsed ? 'Perluas Sidebar' : 'Ciutkan Sidebar'"
-                        aria-label="Buka atau tutup sidebar"
-                        class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/12 bg-white text-[#111827] transition-colors hover:bg-[#E6F4EC] hover:text-[#005A30] lg:inline-flex"
-                    >
-                        <i x-show="!sidebarCollapsed" data-lucide="panel-left-close" class="h-4.5 w-4.5"></i>
-                        <i x-show="sidebarCollapsed" x-cloak data-lucide="panel-left-open" class="h-4.5 w-4.5"></i>
-                    </button>
-
                     <div class="min-w-0">
                         <h1 class="truncate text-[1.05rem] font-bold tracking-[-0.02em] text-[#111827] sm:text-[1.15rem]" x-text="pageTitle()"></h1>
                     </div>
@@ -191,7 +192,7 @@
 
                 <!-- Right: Compact Role Badge & Local Demo Switcher -->
                 <div class="flex items-center gap-2">
-                    @if (app()->isLocal() || config('app.debug'))
+                    @if (config('sakpintu.demo_login', false))
                         <div class="hidden items-center gap-1 rounded-xl border border-black/[0.08] bg-[#F4F5F7] p-1 md:flex">
                             @php
                                 $demoRoles = [
@@ -233,6 +234,11 @@
                 @if (session('auth_success'))
                     <div class="animate-fade-up rounded-2xl border border-black/10 bg-[#E6F4EC] px-4 py-3 text-[0.84rem] font-semibold text-[#111827]">
                         {{ session('auth_success') }}
+                    </div>
+                @endif
+                @if ($errors->any())
+                    <div role="alert" class="animate-fade-up rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[0.84rem] font-semibold text-red-800">
+                        {{ $errors->first() }}
                     </div>
                 @endif
 
@@ -465,7 +471,7 @@
                                                 </select>
                                             </div>
                                             <textarea name="cs_note" required rows="2" placeholder="Catatan verifikasi CS..." class="w-full rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.8rem]">{{ $ticket->cs_note }}</textarea>
-                                            <button type="submit" class="btn-lime px-4 py-2 text-[0.8rem]">Simpan Verifikasi & Teruskan</button>
+                                            <button type="submit" class="btn-gov px-4 py-2 text-[0.8rem]">Simpan Verifikasi & Teruskan</button>
                                         </form>
                                     @endif
 
@@ -555,7 +561,7 @@
                                             </div>
                                         </div>
                                         <div class="flex items-center gap-2">
-                                            <button x-show="activeSession.status === 'waiting_cs' || activeSession.status === 'bot'" type="button" @click="claimActive()" class="btn-lime px-3 py-1.5 text-[0.75rem]">Ambil Chat</button>
+                                            <button x-show="activeSession.status === 'waiting_cs' || activeSession.status === 'bot'" type="button" @click="claimActive()" class="btn-gov px-3 py-1.5 text-[0.75rem]">Ambil Chat</button>
                                             <button x-show="activeSession.status !== 'closed'" type="button" @click="closeActive()" class="rounded-lg bg-white/15 px-3 py-1.5 text-[0.75rem] font-semibold text-white hover:bg-red-600">Tutup</button>
                                         </div>
                                     </div>
@@ -590,7 +596,7 @@
 
                                     <form @submit.prevent="sendReply()" class="flex items-center gap-2 border-t border-black/[0.08] bg-white p-3">
                                         <input type="text" x-model="replyDraft" :disabled="activeSession.status === 'closed'" placeholder="Ketik balasan CS ke warga..." class="w-full rounded-xl border border-black/15 bg-[#F3F2F1] px-3.5 py-2.5 text-[0.85rem] focus:border-[#111827] focus:bg-white focus:outline-none">
-                                        <button type="submit" :disabled="!replyDraft.trim() || activeSession.status === 'closed'" class="btn-lime shrink-0 px-5 py-2.5 text-[0.82rem] disabled:opacity-40">Kirim</button>
+                                        <button type="submit" :disabled="!replyDraft.trim() || activeSession.status === 'closed'" class="btn-gov shrink-0 px-5 py-2.5 text-[0.82rem] disabled:opacity-40">Kirim</button>
                                     </form>
                                 </div>
                             </template>
@@ -668,32 +674,35 @@
                     <!-- SECTION 4: SUPER ADMIN — ROLE & AKUN -->
                     <section x-show="tab === 'users'" x-cloak x-transition.opacity.duration.150ms class="space-y-3">
                         @foreach ($users as $u)
+                            @php
+                                $isSelf = $u->is($user);
+                                $normalizedRole = \App\Enums\UserRole::tryFrom((string) $u->role)?->value ?? \App\Enums\UserRole::Citizen->value;
+                            @endphp
                             <form
                                 action="{{ route('admin.user.role', $u) }}"
                                 method="POST"
-                                x-data="{ role: '{{ $u->role }}' }"
+                                x-data="{ role: '{{ $normalizedRole }}' }"
                                 class="flex flex-col justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white p-4 sm:flex-row sm:items-center"
                             >
                                 @csrf
                                 <div class="min-w-0">
-                                    <p class="text-[0.9rem] font-bold text-[#111827]">{{ $u->name }}</p>
+                                    <p class="text-[0.9rem] font-bold text-[#111827]">{{ $u->name }} @if ($isSelf) <span class="ml-1 rounded-full bg-[#E6F4EC] px-2 py-0.5 text-[0.65rem] font-semibold text-[#005A30]">Anda</span> @endif</p>
                                     <p class="font-mono-num truncate text-[0.75rem] text-[#6B7280]">{{ $u->email }}</p>
                                     <p class="mt-1 text-[0.72rem] font-semibold text-[#6B7280]">Role: <span class="text-[#111827]">{{ $u->role_label }}</span></p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <select name="role" x-model="role" class="rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.78rem] font-semibold text-[#111827]">
-                                        <option value="citizen">Warga</option>
-                                        <option value="cs">CS / Moderator</option>
-                                        <option value="agency">Instansi Pengawas</option>
-                                        <option value="super_admin">Super Admin</option>
+                                    <select name="role" x-model="role" @disabled($isSelf) class="rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.78rem] font-semibold text-[#111827] disabled:opacity-50">
+                                        @foreach (\App\Enums\UserRole::cases() as $roleCase)
+                                            <option value="{{ $roleCase->value }}">{{ $roleCase->label() }}</option>
+                                        @endforeach
                                     </select>
-                                    <select x-show="role === 'agency'" x-cloak name="agency_type" class="rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.78rem] font-semibold text-[#111827]">
+                                    <select x-show="role === 'agency'" x-cloak name="agency_type" @disabled($isSelf) class="rounded-xl border border-black/15 bg-[#F3F2F1] px-3 py-2 text-[0.78rem] font-semibold text-[#111827] disabled:opacity-50">
                                         <option value="polisi" @selected($u->agency_type === 'polisi')>Kepolisian / Propam</option>
                                         <option value="pemda" @selected($u->agency_type === 'pemda')>Pemda / Disdukcapil</option>
                                         <option value="imigrasi" @selected($u->agency_type === 'imigrasi')>Ditjen Imigrasi</option>
                                         <option value="ombudsman" @selected($u->agency_type === 'ombudsman')>Ombudsman RI</option>
                                     </select>
-                                    <button type="submit" class="rounded-xl bg-[#111827] px-3.5 py-2 text-[0.78rem] font-semibold text-white hover:bg-black/85">
+                                    <button type="submit" @disabled($isSelf) class="rounded-xl bg-[#111827] px-3.5 py-2 text-[0.78rem] font-semibold text-white hover:bg-black/85 disabled:cursor-not-allowed disabled:opacity-40">
                                         Simpan Role
                                     </button>
                                 </div>
@@ -771,6 +780,7 @@
         Alpine.data('adminWorkspace', (cfg) => ({
             tab: cfg.defaultTab || 'overview',
             sidebarCollapsed: localStorage.getItem('sakpintu_admin_sidebar_collapsed') === '1',
+            sidebarAnimating: false,
             mobileSidebarOpen: false,
             mobileChatOpen: false,
             sessions: [],
@@ -794,9 +804,12 @@
             },
 
             toggleSidebar() {
+                this.sidebarAnimating = true;
                 this.sidebarCollapsed = !this.sidebarCollapsed;
+                document.documentElement.classList.toggle('sidebar-is-collapsed', this.sidebarCollapsed);
                 localStorage.setItem('sakpintu_admin_sidebar_collapsed', this.sidebarCollapsed ? '1' : '0');
                 this.$nextTick(() => window.refreshLucideIcons?.());
+                setTimeout(() => { this.sidebarAnimating = false; }, 220);
             },
 
             switchTab(nextTab) {
