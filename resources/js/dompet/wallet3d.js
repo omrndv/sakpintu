@@ -1,9 +1,11 @@
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import gsap from 'gsap';
 
 const CARD_SPECS = [
     {
         key: 'ktp',
+        side: 'left',
         label: 'KTP-el',
         sub: 'REPUBLIK INDONESIA',
         number: '3374 0812 0598 0001',
@@ -11,12 +13,16 @@ const CARD_SPECS = [
         bgBottom: '#38BDF8',
         accent: '#E0F2FE',
         textColor: '#FFFFFF',
-        slotX: -1.15,
-        slotZ: -0.26,
-        slotY: 0.42,
+        slotX: -0.06,
+        slotZ: 0.105,
+        slotY: 0.22,
+        outRotZ: 0.09,
+        outLiftY: 0.44,
+        outLiftZ: 0.0,
     },
     {
         key: 'sim',
+        side: 'left',
         label: 'SIM C',
         sub: 'KORLANTAS POLRI',
         number: '9805-1208-000412',
@@ -24,12 +30,16 @@ const CARD_SPECS = [
         bgBottom: '#F8FAFC',
         accent: '#FEE2E2',
         textColor: '#0B0C0C',
-        slotX: -0.38,
-        slotZ: -0.10,
-        slotY: 0.56,
+        slotX: 0.10,
+        slotZ: 0.195,
+        slotY: -0.05,
+        outRotZ: -0.07,
+        outLiftY: 0.36,
+        outLiftZ: 0.0,
     },
     {
         key: 'stnk',
+        side: 'right',
         label: 'STNK',
         sub: 'SAMSAT • PAJAK',
         number: 'H 4281 BGA',
@@ -37,12 +47,16 @@ const CARD_SPECS = [
         bgBottom: '#CCFBF1',
         accent: '#115E59',
         textColor: '#0B0C0C',
-        slotX: 0.38,
-        slotZ: 0.06,
-        slotY: 0.48,
+        slotX: -0.08,
+        slotZ: 0.105,
+        slotY: 0.22,
+        outRotZ: -0.07,
+        outLiftY: 0.44,
+        outLiftZ: 0.0,
     },
     {
         key: 'atm',
+        side: 'right',
         label: 'ATM / JKN',
         sub: 'BANK & BPJS',
         number: '•••• 4821',
@@ -50,9 +64,12 @@ const CARD_SPECS = [
         bgBottom: '#1F2937',
         accent: '#00703C',
         textColor: '#FFFFFF',
-        slotX: 1.15,
-        slotZ: 0.22,
-        slotY: 0.36,
+        slotX: 0.08,
+        slotZ: 0.195,
+        slotY: -0.05,
+        outRotZ: 0.05,
+        outLiftY: 0.36,
+        outLiftZ: 0.0,
     },
 ];
 
@@ -448,16 +465,148 @@ function createCardTexture(spec) {
     return texture;
 }
 
+function createPebbledLeatherTextures() {
+    const size = 512;
+
+    // Color map (#282726 charcoal/espresso base with subtle grain variation)
+    const colorCanvas = document.createElement('canvas');
+    colorCanvas.width = size;
+    colorCanvas.height = size;
+    const cCtx = colorCanvas.getContext('2d');
+    cCtx.fillStyle = '#282726';
+    cCtx.fillRect(0, 0, size, size);
+
+    // Bump & roughness map
+    const bumpCanvas = document.createElement('canvas');
+    bumpCanvas.width = size;
+    bumpCanvas.height = size;
+    const bCtx = bumpCanvas.getContext('2d');
+    bCtx.fillStyle = '#6e6e6e';
+    bCtx.fillRect(0, 0, size, size);
+
+    const roughCanvas = document.createElement('canvas');
+    roughCanvas.width = size;
+    roughCanvas.height = size;
+    const rCtx = roughCanvas.getContext('2d');
+    rCtx.fillStyle = '#a0a0a0';
+    rCtx.fillRect(0, 0, size, size);
+
+    for (let i = 0; i < 4200; i++) {
+        const x = Math.random() * size;
+        const y = Math.random() * size;
+        const r = 1.6 + Math.random() * 2.8;
+
+        const cShade = 36 + Math.floor(Math.random() * 14);
+        cCtx.fillStyle = `rgb(${cShade + 2},${cShade},${cShade - 1})`;
+        cCtx.beginPath();
+        cCtx.arc(x, y, r, 0, Math.PI * 2);
+        cCtx.fill();
+
+        const bShade = 135 + Math.floor(Math.random() * 85);
+        bCtx.fillStyle = `rgb(${bShade},${bShade},${bShade})`;
+        bCtx.beginPath();
+        bCtx.arc(x, y, r, 0, Math.PI * 2);
+        bCtx.fill();
+
+        const rShade = 125 + Math.floor(Math.random() * 65);
+        rCtx.fillStyle = `rgb(${rShade},${rShade},${rShade})`;
+        rCtx.beginPath();
+        rCtx.arc(x, y, r * 0.9, 0, Math.PI * 2);
+        rCtx.fill();
+    }
+
+    const wrap = (canvas, isColor = false) => {
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(3.5, 3.5);
+        if (isColor) tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+    };
+
+    return {
+        map: wrap(colorCanvas, true),
+        bumpMap: wrap(bumpCanvas),
+        roughnessMap: wrap(roughCanvas),
+    };
+}
+
+function createRoundedRectShape(w, h, r) {
+    const shape = new THREE.Shape();
+    const x = -w / 2;
+    const y = -h / 2;
+    shape.moveTo(x + r, y);
+    shape.lineTo(x + w - r, y);
+    shape.quadraticCurveTo(x + w, y, x + w, y + r);
+    shape.lineTo(x + w, y + h - r);
+    shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    shape.lineTo(x + r, y + h);
+    shape.quadraticCurveTo(x, y + h, x, y + h - r);
+    shape.lineTo(x, y + r);
+    shape.quadraticCurveTo(x, y, x + r, y);
+    return shape;
+}
+
+function createRoundedPanel(w, h, depth, radius, material, bevel = 0.03) {
+    const shape = createRoundedRectShape(w, h, radius);
+    const geo = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 4,
+    });
+    geo.center();
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+}
+
+function createDashedStitchLoop(w, h, radius, zOffset) {
+    const shape = createRoundedRectShape(w, h, radius);
+    const pts = shape.getPoints(56).map((p) => new THREE.Vector3(p.x, p.y, zOffset));
+    pts.push(pts[0].clone());
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineDashedMaterial({
+        color: 0x8c6239,
+        dashSize: 0.075,
+        gapSize: 0.045,
+    });
+    const line = new THREE.Line(geo, mat);
+    line.computeLineDistances();
+    return line;
+}
+
+function createPocketLipStitch(w, yOffset, zOffset) {
+    const pts = [new THREE.Vector3(-w / 2, yOffset, zOffset), new THREE.Vector3(w / 2, yOffset, zOffset)];
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineDashedMaterial({
+        color: 0x8c6239,
+        dashSize: 0.065,
+        gapSize: 0.04,
+    });
+    const line = new THREE.Line(geo, mat);
+    line.computeLineDistances();
+    return line;
+}
+
 export class Wallet3DController {
-    constructor(container, { onToggleCard, initialSelected = [] } = {}) {
+    constructor(container, { onToggleCard, onCardPositions, initialSelected = [] } = {}) {
         this.container = container;
         this.onToggleCard = onToggleCard;
+        this.onCardPositions = onCardPositions;
         this.selected = new Set(initialSelected);
         this.recovered = new Set();
         this.cardMeshes = new Map();
         this.hoveredKey = null;
         this.destroyed = false;
         this.rafId = null;
+        this.baseYaw = 0;
+        this.isDragging = false;
+        this.dragMoved = false;
+        this.dragStartX = 0;
+        this.dragStartYaw = 0;
 
         this.initScene();
         this.buildWallet();
@@ -469,51 +618,102 @@ export class Wallet3DController {
 
     initScene() {
         const w = this.container.clientWidth || 560;
-        const h = this.container.clientHeight || 340;
+        const h = this.container.clientHeight || 460;
 
         this.scene = new THREE.Scene();
-        this.scene.background = new THREE.Color('#FFFFFF');
 
-        this.camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 100);
-        this.camera.position.set(0, 2.35, 6.4);
-        this.camera.lookAt(0, 0.35, 0);
+        // 3/4 slightly from upper-left camera angle with generous framing
+        this.camera = new THREE.PerspectiveCamera(30, w / h, 0.1, 100);
+        this.camera.position.set(-1.15, 2.25, w < 440 ? 12.2 : 10.2);
+        this.camera.lookAt(0, 0.05, 0);
 
-        this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         this.renderer.setSize(w, h);
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.05;
+
+        const pmrem = new THREE.PMREMGenerator(this.renderer);
+        this.envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+        this.scene.environment = this.envRT.texture;
+        pmrem.dispose();
 
         this.container.innerHTML = '';
         this.container.appendChild(this.renderer.domElement);
 
-        // Clean studio lighting (matches pure white GOV.UK canvas)
-        const ambient = new THREE.AmbientLight(0xffffff, 1.35);
+        // Warm studio lighting
+        const ambient = new THREE.AmbientLight(0xfffaf0, 0.55);
         this.scene.add(ambient);
 
-        const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
-        keyLight.position.set(4, 7, 6);
+        const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.75);
+        keyLight.position.set(4.5, 8.0, 5.5);
         keyLight.castShadow = true;
-        keyLight.shadow.mapSize.width = 1024;
-        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.mapSize.width = 2048;
+        keyLight.shadow.mapSize.height = 2048;
+        keyLight.shadow.camera.near = 1;
+        keyLight.shadow.camera.far = 24;
+        keyLight.shadow.camera.left = -4.5;
+        keyLight.shadow.camera.right = 4.5;
+        keyLight.shadow.camera.top = 4.5;
+        keyLight.shadow.camera.bottom = -4.5;
+        keyLight.shadow.bias = -0.0004;
         this.scene.add(keyLight);
 
-        const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.65);
-        rimLight.position.set(-5, 3, -4);
-        this.scene.add(rimLight);
+        const fillLight = new THREE.DirectionalLight(0xfef3c7, 0.45);
+        fillLight.position.set(-5, 3, -3);
+        this.scene.add(fillLight);
 
-        // Soft shadow catcher floor
+        // Thin studio disc pedestal (#DDD3C2)
+        const pedestalGroup = new THREE.Group();
+        const pedestalHeight = 0.12;
+        const pedestalY = -1.05;
+        pedestalGroup.position.set(0, pedestalY, 0);
+
+        const pedestalMat = new THREE.MeshStandardMaterial({
+            color: 0xddd3c2,
+            roughness: 0.78,
+            metalness: 0.02,
+        });
+        const pedestalBody = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.40, pedestalHeight, 64), pedestalMat);
+        pedestalBody.receiveShadow = true;
+        pedestalBody.castShadow = true;
+        pedestalGroup.add(pedestalBody);
+
+        const bevelHeight = 0.025;
+        const pedestalBevel = new THREE.Mesh(
+            new THREE.CylinderGeometry(2.30, 2.35, bevelHeight, 64),
+            new THREE.MeshStandardMaterial({ color: 0xe6ddd0, roughness: 0.68 })
+        );
+        pedestalBevel.position.y = pedestalHeight / 2 + bevelHeight / 2;
+        pedestalBevel.receiveShadow = true;
+        pedestalGroup.add(pedestalBevel);
+        this.scene.add(pedestalGroup);
+
+        this.pedestalTopY = pedestalY + pedestalHeight / 2 + bevelHeight;
+
+        // Soft contact shadow catcher right on top of pedestal
+        const contactShadow = new THREE.Mesh(
+            new THREE.CircleGeometry(2.28, 48),
+            new THREE.ShadowMaterial({ opacity: 0.24 })
+        );
+        contactShadow.rotation.x = -Math.PI / 2;
+        contactShadow.position.y = this.pedestalTopY + 0.001;
+        contactShadow.receiveShadow = true;
+        this.scene.add(contactShadow);
+
+        // Soft shadow catcher floor below pedestal
         const floor = new THREE.Mesh(
-            new THREE.PlaneGeometry(14, 14),
-            new THREE.ShadowMaterial({ opacity: 0.09 })
+            new THREE.PlaneGeometry(16, 16),
+            new THREE.ShadowMaterial({ opacity: 0.10 })
         );
         floor.rotation.x = -Math.PI / 2;
-        floor.position.y = -1.15;
+        floor.position.y = pedestalY - pedestalHeight / 2 - 0.01;
         floor.receiveShadow = true;
         this.scene.add(floor);
 
         this.root = new THREE.Group();
-        this.root.position.y = -0.18;
         this.scene.add(this.root);
 
         this.raycaster = new THREE.Raycaster();
@@ -521,55 +721,93 @@ export class Wallet3DController {
     }
 
     buildWallet() {
+        const { map, bumpMap, roughnessMap } = createPebbledLeatherTextures();
         const leatherMat = new THREE.MeshStandardMaterial({
-            color: 0x16191d,
-            roughness: 0.72,
+            color: 0xffffff,
+            map,
+            bumpMap,
+            bumpScale: 0.018,
+            roughnessMap,
+            roughness: 0.58,
             metalness: 0.08,
         });
 
-        const accentMat = new THREE.MeshStandardMaterial({
-            color: 0x00703c,
-            roughness: 0.45,
-            metalness: 0.12,
+        const innerLeatherMat = new THREE.MeshStandardMaterial({
+            color: 0xd8d5d2,
+            map,
+            bumpMap,
+            bumpScale: 0.014,
+            roughnessMap,
+            roughness: 0.64,
+            metalness: 0.06,
         });
 
-        // Back wall of wallet
-        const backBody = new THREE.Mesh(new THREE.BoxGeometry(4.1, 1.85, 0.24), leatherMat);
-        backBody.position.set(0, -0.15, -0.46);
-        backBody.castShadow = true;
-        backBody.receiveShadow = true;
-        this.root.add(backBody);
+        // Larger bifold wings (2.30 x 1.78) so outer leather border & bottom stitching are clearly visible
+        // Pockets occupy only ~55% of wallet height, tucked inside the leather frame
+        this.leftWing = new THREE.Group();
+        this.leftWing.position.set(-1.14, 0, 0.06);
+        this.leftWing.rotation.y = 0.22;
 
-        // Front pocket wall (slightly lower so cards peek out cleanly)
-        const frontBody = new THREE.Mesh(new THREE.BoxGeometry(4.14, 1.42, 0.22), leatherMat);
-        frontBody.position.set(0, -0.36, 0.44);
-        frontBody.castShadow = true;
-        frontBody.receiveShadow = true;
-        this.root.add(frontBody);
+        const leftBack = createRoundedPanel(2.30, 1.78, 0.09, 0.14, leatherMat, 0.032);
+        this.leftWing.add(leftBack);
+        this.leftWing.add(createDashedStitchLoop(2.16, 1.64, 0.10, 0.082));
 
-        // Bottom base
-        const bottom = new THREE.Mesh(new THREE.BoxGeometry(4.14, 0.18, 1.1), leatherMat);
-        bottom.position.set(0, -1.0, 0);
-        bottom.castShadow = true;
-        this.root.add(bottom);
+        // 3 slim stepped pockets on left (~55% height, leaving clear bottom & top leather frame)
+        const leftPocket1 = createRoundedPanel(1.94, 0.96, 0.035, 0.07, innerLeatherMat, 0.015);
+        leftPocket1.position.set(0.02, -0.22, 0.155);
+        this.leftWing.add(leftPocket1);
+        this.leftWing.add(createPocketLipStitch(1.84, 0.25, 0.192));
 
-        // Side walls
-        const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.5, 1.04), leatherMat);
-        leftWall.position.set(-1.98, -0.32, 0);
-        this.root.add(leftWall);
+        const leftPocket2 = createRoundedPanel(1.94, 0.68, 0.035, 0.06, leatherMat, 0.015);
+        leftPocket2.position.set(0.02, -0.36, 0.245);
+        this.leftWing.add(leftPocket2);
+        this.leftWing.add(createPocketLipStitch(1.84, -0.03, 0.282));
 
-        const rightWall = leftWall.clone();
-        rightWall.position.x = 1.98;
-        this.root.add(rightWall);
+        const leftPocket3 = createRoundedPanel(1.94, 0.40, 0.035, 0.05, innerLeatherMat, 0.015);
+        leftPocket3.position.set(0.02, -0.50, 0.305);
+        this.leftWing.add(leftPocket3);
+        this.leftWing.add(createPocketLipStitch(1.84, -0.31, 0.342));
 
-        // GOV.UK Green emblem strip on front of wallet
-        const strip = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.14, 0.04), accentMat);
-        strip.position.set(1.25, -0.68, 0.56);
-        this.root.add(strip);
+        this.root.add(this.leftWing);
+
+        // Right bifold wing (2 slim pockets + clear leather frame)
+        this.rightWing = new THREE.Group();
+        this.rightWing.position.set(1.14, 0, 0.06);
+        this.rightWing.rotation.y = -0.22;
+
+        const rightBack = createRoundedPanel(2.30, 1.78, 0.09, 0.14, leatherMat, 0.032);
+        this.rightWing.add(rightBack);
+        this.rightWing.add(createDashedStitchLoop(2.16, 1.64, 0.10, 0.082));
+
+        const rightPocket1 = createRoundedPanel(1.94, 0.96, 0.035, 0.07, innerLeatherMat, 0.015);
+        rightPocket1.position.set(-0.02, -0.22, 0.155);
+        this.rightWing.add(rightPocket1);
+        this.rightWing.add(createPocketLipStitch(1.84, 0.25, 0.192));
+
+        const rightPocket2 = createRoundedPanel(1.94, 0.62, 0.035, 0.06, leatherMat, 0.015);
+        rightPocket2.position.set(-0.02, -0.39, 0.245);
+        this.rightWing.add(rightPocket2);
+        this.rightWing.add(createPocketLipStitch(1.84, -0.09, 0.282));
+
+        this.root.add(this.rightWing);
+
+        // Smooth curved center bifold spine
+        const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 1.76, 28), leatherMat);
+        spine.position.set(0, 0, -0.18);
+        spine.castShadow = true;
+        spine.receiveShadow = true;
+        this.root.add(spine);
+
+        // Ground wallet bottom flush on top of pedestal (no sinking!)
+        this.root.updateMatrixWorld(true);
+        const walletBox = new THREE.Box3().setFromObject(this.root);
+        this.baseRootY = this.pedestalTopY - walletBox.min.y + 0.005;
+        this.root.position.y = this.baseRootY;
     }
 
     buildCards() {
-        const cardGeo = new THREE.BoxGeometry(1.52, 0.96, 0.05);
+        // Scaled ~1.18x (1.42 x 0.895, standard 1.586:1 ratio) to fit pocket width cleanly
+        const cardGeo = new THREE.BoxGeometry(1.42, 0.895, 0.035);
         const sideMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.5 });
 
         CARD_SPECS.forEach((spec) => {
@@ -587,7 +825,8 @@ export class Wallet3DController {
             mesh.receiveShadow = true;
             mesh.userData = { cardKey: spec.key, spec };
 
-            this.root.add(mesh);
+            const parentWing = spec.side === 'left' ? this.leftWing : this.rightWing;
+            parentWing.add(mesh);
             this.cardMeshes.set(spec.key, mesh);
         });
     }
@@ -617,10 +856,11 @@ export class Wallet3DController {
             const isOut = this.selected.has(key);
             const isHover = this.hoveredKey === key;
 
-            const targetY = isOut ? spec.slotY + 1.28 : (isHover ? spec.slotY + 0.24 : spec.slotY);
-            const targetZ = isOut ? spec.slotZ + 0.42 : (isHover ? spec.slotZ + 0.1 : spec.slotZ);
-            const targetRotX = isOut ? -0.14 : 0;
-            const targetRotZ = isOut ? (spec.slotX * -0.05) : 0;
+            const targetY = isOut ? spec.slotY + (spec.outLiftY ?? 0.50) : (isHover ? spec.slotY + 0.14 : spec.slotY);
+            const targetZ = isOut ? spec.slotZ + (spec.outLiftZ ?? 0.0) : spec.slotZ;
+            const targetRotX = 0;
+            const targetRotY = 0;
+            const targetRotZ = isOut ? (spec.outRotZ ?? 0) : 0;
 
             if (animate) {
                 gsap.to(mesh.position, {
@@ -633,6 +873,7 @@ export class Wallet3DController {
                 });
                 gsap.to(mesh.rotation, {
                     x: targetRotX,
+                    y: targetRotY,
                     z: targetRotZ,
                     duration: 0.45,
                     ease: 'power2.out',
@@ -640,23 +881,63 @@ export class Wallet3DController {
                 });
             } else {
                 mesh.position.set(spec.slotX, targetY, targetZ);
-                mesh.rotation.set(targetRotX, 0, targetRotZ);
+                mesh.rotation.set(targetRotX, targetRotY, targetRotZ);
             }
+        });
+    }
+
+    rotate360() {
+        if (this.destroyed) return;
+        this.baseYaw += Math.PI * 2;
+        gsap.to(this.root.rotation, {
+            y: this.baseYaw,
+            duration: 1.35,
+            ease: 'power2.inOut',
+            overwrite: 'auto',
+        });
+    }
+
+    resetView() {
+        if (this.destroyed) return;
+        this.baseYaw = 0;
+        gsap.to(this.root.rotation, {
+            x: 0,
+            y: 0,
+            z: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            overwrite: 'auto',
         });
     }
 
     bindEvents() {
         const dom = this.renderer.domElement;
 
+        this.handlePointerDown = (e) => {
+            this.isDragging = true;
+            this.dragMoved = false;
+            this.dragStartX = e.clientX;
+            this.dragStartYaw = this.root.rotation.y;
+            dom.style.cursor = 'grabbing';
+        };
+
         this.handlePointerMove = (e) => {
             const rect = dom.getBoundingClientRect();
             this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
             this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
+            if (this.isDragging) {
+                const dx = e.clientX - this.dragStartX;
+                if (Math.abs(dx) > 4) this.dragMoved = true;
+                this.baseYaw = this.dragStartYaw + dx * 0.01;
+                this.root.rotation.y = this.baseYaw;
+                return;
+            }
+
             // Gentle parallax tilt of the whole wallet
             gsap.to(this.root.rotation, {
-                y: this.pointer.x * 0.22,
-                x: -this.pointer.y * 0.1,
+                y: this.baseYaw + this.pointer.x * 0.18,
+                x: -this.pointer.y * 0.08,
                 duration: 0.6,
                 ease: 'power2.out',
                 overwrite: 'auto',
@@ -672,14 +953,21 @@ export class Wallet3DController {
             }
         };
 
+        this.handlePointerUp = () => {
+            this.isDragging = false;
+            dom.style.cursor = this.hoveredKey ? 'pointer' : 'grab';
+        };
+
         this.handlePointerLeave = () => {
+            this.isDragging = false;
             this.hoveredKey = null;
             dom.style.cursor = 'default';
-            gsap.to(this.root.rotation, { x: 0, y: 0, duration: 0.7, ease: 'power2.out' });
+            gsap.to(this.root.rotation, { x: 0, y: this.baseYaw, duration: 0.7, ease: 'power2.out' });
             this.syncStates(true);
         };
 
         this.handleClick = (e) => {
+            if (this.dragMoved) return;
             const rect = dom.getBoundingClientRect();
             this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
             this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -692,27 +980,52 @@ export class Wallet3DController {
             }
         };
 
+        dom.addEventListener('pointerdown', this.handlePointerDown);
         dom.addEventListener('pointermove', this.handlePointerMove);
+        window.addEventListener('pointerup', this.handlePointerUp);
         dom.addEventListener('pointerleave', this.handlePointerLeave);
         dom.addEventListener('click', this.handleClick);
 
         this.resizeObserver = new ResizeObserver(() => {
             if (this.destroyed) return;
             const w = this.container.clientWidth || 560;
-            const h = this.container.clientHeight || 340;
+            const h = this.container.clientHeight || 460;
             this.camera.aspect = w / h;
+            this.camera.position.z = w < 440 ? 12.2 : 10.2;
             this.camera.updateProjectionMatrix();
             this.renderer.setSize(w, h);
         });
         this.resizeObserver.observe(this.container);
     }
 
+    emitCardPositions() {
+        if (!this.onCardPositions) return;
+        const w = this.container.clientWidth || 560;
+        const h = this.container.clientHeight || 460;
+        const positions = {};
+        const vec = new THREE.Vector3();
+
+        this.cardMeshes.forEach((mesh, key) => {
+            // Project top-right corner of each scaled card (1.42 x 0.895)
+            vec.set(0.54, 0.34, 0.03);
+            mesh.localToWorld(vec);
+            vec.project(this.camera);
+            positions[key] = {
+                x: Math.round(((vec.x + 1) / 2) * w),
+                y: Math.round(((-vec.y + 1) / 2) * h),
+                visible: vec.z < 1,
+            };
+        });
+        this.onCardPositions(positions);
+    }
+
     animate() {
         if (this.destroyed) return;
         this.rafId = requestAnimationFrame(() => this.animate());
-        const t = performance.now() * 0.0018;
-        this.root.position.y = -0.18 + Math.sin(t) * 0.04;
+        // Keep wallet firmly grounded on top of pedestal (no sinking)
+        this.root.position.y = this.baseRootY;
         this.renderer.render(this.scene, this.camera);
+        this.emitCardPositions();
     }
 
     destroy() {
@@ -721,10 +1034,13 @@ export class Wallet3DController {
         this.resizeObserver?.disconnect();
         const dom = this.renderer?.domElement;
         if (dom) {
+            dom.removeEventListener('pointerdown', this.handlePointerDown);
             dom.removeEventListener('pointermove', this.handlePointerMove);
             dom.removeEventListener('pointerleave', this.handlePointerLeave);
             dom.removeEventListener('click', this.handleClick);
         }
+        window.removeEventListener('pointerup', this.handlePointerUp);
+        this.envRT?.dispose();
         this.renderer?.dispose();
     }
 }
