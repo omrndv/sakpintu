@@ -706,31 +706,14 @@ select.appearance-none {
         transform: none !important;
     }
 
-    .edu-page .edu-hero-stagger,
-    .edu-page .edu-stage-doc,
-    .edu-page .edu-stage-checklist,
-    .edu-page .edu-stage-loket,
-    .edu-page .edu-stage-shield,
-    .edu-page .edu-check-item,
-    .edu-page .edu-draw-path,
-    .edu-page.edu-motion-ready .edu-reveal {
-        animation: none !important;
-        transition: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-        stroke-dashoffset: 0 !important;
-    }
-
-    .edu-page .edu-card,
-    .edu-page .edu-progress-fill {
+    .edu-page .edu-card {
         transition: none !important;
         transform: none !important;
     }
 }
 
 /* =========================================================
- * SAKPINTU PUSAT EDUKASI (/edukasi) - SCOPED MOTION SYSTEM
- * Progressive enhancement: visible without JS; finite motion.
+ * SAKPINTU PUSAT EDUKASI (/edukasi) - SCOPED SYSTEM
  * ========================================================= */
 .edu-page {
     --edu-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
@@ -743,13 +726,1142 @@ select.appearance-none {
     box-shadow: 0 0 0 5px #FFDD00 !important;
 }
 
-.edu-page .edu-underline-accent {
-    background-image: linear-gradient(transparent 78%, rgba(0, 112, 60, 0.22) 78%, rgba(0, 112, 60, 0.22) 94%, transparent 94%);
-    padding-bottom: 2px;
+/* Card micro-interaction (show.blade.php) */
+.edu-page .edu-card {
+    transition: border-color 180ms ease-out, transform 180ms var(--edu-ease-std), box-shadow 180ms ease-out;
+}
+.edu-page .edu-card:hover {
+    border-color: rgba(0, 112, 60, 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -16px rgba(11, 12, 12, 0.16);
 }
 
-/* Hero Copy Stagger (finite 520ms) */
-@keyframes eduFadeUp {
+/* =========================================================
+ * SAKPINTU /edukasi — HERO SECTION & FLOATING HANDBOOK STAGE
+ * ========================================================= */
+.edu-page .edu-hero {
+    --edu-canvas: #FAFAF7;
+    --edu-surface: #FFFFFF;
+    --edu-border: #E2E1DC;
+    --edu-ink: #17191A;
+    --edu-ink-secondary: #4F5659;
+    --civic-ink-700: #3B524A;
+    --edu-gov-green: #00703C;
+    --edu-gov-green-soft: #E6F4EC;
+    --civic-forest-900: #073D30;
+    --civic-mint-50: #F3FBF7;
+    --edu-text-hero: clamp(2.25rem, 3.8vw, 3.5rem);
+    --edu-ease-civic: cubic-bezier(0.22, 1, 0.36, 1);
+    --edu-ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+    position: relative;
+    min-height: calc(100vh - 72px);
+    display: flex;
+    align-items: center;
+    padding-block: clamp(3.5rem, 6.5vw, 5.75rem);
+    background-color: var(--edu-canvas);
+    border-bottom: 1px solid rgba(23, 25, 26, 0.08);
+    isolation: isolate;
+    overflow-x: clip;
+}
+
+.edu-page .arch-canvas-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, rgba(226, 225, 220, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 225, 220, 0.45) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 78% 72% at 54% 48%, #000000 32%, transparent 82%);
+    -webkit-mask-image: radial-gradient(ellipse 78% 72% at 54% 48%, #000000 32%, transparent 82%);
+}
+
+.edu-page .edu-container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+}
+
+.edu-page .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: clamp(3rem, 5.5vw, 4.5rem);
+}
+
+@media (min-width: 1024px) {
+    .edu-page .edu-grid {
+        grid-template-columns: 1.06fr 0.94fr;
+    }
+}
+
+.edu-page .hero-eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--edu-gov-green);
+    margin-bottom: 1.05rem;
+}
+
+.edu-page .hero-heading {
+    font-size: var(--edu-text-hero);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--edu-ink);
+    margin: 0;
+}
+
+.edu-page .hero-highlight {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+}
+
+.edu-page .hero-highlight::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: 4px;
+    height: 12px;
+    border-radius: 3px;
+    background-color: var(--edu-gov-green-soft);
+    z-index: -1;
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: eduHighlightReveal 780ms var(--edu-ease-civic) 140ms forwards;
+}
+
+@keyframes eduHighlightReveal {
+    to { transform: scaleX(1); }
+}
+
+.edu-page .hero-subtitle {
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.62;
+    color: var(--edu-ink-secondary);
+    max-width: 48ch;
+    margin: 1.25rem 0 0 0;
+}
+
+.edu-page .edu-hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.8125rem 1.375rem;
+    border-radius: 0.625rem;
+    background: linear-gradient(180deg, #007E44 0%, #006636 100%);
+    color: #FFFFFF;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 8px 20px -10px rgba(0, 112, 60, 0.55);
+    transition: transform 180ms var(--edu-ease-spring), box-shadow 220ms var(--edu-ease-civic), background 180ms ease;
+}
+
+.edu-page .edu-hero-btn-primary:hover {
+    background: linear-gradient(180deg, #006F3B 0%, #005A30 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px -10px rgba(0, 90, 48, 0.62);
+}
+
+.edu-page .edu-hero-btn-primary .btn-arrow {
+    transition: transform 200ms var(--edu-ease-spring);
+}
+
+.edu-page .edu-hero-btn-primary:hover .btn-arrow {
+    transform: translateX(3px);
+}
+
+.edu-page .edu-hero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.8125rem 1.375rem;
+    border-radius: 0.625rem;
+    background-color: var(--edu-surface);
+    border: 1px solid var(--edu-border);
+    color: var(--edu-ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 180ms var(--edu-ease-spring), background-color 180ms ease, border-color 180ms ease;
+}
+
+.edu-page .edu-hero-btn-secondary:hover {
+    background-color: var(--civic-mint-50);
+    border-color: var(--edu-gov-green);
+    transform: translateY(-1px);
+}
+
+.edu-page .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 1.85rem;
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--edu-border);
+}
+
+.edu-page .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.edu-page .trust-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.75rem;
+    background-color: var(--edu-surface);
+    border: 1px solid var(--edu-border);
+    box-shadow: 0 2px 6px -2px rgba(20, 43, 36, 0.06);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--edu-gov-green);
+    flex-shrink: 0;
+}
+
+.edu-page .trust-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--civic-ink-700);
+}
+
+/* Right Column: Live Architectural Stage & Floating Book */
+.edu-page .book-stage {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    min-height: 470px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+}
+
+.edu-page .ripple-wave {
+    position: absolute;
+    left: 50%;
+    top: 49%;
+    width: 224px;
+    height: 224px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 112, 60, 0.22);
+    transform: translate(-50%, -50%) scale(0.76);
+    opacity: 0;
+    pointer-events: none;
+    animation: eduRippleRadiate 6s var(--edu-ease-civic) infinite;
+}
+
+.edu-page .ripple-wave.delay-1 {
+    animation-delay: 3s;
+    border-color: rgba(53, 184, 138, 0.22);
+}
+
+@keyframes eduRippleRadiate {
+    0% {
+        transform: translate(-50%, -50%) scale(0.74);
+        opacity: 0;
+    }
+    18% {
+        opacity: 0.65;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.98);
+        opacity: 0;
+    }
+}
+
+.edu-page .stage-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.edu-page .orbit-cw {
+    transform-origin: 280px 246px;
+    animation: eduRotateCW 48s linear infinite;
+}
+
+.edu-page .orbit-ccw {
+    transform-origin: 280px 246px;
+    animation: eduRotateCCW 36s linear infinite;
+}
+
+@keyframes eduRotateCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes eduRotateCCW {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+}
+
+.edu-page .signal-flow {
+    stroke-dasharray: 4 7;
+    animation: eduFlowDash 18s linear infinite;
+}
+
+.edu-page .signal-flow.reverse {
+    animation-direction: reverse;
+}
+
+@keyframes eduFlowDash {
+    to { stroke-dashoffset: -176; }
+}
+
+.edu-page .book-parallax {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.edu-page .book-levitate {
+    position: relative;
+    cursor: pointer;
+    animation: eduHarmonicLevitate 6.5s ease-in-out infinite;
+    transition: scale 320ms var(--edu-ease-spring);
+}
+
+.edu-page .book-levitate.is-bouncing {
+    scale: 1.06;
+}
+
+@keyframes eduHarmonicLevitate {
+    0%, 100% { transform: translateY(0px) rotate(-1.35deg); }
+    50% { transform: translateY(-14px) rotate(1.35deg); }
+}
+
+.edu-page .book-shadow {
+    width: 204px;
+    height: 22px;
+    margin-top: 22px;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at center, rgba(7, 61, 48, 0.2) 0%, rgba(7, 61, 48, 0.05) 58%, transparent 78%);
+    filter: blur(4px);
+    animation: eduShadowInverse 6.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes eduShadowInverse {
+    0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.92; }
+    50% { transform: scaleX(0.74) scaleY(0.8); opacity: 0.42; }
+}
+
+.edu-page .handbook-wrap {
+    position: relative;
+    width: 292px;
+    height: 218px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 24px 30px rgba(7, 61, 48, 0.19));
+}
+
+.edu-page .ribbon-sway {
+    transform-origin: 214px 48px;
+    animation: eduRibbonSway 4.6s ease-in-out infinite;
+}
+
+@keyframes eduRibbonSway {
+    0%, 100% { transform: rotate(-1.6deg); }
+    50% { transform: rotate(3.2deg); }
+}
+
+.edu-page .sheen-sweep {
+    animation: eduPageSheen 6.8s var(--edu-ease-civic) infinite;
+}
+
+@keyframes eduPageSheen {
+    0%, 54% { transform: translateX(-190px); opacity: 0; }
+    62% { opacity: 0.85; }
+    88%, 100% { transform: translateX(260px); opacity: 0; }
+}
+
+/* Mode Nyaman & Animation Pause States for Edukasi Hero */
+html.mode-nyaman .edu-hero .edu-hero-btn-primary,
+html.mode-nyaman .edu-hero .edu-hero-btn-secondary {
+    min-height: 54px;
+    font-size: 1.05rem;
+}
+
+html.mode-nyaman .edu-hero .trust-icon-box,
+html.mode-nyaman .edu-utility-pill {
+    border-width: 1.5px;
+    border-color: #B4C0BA;
+}
+
+html.mode-nyaman .edu-hero *,
+html.mode-nyaman .edu-hero *::before,
+html.mode-nyaman .edu-hero *::after,
+html.anim-paused .edu-hero *,
+html.anim-paused .edu-hero *::before,
+html.anim-paused .edu-hero *::after {
+    animation-play-state: paused !important;
+}
+
+html.mode-nyaman .edu-hero .hero-highlight::after {
+    transform: scaleX(1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .edu-page .edu-hero *,
+    .edu-page .edu-hero *::before,
+    .edu-page .edu-hero *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+    .edu-page .hero-highlight::after {
+        transform: scaleX(1);
+    }
+}
+
+/* =========================================================
+ * SAKPINTU /edukasi — SECTION 2: KATALOG MATERI & DRAWER
+ * ========================================================= */
+.edu-page .catalog-section {
+    padding-block: clamp(4.5rem, 7vw, 6.5rem);
+    background-color: #FAFAF7;
+}
+
+.edu-page .catalog-eyebrow {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #00703C;
+    margin-bottom: 0.5rem;
+}
+
+.edu-page .catalog-heading {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #17191A;
+}
+
+.edu-page .tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.edu-page .module-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E1DC;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 30px -14px rgba(7, 61, 48, 0.10), 0 2px 8px -3px rgba(20, 43, 36, 0.05);
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 200ms ease,
+                box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page .module-card:hover {
+    transform: translateY(-3px);
+    border-color: #C3EBDA;
+    box-shadow: 0 18px 40px -16px rgba(7, 61, 48, 0.16), 0 4px 12px -4px rgba(20, 43, 36, 0.06);
+}
+
+.edu-page .module-card:hover .pelajari-arrow {
+    transform: translateX(4px);
+}
+
+.edu-page .pelajari-arrow {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.edu-page .page-dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 9999px;
+    background-color: #D4D3CD;
+    transition: width 260ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+}
+
+.edu-page .page-dot:hover {
+    background-color: #9DA4A8;
+}
+
+.edu-page .page-dot.is-active {
+    width: 28px;
+    background-color: #00703C;
+}
+
+.edu-page .drawer-backdrop {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page .drawer-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.edu-page .drawer-panel {
+    transform: translateX(100%);
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.edu-page .drawer-backdrop.is-open .drawer-panel {
+    transform: translateX(0);
+}
+
+html.mode-nyaman .edu-page .module-card,
+html.mode-nyaman .edu-page .filter-panel {
+    border-width: 1.5px;
+    border-color: #B4C0BA;
+}
+
+html.mode-nyaman .edu-page .catalog-section *,
+html.mode-nyaman .edu-page .drawer-backdrop * {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* =========================================================
+ * SAKPINTU /edukasi — SECTION 3: JALUR BELAJAR UTAMA
+ * ========================================================= */
+.edu-page #jalur-belajar {
+    padding-block: clamp(4.5rem, 7vw, 6.5rem);
+    background-color: #F2F1EC;
+    border-top: 1px solid rgba(23, 25, 26, 0.08);
+}
+
+.edu-page #jalur-belajar .section-heading {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #17191A;
+}
+
+.edu-page #jalur-belajar .detail-heading {
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #17191A;
+}
+
+.edu-page #jalur-belajar .scenario-bar {
+    background-color: #E6E4DD;
+    border: 1px solid #D8D6CE;
+    border-radius: 1rem;
+    padding: 0.375rem;
+}
+
+.edu-page #jalur-belajar .scenario-tab {
+    border-radius: 0.75rem;
+    color: #4F5659;
+    font-weight: 500;
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page #jalur-belajar .scenario-tab:hover:not(.is-active) {
+    color: #17191A;
+    background-color: rgba(255, 255, 255, 0.55);
+}
+
+.edu-page #jalur-belajar .scenario-tab.is-active {
+    background-color: #FFFFFF;
+    color: #17191A;
+    font-weight: 600;
+    box-shadow: 0 2px 8px -2px rgba(20, 43, 36, 0.08), 0 1px 2px rgba(20, 43, 36, 0.04);
+}
+
+.edu-page #jalur-belajar .rail-track-fill {
+    transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page #jalur-belajar .step-node-btn {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page #jalur-belajar .step-node-btn:hover .step-badge {
+    border-color: #00703C;
+}
+
+.edu-page #jalur-belajar .step-badge {
+    transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page #jalur-belajar .detail-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E1DC;
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px -14px rgba(7, 61, 48, 0.10);
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.edu-page #jalur-belajar .lp-btn-cta {
+    min-height: 46px;
+    border-radius: 0.75rem;
+    background-color: #00703C;
+    color: #FFFFFF;
+    font-weight: 600;
+    transition: background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page #jalur-belajar .lp-btn-cta:hover {
+    background-color: #005A30;
+}
+
+.edu-page #jalur-belajar .btn-step-nav {
+    min-height: 46px;
+    border-radius: 0.75rem;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E1DC;
+    color: #17191A;
+    font-weight: 500;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.edu-page #jalur-belajar .btn-step-nav:hover:not(:disabled) {
+    border-color: #C8C6BF;
+    background-color: #FAFAF7;
+}
+
+.edu-page #jalur-belajar .btn-step-nav:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+.edu-page .no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.edu-page .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+html.mode-nyaman .edu-page #jalur-belajar .lp-btn-cta,
+html.mode-nyaman .edu-page #jalur-belajar .btn-step-nav,
+html.mode-nyaman .edu-page #jalur-belajar .scenario-tab {
+    min-height: 54px;
+    font-size: 1.05rem;
+}
+
+html.mode-nyaman .edu-page #jalur-belajar .detail-card,
+html.mode-nyaman .edu-page #jalur-belajar .scenario-bar,
+html.mode-nyaman .edu-page #jalur-belajar .context-box {
+    border-width: 1.5px;
+    border-color: #B8B6AE;
+}
+
+html.mode-nyaman .edu-page #jalur-belajar * {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* =========================================================
+ * SAKPINTU /edukasi — SECTION 4: CIVIC QUEST STAGE & THEATER
+ * ========================================================= */
+.edu-page #civic-quest {
+    padding-block: clamp(4.5rem, 7vw, 6.5rem);
+    background-color: #FAFAF7;
+    border-top: 1px solid rgba(23, 25, 26, 0.08);
+}
+
+.edu-page #civic-quest .civic-stage {
+    position: relative;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #052D23 0%, #0B5842 100%);
+    box-shadow: 0 28px 64px -24px rgba(7, 61, 48, 0.22), 0 8px 22px -10px rgba(20, 43, 36, 0.08);
+    overflow: hidden;
+}
+
+.edu-page #civic-quest .civic-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1.1'%3E%3Cellipse cx='28' cy='14' rx='7' ry='12'/%3E%3Cellipse cx='28' cy='42' rx='7' ry='12'/%3E%3Cellipse cx='14' cy='28' rx='12' ry='7'/%3E%3Cellipse cx='42' cy='28' rx='12' ry='7'/%3E%3Ccircle cx='28' cy='28' r='2.5' fill='%23FFFFFF' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+}
+
+.edu-page #civic-quest .civic-stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 46% 18%, rgba(53, 184, 138, 0.18) 0%, rgba(53, 184, 138, 0) 58%);
+}
+
+.edu-page #civic-quest .stage-heading {
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+}
+
+.edu-page #civic-quest .scenario-row {
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page #civic-quest .scenario-row:hover {
+    background-color: #F3FBF7;
+}
+
+.edu-page #civic-quest .scenario-row .row-arrow {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+.edu-page #civic-quest .scenario-row:hover .row-arrow {
+    transform: translateX(4px);
+    color: #00703C;
+}
+
+/* Layer 2: Focused Simulation Theater Modal */
+.edu-page .theater-backdrop {
+    background: rgba(4, 37, 29, 0.58);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page .theater-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.edu-page .theater-dialog {
+    background-color: #FAFAF7;
+    border-radius: 24px;
+    box-shadow: 0 32px 72px -20px rgba(4, 37, 29, 0.42);
+    transform: translateY(14px) scale(0.985);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page .theater-backdrop.is-open .theater-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.edu-page .option-btn {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E1DC;
+    border-radius: 14px;
+    transition: border-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, opacity 220ms ease;
+}
+
+.edu-page .option-btn:hover:not(:disabled) {
+    border-color: #00703C;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -12px rgba(7, 61, 48, 0.16);
+}
+
+.edu-page .option-btn.is-dimmed {
+    opacity: 0.45;
+}
+
+@keyframes cqRevealFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.edu-page .reveal-anim {
+    animation: cqRevealFade 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.edu-page .ktp-glare {
+    background: radial-gradient(circle at 46% 42%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.9) 18%, rgba(255, 255, 255, 0.35) 36%, rgba(255, 255, 255, 0) 56%);
+}
+
+html.mode-nyaman .edu-page #civic-quest .nyaman-border,
+html.mode-nyaman .edu-page .theater-dialog .option-btn {
+    border-width: 1.5px;
+    border-color: #B4B2AA;
+}
+
+html.mode-nyaman .edu-page .theater-dialog button,
+html.mode-nyaman .edu-page .theater-dialog .option-btn {
+    min-height: 54px;
+}
+
+html.mode-nyaman .edu-page #civic-quest *,
+html.mode-nyaman .edu-page .theater-backdrop * {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* =========================================================
+ * SAKPINTU /edukasi — SECTION 5 & 6: CHECKLIST, FAQ & CTA
+ * ========================================================= */
+.edu-page .edu-checklist-section {
+    padding-block: clamp(4.5rem, 7vw, 6.25rem);
+    background-color: #F2F1EC;
+    border-top: 1px solid rgba(23, 25, 26, 0.08);
+}
+
+.edu-page .edu-faq-section {
+    padding-block: clamp(4.5rem, 7vw, 6.25rem) clamp(5rem, 8vw, 7rem);
+    background-color: #FAFAF7;
+    border-top: 1px solid rgba(23, 25, 26, 0.08);
+}
+
+.edu-page .edu-s5-eyebrow {
+    margin: 0 0 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #00703C;
+}
+
+.edu-page .edu-s5-title {
+    margin: 0;
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #17191A;
+}
+
+.edu-page .edu-s5-subtitle {
+    margin: 0.75rem 0 0;
+    font-size: 0.965rem;
+    line-height: 1.62;
+    color: #4F5659;
+    max-width: 48ch;
+}
+
+.edu-page .edu-checklist-section .btn-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    padding: 0 0.85rem;
+    border-radius: 0.65rem;
+    border: 1px solid #D8D6CE;
+    background: #FFFFFF;
+    color: #4F5659;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms, color 180ms;
+}
+
+.edu-page .edu-checklist-section .btn-reset:hover {
+    background: #FAFAF7;
+    border-color: #B8B6AE;
+    color: #17191A;
+}
+
+.edu-page .editorial-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E1DC;
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px -14px rgba(7, 61, 48, 0.1), 0 2px 8px -3px rgba(20, 43, 36, 0.05);
+    overflow: hidden;
+}
+
+.edu-page .checklist-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.35rem;
+    border-bottom: 1px solid #E2E1DC;
+    cursor: pointer;
+    transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    user-select: none;
+}
+
+.edu-page .checklist-row:last-of-type {
+    border-bottom: 0;
+}
+
+.edu-page .checklist-row:hover {
+    background-color: #FAFBF9;
+}
+
+.edu-page .checklist-row.is-checked {
+    background-color: #F3FBF7;
+}
+
+.edu-page .check-box {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    border-radius: 6px;
+    border: 1.5px solid #C2C5C0;
+    background: #FFFFFF;
+    display: grid;
+    place-items: center;
+    transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page .checklist-row:hover .check-box {
+    border-color: #00703C;
+}
+
+.edu-page .checklist-row.is-checked .check-box {
+    background-color: #00703C;
+    border-color: #00703C;
+}
+
+.edu-page .check-path {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 22;
+    stroke-dashoffset: 22;
+    transition: stroke-dashoffset 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page .checklist-row.is-checked .check-path {
+    stroke-dashoffset: 0;
+}
+
+.edu-page .ready-banner {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    background: #E6F4EC;
+}
+
+.edu-page .ready-banner.is-visible {
+    grid-template-rows: 1fr;
+    border-top: 1px solid #C3EBDA;
+}
+
+.edu-page .ready-banner-inner {
+    overflow: hidden;
+}
+
+.edu-page .faq-item {
+    border-bottom: 1px solid #E2E1DC;
+}
+
+.edu-page .faq-item:last-child {
+    border-bottom: 0;
+}
+
+.edu-page .faq-trigger {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.35rem;
+    background: transparent;
+    color: #17191A;
+    font-size: 0.965rem;
+    font-weight: 600;
+    line-height: 1.45;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms;
+}
+
+.edu-page .faq-trigger:hover {
+    background-color: #FAFBF9;
+}
+
+.edu-page .faq-item.is-open .faq-trigger {
+    color: #00703C;
+}
+
+.edu-page .faq-chevron {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: #6E767A;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms;
+}
+
+.edu-page .faq-item.is-open .faq-chevron {
+    transform: rotate(180deg);
+    color: #00703C;
+}
+
+.edu-page .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-page .faq-item.is-open .faq-panel {
+    grid-template-rows: 1fr;
+}
+
+.edu-page .faq-panel-inner {
+    overflow: hidden;
+}
+
+/* Section 6: Bottom CTA Banner */
+.edu-page .cta-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: linear-gradient(135deg, #063228 0%, #094D3C 58%, #0C634C 100%);
+    padding: clamp(1.85rem, 3.6vw, 2.75rem) clamp(1.5rem, 3.5vw, 3rem);
+    box-shadow: 0 24px 56px -24px rgba(4, 37, 29, 0.36);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    align-items: center;
+}
+
+@media (min-width: 960px) {
+    .edu-page .cta-banner {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+}
+
+.edu-page .cta-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image:
+        radial-gradient(circle at 0 0, transparent 22px, #C3EBDA 22.5px, #C3EBDA 23.5px, transparent 24px),
+        radial-gradient(circle at 48px 48px, transparent 22px, #C3EBDA 22.5px, #C3EBDA 23.5px, transparent 24px);
+    background-size: 48px 48px;
+}
+
+.edu-page .cta-banner > * {
+    position: relative;
+    z-index: 1;
+}
+
+.edu-page .btn-cta-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0 1.35rem;
+    border-radius: 0.875rem;
+    background: #FFFFFF;
+    color: #073D30;
+    font-size: 0.925rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px -12px rgba(4, 37, 29, 0.45);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms;
+}
+
+.edu-page .btn-cta-white:hover {
+    background: #F3FBF7;
+    transform: translateY(-2px);
+}
+
+.edu-page .btn-cta-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0 1.25rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-size: 0.925rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms, border-color 180ms;
+}
+
+.edu-page .btn-cta-glass:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.48);
+    transform: translateY(-2px);
+}
+
+html.mode-nyaman .edu-page .btn-cta-white,
+html.mode-nyaman .edu-page .btn-cta-glass {
+    min-height: 54px;
+    font-size: 1.02rem;
+}
+
+html.mode-nyaman .edu-page .editorial-card {
+    border-width: 1.5px;
+    border-color: #BDBFB9;
+}
+
+html.mode-nyaman .edu-page .edu-checklist-section *,
+html.mode-nyaman .edu-page .edu-faq-section * {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* =========================================================
+ * SAKPINTU / (HOME) — HERO PAPER GRAIN & KAWUNG ARCH
+ * ========================================================= */
+.home-hero-grain {
+    position: relative;
+    isolation: isolate;
+}
+
+.home-hero-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+}
+
+.home-arch-kawung {
+    overflow: hidden;
+}
+
+.home-arch-kawung::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23073D30' stroke-width='1.15'%3E%3Cellipse cx='28' cy='14' rx='7' ry='12'/%3E%3Cellipse cx='28' cy='42' rx='7' ry='12'/%3E%3Cellipse cx='14' cy='28' rx='12' ry='7'/%3E%3Cellipse cx='42' cy='28' rx='12' ry='7'/%3E%3Ccircle cx='28' cy='28' r='2.4' fill='%23073D30' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 56px 56px;
+}
+
+@keyframes homeHeroFadeUp {
     from {
         opacity: 0;
         transform: translateY(10px);
@@ -760,79 +1872,80 @@ select.appearance-none {
     }
 }
 
-.edu-page .edu-hero-stagger {
-    animation: eduFadeUp 520ms var(--edu-ease-enter) both;
-}
-.edu-page .edu-stagger-1 { animation-delay: 40ms; }
-.edu-page .edu-stagger-2 { animation-delay: 110ms; }
-.edu-page .edu-stagger-3 { animation-delay: 185ms; }
-.edu-page .edu-stagger-4 { animation-delay: 260ms; }
-
-/* Hero Vector Illustration Finite Choreography (~2.1s total, no infinite loop) */
-@keyframes eduDocSettle {
-    from { opacity: 0; transform: translate(-8px, 6px); }
-    to { opacity: 1; transform: translate(0, 0); }
+.home-hero-arch-enter {
+    animation: homeHeroFadeUp 580ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
 }
 
-@keyframes eduPathDraw {
-    from { stroke-dashoffset: 420; opacity: 0.2; }
-    to { stroke-dashoffset: 0; opacity: 0.6; }
+.home-hero-officer-enter {
+    animation: homeHeroFadeUp 620ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
-@keyframes eduCheckPop {
-    from { opacity: 0; transform: translateX(-6px); }
-    to { opacity: 1; transform: translateX(0); }
+.home-hero-greet-enter {
+    animation: homeHeroFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
 }
 
-@keyframes eduShieldSettle {
-    from { opacity: 0; transform: translateY(8px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+html.mode-nyaman .home-hero-arch-enter,
+html.mode-nyaman .home-hero-officer-enter,
+html.mode-nyaman .home-hero-greet-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
 }
 
-.edu-page .edu-stage-doc {
-    animation: eduDocSettle 620ms var(--edu-ease-enter) 140ms both;
-}
-.edu-page .edu-stage-checklist {
-    animation: eduFadeUp 560ms var(--edu-ease-enter) 340ms both;
-}
-.edu-page .edu-draw-path {
-    stroke-dashoffset: 0;
-    animation: eduPathDraw 1100ms var(--edu-ease-enter) 520ms both;
-}
-.edu-page .edu-check-1 { animation: eduCheckPop 360ms var(--edu-ease-enter) 760ms both; }
-.edu-page .edu-check-2 { animation: eduCheckPop 360ms var(--edu-ease-enter) 960ms both; }
-.edu-page .edu-check-3 { animation: eduCheckPop 360ms var(--edu-ease-enter) 1160ms both; }
-.edu-page .edu-stage-loket {
-    animation: eduFadeUp 560ms var(--edu-ease-enter) 1280ms both;
-}
-.edu-page .edu-stage-shield {
-    transform-origin: 411px 283px;
-    animation: eduShieldSettle 620ms var(--edu-ease-enter) 1560ms both;
+@media (prefers-reduced-motion: reduce) {
+    .home-hero-arch-enter,
+    .home-hero-officer-enter,
+    .home-hero-greet-enter {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }
 
-/* Scroll section subtle reveal (only hidden when JS marks .edu-motion-ready) */
-.edu-page.edu-motion-ready .edu-reveal {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 420ms var(--edu-ease-enter), transform 420ms var(--edu-ease-enter);
-}
-.edu-page.edu-motion-ready .edu-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+/* =========================================================
+ * SAKPINTU PORTAL WARGA (/portal-warga)
+ * ========================================================= */
+.warga-hero-banner-bg {
+    background:
+        radial-gradient(620px 320px at 78% 20%, rgba(163, 230, 53, 0.14), transparent 65%),
+        radial-gradient(480px 300px at 12% 95%, rgba(24, 117, 90, 0.45), transparent 70%),
+        linear-gradient(118deg, #0A3629 0%, #0F4C3A 54%, #14634C 100%);
 }
 
-/* Card micro-interaction (lift <= 2px, crisp border feedback) */
-.edu-page .edu-card {
-    transition: border-color 180ms ease-out, transform 180ms var(--edu-ease-std), box-shadow 180ms ease-out;
+.warga-wallet-card-bg {
+    background:
+        radial-gradient(240px 160px at 88% 15%, rgba(217, 249, 157, 0.16), transparent 65%),
+        linear-gradient(130deg, #0A3629 0%, #0F4C3A 60%, #15664E 100%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.edu-page .edu-card:hover {
-    border-color: rgba(0, 112, 60, 0.45);
+
+.warga-wallet-card-bg:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px -16px rgba(11, 12, 12, 0.16);
 }
 
-.edu-page .edu-progress-fill {
-    transition: width 360ms var(--edu-ease-std);
+body.mode-lansia {
+    background-color: #F2F4F0;
+}
+
+body.mode-lansia .lansia-scale-text {
+    font-size: 1.05rem !important;
+    line-height: 1.65 !important;
+}
+
+body.mode-lansia .lansia-scale-title {
+    font-size: 1.25rem !important;
+    line-height: 1.35 !important;
+}
+
+body.mode-lansia .lansia-card {
+    border-width: 2px !important;
+    border-color: #B7C7BE !important;
+}
+
+body.mode-lansia .lansia-btn {
+    padding-top: 0.7rem !important;
+    padding-bottom: 0.7rem !important;
+    font-size: 0.95rem !important;
 }
 
 /* Denyut Loket Live: pin pulse (transform + opacity only, finite-friendly) */
@@ -997,6 +2110,8 @@ select.appearance-none {
     body {
         background: #FFFFFF !important;
         color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
     .no-print {

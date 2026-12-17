@@ -13,7 +13,18 @@
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-dvh bg-[#F3F2F1] text-[#0B0C0C] selection:bg-[#FFDD00] selection:text-[#0B0C0C]">
+<body
+    class="min-h-dvh bg-[#F6F7F5] text-[#161B18] selection:bg-[#FFDD00] selection:text-[#161B18]"
+    x-data="{
+        modeLansia: localStorage.getItem('sakpintu_warga_lansia') === '1',
+        toggleLansia(val) {
+            this.modeLansia = typeof val === 'boolean' ? val : !this.modeLansia;
+            document.body.classList.toggle('mode-lansia', this.modeLansia);
+            localStorage.setItem('sakpintu_warga_lansia', this.modeLansia ? '1' : '0');
+        }
+    }"
+    x-init="document.body.classList.toggle('mode-lansia', modeLansia)"
+>
     @php
         $isHomeOverview = request()->routeIs('portal.warga');
         $isTiket = request()->routeIs('portal.warga.tickets');
@@ -53,7 +64,7 @@
                 setTimeout(() => { this.sidebarAnimating = false; }, 220);
             }
         }"
-        class="flex min-h-dvh w-full bg-[#F4F6F5]"
+        class="flex min-h-dvh w-full bg-[#F4F6F5] print:block print:bg-white"
     >
         <!-- DESKTOP-ONLY COLLAPSIBLE CITIZEN SIDEBAR (Editorial & Clean, Zero FOUC) -->
         <aside
@@ -83,14 +94,14 @@
                 </div>
 
                 <!-- Navigation Menu -->
-                <nav aria-label="Menu Dashboard Warga" class="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
-                    <p x-show="!sidebarCollapsed" class="px-3 pb-1.5 text-[0.68rem] font-semibold tracking-wider text-[#9CA3AF] uppercase">Utama</p>
+                <nav aria-label="Menu Dashboard Warga" class="flex-1 space-y-0.5 overflow-y-auto px-3 py-3">
+                    <p x-show="!sidebarCollapsed" class="px-3 pb-1 text-[0.68rem] font-semibold tracking-wider text-[#9CA3AF] uppercase">Utama</p>
 
                     <a
                         href="{{ route('portal.warga') }}"
                         title="Ringkasan"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors {{ $isHomeOverview ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ $isHomeOverview ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
                     >
                         <i data-lucide="layout-dashboard" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Ringkasan</span>
@@ -100,30 +111,20 @@
                         href="{{ route('portal.warga.tickets') }}"
                         title="Tiket Laporan"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors {{ $isTiket ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ ($isTiket || $isLapor) ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
                     >
                         <i data-lucide="ticket" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Tiket Laporan</span>
                     </a>
 
-                    <a
-                        href="{{ route('portal.warga.create') }}"
-                        title="Buat Laporan"
-                        :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors {{ $isLapor ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
-                    >
-                        <i data-lucide="shield-alert" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
-                        <span x-show="!sidebarCollapsed" class="truncate">Buat Laporan</span>
-                    </a>
-
-                    <div class="my-3 border-t border-black/[0.05]"></div>
-                    <p x-show="!sidebarCollapsed" class="px-3 pb-1.5 text-[0.68rem] font-semibold tracking-wider text-[#9CA3AF] uppercase">Layanan Loket</p>
+                    <div class="my-2 border-t border-black/[0.05]"></div>
+                    <p x-show="!sidebarCollapsed" class="px-3 pb-1 text-[0.68rem] font-semibold tracking-wider text-[#9CA3AF] uppercase">Layanan Loket</p>
 
                     <a
                         href="{{ route('portal.warga.dompet') }}"
                         title="Dompet Ajaib 3D"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors {{ $isDompet ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ $isDompet ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
                     >
                         <i data-lucide="wallet" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Dompet Ajaib 3D</span>
@@ -133,7 +134,7 @@
                         href="{{ route('portal.warga.maps') }}"
                         title="Peta Loket"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors {{ $isMaps ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ $isMaps ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
                     >
                         <i data-lucide="map-pin" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Peta Loket</span>
@@ -143,7 +144,7 @@
                         href="{{ route('portal.warga.diagnose') }}"
                         title="Cek Syarat"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors {{ $isDiagnose ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ $isDiagnose ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
                     >
                         <i data-lucide="compass" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Cek Syarat</span>
@@ -153,7 +154,7 @@
                         href="{{ route('portal.warga.inspector') }}"
                         title="Cek Berkas"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors {{ $isInspector ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ $isInspector ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
                     >
                         <i data-lucide="scan-eye" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Cek Berkas</span>
@@ -163,7 +164,7 @@
                         href="{{ route('portal.warga.studio') }}"
                         title="Buat Surat"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors {{ $isStudio ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ $isStudio ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
                     >
                         <i data-lucide="file-text" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Buat Surat</span>
@@ -173,7 +174,7 @@
                         href="{{ route('portal.warga.radar') }}"
                         title="Radar Pungli"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors {{ $isRadar ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ $isRadar ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
                     >
                         <i data-lucide="shield-check" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Radar Pungli</span>
@@ -183,19 +184,19 @@
                         href="{{ route('portal.warga.edukasi') }}"
                         title="Pusat Edukasi"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="{{ request()->routeIs('portal.warga.edukasi*') ? 'bg-[#EBF5F0] text-[#083D29] font-semibold' : 'text-[#4B5563] font-medium hover:bg-[#F6F8F7] hover:text-[#111827]' }} flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] transition-colors"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ request()->routeIs('portal.warga.edukasi*') ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
                     >
                         <i data-lucide="book-open" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Pusat Edukasi</span>
                     </a>
 
-                    <div class="my-3 border-t border-black/[0.05]"></div>
+                    <div class="my-2 border-t border-black/[0.05]"></div>
 
                     <a
                         href="{{ route('home') }}"
                         title="Beranda Publik"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2 text-[0.8125rem] font-medium text-[#6B7280] transition-colors hover:bg-[#F6F8F7] hover:text-[#111827]"
+                        class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] font-medium text-[#6B7280] transition-colors hover:bg-[#F6F8F7] hover:text-[#111827]"
                     >
                         <i data-lucide="external-link" class="h-[17px] w-[17px] shrink-0 stroke-[1.75]"></i>
                         <span x-show="!sidebarCollapsed" class="truncate">Beranda Publik</span>
@@ -289,27 +290,31 @@
                     </form>
                 </div>
 
-                <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-                    <a
-                        href="{{ route('family.show', ['token' => 'demo-lansia-mpp']) }}"
-                        title="Mode Lansia Bahasa Ibu (Tanpa Login)"
-                        aria-label="Buka Mode Lansia Bahasa Ibu"
-                        class="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl border border-[#0B5338]/20 bg-[#EDF7F2] px-2.5 py-1.5 text-xs font-semibold text-[#083D29] transition-colors hover:bg-[#DDF0E6] md:px-3 md:text-[0.78rem]"
+                <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+                    <button
+                        type="button"
+                        @click="toggleLansia()"
+                        :aria-pressed="modeLansia ? 'true' : 'false'"
+                        title="Aktifkan Mode Lansia (Teks Besar & Kontras Tinggi)"
+                        :class="modeLansia ? 'btn-gov !text-[#D9F99D] border-transparent' : 'bg-gradient-to-b from-[#F2FBF6] to-[#E2F5EB] text-[#006636] border-[#007E44]/20 hover:from-[#E5F7ED] hover:to-[#D0EEDF]'"
+                        class="lansia-btn inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-[0.625rem] border px-3 py-1.5 text-xs font-semibold transition-all md:px-3.5 md:text-[0.8125rem]"
                     >
-                        <i data-lucide="heart-handshake" class="h-3.5 w-3.5 shrink-0 text-[#0B5338]"></i>
-                        <span class="hidden sm:inline">Mode Lansia</span>
+                        <i data-lucide="heart-handshake" class="h-3.5 w-3.5 shrink-0"></i>
+                        <span class="hidden sm:inline" x-text="modeLansia ? 'Mode Lansia: Aktif' : 'Mode Lansia'">Mode Lansia</span>
                         <span class="sm:hidden">Lansia</span>
-                    </a>
-                    <a
-                        href="{{ route('portal.warga.create') }}"
-                        class="hidden items-center gap-1.5 rounded-xl bg-[#D4351C] px-3.5 py-2 text-[0.78rem] font-bold text-white transition-colors hover:bg-[#B32813] sm:inline-flex"
-                    >
-                        <i data-lucide="shield-alert" class="h-3.5 w-3.5"></i>
-                        Buat Laporan
-                    </a>
+                    </button>
+                    @if (! $isLapor)
+                        <a
+                            href="{{ route('portal.warga.create') }}"
+                            class="btn-gov lansia-btn hidden px-4 py-2 text-[0.8125rem] font-semibold sm:inline-flex"
+                        >
+                            <i data-lucide="plus" class="h-4 w-4" stroke-width="2.5"></i>
+                            Buat Laporan
+                        </a>
+                    @endif
                     @auth
                         @if (auth()->user()->isStaff())
-                            <a href="{{ route('admin.portal') }}" class="hidden rounded-xl bg-[#0B0C0C] px-3 py-2 text-[0.76rem] font-bold text-white hover:bg-[#00703C] md:inline-flex">
+                            <a href="{{ route('admin.portal') }}" class="btn-gov hidden px-3 py-2 text-[0.76rem] font-bold md:inline-flex">
                                 Admin Panel
                             </a>
                         @endif

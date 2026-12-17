@@ -38,8 +38,10 @@ window.dompetAjaibApp = function (config) {
         isPlayingFuture: false,
         futureCaption: null,
 
-        // Bantu Saya modal
+        // Bantu Saya & Checklist modals
         helpModalOpen: false,
+        checklistModalOpen: false,
+        cardPositions: {},
 
         // Controllers
         wallet3d: null,
@@ -69,6 +71,9 @@ window.dompetAjaibApp = function (config) {
                 this.wallet3d = new Wallet3DController(el, {
                     initialSelected: this.selectedCards,
                     onToggleCard: (key) => this.toggleCard(key),
+                    onCardPositions: (positions) => {
+                        this.cardPositions = positions;
+                    },
                 });
             } catch {
                 this.simpleMode2D = true;
@@ -399,9 +404,126 @@ window.dompetAjaibApp = function (config) {
             return 'Sore · Mayoritas Loket Tutup (Auto Lanjut Besok)';
         },
 
+        shortOfficeName(name) {
+            return String(name || '').replace(/\s*\([^)]*\)/g, '').trim();
+        },
+
+        shortFeeLabel(step) {
+            const amount = Number(step?.fee_amount ?? 0);
+            if (!amount || amount === 0) return 'Gratis';
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        },
+
         formatRupiah(val) {
             if (!val || val === 0) return 'Rp 0 (Gratis)';
             return 'Rp ' + Number(val).toLocaleString('id-ID');
+        },
+
+        applyScenario(type) {
+            const map = {
+                all: ['ktp', 'sim', 'stnk', 'atm'],
+                ktp_sim: ['ktp', 'sim'],
+                ktp_rusak: ['ktp'],
+            };
+            const next = map[type];
+            if (!next) return;
+            this.resetProgressOnly();
+            this.selectedCards = [...next];
+            this.wallet3d?.setSelectedCards(this.selectedCards, true);
+            this.fetchPlan(true);
+        },
+
+        isScenarioActive(type) {
+            const map = {
+                all: ['ktp', 'sim', 'stnk', 'atm'],
+                ktp_sim: ['ktp', 'sim'],
+                ktp_rusak: ['ktp'],
+            };
+            const target = map[type] || [];
+            return target.length === this.selectedCards.length && target.every((k) => this.selectedCards.includes(k));
+        },
+
+        rotateWallet360() {
+            this.wallet3d?.rotate360();
+        },
+
+        resetWalletView() {
+            this.wallet3d?.resetView();
+        },
+
+        isCardMissing(key) {
+            return this.selectedCards.includes(key) && !this.recoveredCards.includes(key);
+        },
+
+        missingCardCount() {
+            return this.cardCatalog.filter((c) => this.isCardMissing(c.key)).length;
+        },
+
+        identityStatusText() {
+            const missing = this.missingCardCount();
+            const pct = this.walletFillPercent();
+            if (missing === 0) {
+                return `${pct}% Terlindungi — Semua Dokumen Lengkap di Dompet`;
+            }
+            return `${pct}% Terlindungi — ${missing} Dokumen Kritis Belum Lengkap`;
+        },
+
+        stepDependencyHint(step) {
+            if (!step) return '';
+            if (step.id === 'step-stplk') {
+                const hasKtp = this.selectedCards.includes('ktp');
+                const hasSim = this.selectedCards.includes('sim');
+                const hasStnk = this.selectedCards.includes('stnk');
+                if (hasKtp && hasSim) return '→ Syarat wajib untuk cetak ulang e-KTP & SIM';
+                if (hasKtp) return '→ Syarat wajib untuk cetak ulang e-KTP';
+                if (hasSim) return '→ Syarat wajib untuk urus SIM C';
+                if (hasStnk) return '→ Syarat wajib untuk duplikat STNK';
+            }
+            if (step.id === 'step-ktp') {
+                const hasSim = this.selectedCards.includes('sim');
+                const hasStnk = this.selectedCards.includes('stnk');
+                if (hasSim && hasStnk) return '→ Syarat wajib untuk urus SIM C & STNK';
+                if (hasSim) return '→ Syarat wajib untuk urus SIM C';
+                if (hasStnk) return '→ Syarat wajib untuk duplikat STNK';
+            }
+            return '';
+        },
+
+        openChecklistModal() {
+            if (!this.plan?.steps?.length) return;
+            this.checklistModalOpen = true;
+            this.$nextTick(() => window.refreshLucideIcons?.());
+        },
+
+        printChecklist() {
+            window.print();
+        },
+
+        missingCardLabels() {
+            return this.cardCatalog
+                .filter((c) => this.isCardMissing(c.key))
+                .map((c) => c.label);
+        },
+
+        whatsappShareUrl() {
+            const steps = this.plan?.steps || [];
+            const missing = this.missingCardLabels();
+            const estText = (this.plan?.total_days || 1) > 1 ? `${this.plan.total_days} Hari Kerja` : '1 Hari Beres';
+            const lines = [
+                `*CHECKLIST SAKU LAYANAN - SAKPINTU*`,
+                `Kota Layanan: *${this.city}*`,
+                `Dokumen Hilang/Rusak: ${missing.length ? missing.join(', ') : '-'}`,
+                '',
+                `*Urutan Urus Dokumen:*`,
+                ...steps.map((s) => {
+                    const hint = this.stepDependencyHint(s);
+                    return `• *${s.order}. ${s.title}*\n  ${s.office.name} (${s.eta_start}–${s.eta_end} WIB) • ${s.fee}${hint ? `\n  _${hint}_` : ''}`;
+                }),
+                '',
+                `*Total Tarif Resmi:* ${this.formatRupiah(this.plan?.total_fee || 0)}`,
+                `*Estimasi Selesai:* ${estText}`,
+            ];
+            return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
         },
 
         walletFillPercent() {

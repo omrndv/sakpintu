@@ -121,20 +121,25 @@
 
             <!-- City & Document Correction Bar (Preserves shared checklist progress!) -->
             <div class="no-print mb-6 rounded-2xl border border-[#17191A]/[0.08] bg-white p-5 sm:p-6">
-                <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[0.8125rem] font-medium text-[#6E767A]">Dokumen terpilih:</span>
-                        @foreach ($docToggleOptions as $opt)
-                            @php $isSelected = in_array($opt['slug'], $activeSlugs, true); @endphp
-                            <button
-                                type="button"
-                                @click="toggleDocumentSlug('{{ $opt['slug'] }}')"
-                                class="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[0.8125rem] font-medium transition-colors {{ $isSelected ? 'border-[#00703C]/30 bg-[#EAF4EE] text-[#005A30]' : 'border-[#17191A]/12 bg-[#FAFAF7] text-[#4F5659] hover:text-[#17191A]' }}"
-                            >
-                                <span>{{ $isSelected ? '✓' : '+' }}</span>
-                                {{ $opt['label'] }}
-                            </button>
-                        @endforeach
+                <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[0.8125rem] font-medium text-[#6E767A]">Dokumen terpilih</span>
+                            <span class="rounded-md bg-[#F2F1EC] px-2 py-0.5 text-[0.6875rem] font-medium text-[#4F5659]">Bisa lebih dari 1</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            @foreach ($docToggleOptions as $opt)
+                                @php $isSelected = in_array($opt['slug'], $activeSlugs, true); @endphp
+                                <button
+                                    type="button"
+                                    @click="toggleDocumentSlug('{{ $opt['slug'] }}')"
+                                    class="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[0.8125rem] font-medium transition-colors {{ $isSelected ? 'border-[#00703C]/30 bg-[#EAF4EE] text-[#005A30]' : 'border-[#17191A]/12 bg-[#FAFAF7] text-[#4F5659] hover:text-[#17191A]' }}"
+                                >
+                                    <span>{{ $isSelected ? '✓' : '+' }}</span>
+                                    {{ $opt['label'] }}
+                                </button>
+                            @endforeach
+                        </div>
                     </div>
 
                     <div class="flex items-center gap-2.5">
@@ -318,23 +323,11 @@
             <div class="no-print grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
                 <div class="space-y-6 lg:col-span-8">
 
-            <!-- Compact Summary Strip -->
-            <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#17191A]/[0.08] bg-white p-5 sm:p-6">
-                <div class="flex items-center gap-5 sm:gap-8">
-                    <div>
-                        <p class="text-[0.75rem] text-[#6E767A]">Urutan</p>
-                        <p class="font-mono-num mt-0.5 text-[1.125rem] font-semibold text-[#17191A] sm:text-[1.25rem]">
-                            {{ $chain->count() }} Tahap
-                        </p>
-                    </div>
-                    <div class="h-8 w-px bg-[#17191A]/10"></div>
-                    <div>
-                        <p class="text-[0.75rem] text-[#6E767A]">Total tarif resmi</p>
-                        <p class="font-mono-num mt-0.5 text-[1.125rem] font-semibold sm:text-[1.25rem] {{ $result['total_official_fee'] === 0 ? 'text-[#005A30]' : 'text-[#17191A]' }}">
-                            {{ $result['total_official_fee'] === 0 ? 'Rp 0 (Gratis)' : 'Rp ' . number_format($result['total_official_fee'], 0, ',', '.') }}
-                        </p>
-                    </div>
-                </div>
+            <!-- Quick Tools Bar (Action shortcuts for active checklist) -->
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#17191A]/[0.08] bg-white px-5 py-3.5">
+                <p class="text-[0.8125rem] font-medium text-[#4F5659]">
+                    Alat bantu dokumen &amp; lokasi
+                </p>
 
                 <div class="flex flex-wrap items-center gap-2">
                     @if ($result['suggested_letter'])
@@ -675,11 +668,29 @@
                     @endif
                 </article>
             @endforeach
+
+                    <!-- Quick Service Picker (Placed inside Left 8 cols to balance alongside Alur Lokasi!) -->
+                    <div data-ai-guide="diagnose-verified-list" class="no-print border-t border-black/[0.06] pt-6">
+                        <h2 class="text-[0.95rem] font-bold text-[#111827]">Pilih langsung layanan terverifikasi:</h2>
+                        <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                            @foreach ($services as $srv)
+                                <a
+                                    href="{{ route($isWargaPortal ? 'portal.warga.diagnose' : 'diagnose', ['layanan' => $srv->slug, 'kota' => $city]) }}"
+                                    class="flex items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-[0.85rem] font-medium text-[#111827] transition-colors hover:border-[#00703C]"
+                                >
+                                    <span class="truncate">{{ $srv->short_name }}</span>
+                                    <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold {{ $srv->official_fee === 0 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#6B7280]' }}">
+                                        {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}
+                                    </span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
                 </div><!-- /Left 8 cols -->
 
-                <!-- RIGHT 4 COLS: STICKY LEMBAR SIAP KE LOKET (Constrained above bottom-right chat launcher on 1280px!) -->
-                <aside class="lg:sticky lg:top-20 lg:col-span-4 lg:pb-16">
-                    <div class="rounded-2xl border-t-4 border-[#00703C] border-x border-b border-x-black/[0.08] border-b-black/[0.08] bg-[#F3F2F1] p-4 shadow-2xs sm:p-5 lg:max-h-[calc(100dvh-11.5rem)] lg:overflow-y-auto">
+                <!-- RIGHT 4 COLS: LEMBAR SIAP KE LOKET + ALUR LOKASI -->
+                <aside class="lg:col-span-4 lg:pb-8">
+                    <div class="rounded-2xl border-t-4 border-[#00703C] border-x border-b border-x-black/[0.08] border-b-black/[0.08] bg-[#F3F2F1] p-4 shadow-2xs sm:p-5">
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <p class="text-[0.68rem] font-bold tracking-[0.06em] text-[#005A30] uppercase">Ringkasan Persiapan</p>
@@ -688,26 +699,61 @@
                             <span class="rounded-md bg-white px-2 py-0.5 text-[0.7rem] font-bold text-[#111827] border border-black/10" x-text="city"></span>
                         </div>
 
-                        <p aria-live="polite" class="mt-3 text-[0.84rem] font-semibold text-[#111827]" x-text="`${totalChecked()} dari ${totalItems()} persiapan ditandai siap`"></p>
+                        <!-- Unified Urutan Tahap & Total Tarif Resmi -->
+                        <div class="mt-3.5 grid grid-cols-2 gap-2.5">
+                            <div class="rounded-xl border border-black/[0.06] bg-white px-3 py-2.5">
+                                <p class="text-[0.6875rem] text-[#6B7280]">Urutan</p>
+                                <p class="font-mono-num mt-0.5 text-[1rem] font-bold text-[#111827]">{{ $chain->count() }} Tahap</p>
+                            </div>
+                            <div class="rounded-xl border border-black/[0.06] bg-white px-3 py-2.5">
+                                <p class="text-[0.6875rem] text-[#6B7280]">Total Tarif Resmi</p>
+                                <p class="font-mono-num mt-0.5 text-[1rem] font-bold {{ $result['total_official_fee'] === 0 ? 'text-[#005A30]' : 'text-[#111827]' }}">
+                                    {{ $result['total_official_fee'] === 0 ? 'Rp 0 (Gratis)' : 'Rp ' . number_format($result['total_official_fee'], 0, ',', '.') }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <p aria-live="polite" class="mt-3.5 text-[0.84rem] font-semibold text-[#111827]" x-text="`${totalChecked()} dari ${totalItems()} persiapan ditandai siap`"></p>
                         <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-white border border-black/10">
                             <div class="h-full rounded-full bg-[#00703C] transition-all duration-300" :style="`width: ${overallProgress()}%`"></div>
                         </div>
 
-                        <p class="mt-3 min-h-[2.4rem] text-[0.8rem] leading-relaxed text-[#505A5F]" x-text="nextHint()"></p>
+                        <p class="mt-3 min-h-[2.2rem] text-[0.8rem] leading-relaxed text-[#505A5F]" x-text="nextHint()"></p>
 
-                        <!-- P1: Traceable Fee Breakdown -->
-                        <div class="mt-4 rounded-xl border border-black/[0.08] bg-white p-3.5 space-y-2">
-                            <p class="text-[0.68rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Rincian Tarif Terverifikasi</p>
-                            <ul class="space-y-1.5 text-[0.76rem]">
-                                @foreach ($chain as $srv)
-                                    <li class="flex items-start justify-between gap-2">
-                                        <span class="text-[#111827] font-medium">{{ $srv->short_name }}</span>
-                                        <span class="font-mono-num shrink-0 font-bold {{ $srv->official_fee === 0 ? 'text-[#005A30]' : 'text-[#111827]' }}">
-                                            {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}
-                                        </span>
+                        <!-- Unified Route Order (Tempat Dikunjungi) & Verified Fee Breakdown -->
+                        <div class="mt-3.5 rounded-xl border border-black/[0.08] bg-white p-3.5 space-y-2.5">
+                            <p class="text-[0.68rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Rute Tempat &amp; Rincian Tarif</p>
+                            <ol class="relative space-y-2.5">
+                                @foreach ($chain as $srvIdx => $srv)
+                                    <li class="relative">
+                                        @if ($srvIdx < $chain->count() - 1)
+                                            <span class="absolute top-6 left-[11px] h-[calc(100%-4px)] border-l border-dashed border-[#00703C]/35"></span>
+                                        @endif
+                                        <button
+                                            type="button"
+                                            @click="selectStage({{ $srvIdx }})"
+                                            :class="activeStage === {{ $srvIdx }} ? 'bg-[#EAF4EE]/70 border-[#00703C]/30' : 'border-transparent hover:bg-[#FAFAF7]'"
+                                            class="flex w-full items-start justify-between gap-2 rounded-lg border px-1.5 py-1 text-left transition-colors"
+                                        >
+                                            <span class="flex min-w-0 items-start gap-2.5">
+                                                <span
+                                                    :class="activeStage === {{ $srvIdx }} ? 'bg-[#00703C] text-white' : 'bg-[#F2F1EC] text-[#111827]'"
+                                                    class="font-mono-num relative z-10 mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.6875rem] font-bold"
+                                                >
+                                                    {{ $srvIdx + 1 }}
+                                                </span>
+                                                <span class="min-w-0">
+                                                    <span class="block truncate text-[0.78rem] font-semibold text-[#111827]">{{ $srv->short_name }}</span>
+                                                    <span class="block truncate text-[0.7rem] text-[#6B7280]">{{ $srv->agency }}</span>
+                                                </span>
+                                            </span>
+                                            <span class="font-mono-num mt-0.5 shrink-0 text-[0.75rem] font-bold {{ $srv->official_fee === 0 ? 'text-[#005A30]' : 'text-[#111827]' }}">
+                                                {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}
+                                            </span>
+                                        </button>
                                     </li>
                                 @endforeach
-                            </ul>
+                            </ol>
                             @if ($chain->contains(fn ($s) => str_contains(mb_strtolower($s->fee_note ?? ''), 'belum termasuk') || str_contains(mb_strtolower($s->fee_note ?? ''), 'ditambah')))
                                 <p class="border-t border-black/[0.06] pt-2 text-[0.7rem] leading-snug text-amber-900">
                                     Catatan: biaya pendukung non-PNBP (mis. tes kesehatan/psikologi klinik) belum ditetapkan seragam negara - konfirmasi tarif di loket.
@@ -736,6 +782,57 @@
 
                         <p x-show="feedbackMessage" x-cloak role="status" class="mt-2 text-[0.74rem] font-medium text-[#005A30]" x-text="feedbackMessage"></p>
                     </div>
+
+                    @if (! empty($locationJourney) && ! empty($locationJourney['steps']))
+                        <!-- Alur Lokasi Urus Dokumen (Tampil langsung di bawah Ringkasan Persiapan) -->
+                        <div class="mt-5 overflow-hidden rounded-2xl border border-[#0E6245]/20 bg-[#F7FCFA] shadow-2xs">
+                            <div class="border-b border-[#0E6245]/12 bg-[#E8F5EF] p-4">
+                                <span class="inline-flex items-center rounded-md bg-[#0B5338] px-2.5 py-0.5 text-[0.68rem] font-bold text-white">
+                                    Alur {{ count($locationJourney['steps']) }} Tahap
+                                </span>
+                                <h3 class="mt-2 text-[0.95rem] font-bold leading-snug text-[#0F172A]">
+                                    {{ $locationJourney['title'] }}
+                                </h3>
+                                <p class="mt-1 text-[0.75rem] leading-relaxed text-[#374151]">
+                                    {{ $locationJourney['summary'] }}
+                                </p>
+                            </div>
+                            <div class="divide-y divide-[#E2ECE7] bg-white">
+                                @foreach ($locationJourney['steps'] as $st)
+                                    <div class="p-4">
+                                        <div class="flex items-start gap-2.5">
+                                            <span class="font-mono-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B5338] text-[0.72rem] font-bold text-white">
+                                                {{ $st['step'] }}
+                                            </span>
+                                            <div class="min-w-0 flex-1">
+                                                <p class="text-[0.84rem] font-bold text-[#0F172A]">{{ $st['title'] }}</p>
+                                                <p class="mt-0.5 text-[0.76rem] font-semibold text-[#0E6245]">{{ $st['office']['name'] }}</p>
+                                                <p class="mt-0.5 text-[0.72rem] text-[#6B7280]">
+                                                    {{ number_format((float) ($st['office']['distance_km'] ?? 0), 2, ',', '.') }} km · {{ $st['fee'] }}
+                                                </p>
+                                                <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                                                    <a
+                                                        href="{{ route($mapsRouteName, ['q' => $st['office']['name']]) }}"
+                                                        class="inline-flex items-center rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-[0.72rem] font-semibold text-[#111827] hover:bg-gray-50"
+                                                    >
+                                                        Lihat Detail
+                                                    </a>
+                                                    <a
+                                                        href="https://www.google.com/maps/dir/?api=1&destination={{ $st['office']['lat'] }},{{ $st['office']['lng'] }}"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        class="inline-flex items-center rounded-lg bg-[#0B5338] px-2.5 py-1.5 text-[0.72rem] font-semibold text-white hover:bg-[#0E6245]"
+                                                    >
+                                                        Rute ke Lokasi
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 </aside>
             </div><!-- /2-Column Meja Persiapan -->
 
@@ -796,25 +893,25 @@
                     Lihat Contoh Mode Lansia
                 </a>
             </div>
-        @endif
 
-        <!-- Quick Service Picker (Balanced 2-col grid -> 10 items = 5 full rows, stays inside active shell!) -->
-        <div data-ai-guide="diagnose-verified-list" class="no-print {{ $result && $result['chain']->isNotEmpty() ? 'mt-8 border-t border-black/[0.06] pt-6 sm:mt-10 sm:pt-8' : 'mt-2' }}">
-            <h2 class="text-[0.95rem] font-bold text-[#111827]">Pilih langsung layanan terverifikasi:</h2>
-            <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                @foreach ($services as $srv)
-                    <a
-                        href="{{ route($isWargaPortal ? 'portal.warga.diagnose' : 'diagnose', ['layanan' => $srv->slug, 'kota' => $city]) }}"
-                        class="flex items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-[0.85rem] font-medium text-[#111827] transition-colors hover:border-[#00703C]"
-                    >
-                        <span class="truncate">{{ $srv->short_name }}</span>
-                        <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold {{ $srv->official_fee === 0 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#6B7280]' }}">
-                            {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}
-                        </span>
-                    </a>
-                @endforeach
+            <!-- Quick Service Picker (Empty state only) -->
+            <div data-ai-guide="diagnose-verified-list" class="no-print mt-2">
+                <h2 class="text-[0.95rem] font-bold text-[#111827]">Pilih langsung layanan terverifikasi:</h2>
+                <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    @foreach ($services as $srv)
+                        <a
+                            href="{{ route($isWargaPortal ? 'portal.warga.diagnose' : 'diagnose', ['layanan' => $srv->slug, 'kota' => $city]) }}"
+                            class="flex items-center justify-between gap-3 rounded-xl border border-black/[0.08] bg-white px-4 py-3 text-[0.85rem] font-medium text-[#111827] transition-colors hover:border-[#00703C]"
+                        >
+                            <span class="truncate">{{ $srv->short_name }}</span>
+                            <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.72rem] font-semibold {{ $srv->official_fee === 0 ? 'bg-[#E6F4EC] text-[#005A30]' : 'bg-[#F3F2F1] text-[#6B7280]' }}">
+                                {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}
+                            </span>
+                        </a>
+                    @endforeach
+                </div>
             </div>
-        </div>
+        @endif
 
         <!-- DOCUMENT EXAMPLE PREVIEW MODAL / BOTTOM-SHEET (For Everyday Citizens) -->
         <div

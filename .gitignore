@@ -25,3 +25,9 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Next.js / TypeScript / local SQLite
+/.next/
+/next-env.d.ts
+/tsconfig.tsbuildinfo
+/prisma/dev.db

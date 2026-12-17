@@ -96,12 +96,33 @@ class SakpintuController extends Controller
             $result = $this->diagnosisService->diagnose($query);
         }
 
+        $locationJourney = null;
+        if ($result && $result['chain']->isNotEmpty()) {
+            $journeyQuery = $query;
+            if ($journeyQuery === '' || $docsParam !== '') {
+                $slugs = $result['chain']->pluck('slug')->all();
+                if (in_array('ktp-hilang', $slugs, true) && count($slugs) > 1) {
+                    $journeyQuery = 'dompet hilang';
+                } elseif (in_array('ktp-hilang', $slugs, true)) {
+                    $journeyQuery = 'ktp hilang';
+                } elseif (in_array('sim-baru', $slugs, true)) {
+                    $journeyQuery = 'buat sim';
+                } elseif (in_array('paspor-baru', $slugs, true)) {
+                    $journeyQuery = 'paspor';
+                } else {
+                    $journeyQuery = (string) $result['chain']->first()->name;
+                }
+            }
+            $locationJourney = app(MapController::class)->journeyForQuery($journeyQuery, $city);
+        }
+
         return view('pages.diagnose', [
             'services' => $services,
             'query' => $query,
             'city' => $city,
             'cities' => self::PILOT_CITIES,
             'result' => $result,
+            'locationJourney' => $locationJourney,
             'loketAlerts' => app(LoketTelemetryService::class)->cityAlerts($city),
         ]);
     }
@@ -178,6 +199,7 @@ class SakpintuController extends Controller
 
         return view('pages.radar', [
             'services' => $services,
+            'offices' => PublicOffice::orderBy('city')->orderBy('name')->get(['id', 'name', 'city']),
             'serviceStats' => $serviceStats,
             'reports' => $reports,
             'selectedSlug' => $selectedSlug,
@@ -215,8 +237,12 @@ class SakpintuController extends Controller
             'status' => 'pending',
         ]);
 
+        $targetRoute = str_contains((string) $request->headers->get('referer'), '/portal-warga/radar')
+            ? 'portal.warga.radar'
+            : 'radar';
+
         return redirect()
-            ->route('radar', ['layanan' => $service->slug])
+            ->route($targetRoute, ['layanan' => $service->slug])
             ->with('report_success', 'Laporan transparansi anonim berhasil dicatat dan masuk antrean verifikasi sebelum memperbarui indeks Radar.');
     }
 
@@ -237,8 +263,12 @@ class SakpintuController extends Controller
             'status' => 'pending',
         ]);
 
+        $targetRoute = str_contains((string) $request->headers->get('referer'), '/portal-warga/radar')
+            ? 'portal.warga.radar'
+            : 'radar';
+
         return redirect()
-            ->route('radar')
+            ->route($targetRoute)
             ->with('suggestion_success', 'Usulan pembaruan aturan telah masuk antrean verifikasi. Terima kasih membantu menjaga akurasi data publik.');
     }
 }

@@ -6,6 +6,9 @@
     <div
         x-data="{
             offices: @js($offices->map(fn ($o) => ['id' => $o->id, 'name' => $o->name, 'city' => $o->city])->values()),
+            services: @js($services->map(fn ($s) => ['id' => $s->id, 'fee' => (int) $s->official_fee])->values()),
+            selectedServiceId: '{{ old('civic_service_id', $selectedServiceId ?? $services->first()?->id ?? '') }}',
+            amountAsked: @js((string) old('amount_asked', '')),
             selectedOfficeId: '{{ old('public_office_id', $selectedOfficeId ?? '') }}',
             officeName: @js(old('office_name', '')),
             officeQuery: @js(old('office_name', '')),
@@ -16,6 +19,17 @@
             selectedFileName: '',
             init() {
                 if (this.selectedOfficeId) this.onOfficeSelect();
+            },
+            officialFee() {
+                const srv = this.services.find(s => String(s.id) === String(this.selectedServiceId));
+                return srv ? Number(srv.fee) : 0;
+            },
+            pungliDelta() {
+                if (this.amountAsked === '' || isNaN(Number(this.amountAsked))) return null;
+                return Math.max(0, Number(this.amountAsked) - this.officialFee());
+            },
+            formatRupiah(n) {
+                return 'Rp ' + Number(n).toLocaleString('id-ID');
             },
             onOfficeSelect() {
                 const found = this.offices.find(o => String(o.id) === String(this.selectedOfficeId));
@@ -52,12 +66,13 @@
                 }
             },
             maskedPreview() {
+                if (this.anonymousMode) return 'Pelapor Anonim';
                 const raw = (this.reporterName || 'Warga').trim();
                 const parts = raw.split(/\s+/);
                 return parts.map(p => p.length <= 1 ? p : p[0] + '*'.repeat(Math.min(5, p.length - 1))).join(' ');
             }
         }"
-        class="mx-auto w-full max-w-6xl space-y-5 p-4 sm:p-6"
+        class="mx-auto w-full max-w-[1280px] space-y-5 px-4 py-6 sm:px-6 lg:px-8"
     >
         <!-- Breadcrumb Navigation -->
         <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[0.82rem] text-[#6B7280]">
@@ -135,16 +150,20 @@
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="ticket-service" class="block text-[0.82rem] font-semibold text-[#111827]">Jenis Layanan Publik</label>
-                            <select
-                                id="ticket-service"
-                                name="civic_service_id"
-                                required
-                                class="mt-1.5 h-11 w-full rounded-xl border border-black/15 bg-white px-3.5 text-[0.875rem] text-[#111827] focus:border-[#0B5338] focus:outline-none"
-                            >
-                                @foreach ($services as $srv)
-                                    <option value="{{ $srv->id }}" @selected(old('civic_service_id') == $srv->id)>{{ $srv->short_name }} - Resmi {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}</option>
-                                @endforeach
-                            </select>
+                            <div class="relative mt-1.5">
+                                <select
+                                    id="ticket-service"
+                                    name="civic_service_id"
+                                    x-model="selectedServiceId"
+                                    required
+                                    class="h-11 w-full appearance-none rounded-xl border border-black/15 bg-white pr-10 pl-3.5 text-[0.875rem] text-[#111827] focus:border-[#0B5338] focus:outline-none"
+                                >
+                                    @foreach ($services as $srv)
+                                        <option value="{{ $srv->id }}" @selected(old('civic_service_id') == $srv->id)>{{ $srv->short_name }} - Resmi {{ $srv->official_fee === 0 ? 'Rp 0' : 'Rp ' . number_format($srv->official_fee, 0, ',', '.') }}</option>
+                                    @endforeach
+                                </select>
+                                <i data-lucide="chevron-down" class="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[#6B7280]"></i>
+                            </div>
                             @error('civic_service_id') <p class="mt-1 text-[0.74rem] text-red-600">{{ $message }}</p> @enderror
                         </div>
 
@@ -156,6 +175,7 @@
                                     id="ticket-amount"
                                     type="number"
                                     name="amount_asked"
+                                    x-model="amountAsked"
                                     required
                                     min="0"
                                     value="{{ old('amount_asked') }}"
@@ -163,6 +183,13 @@
                                     class="font-mono-num w-full border-0 bg-transparent text-[0.9rem] font-semibold text-[#111827] placeholder:font-normal placeholder:text-[#9CA3AF] focus:outline-none"
                                 >
                             </div>
+                            <template x-if="pungliDelta() !== null">
+                                <p
+                                    class="mt-1.5 text-[0.74rem] font-semibold"
+                                    :class="pungliDelta() > 0 ? 'text-[#D4351C]' : 'text-[#0B5338]'"
+                                    x-text="pungliDelta() > 0 ? ('Selisih +' + formatRupiah(pungliDelta()) + ' di atas tarif resmi (' + formatRupiah(officialFee()) + ')') : ('Sesuai tarif resmi (' + formatRupiah(officialFee()) + ') — tidak ada selisih pungli')"
+                                ></p>
+                            </template>
                             @error('amount_asked') <p class="mt-1 text-[0.74rem] text-red-600">{{ $message }}</p> @enderror
                         </div>
                     </div>
@@ -246,7 +273,7 @@
                                 </span>
                                 <span class="truncate text-[0.84rem] text-[#4B5563]" x-text="selectedFileName || 'Pilih file foto struk / kuitansi atau PDF...'"></span>
                             </div>
-                            <span class="shrink-0 rounded-lg border border-black/12 bg-white px-3 py-1 text-[0.76rem] font-semibold text-[#0B5338]">
+                            <span class="btn-gov shrink-0 px-3 py-1.5 text-[0.76rem] font-semibold">
                                 Pilih File
                             </span>
                             <input
@@ -274,15 +301,15 @@
                     <h2 class="text-[0.98rem] font-bold text-[#111827]">Alur Penanganan</h2>
                     <ol class="space-y-3 text-[0.84rem] text-[#4B5563]">
                         <li class="flex items-start gap-3">
-                            <span class="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B5338] text-[0.72rem] font-bold text-white">1</span>
+                            <span class="btn-gov font-mono-num mt-0.5 !h-6 !w-6 shrink-0 !rounded-full !p-0 text-[0.72rem] font-bold">1</span>
                             <span><strong class="text-[#111827]">Tiket Terbit</strong> - Dapat kode lacak unik</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <span class="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B5338] text-[0.72rem] font-bold text-white">2</span>
+                            <span class="btn-gov font-mono-num mt-0.5 !h-6 !w-6 shrink-0 !rounded-full !p-0 text-[0.72rem] font-bold">2</span>
                             <span><strong class="text-[#111827]">Verifikasi 1×24 Jam</strong> - Bukti dicek tim CS</span>
                         </li>
                         <li class="flex items-start gap-3">
-                            <span class="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0B5338] text-[0.72rem] font-bold text-white">3</span>
+                            <span class="btn-gov font-mono-num mt-0.5 !h-6 !w-6 shrink-0 !rounded-full !p-0 text-[0.72rem] font-bold">3</span>
                             <span><strong class="text-[#111827]">Tindak Lanjut</strong> - Diteruskan ke instansi berwenang</span>
                         </li>
                     </ol>
@@ -297,8 +324,8 @@
                         Nama otomatis disamarkan di pelacakan publik:
                     </p>
                     <div class="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#0B5338]/15 bg-[#EDF7F2] px-3.5 py-2.5">
-                        <span class="font-code text-[0.82rem] font-semibold text-[#083D29]" x-text="maskedPreview() + (anonymousMode ? ' (Anonim)' : '')"></span>
-                        <span class="rounded-md bg-white px-2 py-0.5 text-[0.7rem] font-semibold text-[#0B5338] shadow-2xs">Terenkripsi</span>
+                        <span class="font-code text-[0.82rem] font-semibold text-[#083D29]" x-text="maskedPreview()"></span>
+                        <span class="btn-gov !rounded-md px-2 py-0.5 text-[0.7rem] font-semibold">Terenkripsi</span>
                     </div>
                 </div>
             </aside>

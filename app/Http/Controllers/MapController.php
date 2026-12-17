@@ -257,6 +257,62 @@ class MapController extends Controller
     }
 
     /**
+     * Resolve a multi-step service journey for a query and city (used by Diagnose flow).
+     */
+    public function journeyForQuery(string $query, string $city = 'Semarang'): ?array
+    {
+        $rawQ = trim($query);
+        if ($rawQ === '') {
+            return null;
+        }
+
+        $detectedCity = $this->serviceSearch->detectCityFromQuery($rawQ);
+        $targetCity = $detectedCity ?? $city;
+
+        $offices = PublicOffice::where('city', $targetCity)->get();
+        if ($offices->isEmpty()) {
+            $targetCity = 'Semarang';
+            $offices = PublicOffice::where('city', $targetCity)->get();
+        }
+        if ($offices->isEmpty()) {
+            return null;
+        }
+
+        $refLat = (float) $offices->avg('latitude');
+        $refLng = (float) $offices->avg('longitude');
+
+        $withDistance = $offices->map(function (PublicOffice $office) use ($refLat, $refLng) {
+            return [
+                'model' => $office,
+                'distance_km' => $this->haversineKm($refLat, $refLng, $office->latitude, $office->longitude),
+            ];
+        })->sortBy('distance_km')->values();
+
+        $intent = $this->serviceSearch->detectIntent($rawQ);
+        $journey = $this->serviceSearch->buildJourney($intent, $withDistance, $targetCity, 'city_center');
+        if ($journey === null || empty($journey['steps'])) {
+            return null;
+        }
+
+        $stepsWithOffice = array_values(array_filter(
+            $journey['steps'],
+            fn (array $step) => ! empty($step['office'])
+        ));
+        if ($stepsWithOffice === []) {
+            return null;
+        }
+
+        foreach ($stepsWithOffice as $idx => &$step) {
+            $step['step'] = $idx + 1;
+        }
+        unset($step);
+
+        $journey['steps'] = $stepsWithOffice;
+
+        return $journey;
+    }
+
+    /**
      * Fetch fresh Google Maps Platform Places (New) details & photos for a specific office on demand.
      * Only stores allowed `provider_place_id`; never caches prohibited photo binaries permanently.
      */

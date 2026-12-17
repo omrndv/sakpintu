@@ -36,6 +36,9 @@
                 'filter_group' => $filterGroup,
                 'office_name' => $t->office_name,
                 'city' => $t->city,
+                'office_display' => ($t->city && ! str_contains(mb_strtolower($t->office_name), mb_strtolower($t->city)))
+                    ? $t->office_name . ' - ' . $t->city
+                    : $t->office_name,
                 'service_name' => $t->service?->short_name ?? 'Layanan Publik',
                 'created_label' => $t->created_at->translatedFormat('d M Y'),
                 'created_time' => $t->created_at->format('H:i'),
@@ -67,7 +70,7 @@
                 this.selectedId = id;
             }
         }"
-        class="mx-auto w-full max-w-6xl space-y-6 p-4 sm:p-6"
+        class="mx-auto w-full max-w-[1280px] space-y-6 px-4 py-6 sm:px-6 lg:px-8"
     >
         @if (session('ticket_success'))
             <div class="animate-fade-up rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[0.875rem] font-semibold text-emerald-900">
@@ -76,7 +79,7 @@
         @endif
 
         <!-- Page Header -->
-        <header class="flex flex-wrap items-start justify-between gap-4">
+        <header class="no-print flex flex-wrap items-start justify-between gap-4">
             <div class="space-y-1">
                 <h1 class="text-[1.45rem] leading-tight font-bold tracking-[-0.025em] text-[#111827] sm:text-[1.75rem]">
                     Tiket Laporan &amp; Pengaduan
@@ -88,7 +91,7 @@
         </header>
 
         <!-- Search + Filter Row -->
-        <div class="space-y-3">
+        <div class="no-print space-y-3">
             <form action="{{ route('portal.warga.tickets') }}" method="GET">
                 <div class="flex items-center gap-2 rounded-2xl border border-black/[0.08] bg-white p-2 shadow-2xs transition-colors focus-within:border-[#0B5338]">
                     <i data-lucide="search" class="ml-2.5 h-4 w-4 shrink-0 text-[#9CA3AF]"></i>
@@ -226,7 +229,7 @@
             </section>
         @else
             <!-- MASTER-DETAIL SPLIT VIEW (Readable & Calm for All Ages) -->
-            <div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+            <div class="no-print grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
                 <!-- Left Column: Ticket List -->
                 <div class="space-y-3 lg:col-span-7">
                     @foreach ($displayTickets as $ticket)
@@ -260,7 +263,11 @@
                             </div>
 
                             <h2 class="mt-3 text-[1rem] leading-snug font-bold text-[#111827]">
-                                {{ $ticket->office_name }} - {{ $ticket->city }}
+                                @if ($ticket->city && ! str_contains(mb_strtolower($ticket->office_name), mb_strtolower($ticket->city)))
+                                    {{ $ticket->office_name }} - {{ $ticket->city }}
+                                @else
+                                    {{ $ticket->office_name }}
+                                @endif
                             </h2>
                             <p class="mt-1 text-[0.82rem] text-[#6B7280]">
                                 {{ $ticket->service?->short_name ?? 'Layanan Publik' }} • {{ $ticket->created_at->translatedFormat('d M Y') }}
@@ -274,12 +281,19 @@
                     <template x-if="selectedTicket">
                         <div class="rounded-2xl border border-black/[0.08] bg-white p-5 shadow-2xs sm:p-6 space-y-5">
                             <!-- Top Code & Masked Name -->
-                            <div class="flex items-start justify-between gap-3">
+                            <div class="flex flex-wrap items-start justify-between gap-3">
                                 <div>
                                     <p class="text-[0.7rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Detail Pelacakan</p>
                                     <p class="font-code mt-1 text-[1.15rem] font-bold text-[#111827]" x-text="'#' + selectedTicket.ticket_code"></p>
                                 </div>
-                                <span class="font-code rounded-lg border border-[#0B5338]/15 bg-[#EDF7F2] px-2.5 py-1 text-[0.74rem] font-semibold text-[#0B5338]" x-text="selectedTicket.reporter_display"></span>
+                                <div class="inline-flex items-center gap-1.5 rounded-lg border border-[#007E44]/20 bg-[#EDF7F2] px-2.5 py-1 text-[0.72rem] font-semibold text-[#006636]">
+                                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                    <span class="font-code" x-text="selectedTicket.reporter_display"></span>
+                                    <span class="text-[#006636]/75">&middot; Disamarkan di publik</span>
+                                </div>
                             </div>
 
                             <!-- Fee Comparison Box -->
@@ -320,45 +334,76 @@
                                 <p class="text-[0.7rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Progres Penanganan</p>
 
                                 <ol class="mt-3 space-y-3 text-[0.84rem]">
-                                    <template x-if="selectedTicket.status_step >= 5">
-                                        <li class="flex items-start justify-between gap-2">
-                                            <div class="flex items-start gap-2.5">
-                                                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#10B981]"></span>
-                                                <div>
-                                                    <p class="font-semibold text-[#111827]" x-text="selectedTicket.status === 'rejected' ? 'Ditolak / Data Kurang' : 'Selesai Ditindaklanjuti'"></p>
-                                                    <p x-show="selectedTicket.agency_response" class="mt-0.5 text-[0.78rem] text-[#4B5563]" x-text="selectedTicket.agency_response"></p>
-                                                </div>
+                                    <!-- Step 4: Selesai & Pemulihan Hak -->
+                                    <li class="flex items-start justify-between gap-2">
+                                        <div class="flex items-start gap-2.5">
+                                            <span
+                                                class="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+                                                :class="selectedTicket.status_step >= 5 ? (selectedTicket.status === 'rejected' ? 'bg-[#DC2626]' : 'bg-[#10B981]') : 'bg-[#D1D5DB]'"
+                                            ></span>
+                                            <div>
+                                                <p
+                                                    class="font-semibold"
+                                                    :class="selectedTicket.status_step >= 5 ? 'text-[#111827]' : 'text-[#9CA3AF]'"
+                                                    x-text="selectedTicket.status_step >= 5 ? (selectedTicket.status === 'rejected' ? 'Ditolak / Data Kurang' : 'Selesai & Pemulihan Hak') : 'Selesai & Pemulihan Hak'"
+                                                ></p>
+                                                <p x-show="selectedTicket.status_step >= 5 && selectedTicket.agency_response" class="mt-0.5 text-[0.78rem] text-[#4B5563]" x-text="selectedTicket.agency_response"></p>
                                             </div>
-                                            <span class="font-mono-num shrink-0 text-[0.74rem] text-[#6B7280]" x-text="selectedTicket.updated_label"></span>
-                                        </li>
-                                    </template>
+                                        </div>
+                                        <span
+                                            class="font-mono-num shrink-0 text-[0.74rem]"
+                                            :class="selectedTicket.status_step >= 5 ? 'text-[#6B7280]' : 'text-[#9CA3AF]'"
+                                            x-text="selectedTicket.status_step >= 5 ? selectedTicket.updated_label : 'Menunggu'"
+                                        ></span>
+                                    </li>
 
-                                    <template x-if="selectedTicket.status_step >= 3">
-                                        <li class="flex items-start justify-between gap-2">
-                                            <div class="flex items-start gap-2.5">
-                                                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#10B981]"></span>
-                                                <div>
-                                                    <p class="font-semibold text-[#111827]" x-text="selectedTicket.agency_label ? 'Diteruskan ke ' + selectedTicket.agency_label : 'Proses Investigasi Instansi'"></p>
-                                                    <p x-show="selectedTicket.agency_response && selectedTicket.status_step < 5" class="mt-0.5 text-[0.78rem] text-[#4B5563]" x-text="selectedTicket.agency_response"></p>
-                                                </div>
+                                    <!-- Step 3: Tindak Lanjut Instansi -->
+                                    <li class="flex items-start justify-between gap-2">
+                                        <div class="flex items-start gap-2.5">
+                                            <span
+                                                class="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+                                                :class="selectedTicket.status_step >= 3 ? 'bg-[#10B981]' : 'bg-[#D1D5DB]'"
+                                            ></span>
+                                            <div>
+                                                <p
+                                                    class="font-semibold"
+                                                    :class="selectedTicket.status_step >= 3 ? 'text-[#111827]' : 'text-[#9CA3AF]'"
+                                                    x-text="selectedTicket.status_step >= 3 ? (selectedTicket.agency_label ? 'Diteruskan ke ' + selectedTicket.agency_label : 'Tindak Lanjut Instansi') : 'Tindak Lanjut Instansi'"
+                                                ></p>
+                                                <p x-show="selectedTicket.status_step >= 3 && selectedTicket.status_step < 5 && selectedTicket.agency_response" class="mt-0.5 text-[0.78rem] text-[#4B5563]" x-text="selectedTicket.agency_response"></p>
                                             </div>
-                                            <span class="font-mono-num shrink-0 text-[0.74rem] text-[#6B7280]" x-text="selectedTicket.updated_label"></span>
-                                        </li>
-                                    </template>
+                                        </div>
+                                        <span
+                                            class="font-mono-num shrink-0 text-[0.74rem]"
+                                            :class="selectedTicket.status_step >= 3 ? 'text-[#6B7280]' : 'text-[#9CA3AF]'"
+                                            x-text="selectedTicket.status_step >= 3 ? selectedTicket.updated_label : 'Berikutnya'"
+                                        ></span>
+                                    </li>
 
-                                    <template x-if="selectedTicket.status_step >= 2">
-                                        <li class="flex items-start justify-between gap-2">
-                                            <div class="flex items-start gap-2.5">
-                                                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#10B981]"></span>
-                                                <div>
-                                                    <p class="font-semibold text-[#111827]">Bukti Terverifikasi CS</p>
-                                                    <p x-show="selectedTicket.cs_note" class="mt-0.5 text-[0.78rem] text-[#4B5563]" x-text="selectedTicket.cs_note"></p>
-                                                </div>
+                                    <!-- Step 2: Verifikasi CS -->
+                                    <li class="flex items-start justify-between gap-2">
+                                        <div class="flex items-start gap-2.5">
+                                            <span
+                                                class="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+                                                :class="selectedTicket.status_step >= 2 ? 'bg-[#10B981]' : 'bg-amber-400 ring-2 ring-amber-400/25'"
+                                            ></span>
+                                            <div>
+                                                <p
+                                                    class="font-semibold"
+                                                    :class="selectedTicket.status_step >= 2 ? 'text-[#111827]' : 'text-[#4B5563]'"
+                                                    x-text="selectedTicket.status_step >= 2 ? 'Bukti Terverifikasi CS' : 'Verifikasi CS (Maks. 1×24 Jam)'"
+                                                ></p>
+                                                <p x-show="selectedTicket.status_step >= 2 && selectedTicket.cs_note" class="mt-0.5 text-[0.78rem] text-[#4B5563]" x-text="selectedTicket.cs_note"></p>
                                             </div>
-                                            <span class="font-mono-num shrink-0 text-[0.74rem] text-[#6B7280]">Terverifikasi</span>
-                                        </li>
-                                    </template>
+                                        </div>
+                                        <span
+                                            class="font-mono-num shrink-0 text-[0.74rem]"
+                                            :class="selectedTicket.status_step >= 2 ? 'text-[#6B7280]' : 'text-amber-700 font-medium'"
+                                            x-text="selectedTicket.status_step >= 2 ? 'Terverifikasi' : 'Sedang Antre'"
+                                        ></span>
+                                    </li>
 
+                                    <!-- Step 1: Tiket Terbit & Terenkripsi -->
                                     <li class="flex items-start justify-between gap-2">
                                         <div class="flex items-start gap-2.5">
                                             <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#10B981]"></span>
@@ -368,10 +413,145 @@
                                     </li>
                                 </ol>
                             </div>
+
+                            <!-- Official Ticket Proof Print/Download Action -->
+                            <div class="no-print flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-4">
+                                <span class="text-[0.74rem] text-[#6B7280]">Arsip resmi pelapor terenkripsi</span>
+                                <button
+                                    type="button"
+                                    onclick="window.print()"
+                                    class="inline-flex items-center gap-1.5 rounded-[0.625rem] border border-[#007E44]/20 bg-gradient-to-b from-[#F2FBF6] to-[#E2F5EB] px-3 py-1.5 text-[0.76rem] font-semibold text-[#006636] transition-all hover:from-[#E5F7ED] hover:to-[#D0EEDF]"
+                                >
+                                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                                        <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+                                        <rect x="6" y="14" width="12" height="8" rx="1" />
+                                    </svg>
+                                    <span>Unduh Bukti Tiket (PDF)</span>
+                                </button>
+                            </div>
                         </div>
                     </template>
                 </aside>
             </div>
         @endif
+
+        <!-- OFFICIAL A4 PRINTABLE TICKET RECEIPT (Hidden on screen, clean official document on Print / Save as PDF) -->
+        <template x-if="selectedTicket">
+            <section aria-label="Tanda Bukti Resmi Pengaduan" class="hidden print:block print-sheet text-[#111827]">
+                <!-- Official Letterhead / Kop -->
+                <div class="flex items-center justify-between border-b-2 border-[#0F4C3A] pb-3">
+                    <div class="flex items-center gap-3">
+                        <img
+                            src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
+                            alt="Logo SAKPINTU"
+                            class="h-10 w-10 shrink-0 rounded-lg object-contain"
+                        >
+                        <div>
+                            <p class="text-[1.1rem] font-extrabold tracking-tight text-[#0F4C3A]">SAKPINTU</p>
+                            <p class="text-[0.72rem] font-medium text-[#4B5563]">Sistem Asistensi Pelayanan Publik Terpadu</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[0.66rem] font-bold tracking-[0.08em] text-[#6B7280] uppercase">Tanda Bukti Pengaduan Resmi</p>
+                        <p class="font-code mt-0.5 text-[1.1rem] font-bold text-[#111827]" x-text="'#' + selectedTicket.ticket_code"></p>
+                    </div>
+                </div>
+
+                <!-- Status & Privacy Banner -->
+                <div class="mt-3 flex items-center justify-between gap-4 rounded-lg border border-[#007E44]/25 bg-[#EDF7F2] px-3.5 py-2">
+                    <div class="text-[0.78rem]">
+                        <span class="text-[#4B5563]">Status: </span>
+                        <strong class="text-[#0F4C3A]" x-text="selectedTicket.status_label"></strong>
+                    </div>
+                    <span class="font-code shrink-0 text-[0.72rem] font-semibold text-[#006636]">
+                        Identitas Terenkripsi &middot; Disamarkan di Publik
+                    </span>
+                </div>
+
+                <!-- Structured Metadata Table -->
+                <div class="mt-3.5 overflow-hidden rounded-lg border border-black/15">
+                    <table class="w-full border-collapse text-left text-[0.8rem]">
+                        <tbody>
+                            <tr class="border-b border-black/10">
+                                <th class="w-48 bg-[#F9FAFB] px-3.5 py-2 font-semibold text-[#4B5563]">Kode Tiket</th>
+                                <td class="font-code px-3.5 py-2 font-bold text-[#111827]" x-text="selectedTicket.ticket_code"></td>
+                            </tr>
+                            <tr class="border-b border-black/10">
+                                <th class="bg-[#F9FAFB] px-3.5 py-2 font-semibold text-[#4B5563]">Tanggal &amp; Waktu Lapor</th>
+                                <td class="px-3.5 py-2 text-[#111827]" x-text="selectedTicket.created_label + ' · ' + selectedTicket.created_time + ' WIB'"></td>
+                            </tr>
+                            <tr class="border-b border-black/10">
+                                <th class="bg-[#F9FAFB] px-3.5 py-2 font-semibold text-[#4B5563]">Pelapor</th>
+                                <td class="px-3.5 py-2 font-medium text-[#111827]" x-text="selectedTicket.reporter_display"></td>
+                            </tr>
+                            <tr class="border-b border-black/10">
+                                <th class="bg-[#F9FAFB] px-3.5 py-2 font-semibold text-[#4B5563]">Instansi / Loket Terlapor</th>
+                                <td class="px-3.5 py-2 font-semibold text-[#111827]" x-text="selectedTicket.office_display"></td>
+                            </tr>
+                            <tr>
+                                <th class="bg-[#F9FAFB] px-3.5 py-2 font-semibold text-[#4B5563]">Jenis Layanan</th>
+                                <td class="px-3.5 py-2 text-[#111827]" x-text="selectedTicket.service_name"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Fee Audit Summary -->
+                <div class="mt-3 grid grid-cols-2 gap-3.5">
+                    <div class="rounded-lg border border-black/15 bg-[#F9FAFB] p-3">
+                        <p class="text-[0.68rem] font-semibold tracking-wider text-[#6B7280] uppercase">Tarif Resmi Negara</p>
+                        <p class="font-mono-num mt-0.5 text-[1.05rem] font-bold text-[#0B5338]" x-text="selectedTicket.official_fee_fmt"></p>
+                    </div>
+                    <div class="rounded-lg border border-black/15 bg-[#F9FAFB] p-3">
+                        <p class="text-[0.68rem] font-semibold tracking-wider text-[#6B7280] uppercase">Selisih Indikasi Pungli</p>
+                        <p class="font-mono-num mt-0.5 text-[1.05rem] font-bold" :class="selectedTicket.pungli_delta > 0 ? 'text-[#D4351C]' : 'text-[#0B5338]'" x-text="selectedTicket.pungli_delta_fmt"></p>
+                    </div>
+                </div>
+
+                <!-- Chronology -->
+                <div class="mt-3.5">
+                    <p class="text-[0.68rem] font-bold tracking-[0.06em] text-[#4B5563] uppercase">Kronologi Laporan</p>
+                    <div class="mt-1 rounded-lg border border-black/15 p-3 text-[0.8rem] leading-relaxed text-[#111827]">
+                        <p x-show="selectedTicket.can_view_private && selectedTicket.chronology" x-text="selectedTicket.chronology"></p>
+                        <p x-show="!selectedTicket.can_view_private" class="italic text-[#6B7280]">
+                            Kronologi terperinci disembunyikan pada salinan publik demi perlindungan privasi pelapor.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Official Timeline -->
+                <div class="mt-3.5">
+                    <p class="text-[0.68rem] font-bold tracking-[0.06em] text-[#4B5563] uppercase">Riwayat Progres Penanganan</p>
+                    <ol class="mt-1.5 space-y-1.5 rounded-lg border border-black/15 p-3 text-[0.78rem]">
+                        <li class="flex items-center justify-between border-b border-black/5 pb-1.5">
+                            <span class="font-semibold text-[#111827]">1. Tiket Terbit &amp; Terenkripsi</span>
+                            <span class="font-mono-num text-[#4B5563]" x-text="selectedTicket.created_label + ' · ' + selectedTicket.created_time"></span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-black/5 pb-1.5">
+                            <span :class="selectedTicket.status_step >= 2 ? 'font-semibold text-[#111827]' : 'text-[#6B7280]'">2. Verifikasi CS (Maks. 1×24 Jam)</span>
+                            <span class="font-mono-num text-[#4B5563]" x-text="selectedTicket.status_step >= 2 ? 'Terverifikasi' : 'Menunggu'"></span>
+                        </li>
+                        <li class="flex items-center justify-between border-b border-black/5 pb-1.5">
+                            <span :class="selectedTicket.status_step >= 3 ? 'font-semibold text-[#111827]' : 'text-[#6B7280]'" x-text="selectedTicket.agency_label ? '3. Tindak Lanjut (' + selectedTicket.agency_label + ')' : '3. Tindak Lanjut Instansi'"></span>
+                            <span class="font-mono-num text-[#4B5563]" x-text="selectedTicket.status_step >= 3 ? selectedTicket.updated_label : 'Menunggu'"></span>
+                        </li>
+                        <li class="flex items-center justify-between">
+                            <span :class="selectedTicket.status_step >= 5 ? 'font-semibold text-[#111827]' : 'text-[#6B7280]'">4. Selesai &amp; Pemulihan Hak</span>
+                            <span class="font-mono-num text-[#4B5563]" x-text="selectedTicket.status_step >= 5 ? selectedTicket.updated_label : 'Menunggu'"></span>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Official Verification Footer -->
+                <div class="mt-4 flex items-end justify-between border-t border-black/15 pt-3 text-[0.7rem] text-[#6B7280]">
+                    <div>
+                        <p class="font-semibold text-[#111827]">Dokumen Sah Dihasilkan Secara Elektronik oleh SAKPINTU</p>
+                        <p class="mt-0.5">Verifikasi keaslian tiket di portal resmi <span class="font-code">/portal-warga/tiket</span> menggunakan kode <strong x-text="selectedTicket.ticket_code"></strong>.</p>
+                    </div>
+                    <p class="font-code shrink-0 text-right">SAKPINTU-ARCHIVE</p>
+                </div>
+            </section>
+        </template>
     </div>
 @endsection
