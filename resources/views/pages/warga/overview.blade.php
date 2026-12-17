@@ -23,6 +23,17 @@
         $greenExamples = $greenOffices->take(2)->pluck('name')->implode(', ') ?: 'MPP & Disdukcapil';
         $yellowExamples = $yellowOffices->take(2)->pluck('name')->implode(', ') ?: 'Polsek & Satpas';
         $redExamples = $redOffices->take(2)->pluck('name')->implode(', ') ?: 'Loket rawan pungli';
+        $featuredOffice = $offices->first(fn ($o) => $o->type === 'mpp' && str_contains(mb_strtolower($o->city), 'semarang'))
+            ?? $offices->firstWhere('type', 'mpp')
+            ?? $offices->first();
+
+        $mobileServices = [
+            ['label' => 'SIM', 'icon' => 'car', 'bg' => 'bg-[#EFF6FF] text-[#2563EB] border-[#DBEAFE]', 'href' => route('portal.warga.diagnose', ['q' => 'SIM'])],
+            ['label' => 'Paspor', 'icon' => 'book-open', 'bg' => 'bg-[#ECFDF5] text-[#059669] border-[#D1FAE5]', 'href' => route('portal.warga.diagnose', ['q' => 'Paspor'])],
+            ['label' => 'KTP', 'icon' => 'id-card', 'bg' => 'bg-[#F5F3FF] text-[#7C3AED] border-[#EDE9FE]', 'href' => route('portal.warga.diagnose', ['q' => 'KTP'])],
+            ['label' => 'SKCK', 'icon' => 'shield-check', 'bg' => 'bg-[#FFFBEB] text-[#D97706] border-[#FEF3C7]', 'href' => route('portal.warga.diagnose', ['q' => 'SKCK'])],
+            ['label' => 'NIB UMKM', 'icon' => 'building-2', 'bg' => 'bg-[#F0FDFA] text-[#0F766E] border-[#CCFBF1]', 'href' => route('portal.warga.diagnose', ['q' => 'NIB UMKM'])],
+        ];
 
         $quickShortcuts = [
             ['label' => 'Cek Syarat', 'icon' => 'compass', 'href' => route('portal.warga.diagnose'), 'accent' => false, 'guide' => null],
@@ -65,7 +76,218 @@
         </div>
     @endif
 
-    <div class="mx-auto w-full max-w-[1280px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+    {{-- =====================================================================
+         MOBILE ANDROID-APP EXPERIENCE (< lg / < 1024px)
+    ===================================================================== --}}
+    <div
+        x-data="{
+            slide: 0,
+            slides: [
+                {
+                    title: 'Layanan Publik Kini Lebih Dekat!',
+                    subtitle: 'Akses mudah, cepat, dan bebas pungli.',
+                    href: '{{ route('portal.warga.diagnose') }}'
+                },
+                {
+                    title: 'Cek Tarif Resmi & Radar Pungli',
+                    subtitle: 'Pantau skor kebersihan {{ $offices->count() }} instansi.',
+                    href: '{{ route('portal.warga.radar') }}'
+                },
+                {
+                    title: 'Laporkan Pungli Secara Aman',
+                    subtitle: 'Identitas pelapor disamarkan otomatis.',
+                    href: '{{ route('portal.warga.create') }}'
+                }
+            ]
+        }"
+        class="space-y-4 px-4 pt-3 pb-24 lg:hidden"
+    >
+        {{-- Mode Lansia Active Banner (Mobile) --}}
+        <div
+            x-show="modeLansia"
+            x-cloak
+            class="flex items-center justify-between gap-2 rounded-2xl bg-[#0F4C3A] px-4 py-3 text-white"
+        >
+            <p class="text-xs font-medium"><strong>Mode Lansia Aktif</strong> · Teks &amp; kontras diperbesar</p>
+            <button type="button" @click="toggleLansia(false)" class="shrink-0 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-semibold">
+                Matikan
+            </button>
+        </div>
+
+        {{-- 1. Native App Search Bar --}}
+        <form action="{{ route('portal.warga.diagnose') }}" method="GET">
+            <div class="flex items-center gap-2 rounded-2xl border border-black/[0.08] bg-white p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Cari instansi, layanan, atau lokasi..."
+                    class="w-full border-0 bg-transparent pl-3 text-[0.86rem] text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none"
+                >
+                <button
+                    type="submit"
+                    aria-label="Cari layanan"
+                    class="btn-gov flex h-10 w-10 shrink-0 items-center justify-center !rounded-xl !p-0"
+                >
+                    <i data-lucide="search" class="h-4 w-4 text-white"></i>
+                </button>
+            </div>
+        </form>
+
+        {{-- 2. 5 Pastel Squircle Shortcuts (SIM, Paspor, KTP, SKCK, NIB UMKM) --}}
+        <section aria-label="Layanan Populer">
+            <div class="grid grid-cols-5 gap-2">
+                @foreach ($mobileServices as $ms)
+                    <a href="{{ $ms['href'] }}" class="group flex flex-col items-center gap-1.5 text-center transition-transform active:scale-95">
+                        <span class="flex h-12 w-12 items-center justify-center rounded-[15px] border {{ $ms['bg'] }} shadow-[0_2px_6px_rgba(0,0,0,0.03)]">
+                            <i data-lucide="{{ $ms['icon'] }}" class="h-5 w-5 stroke-[2]"></i>
+                        </span>
+                        <span class="text-[11px] leading-tight font-semibold text-[#161B18]">{{ $ms['label'] }}</span>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+
+        {{-- 3. Compact Green App Banner Carousel + Flush-Bottom Sage Arch Citizen --}}
+        <section aria-label="Sorotan Layanan">
+            <div class="warga-hero-banner-bg relative overflow-hidden rounded-2xl px-4 pt-4 text-white shadow-[0_10px_26px_-8px_rgba(15,76,58,0.36)]">
+                <div class="grid grid-cols-12 items-end gap-2">
+                    <div class="z-10 col-span-7 space-y-1.5 pb-4">
+                        <h2 class="text-[1.08rem] leading-snug font-bold tracking-tight text-white" x-text="slides[slide].title"></h2>
+                        <p class="lansia-scale-text text-[11.5px] leading-relaxed text-white/85" x-text="slides[slide].subtitle"></p>
+                        <div class="pt-1">
+                            <a
+                                :href="slides[slide].href"
+                                class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0F4C3A] shadow-sm transition-transform active:scale-95"
+                                aria-label="Buka layanan"
+                            >
+                                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="relative col-span-5 flex h-[142px] items-end justify-center self-end">
+                        <div aria-hidden="true" class="absolute inset-x-0.5 bottom-0 h-[120px] rounded-t-full border-x border-t border-white/50 bg-[#E7F0EA]"></div>
+                        <img
+                            src="{{ asset('images/sakpintu/portal-warga-citizen.webp') }}"
+                            alt="Warga SAKPINTU"
+                            width="636"
+                            height="766"
+                            class="relative z-10 h-[138px] w-auto select-none object-contain object-bottom drop-shadow-md"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            {{-- Carousel Dots --}}
+            <div class="mt-2.5 flex items-center justify-center gap-1.5">
+                <template x-for="(s, idx) in slides" :key="idx">
+                    <button
+                        type="button"
+                        @click="slide = idx"
+                        :aria-label="'Slide ' + (idx + 1)"
+                        :class="slide === idx ? 'w-5 bg-[#006636]' : 'w-1.5 bg-[#D1D5DB]'"
+                        class="h-1.5 rounded-full transition-all"
+                    ></button>
+                </template>
+            </div>
+        </section>
+
+        {{-- 4. Instansi Terpantau / Terdekat --}}
+        @if ($featuredOffice)
+            <section aria-label="Instansi Terpantau" class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-[0.95rem] font-bold text-[#111827]">Instansi Terdekat</h3>
+                    <a href="{{ route('portal.warga.maps') }}" class="inline-flex items-center gap-1 text-[0.78rem] font-semibold text-[#006636]">
+                        <span>Lihat Semua</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+
+                {{-- Office Card --}}
+                <a
+                    href="{{ route('portal.warga.maps') }}"
+                    class="flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white p-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-transform active:scale-[0.99]"
+                >
+                    <div class="relative flex h-20 w-20 shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl border border-[#007E44]/15 bg-gradient-to-br from-[#EDF7F2] to-[#D4EBDD] text-[#0F4C3A]">
+                        <i data-lucide="building-2" class="h-7 w-7 stroke-[1.75]"></i>
+                        <span class="mt-1 rounded bg-white/85 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#006636]">
+                            {{ strtoupper($featuredOffice->type ?: 'MPP') }}
+                        </span>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-1">
+                        <p class="line-clamp-2 text-[0.86rem] leading-snug font-bold text-[#111827]">
+                            {{ $featuredOffice->name }}
+                        </p>
+                        <p class="truncate text-[0.72rem] text-[#6B7280]">
+                            {{ $featuredOffice->address ?: $featuredOffice->city }}
+                        </p>
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <span class="font-mono-num rounded-full bg-[#EDF7F2] px-2 py-0.5 text-[10.5px] font-bold text-[#006636]">
+                                {{ $featuredOffice->clean_rate }}% Bersih
+                            </span>
+                            <span class="rounded-full bg-[#E8F3EE] px-2 py-0.5 text-[10.5px] font-semibold text-[#0F4C3A]">
+                                Buka
+                            </span>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-[#9CA3AF]"></i>
+                </a>
+
+                {{-- Route Action Strip --}}
+                <a
+                    href="{{ route('portal.warga.maps') }}"
+                    class="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-3.5 py-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] active:scale-[0.99] transition-transform"
+                >
+                    <div class="flex min-w-0 items-center gap-3">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EDF7F2] text-[#006636]">
+                            <i data-lucide="map-pin" class="h-4 w-4"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-[0.82rem] font-bold text-[#111827]">Ikuti rute menuju lokasi</p>
+                            <p class="truncate text-[0.72rem] text-[#6B7280]">{{ $offices->count() }} instansi terpantau di Peta Loket</p>
+                        </div>
+                    </div>
+                    <span class="btn-gov flex h-8 w-8 shrink-0 items-center justify-center !rounded-full !p-0">
+                        <i data-lucide="arrow-right" class="h-4 w-4 text-white"></i>
+                    </span>
+                </a>
+            </section>
+        @endif
+
+        {{-- 5. Quick Actions Grid (Buat Laporan & Tiket + Titip Urus Lansia) --}}
+        <section aria-label="Aksi Cepat Warga" class="grid grid-cols-2 gap-2.5">
+            <a
+                href="{{ route('portal.warga.create') }}"
+                class="flex items-center gap-2.5 rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
+            >
+                <span class="btn-gov flex h-9 w-9 shrink-0 items-center justify-center !rounded-xl !p-0">
+                    <i data-lucide="plus" class="h-4 w-4 text-white"></i>
+                </span>
+                <div class="min-w-0">
+                    <p class="text-[0.8rem] font-bold text-[#111827]">Buat Laporan</p>
+                    <p class="truncate text-[0.68rem] text-[#6B7280]">{{ $totalMyTickets }} tiket Anda</p>
+                </div>
+            </a>
+
+            <a
+                href="{{ route('family.show', ['token' => 'demo-lansia-mpp']) }}"
+                class="flex items-center gap-2.5 rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
+            >
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EDF7F2] text-[#006636]">
+                    <i data-lucide="heart-handshake" class="h-4 w-4"></i>
+                </span>
+                <div class="min-w-0">
+                    <p class="text-[0.8rem] font-bold text-[#111827]">Titip Lansia</p>
+                    <p class="truncate text-[0.68rem] text-[#6B7280]">Jawa · Sunda · ID</p>
+                </div>
+            </a>
+        </section>
+    </div>
+
+    {{-- =====================================================================
+         DESKTOP PORTAL OVERVIEW (>= lg / >= 1024px)
+    ===================================================================== --}}
+    <div class="mx-auto hidden w-full max-w-[1280px] space-y-6 px-4 py-6 sm:px-6 lg:block lg:px-8">
         {{-- Mode Lansia Active Banner --}}
         <div
             x-show="modeLansia"

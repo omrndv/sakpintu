@@ -19,7 +19,7 @@
     @open-saka-assistant.window="openPanel('ai')"
     @toggle-saka-voice.window="toggleLiveVoice()"
     :class="panelOpen ? 'z-[9996]' : 'z-40'"
-    class="no-print fixed right-4 bottom-[4.75rem] max-w-[95vw] sm:right-6 lg:right-6 lg:bottom-6"
+    class="no-print fixed right-4 bottom-[5.5rem] max-w-[95vw] sm:right-6 lg:right-6 lg:bottom-6"
 >
     @unless ($isMapsPage)
         <!-- 1. CLEAN SINGLE FLOATING LAUNCHER (Compact 48px FAB on Mobile to avoid overlap, Full Pill on sm+) -->
@@ -125,8 +125,7 @@
         x-transition:enter="transition ease-out duration-200"
         x-transition:enter-start="opacity-0 translate-y-3 scale-95"
         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-        x-sheet-dismiss="closePanel()"
-        class="flex h-[580px] max-h-[85dvh] w-[460px] max-w-[95vw] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl sm:w-[480px]"
+        class="flex h-[62dvh] max-h-[440px] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl sm:h-[580px] sm:max-h-[85dvh] sm:w-[480px]"
     >
         <!-- 1. HEADER UTAMA (Hijau Emerald Tua #0B5338) -->
         <div

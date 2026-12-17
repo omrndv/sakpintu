@@ -17,6 +17,42 @@ use Illuminate\View\View;
 
 class AdminPortalController extends Controller
 {
+    private function ticketQueryForUser(User $user)
+    {
+        $query = PungliTicket::with(['service', 'office', 'csHandler', 'agencyHandler'])->latest();
+        if ($user->isAgency()) {
+            $query->where('target_agency_type', $user->agency_type);
+        }
+
+        return $query;
+    }
+
+    private function prioritizedTickets($tickets)
+    {
+        return $tickets->sortBy(function ($tk) {
+            $rank = match ($tk->status) {
+                'submitted' => 0,
+                'verified_cs' => 1,
+                'assigned_agency', 'in_progress' => 2,
+                'resolved' => 3,
+                default => 4,
+            };
+
+            return [$rank, -($tk->created_at?->timestamp ?? 0)];
+        })->values();
+    }
+
+    private function sharedAdminContext(User $user): array
+    {
+        return [
+            'user' => $user,
+            'waitingChatCount' => ChatSession::where('status', 'waiting_cs')->count(),
+            'ticketsCount' => $this->ticketQueryForUser($user)->count(),
+            'officesCount' => $user->isSuperAdmin() ? PublicOffice::count() : 0,
+            'usersCount' => $user->isSuperAdmin() ? User::count() : 0,
+        ];
+    }
+
     public function index(): View|RedirectResponse
     {
         $user = auth()->user();
@@ -27,22 +63,12 @@ class AdminPortalController extends Controller
             return redirect()->route('portal.warga');
         }
 
-        $ticketQuery = PungliTicket::with(['service', 'office', 'csHandler', 'agencyHandler'])->latest();
-        if ($user->isAgency()) {
-            $ticketQuery->where('target_agency_type', $user->agency_type);
-        }
-        $tickets = $ticketQuery->get();
+        $tickets = $this->ticketQueryForUser($user)->get();
 
-        $waitingChatCount = ChatSession::where('status', 'waiting_cs')->count();
-        $offices = $user->isSuperAdmin() ? PublicOffice::orderBy('city')->orderBy('name')->get() : collect();
-        $users = $user->isSuperAdmin() ? User::orderBy('role')->orderBy('name')->get() : collect();
-
-        return view('pages.portal-admin', [
-            'user' => $user,
+        return view('pages.admin.overview', array_merge($this->sharedAdminContext($user), [
+            'pageHeading' => 'Ringkasan',
             'tickets' => $tickets,
-            'waitingChatCount' => $waitingChatCount,
-            'offices' => $offices,
-            'users' => $users,
+            'prioritizedTickets' => $this->prioritizedTickets($tickets),
             'loketAlerts' => app(LoketTelemetryService::class)->cityAlerts(),
             'stats' => [
                 'total_tickets' => $tickets->count(),
@@ -50,7 +76,56 @@ class AdminPortalController extends Controller
                 'in_agency' => $tickets->whereIn('status', ['assigned_agency', 'in_progress'])->count(),
                 'resolved' => $tickets->where('status', 'resolved')->count(),
             ],
-        ]);
+        ]));
+    }
+
+    public function tickets(): View
+    {
+        $user = auth()->user();
+        $tickets = $this->ticketQueryForUser($user)->get();
+
+        return view('pages.admin.tickets', array_merge($this->sharedAdminContext($user), [
+            'pageHeading' => 'Tiket Laporan',
+            'prioritizedTickets' => $this->prioritizedTickets($tickets),
+            'stats' => [
+                'total_tickets' => $tickets->count(),
+                'pending_cs' => $tickets->where('status', 'submitted')->count(),
+                'in_agency' => $tickets->whereIn('status', ['assigned_agency', 'in_progress'])->count(),
+                'resolved' => $tickets->where('status', 'resolved')->count(),
+            ],
+        ]));
+    }
+
+    public function chat(): View
+    {
+        $user = auth()->user();
+        abort_unless($user && ($user->isCs() || $user->isSuperAdmin()), 403);
+
+        return view('pages.admin.chat', array_merge($this->sharedAdminContext($user), [
+            'pageHeading' => 'Live Chat CS',
+        ]));
+    }
+
+    public function radar(): View
+    {
+        $user = auth()->user();
+        abort_unless($user && $user->isSuperAdmin(), 403);
+
+        return view('pages.admin.radar', array_merge($this->sharedAdminContext($user), [
+            'pageHeading' => 'Skor Radar Peta',
+            'offices' => PublicOffice::orderBy('city')->orderBy('name')->get(),
+        ]));
+    }
+
+    public function users(): View
+    {
+        $user = auth()->user();
+        abort_unless($user && $user->isSuperAdmin(), 403);
+
+        return view('pages.admin.users', array_merge($this->sharedAdminContext($user), [
+            'pageHeading' => 'Role & Akun',
+            'users' => User::orderBy('role')->orderBy('name')->get(),
+        ]));
     }
 
     /**
@@ -190,22 +265,27 @@ class AdminPortalController extends Controller
         $user = auth()->user();
         abort_unless($user && ($user->isCs() || $user->isSuperAdmin()), 403);
 
-        $sessions = ChatSession::with(['assignedCs', 'messages' => fn ($q) => $q->latest('id')->limit(1)])
+        $sessions = ChatSession::with(['assignedCs', 'messages' => fn ($q) => $q->latest('id')->limit(10)])
             ->orderByRaw("CASE status WHEN 'waiting_cs' THEN 1 WHEN 'assigned_cs' THEN 2 WHEN 'bot' THEN 3 ELSE 4 END")
             ->orderByDesc('last_message_at')
             ->limit(30)
             ->get();
 
         return response()->json([
-            'sessions' => $sessions->map(fn (ChatSession $s) => [
-                'id' => $s->id,
-                'visitor_name' => $s->visitor_name,
-                'status' => $s->status,
-                'status_label' => $s->status_label,
-                'assigned_cs_name' => $s->assignedCs?->name,
-                'last_message' => $s->messages->first()?->body ?? '',
-                'last_time' => $s->last_message_at?->diffForHumans() ?? '-',
-            ])->values(),
+            'sessions' => $sessions->map(function (ChatSession $s) {
+                $citizenMsg = $s->messages->firstWhere('sender_type', 'user');
+                $fallbackMsg = $s->messages->first();
+
+                return [
+                    'id' => $s->id,
+                    'visitor_name' => $s->visitor_name,
+                    'status' => $s->status,
+                    'status_label' => $s->status_label,
+                    'assigned_cs_name' => $s->assignedCs?->name,
+                    'last_message' => $citizenMsg?->body ?? $fallbackMsg?->body ?? '',
+                    'last_time' => $s->last_message_at?->diffForHumans() ?? '-',
+                ];
+            })->values(),
         ]);
     }
 

@@ -128,6 +128,10 @@ Route::prefix('api/ai-assistant')->middleware('throttle:45,1')->group(function (
 // Fase 3: Portal Admin Multi-Role (Super Admin, CS, Instansi Kepolisian/Pemda/Imigrasi/Ombudsman)
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:super_admin,cs,agency'])->group(function () {
     Route::get('/', [AdminPortalController::class, 'index'])->name('portal');
+    Route::get('/tiket', [AdminPortalController::class, 'tickets'])->name('tickets');
+    Route::get('/chat', [AdminPortalController::class, 'chat'])->middleware('role:super_admin,cs')->name('chat');
+    Route::get('/radar', [AdminPortalController::class, 'radar'])->middleware('role:super_admin')->name('radar');
+    Route::get('/users', [AdminPortalController::class, 'users'])->middleware('role:super_admin')->name('users');
     Route::post('/tiket/{ticket}/verifikasi', [AdminPortalController::class, 'verifyAndAssignTicket'])->name('ticket.verify');
     Route::post('/tiket/{ticket}/tindaklanjut', [AdminPortalController::class, 'respondTicket'])->name('ticket.respond');
     Route::post('/instansi/{office}/radar', [AdminPortalController::class, 'updateOfficeRadar'])->middleware('role:super_admin')->name('office.radar');

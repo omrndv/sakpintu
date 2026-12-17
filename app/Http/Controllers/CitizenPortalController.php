@@ -33,7 +33,7 @@ class CitizenPortalController extends Controller
             ]));
         }
 
-        $offices = PublicOffice::orderBy('city')->orderBy('name')->get(['id', 'name', 'city', 'clean_rate']);
+        $offices = PublicOffice::orderBy('city')->orderBy('name')->get(['id', 'name', 'city', 'type', 'address', 'clean_rate']);
         $tickets = PungliTicket::with(['service', 'office'])
             ->where('user_id', auth()->id())
             ->latest()

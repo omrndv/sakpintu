@@ -257,24 +257,22 @@
             <!-- Clean Topbar (Always visible so Search, Saka AI & Buat Laporan stay accessible) -->
             <header class="no-print sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-black/[0.06] bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:h-16">
                 <div class="flex items-center gap-3 min-w-0 flex-1">
-                    <!-- Mobile Brand Logo -->
+                    <!-- Mobile Brand Logo (Android App Header) -->
                     <a
                         href="{{ route('home') }}"
                         @click.prevent="window.sakpintuGo('{{ route('home') }}')"
                         aria-label="Kembali ke Beranda SAKPINTU"
-                        class="flex shrink-0 items-center gap-2 rounded-full transition-transform duration-150 active:scale-95 lg:hidden"
+                        class="flex shrink-0 items-center gap-2 transition-transform duration-150 active:scale-95 lg:hidden"
                     >
-                        <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#0B0C0C] bg-white text-[#0B0C0C]">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M6 20V11a6 6 0 0 1 12 0v9" />
-                                <circle cx="12" cy="13.5" r="2.2" fill="#00703C" stroke="none" />
-                            </svg>
-                        </span>
+                        <img
+                            src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
+                            alt="Logo SAKPINTU"
+                            class="h-8 w-8 shrink-0 rounded-lg object-contain"
+                        >
+                        <span class="text-[1.05rem] font-extrabold tracking-[-0.02em] text-[#0F4C3A]">SAKPINTU</span>
                     </a>
 
-                    <h1 class="truncate text-[0.98rem] font-bold tracking-[-0.02em] text-[#0B0C0C] lg:hidden">
-                        {{ $pageHeading }}
-                    </h1>
+                    <span class="hidden text-[0.75rem] font-medium text-[#6B7280] sm:inline lg:hidden">· {{ $pageHeading }}</span>
 
                     <!-- ACRU Desktop Quick Search -->
                     <form action="{{ route('portal.warga.diagnose') }}" method="GET" class="hidden w-full max-w-sm lg:block">
@@ -291,13 +289,22 @@
                 </div>
 
                 <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+                    <a
+                        href="{{ route('portal.warga.tickets') }}"
+                        aria-label="Notifikasi & Status Tiket"
+                        title="Notifikasi & Status Tiket"
+                        class="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/[0.08] bg-white text-[#111827] shadow-2xs transition-colors hover:bg-[#F3F4F6] lg:hidden"
+                    >
+                        <i data-lucide="bell" class="h-4 w-4"></i>
+                        <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#DC2626] ring-2 ring-white"></span>
+                    </a>
                     <button
                         type="button"
                         @click="toggleLansia()"
                         :aria-pressed="modeLansia ? 'true' : 'false'"
                         title="Aktifkan Mode Lansia (Teks Besar & Kontras Tinggi)"
                         :class="modeLansia ? 'btn-gov !text-[#D9F99D] border-transparent' : 'bg-gradient-to-b from-[#F2FBF6] to-[#E2F5EB] text-[#006636] border-[#007E44]/20 hover:from-[#E5F7ED] hover:to-[#D0EEDF]'"
-                        class="lansia-btn inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-[0.625rem] border px-3 py-1.5 text-xs font-semibold transition-all md:px-3.5 md:text-[0.8125rem]"
+                        class="lansia-btn inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-[0.625rem] border px-2.5 py-1.5 text-xs font-semibold transition-all md:px-3.5 md:text-[0.8125rem]"
                     >
                         <i data-lucide="heart-handshake" class="h-3.5 w-3.5 shrink-0"></i>
                         <span class="hidden sm:inline" x-text="modeLansia ? 'Mode Lansia: Aktif' : 'Mode Lansia'">Mode Lansia</span>
@@ -332,8 +339,47 @@
             @endunless
         </div>
 
-        <!-- UNIFIED 3D BENTO COLLAPSIBLE LIQUID-GLASS MOBILE DOCK (Consistent with Landing Page & Peta!) -->
-        <x-mobile-bottom-dock context="warga" />
+        @if ($isMaps)
+            <!-- UNIFIED 3D BENTO COLLAPSIBLE LIQUID-GLASS MOBILE DOCK (Consistent with Landing Page & Peta!) -->
+            <x-mobile-bottom-dock context="warga" />
+        @else
+            <!-- MOBILE FIXED BOTTOM BAR (Android Super-App Style with Raised Center FAB) -->
+            <nav
+                aria-label="Navigasi Dashboard Warga"
+                class="no-print fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] backdrop-blur-lg lg:hidden"
+                style="padding-bottom: env(safe-area-inset-bottom);"
+            >
+                <div class="mx-auto grid max-w-lg grid-cols-5 items-end px-1 pt-1 pb-1.5">
+                    <a href="{{ route('portal.warga') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1 {{ $isHomeOverview ? 'text-[#006636]' : 'text-[#59635E]' }}">
+                        <i data-lucide="home" class="h-[1.2rem] w-[1.2rem] {{ $isHomeOverview ? 'stroke-[2.25]' : 'stroke-[1.75]' }}"></i>
+                        <span class="text-[0.65rem] leading-none {{ $isHomeOverview ? 'font-bold' : 'font-medium' }}">Beranda</span>
+                    </a>
+
+                    <a href="{{ route('portal.warga.maps') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1 {{ $isMaps ? 'text-[#006636]' : 'text-[#59635E]' }}">
+                        <i data-lucide="map-pin" class="h-[1.2rem] w-[1.2rem] {{ $isMaps ? 'stroke-[2.25]' : 'stroke-[1.75]' }}"></i>
+                        <span class="text-[0.65rem] leading-none {{ $isMaps ? 'font-bold' : 'font-medium' }}">Peta</span>
+                    </a>
+
+                    <!-- Center Raised Action Button (Cek Berkas / Scan) -->
+                    <a href="{{ route('portal.warga.inspector') }}" aria-label="Cek & Scan Berkas" class="flex flex-col items-center justify-center gap-1 pb-0.5">
+                        <span class="btn-gov -mt-5 flex h-13 w-13 items-center justify-center !rounded-full shadow-lg ring-4 ring-white">
+                            <i data-lucide="scan-line" class="h-5 w-5 text-white"></i>
+                        </span>
+                        <span class="text-[0.63rem] leading-none font-semibold {{ $isInspector ? 'text-[#006636]' : 'text-[#59635E]' }}">Scan</span>
+                    </a>
+
+                    <button type="button" @click="moreSheetOpen = !moreSheetOpen" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1 {{ $moreActive && !$isInspector ? 'text-[#006636]' : 'text-[#59635E]' }}">
+                        <i data-lucide="grid-2x2" class="h-[1.2rem] w-[1.2rem] stroke-[1.75]"></i>
+                        <span class="text-[0.65rem] leading-none {{ $moreActive && !$isInspector ? 'font-bold' : 'font-medium' }}">Layanan</span>
+                    </button>
+
+                    <a href="{{ route('portal.warga.tickets') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1 {{ $isTiket ? 'text-[#006636]' : 'text-[#59635E]' }}">
+                        <i data-lucide="user" class="h-[1.2rem] w-[1.2rem] {{ $isTiket ? 'stroke-[2.25]' : 'stroke-[1.75]' }}"></i>
+                        <span class="text-[0.65rem] leading-none {{ $isTiket ? 'font-bold' : 'font-medium' }}">Tiket</span>
+                    </a>
+                </div>
+            </nav>
+        @endif
 
         <!-- MOBILE "LAINNYA" BOTTOM SHEET (Swipe down, wheel-overscroll, click handle/×/backdrop to close) -->
         <div

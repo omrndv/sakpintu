@@ -66,7 +66,8 @@ class Phase3PortalSeeder extends Seeder
 
         // 2. Seed Realistic Pungli Tickets across stages
         $ktpService = CivicService::where('slug', 'ktp-hilang')->first();
-        $simService = CivicService::where('slug', 'sim-baru')->first() ?? CivicService::first();
+        $stplkService = CivicService::where('slug', 'surat-kehilangan-polisi')->first() ?? $ktpService;
+        $stnkService = CivicService::where('slug', 'stnk-hilang')->first() ?? CivicService::first();
         $polsekOffice = PublicOffice::where('slug', 'polsek-tembalang-semarang')->first();
         $samsatOffice = PublicOffice::where('slug', 'samsat-semarang-2')->first();
         $dukcapilOffice = PublicOffice::where('slug', 'disdukcapil-kota-semarang')->first();
@@ -77,7 +78,7 @@ class Phase3PortalSeeder extends Seeder
                 'user_id' => $citizen->id,
                 'reporter_name' => $citizen->name,
                 'reporter_contact' => '0812-3456-7890',
-                'civic_service_id' => $ktpService?->id,
+                'civic_service_id' => $stplkService?->id,
                 'public_office_id' => $polsekOffice?->id,
                 'office_name' => $polsekOffice?->name ?? 'Polsek Tembalang (SKCK & Surat Kehilangan)',
                 'city' => 'Semarang',
@@ -116,7 +117,7 @@ class Phase3PortalSeeder extends Seeder
                 'user_id' => $citizen->id,
                 'reporter_name' => 'Siti Aminah',
                 'reporter_contact' => '0856-9090-1122',
-                'civic_service_id' => $simService?->id,
+                'civic_service_id' => $stnkService?->id,
                 'public_office_id' => $samsatOffice?->id,
                 'office_name' => $samsatOffice?->name ?? 'Samsat Semarang II',
                 'city' => 'Semarang',
