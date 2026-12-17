@@ -3,30 +3,54 @@
 @section('title', 'Inspektor & Kompresor Berkas On-Device - SAKPINTU')
 
 @section('content')
-    <section class="border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
-        <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
-            <div class="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                    <p class="text-[0.8125rem] font-medium text-[#005A30]">Inspektor berkas on-device</p>
-                    <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+    @if (request()->routeIs('portal.warga.*'))
+        <div
+            x-data="documentInspector({
+                itemId: @js($itemId),
+                returnTo: @js($returnTo),
+            })"
+            class="mx-auto w-full max-w-[1280px] space-y-5 px-4 pt-6 pb-20 sm:px-6 lg:px-8"
+        >
+            <header class="flex flex-wrap items-end justify-between gap-4">
+                <div class="space-y-1">
+                    <h1 class="text-[1.45rem] leading-tight font-bold tracking-[-0.025em] text-[#111827] sm:text-[1.65rem]">
                         Cek &amp; Kompres Foto Berkas
                     </h1>
+                    <p class="text-[0.86rem] text-[#6B7280]">
+                        Pemeriksa kualitas berkas on-device—cek ketajaman, pencahayaan, dan kompres ukuran langsung di perangkat.
+                    </p>
                 </div>
-                <span class="inline-flex items-center gap-2 rounded-lg border border-[#17191A]/10 bg-white px-3.5 py-2 text-[0.8125rem] font-medium text-[#17191A]">
-                    <i data-lucide="shield-check" class="h-4 w-4 text-[#00703C]"></i>
+                <span class="inline-flex items-center gap-2 rounded-xl border border-[#007E44]/20 bg-[#EDF7F2] px-3.5 py-2 text-[0.8rem] font-semibold text-[#006636]">
+                    <i data-lucide="shield-check" class="h-4 w-4 text-[#007E44]"></i>
                     100% lokal di perangkat
                 </span>
+            </header>
+    @else
+        <section class="border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
+            <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <p class="text-[0.8125rem] font-medium text-[#005A30]">Pemeriksa kualitas berkas</p>
+                        <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                            Cek &amp; Kompres Foto Berkas
+                        </h1>
+                    </div>
+                    <span class="inline-flex items-center gap-2 rounded-lg border border-[#17191A]/10 bg-white px-3.5 py-2 text-[0.8125rem] font-medium text-[#17191A]">
+                        <i data-lucide="shield-check" class="h-4 w-4 text-[#00703C]"></i>
+                        100% lokal di perangkat
+                    </span>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <div
-        x-data="documentInspector({
-            itemId: @js($itemId),
-            returnTo: @js($returnTo),
-        })"
-        class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
-    >
+        <div
+            x-data="documentInspector({
+                itemId: @js($itemId),
+                returnTo: @js($returnTo),
+            })"
+            class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
+        >
+    @endif
         @if ($contextService || $returnTo)
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#1D70B8] bg-[#E8F1FA]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
                 <span>
@@ -76,7 +100,9 @@
                         :class="dragging ? 'border-[#111827] bg-[#E8F1FA]/35' : 'border-black/15 bg-[#F3F2F1]'"
                         class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-9 text-center transition-colors sm:px-6 sm:py-12"
                     >
-                        <x-bento-icon name="upload-cloud" size="lg" animate="float" />
+                        <span class="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#007E44]/15 bg-[#EDF7F2] text-[#0F4C3A] shadow-2xs">
+                            <i data-lucide="upload-cloud" class="h-7 w-7 stroke-[1.75]"></i>
+                        </span>
                         <p class="mt-3.5 text-[1rem] font-bold text-[#111827]">Pilih atau Foto Berkas Anda</p>
                         <p class="mt-1 max-w-sm text-[0.8rem] text-[#6B7280]">
                             KTP, KK, Pasfoto, atau Surat (JPG/PNG/WEBP). Langsung dicek & dikompres lokal di perangkat Anda.
@@ -152,11 +178,37 @@
                         ></span>
                     </div>
 
-                    <div x-show="!analysis" class="py-9 text-center">
-                        <p class="text-[0.9rem] font-semibold text-[#111827]">Menunggu foto berkas</p>
-                        <p class="mt-1 text-[0.8rem] text-[#6B7280]">
-                            Pilih foto atau klik <strong>Sampel Tajam</strong> / <strong>Sampel Buram</strong> untuk mengecek ketajaman, pencahayaan, dan kompresor otomatis.
-                        </p>
+                    <div x-show="!analysis" class="space-y-5 pt-6 pb-2">
+                        <div class="text-center">
+                            <p class="text-[0.9rem] font-semibold text-[#111827]">Menunggu foto berkas</p>
+                            <p class="mt-1 text-[0.8rem] leading-relaxed text-[#6B7280]">
+                                Pilih foto atau klik <strong>Sampel Tajam</strong> / <strong>Sampel Buram</strong> untuk mengecek ketajaman, pencahayaan, dan kompresi otomatis.
+                            </p>
+                        </div>
+
+                        <dl class="divide-y divide-black/[0.06] rounded-xl border border-black/[0.06] bg-[#FAFBFA] px-4 text-[0.8rem]">
+                            <div class="flex items-center justify-between py-3">
+                                <dt class="flex items-center gap-2 font-medium text-[#6B7280]">
+                                    <span class="h-2 w-2 rounded-full bg-[#D1D5DB]"></span>
+                                    Ketajaman (Anti-Blur)
+                                </dt>
+                                <dd class="font-mono-num text-[0.74rem] font-medium text-[#9CA3AF]">Menunggu</dd>
+                            </div>
+                            <div class="flex items-center justify-between py-3">
+                                <dt class="flex items-center gap-2 font-medium text-[#6B7280]">
+                                    <span class="h-2 w-2 rounded-full bg-[#D1D5DB]"></span>
+                                    Pencahayaan &amp; Kontras
+                                </dt>
+                                <dd class="font-mono-num text-[0.74rem] font-medium text-[#9CA3AF]">Menunggu</dd>
+                            </div>
+                            <div class="flex items-center justify-between py-3">
+                                <dt class="flex items-center gap-2 font-medium text-[#6B7280]">
+                                    <span class="h-2 w-2 rounded-full bg-[#D1D5DB]"></span>
+                                    <span>Ukuran File (<span x-text="'≤' + currentPreset().maxKb + ' KB'"></span>)</span>
+                                </dt>
+                                <dd class="font-mono-num text-[0.74rem] font-medium text-[#9CA3AF]">Menunggu</dd>
+                            </div>
+                        </dl>
                     </div>
 
                     <div x-show="analysis" x-cloak class="mt-4 space-y-5">

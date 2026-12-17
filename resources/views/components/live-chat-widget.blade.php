@@ -32,7 +32,7 @@
                 @click="openPanel()"
                 aria-label="Tanya Saka AI & Live Chat CS"
                 title="Tanya Saka AI & Live Chat CS"
-                class="group inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0B5338] text-white shadow-lg shadow-[#0B5338]/25 ring-2 ring-white/90 transition-all duration-200 hover:bg-[#083F2A] hover:shadow-xl active:scale-[0.98] sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-2.5 sm:ring-0"
+                class="btn-gov group h-12 w-12 !rounded-full !shadow-lg !shadow-[#006636]/25 ring-2 ring-white/90 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-2.5 sm:ring-0"
             >
                 <!-- Left: Bright Green Saka Robot Avatar + Online Indicator Dot -->
                 <span class="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#10B981] p-1 shadow-xs">
@@ -44,7 +44,7 @@
                         <circle cx="14.5" cy="18.2" r="1.8" fill="#6EE7B7"/>
                         <circle cx="21.5" cy="18.2" r="1.8" fill="#6EE7B7"/>
                     </svg>
-                    <span class="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0B5338] bg-[#34D399]"></span>
+                    <span class="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#006636] bg-[#34D399]"></span>
                 </span>
 
                 <!-- Center: Crisp Single-Line Label (sm+ only so mobile CTA/metrics stay unobstructed) -->

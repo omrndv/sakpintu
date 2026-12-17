@@ -3,26 +3,60 @@
 @section('title', 'Radar Anti-Pungli & Cek Tarif Resmi - SAKPINTU')
 
 @section('content')
-    <section class="border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
-        <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
-            <p class="text-[0.8125rem] font-medium text-[#005A30]">Transparansi tarif layanan</p>
-            <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
-                Radar Anti-Pungli &amp; Cek Tarif Resmi
-            </h1>
-        </div>
-    </section>
+    @php
+        $sortedServiceStats = collect($serviceStats)
+            ->sortByDesc(fn ($row) => $row['count'] > 0 ? 1 : 0)
+            ->values();
+    @endphp
 
-    <div
-        x-data="{
-            activeTab: '{{ session('report_success') ? 'indeks' : (session('suggestion_success') ? 'lapor' : 'kalkulator') }}',
-            init() {
-                if (window.location.hash === '#usulan-aturan') this.activeTab = 'lapor';
-                if (window.location.hash === '#kalkulator-pungli') this.activeTab = 'kalkulator';
-            }
-        }"
-        class="mx-auto max-w-7xl space-y-8 px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
-    >
+    @if (request()->routeIs('portal.warga.*'))
+        <div
+            x-data="{
+                activeTab: '{{ session('report_success') ? 'indeks' : ((session('suggestion_success') || $errors->any()) ? 'lapor' : 'kalkulator') }}',
+                showAllReports: false,
+                init() {
+                    if (window.location.hash === '#usulan-aturan') this.activeTab = 'lapor';
+                    if (window.location.hash === '#kalkulator-pungli') this.activeTab = 'kalkulator';
+                }
+            }"
+            class="mx-auto w-full max-w-[1280px] space-y-6 px-4 pt-6 pb-24 sm:px-6 lg:px-8"
+        >
+            <header class="space-y-1">
+                <h1 class="text-[1.45rem] leading-tight font-bold tracking-[-0.025em] text-[#111827] sm:text-[1.65rem]">
+                    Radar Anti-Pungli &amp; Cek Tarif Resmi
+                </h1>
+                <p class="text-[0.86rem] text-[#6B7280]">
+                    Transparansi tarif layanan publik—hitung selisih pungutan, pantau indeks daerah, dan lapor anonim.
+                </p>
+            </header>
+    @else
+        <section class="border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
+            <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+                <p class="text-[0.8125rem] font-medium text-[#005A30]">Transparansi tarif layanan</p>
+                <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                    Radar Anti-Pungli &amp; Cek Tarif Resmi
+                </h1>
+            </div>
+        </section>
+
+        <div
+            x-data="{
+                activeTab: '{{ session('report_success') ? 'indeks' : ((session('suggestion_success') || $errors->any()) ? 'lapor' : 'kalkulator') }}',
+                showAllReports: false,
+                init() {
+                    if (window.location.hash === '#usulan-aturan') this.activeTab = 'lapor';
+                    if (window.location.hash === '#kalkulator-pungli') this.activeTab = 'kalkulator';
+                }
+            }"
+            class="mx-auto max-w-7xl space-y-8 px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
+        >
+    @endif
         <!-- Flash Messages -->
+        @if ($errors->any())
+            <div role="alert" class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[0.85rem] font-medium text-red-800">
+                {{ $errors->first() }}
+            </div>
+        @endif
         @if (session('report_success'))
             <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[0.85rem] font-medium text-emerald-900">
                 {{ session('report_success') }}
@@ -34,12 +68,12 @@
             </div>
         @endif
 
-        <!-- Clean 3-Tab Switcher (Consistent #111827 active state, zero 2-line wrap on 390px) -->
+        <!-- Clean 3-Tab Switcher (Consistent btn-gov active state, zero 2-line wrap on 390px) -->
         <div data-ai-guide="radar-tabs" class="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F3F2F1] p-1.5 sm:inline-grid sm:w-auto">
             <button
                 type="button"
                 @click="activeTab = 'kalkulator'"
-                :class="activeTab === 'kalkulator' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#6B7280] hover:text-[#111827] font-medium'"
+                :class="activeTab === 'kalkulator' ? 'btn-gov shadow-xs font-bold' : 'text-[#6B7280] hover:text-[#111827] font-medium'"
                 class="whitespace-nowrap rounded-xl px-2.5 py-2.5 text-[0.76rem] transition-all sm:px-5 sm:text-[0.85rem]"
             >
                 Cek Pungli
@@ -47,7 +81,7 @@
             <button
                 type="button"
                 @click="activeTab = 'indeks'"
-                :class="activeTab === 'indeks' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#6B7280] hover:text-[#111827] font-medium'"
+                :class="activeTab === 'indeks' ? 'btn-gov shadow-xs font-bold' : 'text-[#6B7280] hover:text-[#111827] font-medium'"
                 class="whitespace-nowrap rounded-xl px-2.5 py-2.5 text-[0.76rem] transition-all sm:px-5 sm:text-[0.85rem]"
             >
                 <span class="sm:hidden">Skor</span>
@@ -56,7 +90,7 @@
             <button
                 type="button"
                 @click="activeTab = 'lapor'"
-                :class="activeTab === 'lapor' ? 'bg-[#111827] text-white shadow-xs font-bold' : 'text-[#6B7280] hover:text-[#111827] font-medium'"
+                :class="activeTab === 'lapor' ? 'btn-gov shadow-xs font-bold' : 'text-[#6B7280] hover:text-[#111827] font-medium'"
                 class="whitespace-nowrap rounded-xl px-2.5 py-2.5 text-[0.76rem] transition-all sm:px-5 sm:text-[0.85rem]"
             >
                 <span class="sm:hidden">Lapor</span>
@@ -132,7 +166,7 @@
                     <div class="rounded-xl bg-[#F3F2F1] p-3.5 text-[0.78rem] text-[#6B7280]">
                         <p class="font-semibold text-[#111827]" x-text="currentService()?.name"></p>
                         <p class="mt-1" x-text="currentService()?.fee_note"></p>
-                        <p class="font-mono-num mt-1.5 text-[0.72rem] text-[#94A3B8]" x-text="'Dasar: ' + currentService()?.legal_basis"></p>
+                        <p class="font-mono-num mt-1.5 text-[0.72rem] font-medium text-[#4F5659]" x-text="'Dasar: ' + currentService()?.legal_basis"></p>
                     </div>
                 </div>
 
@@ -230,7 +264,7 @@
 
                 <!-- Mobile Card List -->
                 <ul class="divide-y divide-black/[0.06] sm:hidden">
-                    @foreach ($serviceStats as $row)
+                    @foreach ($sortedServiceStats as $row)
                         <li class="p-4">
                             <div class="flex items-start justify-between gap-2">
                                 <div>
@@ -273,7 +307,7 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-black/[0.05]">
-                            @foreach ($serviceStats as $row)
+                            @foreach ($sortedServiceStats as $row)
                                 <tr class="hover:bg-[#F3F2F1]">
                                     <td class="px-5 py-3">
                                         <p class="font-semibold text-[#111827]">{{ $row['service']->short_name }}</p>
@@ -312,21 +346,27 @@
                 </div>
 
                 <ul class="divide-y divide-black/[0.06]">
-                    @foreach ($reports->take(6) as $rep)
-                        <li class="p-4">
+                    @foreach ($reports as $rep)
+                        <li x-show="showAllReports || {{ $loop->index }} < 6" class="p-4">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="min-w-0">
                                     <p class="text-[0.85rem] font-bold text-[#111827]">{{ $rep->service?->short_name }}</p>
-                                    <p class="text-[0.75rem] text-[#6B7280]">{{ $rep->office_name }} ({{ $rep->city }})</p>
+                                    <p class="text-[0.75rem] text-[#59635E]">
+                                        @if ($rep->city && ! str_contains(mb_strtolower($rep->office_name), mb_strtolower($rep->city)))
+                                            {{ $rep->office_name }} ({{ $rep->city }})
+                                        @else
+                                            {{ $rep->office_name }}
+                                        @endif
+                                    </p>
                                 </div>
                                 <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.7rem] font-bold {{ $rep->pungli_delta > 0 ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-[#E6F4EC] text-[#005A30]' }}">
                                     {{ $rep->pungli_delta > 0 ? '+Rp ' . number_format($rep->pungli_delta, 0, ',', '.') : 'Resmi' }}
                                 </span>
                             </div>
                             @if ($rep->notes)
-                                <p class="mt-1.5 text-[0.78rem] leading-relaxed text-[#6B7280]">{{ $rep->notes }}</p>
+                                <p class="mt-1.5 text-[0.78rem] leading-relaxed text-[#4B5563]">{{ $rep->notes }}</p>
                             @endif
-                            <div class="mt-2 flex items-center gap-2.5 text-[0.7rem] text-[#94A3B8]">
+                            <div class="mt-2 flex items-center gap-2.5 text-[0.72rem] font-medium text-[#59635E]">
                                 <span class="font-mono-num">{{ $rep->wait_minutes }} mnt</span>
                                 <span>·</span>
                                 <span>Rating {{ $rep->rating }}/5</span>
@@ -336,6 +376,17 @@
                         </li>
                     @endforeach
                 </ul>
+
+                @if ($reports->count() > 6)
+                    <div class="border-t border-black/[0.06] bg-[#FAFBFA] px-4 py-3 text-center">
+                        <button
+                            type="button"
+                            @click="showAllReports = !showAllReports"
+                            class="text-[0.78rem] font-semibold text-[#006636] hover:underline"
+                            x-text="showAllReports ? 'Tampilkan ringkas (6 terbaru)' : 'Lihat semua ({{ $reports->count() }} laporan)'"
+                        ></button>
+                    </div>
+                @endif
             </div>
         </section>
 
@@ -346,24 +397,72 @@
                 <p class="text-[0.82rem] text-[#111827]">
                     <strong>Butuh tindak lanjut resmi ke Propam / Inspektorat + kode pelacakan?</strong> Gunakan form tiket resmi di Portal Warga.
                 </p>
-                <a href="{{ route('portal.warga.create') }}" class="rounded-lg bg-[#111827] px-3.5 py-2 text-[0.78rem] font-semibold text-white hover:bg-black/85">
+                <a href="{{ route('portal.warga.create') }}" class="btn-gov px-3.5 py-2 text-[0.78rem] font-semibold">
                     Buat Tiket Resmi →
                 </a>
             </div>
 
             <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
             <!-- Submit Live Transparency Report -->
-            <div class="rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6 lg:col-span-7">
+            <div
+                x-data="{
+                    radarServices: @js($services->map(fn ($s) => ['id' => (string) $s->id, 'fee' => (int) $s->official_fee])->values()),
+                    radarOffices: @js(($offices ?? collect())->map(fn ($o) => ['id' => $o->id, 'name' => $o->name, 'city' => $o->city])->values()),
+                    radarCities: @js(($offices ?? collect())->pluck('city')->filter()->unique()->sort()->values()),
+                    radarServiceId: '{{ $services->firstWhere('slug', $selectedSlug)?->id ?? $services->first()?->id }}',
+                    radarCity: @js(old('city', '')),
+                    cityDropdownOpen: false,
+                    radarOffice: @js(old('office_name', '')),
+                    officeDropdownOpen: false,
+                    radarAmount: @js((string) old('amount_asked', '')),
+                    filteredCities() {
+                        const q = (this.radarCity || '').trim().toLowerCase();
+                        if (!q) return this.radarCities;
+                        return this.radarCities.filter(c => c.toLowerCase().includes(q));
+                    },
+                    pickCity(c) {
+                        this.radarCity = c;
+                        this.cityDropdownOpen = false;
+                        this.radarOffice = '';
+                    },
+                    filteredOffices() {
+                        const cityQ = (this.radarCity || '').trim().toLowerCase();
+                        if (!cityQ) return [];
+                        const byCity = this.radarOffices.filter(o => (o.city || '').toLowerCase().includes(cityQ));
+                        const pool = byCity.length > 0 ? byCity : this.radarOffices;
+                        const q = (this.radarOffice || '').trim().toLowerCase();
+                        if (!q) return pool;
+                        return pool.filter(o => o.name.toLowerCase().includes(q));
+                    },
+                    pickOffice(off) {
+                        this.radarOffice = off.name;
+                        if (off.city) this.radarCity = off.city;
+                        this.officeDropdownOpen = false;
+                    },
+                    radarOfficialFee() {
+                        const s = this.radarServices.find(item => item.id === String(this.radarServiceId));
+                        return s ? s.fee : 0;
+                    },
+                    radarDelta() {
+                        if (this.radarAmount === '' || isNaN(Number(this.radarAmount))) return null;
+                        return Math.max(0, Number(this.radarAmount) - this.radarOfficialFee());
+                    },
+                    formatRp(val) {
+                        return 'Rp ' + Number(val || 0).toLocaleString('id-ID');
+                    }
+                }"
+                class="rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6 lg:col-span-7"
+            >
                 <h2 class="text-[1.05rem] font-bold text-[#111827]">Kirim Laporan Anonim ke Radar</h2>
                 <p class="mt-1 text-[0.8rem] text-[#6B7280]">
-                    Bagikan pengalaman biaya & waktu tunggu Anda di loket agar warga lain mendapat gambaran nyata.
+                    Bagikan pengalaman biaya &amp; waktu tunggu Anda di loket agar warga lain mendapat gambaran nyata.
                 </p>
 
                 <form action="{{ route('radar.report') }}" method="POST" class="mt-4 space-y-3.5">
                     @csrf
                     <div>
                         <label class="block text-[0.78rem] font-semibold text-[#111827]">Layanan</label>
-                        <select name="civic_service_id" required class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2.5 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                        <select name="civic_service_id" x-model="radarServiceId" required class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2.5 text-[0.85rem] focus:border-[#00703C] focus:outline-none">
                             @foreach ($services as $srv)
                                 <option value="{{ $srv->id }}" @selected($srv->slug === $selectedSlug)>{{ $srv->short_name }}</option>
                             @endforeach
@@ -371,29 +470,92 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
-                        <div>
+                        <div class="relative" @click.outside="cityDropdownOpen = false">
                             <label class="block text-[0.78rem] font-semibold text-[#111827]">Kota / Kab</label>
-                            <input type="text" name="city" required placeholder="Semarang" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                            <input
+                                type="text"
+                                name="city"
+                                autocomplete="off"
+                                x-model="radarCity"
+                                @focus="cityDropdownOpen = true"
+                                @input="cityDropdownOpen = true"
+                                required
+                                placeholder="Contoh: Semarang"
+                                class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] placeholder:text-[#9CA3AF] focus:border-[#00703C] focus:outline-none"
+                            >
+                            <div
+                                x-show="cityDropdownOpen && filteredCities().length > 0"
+                                x-cloak
+                                class="absolute z-20 mt-1 max-h-48 w-full overflow-y-auto rounded-xl border border-black/10 bg-white py-1 shadow-lg"
+                            >
+                                <p class="px-3 py-1 text-[0.65rem] font-bold tracking-wider text-[#6B7280] uppercase">Pilih Kota</p>
+                                <template x-for="c in filteredCities()" :key="c">
+                                    <button
+                                        type="button"
+                                        @click="pickCity(c)"
+                                        class="block w-full px-3 py-1.5 text-left text-[0.82rem] font-medium text-[#111827] hover:bg-[#EDF7F2] hover:text-[#0B5338]"
+                                        x-text="c"
+                                    ></button>
+                                </template>
+                            </div>
                         </div>
                         <div>
                             <label class="block text-[0.78rem] font-semibold text-[#111827]">Waktu Tunggu (mnt)</label>
-                            <input type="number" name="wait_minutes" required min="1" value="30" class="font-mono-num mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                            <input type="number" name="wait_minutes" required min="1" placeholder="Contoh: 30" class="font-mono-num mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] placeholder:font-sans placeholder:text-[#9CA3AF] focus:border-[#00703C] focus:outline-none">
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-[0.78rem] font-semibold text-[#111827]">Nama Kantor / Loket</label>
-                        <input type="text" name="office_name" required placeholder="Contoh: MPP Kota Semarang" class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                    <div class="relative" @click.outside="officeDropdownOpen = false">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="block text-[0.78rem] font-semibold text-[#111827]">Nama Kantor / Loket</label>
+                            <span x-show="!radarCity.trim()" class="text-[0.7rem] font-medium text-[#9CA3AF]">Isi kota dulu</span>
+                        </div>
+                        <input
+                            type="text"
+                            name="office_name"
+                            autocomplete="off"
+                            x-model="radarOffice"
+                            :disabled="!radarCity.trim()"
+                            @focus="if (radarCity.trim()) officeDropdownOpen = true"
+                            @input="officeDropdownOpen = true"
+                            required
+                            :placeholder="radarCity.trim() ? ('Ketik atau pilih kantor di ' + radarCity + '...') : 'Isi Kota / Kab terlebih dahulu...'"
+                            class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] placeholder:text-[#9CA3AF] focus:border-[#00703C] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#F3F4F6] disabled:text-[#9CA3AF]"
+                        >
+                        <div
+                            x-show="officeDropdownOpen && radarCity.trim() && filteredOffices().length > 0"
+                            x-cloak
+                            class="absolute z-20 mt-1 max-h-52 w-full overflow-y-auto rounded-xl border border-black/10 bg-white py-1 shadow-lg"
+                        >
+                            <p class="px-3 py-1 text-[0.65rem] font-bold tracking-wider text-[#6B7280] uppercase">Rekomendasi Kantor di <span x-text="radarCity"></span></p>
+                            <template x-for="off in filteredOffices()" :key="off.id">
+                                <button
+                                    type="button"
+                                    @click="pickOffice(off)"
+                                    class="flex w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-[0.82rem] text-[#111827] hover:bg-[#EDF7F2]"
+                                >
+                                    <span class="font-medium" x-text="off.name"></span>
+                                    <span class="shrink-0 rounded bg-[#F3F4F6] px-1.5 py-0.5 text-[0.68rem] text-[#6B7280]" x-text="off.city"></span>
+                                </button>
+                            </template>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[0.78rem] font-semibold text-[#111827]">Biaya Diminta (Rp)</label>
-                            <input type="number" name="amount_asked" required min="0" value="0" class="font-mono-num mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                            <input type="number" name="amount_asked" x-model="radarAmount" required min="0" placeholder="0" class="font-mono-num mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] placeholder:text-[#9CA3AF] focus:border-[#00703C] focus:outline-none">
+                            <template x-if="radarDelta() !== null">
+                                <p
+                                    class="mt-1 text-[0.72rem] font-semibold"
+                                    :class="radarDelta() > 0 ? 'text-[#D4351C]' : 'text-[#0B5338]'"
+                                    x-text="radarDelta() > 0 ? ('Selisih +' + formatRp(radarDelta()) + ' di atas tarif resmi (' + formatRp(radarOfficialFee()) + ')') : ('Sesuai tarif resmi (' + formatRp(radarOfficialFee()) + ')')"
+                                ></p>
+                            </template>
                         </div>
                         <div>
                             <label class="block text-[0.78rem] font-semibold text-[#111827]">Rating Layanan</label>
-                            <select name="rating" class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                            <select name="rating" class="mt-1 w-full rounded-xl border border-black/15 bg-white px-3 py-2 text-[0.85rem] focus:border-[#00703C] focus:outline-none">
                                 <option value="5">5 - Sangat Baik</option>
                                 <option value="4" selected>4 - Baik</option>
                                 <option value="3">3 - Cukup</option>
@@ -405,12 +567,12 @@
 
                     <div>
                         <label class="block text-[0.78rem] font-semibold text-[#111827]">Catatan Pengalaman</label>
-                        <textarea name="notes" rows="2" placeholder="Ceritakan singkat alur, ketepatan tarif, atau kendala di loket..." class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none"></textarea>
+                        <textarea name="notes" rows="2" placeholder="Ceritakan singkat alur, ketepatan tarif, atau kendala di loket..." class="mt-1 w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#00703C] focus:outline-none"></textarea>
                     </div>
 
                     <button type="submit" class="btn-gov w-full py-3 text-[0.875rem]">
                         Simpan Laporan Anonim
-                        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                        <i data-lucide="arrow-right" class="h-4 w-4"></i>
                     </button>
                 </form>
             </div>
@@ -427,16 +589,16 @@
 
                 <form action="{{ route('radar.suggestion') }}" method="POST" class="mt-4 space-y-3">
                     @csrf
-                    <select name="civic_service_id" class="w-full rounded-xl border border-black/15 bg-white px-3 py-2.5 text-[0.85rem] focus:border-[#111827] focus:outline-none">
+                    <select name="civic_service_id" class="w-full rounded-xl border border-black/15 bg-white px-3 py-2.5 text-[0.85rem] focus:border-[#00703C] focus:outline-none">
                         <option value="">Umum / Layanan Baru</option>
                         @foreach ($services as $srv)
                             <option value="{{ $srv->id }}">{{ $srv->short_name }}</option>
                         @endforeach
                     </select>
-                    <input type="text" name="city" placeholder="Wilayah / Nasional (opsional)" class="w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
-                    <textarea name="description" required rows="3" placeholder="Jelaskan perubahan syarat atau tarif resmi terbaru..." class="w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none"></textarea>
-                    <input type="url" name="source_url" placeholder="Tautan sumber resmi (opsional)" class="w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
-                    <button type="submit" class="w-full rounded-xl border border-black/15 bg-[#111827] px-4 py-2.5 text-[0.85rem] font-semibold text-white hover:bg-black/85">
+                    <input type="text" name="city" placeholder="Wilayah / Nasional (opsional)" class="w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#00703C] focus:outline-none">
+                    <textarea name="description" required rows="3" placeholder="Jelaskan perubahan syarat atau tarif resmi terbaru..." class="w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#00703C] focus:outline-none"></textarea>
+                    <input type="url" name="source_url" placeholder="Tautan sumber resmi (opsional)" class="w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#00703C] focus:outline-none">
+                    <button type="submit" class="btn-gov w-full py-2.5 text-[0.85rem] font-semibold">
                         Kirim Usulan Pembaruan
                     </button>
                 </form>

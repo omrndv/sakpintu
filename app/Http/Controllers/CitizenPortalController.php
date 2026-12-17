@@ -70,10 +70,20 @@ class CitizenPortalController extends Controller
 
     public function create(Request $request): View
     {
+        $services = CivicService::orderBy('priority_order')->get();
+        $serviceParam = $request->query('service');
+        $selectedServiceId = null;
+
+        if (filled($serviceParam)) {
+            $matched = $services->first(fn ($s) => (string) $s->id === (string) $serviceParam || $s->slug === $serviceParam);
+            $selectedServiceId = $matched?->id;
+        }
+
         return view('pages.warga.create', [
-            'services' => CivicService::orderBy('priority_order')->get(),
+            'services' => $services,
             'offices' => PublicOffice::orderBy('city')->orderBy('name')->get(),
             'selectedOfficeId' => $request->query('office_id'),
+            'selectedServiceId' => $selectedServiceId,
         ]);
     }
 

@@ -5,8 +5,8 @@
 @section('content')
     @vite(['resources/js/leaflet-bundle.js'])
 
-    <!-- 1. WARM EDITORIAL SPLIT HERO (Spacious 12-Col Grid, Equal max-w-7xl Edges) -->
-    <section class="bg-[#FAFAF7] pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-32">
+    <!-- 1. WARM EDITORIAL SPLIT HERO (Full-Viewport Balanced 12-Col Grid) -->
+    <section class="home-hero-grain flex min-h-[calc(100svh-4.5rem)] items-center bg-[#FAFAF7] py-12 sm:py-16 lg:py-20">
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
                 <!-- Left Column: Plain Civic Copy + Focused Search + Quiet Secondary Action -->
@@ -80,79 +80,44 @@
                     </dl>
                 </div>
 
-                <!-- Right Column: Real Product Workflow Preview (Clean, Architectural, Zero Tilt) -->
-                <div class="lg:col-span-6">
-                    <div class="rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 shadow-[0_12px_36px_-16px_rgba(23,25,26,0.08)] sm:p-8">
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#17191A]/[0.08] pb-5">
-                            <div>
-                                <p class="text-[0.75rem] text-[#6E767A]">Contoh urutan ke loket</p>
-                                <p class="mt-1 text-[1.0625rem] font-semibold text-[#17191A]">Dompet &amp; KTP hilang</p>
+                <!-- Right Column: Clean Batik Officer Photo + Double Doorway Arch, Subtle Parallax & Greeting -->
+                <div class="flex items-end justify-center lg:col-span-6 lg:justify-end">
+                    <div
+                        x-data="{ px: 0, py: 0 }"
+                        @mousemove="if (!document.documentElement.classList.contains('mode-nyaman')) { const r = $el.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5; }"
+                        @mouseleave="px = 0; py = 0"
+                        class="relative flex w-full max-w-[400px] items-end justify-center sm:max-w-[440px] lg:max-w-[480px]"
+                        style="mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%);"
+                    >
+                        {{-- Doorway Arches Wrapper (Handles fade-in cleanly without overriding translateX centering) --}}
+                        <div aria-hidden="true" class="home-hero-arch-enter pointer-events-none absolute inset-0">
+                            {{-- Outer Double Arch Line (1px stroke, subtle parallax on cursor move) --}}
+                            <div class="absolute bottom-0 left-1/2 h-[88%] w-[82%] -translate-x-[47%]">
+                                <div
+                                    class="h-full w-full rounded-t-full border border-[#D6E2DC] transition-transform duration-300 ease-out"
+                                    :style="`transform: translate3d(${(px * 12).toFixed(1)}px, ${(py * 8).toFixed(1)}px, 0)`"
+                                ></div>
                             </div>
-                            <span class="inline-flex items-center gap-2 rounded-md bg-[#EAF4EE] px-3 py-1.5 font-mono-num text-[0.75rem] font-medium text-[#005A30]">
-                                <span class="h-2 w-2 rounded-full bg-[#00703C]"></span>
-                                {{ $stats['clean_rate'] }}% bersih
-                            </span>
+
+                            {{-- Inner Sage Doorway Arch with Subtle Kawung Motif (centered, subtle parallax) --}}
+                            <div class="absolute bottom-0 left-1/2 h-[85%] w-[82%] -translate-x-1/2">
+                                <div
+                                    class="home-arch-kawung h-full w-full rounded-t-full bg-[#E3EFE8] transition-transform duration-300 ease-out"
+                                    :style="`transform: translate3d(${(px * 6).toFixed(1)}px, ${(py * 4).toFixed(1)}px, 0)`"
+                                ></div>
+                            </div>
                         </div>
 
-                        <!-- Sequential Dependency Steps -->
-                        <ol class="mt-6 divide-y divide-[#17191A]/[0.06]">
-                            <li class="flex items-center justify-between gap-4 py-4 first:pt-0">
-                                <div class="flex items-start gap-3.5">
-                                    <span class="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#F2F1EC] text-[0.75rem] font-medium text-[#17191A]">1</span>
-                                    <div>
-                                        <p class="text-[0.9375rem] font-medium text-[#17191A]">Surat kehilangan di Polsek</p>
-                                        <p class="mt-0.5 text-[0.8125rem] text-[#6E767A]">Syarat wajib sebelum cetak ulang e-KTP</p>
-                                    </div>
-                                </div>
-                                <div class="shrink-0 text-right">
-                                    <p class="font-mono-num text-[0.875rem] font-medium text-[#005A30]">Rp 0</p>
-                                    <p class="font-mono-num mt-0.5 text-[0.75rem] text-[#6E767A]">~15 mnt</p>
-                                </div>
-                            </li>
-
-                            <li class="flex items-center justify-between gap-4 py-4">
-                                <div class="flex items-start gap-3.5">
-                                    <span class="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#F2F1EC] text-[0.75rem] font-medium text-[#17191A]">2</span>
-                                    <div>
-                                        <p class="text-[0.9375rem] font-medium text-[#17191A]">Cetak ulang e-KTP di Dukcapil</p>
-                                        <p class="mt-0.5 text-[0.8125rem] text-[#6E767A]">Bawa surat kehilangan asli &amp; fotokopi KK</p>
-                                    </div>
-                                </div>
-                                <div class="shrink-0 text-right">
-                                    <p class="font-mono-num text-[0.875rem] font-medium text-[#005A30]">Rp 0</p>
-                                    <p class="font-mono-num mt-0.5 text-[0.75rem] text-[#6E767A]">~{{ $stats['avg_wait'] }} mnt</p>
-                                </div>
-                            </li>
-
-                            <li class="flex items-center justify-between gap-4 py-4 last:pb-0">
-                                <div class="flex items-start gap-3.5">
-                                    <span class="font-mono-num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#F2F1EC] text-[0.75rem] font-medium text-[#17191A]">3</span>
-                                    <div>
-                                        <p class="text-[0.9375rem] font-medium text-[#17191A]">Ganti SIM C di Satpas</p>
-                                        <p class="mt-0.5 text-[0.8125rem] text-[#6E767A]">Tarif resmi kepolisian (PP 76/2020)</p>
-                                    </div>
-                                </div>
-                                <div class="shrink-0 text-right">
-                                    <p class="font-mono-num text-[0.875rem] font-medium text-[#17191A]">Rp 75.000</p>
-                                    <p class="font-mono-num mt-0.5 text-[0.75rem] text-[#6E767A]">Resmi</p>
-                                </div>
-                            </li>
-                        </ol>
-
-                        <!-- Quiet Utility Shortcuts inside Preview -->
-                        <div class="mt-6 grid grid-cols-1 gap-3 border-t border-[#17191A]/[0.08] pt-6 sm:grid-cols-3">
-                            <a href="{{ route('inspector') }}" data-ai-guide="home-card-berkas" class="group rounded-xl border border-[#17191A]/[0.08] bg-[#FAFAF7] p-3.5 transition-colors hover:border-[#00703C]/40 hover:bg-[#EAF4EE]/50">
-                                <p class="text-[0.8125rem] font-medium text-[#17191A] group-hover:text-[#005A30]">Cek foto berkas</p>
-                                <p class="mt-0.5 text-[0.75rem] text-[#6E767A]">Perkecil ≤200KB</p>
-                            </a>
-                            <a href="{{ route('studio') }}" data-ai-guide="home-card-surat" class="group rounded-xl border border-[#17191A]/[0.08] bg-[#FAFAF7] p-3.5 transition-colors hover:border-[#00703C]/40 hover:bg-[#EAF4EE]/50">
-                                <p class="text-[0.8125rem] font-medium text-[#17191A] group-hover:text-[#005A30]">Buat surat resmi</p>
-                                <p class="mt-0.5 text-[0.75rem] text-[#6E767A]">Siap cetak PDF A4</p>
-                            </a>
-                            <a href="{{ route('radar') }}" data-ai-guide="home-card-radar" class="group rounded-xl border border-[#17191A]/[0.08] bg-[#FAFAF7] p-3.5 transition-colors hover:border-[#00703C]/40 hover:bg-[#EAF4EE]/50">
-                                <p class="text-[0.8125rem] font-medium text-[#17191A] group-hover:text-[#005A30]">Cek tarif &amp; pungli</p>
-                                <p class="mt-0.5 text-[0.75rem] text-[#6E767A]">Bandingkan biaya</p>
-                            </a>
+                        <div class="home-hero-officer-enter relative z-10 w-full">
+                            <img
+                                src="{{ asset('images/sakpintu/hero-officer.webp') }}"
+                                alt="Petugas layanan publik SAKPINTU berbaju batik memandu warga menyiapkan berkas"
+                                width="651"
+                                height="686"
+                                fetchpriority="high"
+                                decoding="async"
+                                class="h-auto w-full select-none object-contain"
+                            >
                         </div>
                     </div>
                 </div>
@@ -563,7 +528,7 @@
             <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
                 <a href="{{ route('dompet.ajaib') }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
-                        <img src="{{ asset('images/offices/polsek.jpg') }}" alt="Dompet Hilang - Polsek" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img src="{{ asset('images/sakpintu/usecase-ktp.jpg') }}" alt="Dompet & KTP hilang" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
                         <p class="font-mono-num text-[0.75rem] font-medium text-[#005A30]">Simulasi Alur</p>
@@ -574,7 +539,7 @@
 
                 <a href="{{ route('diagnose', ['q' => 'Buat SIM C baru']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
-                        <img src="{{ asset('images/offices/satpas.jpg') }}" alt="Bikin SIM Baru" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img src="{{ asset('images/sakpintu/usecase-sim.jpg') }}" alt="Buat & perpanjang SIM" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
                         <p class="font-mono-num text-[0.75rem] font-medium text-[#005A30]">Tarif resmi</p>
@@ -585,7 +550,7 @@
 
                 <a href="{{ route('diagnose', ['q' => 'Bikin Paspor baru dan SKCK untuk beasiswa']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
-                        <img src="{{ asset('images/offices/imigrasi.jpg') }}" alt="Paspor dan SKCK - Imigrasi" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img src="{{ asset('images/sakpintu/usecase-paspor.jpg') }}" alt="Paspor & SKCK" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
                         <p class="font-mono-num text-[0.75rem] font-medium text-[#005A30]">Kompres ≤200KB</p>
@@ -596,7 +561,7 @@
 
                 <a href="{{ route('diagnose', ['q' => 'Daftar NIB UMKM gratis lewat OSS']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
-                        <img src="{{ asset('images/offices/mpp.jpg') }}" alt="NIB UMKM OSS" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img src="{{ asset('images/sakpintu/usecase-nib.jpg') }}" alt="Izin usaha NIB UMKM" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
                         <p class="font-mono-num text-[0.75rem] font-medium text-[#005A30]">Gratis Rp 0</p>

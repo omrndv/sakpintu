@@ -7,11 +7,9 @@
         $totalMyTickets = $tickets->count();
         $inProcessCount = $tickets->whereIn('status', ['submitted', 'verified_cs', 'assigned_agency', 'in_progress'])->count();
         $resolvedCount = $tickets->where('status', 'resolved')->count();
-        $cleanAvg = (int) round($offices->avg('clean_rate') ?? 84);
+        $cleanAvg = (int) round($offices->avg('clean_rate') ?? 86);
         $latestActiveTicket = $tickets->first(fn ($t) => in_array($t->status, ['submitted', 'verified_cs', 'assigned_agency', 'in_progress'], true));
         $userName = auth()->check() ? auth()->user()->name : 'Warga SAKPINTU';
-        $todayLabel = now()->locale('id')->translatedFormat('d M');
-        $timeLabel = now()->format('H:i');
 
         $totalOffices = max(1, $offices->count());
         $greenOffices = $offices->where('clean_rate', '>=', 90);
@@ -37,114 +35,154 @@
         ];
     @endphp
 
-    <div class="mx-auto w-full max-w-6xl space-y-5 p-4 sm:p-6">
-        @if (session('auth_success'))
-            <div class="animate-fade-up rounded-2xl border border-black/10 bg-[#E6F4EC] px-4 py-3 text-[0.84rem] font-semibold text-[#111827]">
+    {{-- Floating Dismissible Toast for Auth Success (Zero Layout Shift) --}}
+    @if (session('auth_success'))
+        <div
+            x-data="{ show: true }"
+            x-init="setTimeout(() => show = false, 6000)"
+            x-show="show"
+            x-transition:leave="transition ease-in duration-200"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-2"
+            role="status"
+            aria-live="polite"
+            class="fixed top-4 right-4 z-50 flex max-w-md items-center gap-3 rounded-2xl border border-[#18755A]/25 bg-white px-4 py-3 shadow-[0_10px_25px_-5px_rgba(22,27,24,0.14)]"
+        >
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E8F3EE] text-[#0F4C3A]">
+                <i data-lucide="check" class="h-4 w-4"></i>
+            </span>
+            <p class="text-[13px] font-medium leading-snug text-[#161B18]">
                 {{ session('auth_success') }}
+            </p>
+            <button
+                type="button"
+                @click="show = false"
+                aria-label="Tutup notifikasi"
+                class="ml-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[#59635E] transition-colors hover:bg-[#F6F7F5] hover:text-[#161B18]"
+            >
+                <i data-lucide="x" class="h-3.5 w-3.5"></i>
+            </button>
+        </div>
+    @endif
+
+    <div class="mx-auto w-full max-w-[1280px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        {{-- Mode Lansia Active Banner --}}
+        <div
+            x-show="modeLansia"
+            x-cloak
+            class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0F4C3A] px-5 py-3.5 text-white"
+        >
+            <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#D9F99D] text-sm font-bold text-[#1A2E05]">Aa</span>
+                <p class="text-sm font-medium sm:text-base">
+                    <strong>Mode Lansia Aktif:</strong> Ukuran teks diperbesar &amp; garis batas kartu diperjelas agar lebih mudah dibaca.
+                </p>
             </div>
-        @endif
+            <button
+                type="button"
+                @click="toggleLansia(false)"
+                class="rounded-lg bg-white/15 px-3.5 py-1.5 text-xs font-semibold transition-colors hover:bg-white/25"
+            >
+                Matikan Mode Lansia
+            </button>
+        </div>
 
-        <!-- BAND 1: RICH EDITORIAL HERO BANNER -->
-        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#062C1E] via-[#0B5338] to-[#15805B] text-white shadow-[0_20px_44px_-18px_rgba(11,83,56,0.55)]">
-            <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                    <pattern id="warga-hero-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-                        <circle cx="2" cy="2" r="1.1" fill="#FFFFFF" fill-opacity="0.11" />
-                    </pattern>
-                    <radialGradient id="warga-talent-glow" cx="82%" cy="55%" r="36%">
-                        <stop offset="0%" stop-color="#34D399" stop-opacity="0.28" />
-                        <stop offset="100%" stop-color="#34D399" stop-opacity="0" />
-                    </radialGradient>
-                </defs>
-                <path d="M0,0 L460,0 C330,130 410,240 620,320 L0,320 Z" fill="#147D58" fill-opacity="0.34" />
-                <path d="M520,320 C680,175 830,115 1040,0 L1200,0 L1200,320 Z" fill="#05261A" fill-opacity="0.42" />
-                <path d="M680,320 C820,210 980,145 1200,75 L1200,320 Z" fill="#1BA374" fill-opacity="0.22" />
-                <rect x="640" y="0" width="560" height="320" fill="url(#warga-hero-dots)" />
-                <rect x="0" y="0" width="1200" height="320" fill="url(#warga-talent-glow)" />
-            </svg>
-
-            <div class="relative z-10 flex flex-col justify-between gap-6 px-6 pt-6 pb-6 sm:px-8 sm:pt-7 sm:pb-7 md:flex-row md:items-end md:pb-0">
-                <div class="max-w-xl md:self-center md:py-7">
-                    <h2 class="text-[1.55rem] leading-[1.14] font-bold tracking-[-0.025em] text-white sm:text-[2rem]">
-                        {{ auth()->check() ? 'Halo, ' . auth()->user()->name : 'Mode Tamu SAKPINTU' }}.
+        {{-- BAND 1: HERO BANNER (DEEP FOREST GREEN + SAGE ARCH OFFICER) --}}
+        <section class="warga-hero-banner-bg relative overflow-hidden rounded-2xl text-white shadow-[0_10px_30px_-10px_rgba(15,76,58,0.28)]">
+            <div class="grid grid-cols-1 items-center gap-6 px-6 pt-7 pb-0 sm:px-8 lg:min-h-[238px] lg:grid-cols-12 lg:py-0">
+                {{-- Left Content --}}
+                <div class="z-10 lg:col-span-6 lg:py-8">
+                    <h2 class="text-2xl font-bold leading-tight tracking-[-0.02em] text-white sm:text-[32px]">
+                        Halo, {{ $userName }}.
                     </h2>
-                    <p class="mt-2 max-w-lg text-[0.875rem] leading-relaxed text-white/90 sm:text-[0.9375rem]">
+                    <p class="lansia-scale-text mt-2.5 max-w-[46ch] text-[14.5px] leading-relaxed text-white/85">
                         Semua panduan syarat, tarif resmi negara, dan pelacakan tiket laporan pungli dalam satu pintu.
                     </p>
 
-                    <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                    <div class="mt-5 flex flex-wrap items-center gap-3">
                         @if ($latestActiveTicket)
                             <a
                                 href="{{ route('portal.warga.tickets', ['kode' => $latestActiveTicket->ticket_code]) }}"
-                                class="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-white px-4 py-2 text-[0.82rem] font-bold text-[#083D29] shadow-sm transition-colors hover:bg-[#E8F5EF]"
+                                class="lansia-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-white to-[#E6F4EE] px-4 py-2.5 text-[13.5px] font-semibold text-[#0A3629] shadow-sm transition-all hover:from-[#F2F8F5] hover:to-[#D5ECE1]"
                             >
                                 <span>Lacak {{ $latestActiveTicket->ticket_code }}</span>
-                                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                                <span aria-hidden="true">&rarr;</span>
                             </a>
                         @else
                             <a
                                 href="{{ route('portal.warga.diagnose') }}"
-                                class="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-white px-4 py-2 text-[0.82rem] font-bold text-[#083D29] shadow-sm transition-colors hover:bg-[#E8F5EF]"
+                                class="lansia-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-white to-[#E6F4EE] px-4 py-2.5 text-[13.5px] font-semibold text-[#0A3629] shadow-sm transition-all hover:from-[#F2F8F5] hover:to-[#D5ECE1]"
                             >
                                 <span>Cek Syarat</span>
-                                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                                <span aria-hidden="true">&rarr;</span>
                             </a>
                         @endif
 
                         <a
                             href="{{ route('portal.warga.inspector') }}"
-                            class="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/30 bg-white/12 px-4 py-2 text-[0.82rem] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+                            class="lansia-btn inline-flex items-center gap-2 rounded-xl border border-white/25 bg-gradient-to-r from-white/15 to-[#D9F99D]/15 px-4 py-2.5 text-[13.5px] font-medium text-white backdrop-blur-sm transition-all hover:from-white/25 hover:to-[#D9F99D]/25"
                         >
-                            <i data-lucide="scan-eye" class="h-4 w-4 text-[#BEF264]"></i>
+                            <i data-lucide="scan-eye" class="h-4 w-4"></i>
                             <span>Cek Berkas</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Visual: WCAG AA High-Contrast Radar Card + Color-Graded Talent Cutout -->
-                <div class="hidden shrink-0 items-end gap-3 self-end md:flex">
-                    <div class="mb-7 hidden rounded-2xl border border-white/25 bg-[#05291C]/80 px-4 py-3 text-left shadow-lg backdrop-blur-md xl:block">
-                        <p class="text-[0.68rem] font-semibold tracking-[0.04em] text-white/85 uppercase">Radar Pungli Kota</p>
-                        <div class="mt-1.5 flex items-center gap-2">
-                            <span class="font-mono-num text-[1.35rem] leading-none font-bold text-white">{{ $cleanAvg }}%</span>
-                            <span class="rounded-full bg-[#BEF264] px-2.5 py-0.5 text-[0.68rem] font-bold text-[#062C1E]">Bebas Pungli</span>
+                {{-- Right Content: Radar Pungli Badge + Light-Sage Arch Officer --}}
+                <div class="relative flex flex-col items-center justify-end gap-4 self-end sm:flex-row sm:items-end lg:col-span-6 lg:gap-5">
+                    {{-- Dark Glass Badge: RADAR PUNGLI KOTA --}}
+                    <div class="z-10 min-w-[205px] rounded-2xl border border-white/15 bg-[#07261C]/75 px-4 py-3.5 backdrop-blur-md sm:mb-6">
+                        <p class="text-[10.5px] font-semibold uppercase tracking-wider text-white/65">
+                            Radar Pungli Kota
+                        </p>
+                        <div class="mt-1 flex items-center gap-2">
+                            <span class="tabular-nums text-2xl font-bold text-white">{{ $cleanAvg }}%</span>
+                            <span class="rounded-full bg-[#D9F99D] px-2 py-0.5 text-[11px] font-bold text-[#1A2E05]">
+                                Bebas Pungli
+                            </span>
                         </div>
-                        <p class="mt-1.5 text-[0.72rem] font-medium text-white">e-KTP &amp; KK resmi Rp 0</p>
+                        <p class="mt-1 text-[11.5px] text-white/80">
+                            e-KTP &amp; KK resmi Rp 0
+                        </p>
                     </div>
 
-                    <div class="relative flex items-end">
+                    {{-- Warm Light-Sage Arch Backdrop + Compressed WebP Citizen --}}
+                    <div class="relative flex h-[248px] w-[224px] shrink-0 items-end justify-center sm:w-[248px]">
+                        <div
+                            aria-hidden="true"
+                            class="absolute inset-x-3 bottom-0 h-[212px] rounded-t-full border-x border-t border-white/60 bg-[#E7F0EA] shadow-inner"
+                        ></div>
                         <img
-                            src="{{ asset('images/warga-banner-talent.webp') }}"
-                            alt="Pemandu layanan publik SAKPINTU"
-                            width="581"
-                            height="620"
+                            src="{{ asset('images/sakpintu/portal-warga-citizen.webp') }}"
+                            alt="Warga tersenyum menyapa menggunakan layanan SAKPINTU"
+                            width="636"
+                            height="766"
                             decoding="async"
-                            class="h-52 w-auto select-none object-contain object-bottom brightness-[0.97] contrast-[1.04] saturate-[0.95] drop-shadow-[0_14px_24px_rgba(4,28,19,0.45)] lg:h-60"
+                            class="relative z-10 h-[246px] w-auto select-none object-contain object-bottom drop-shadow-md"
                         >
-                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0C5E40]/85 via-[#0C5E40]/25 to-transparent" aria-hidden="true"></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- BAND 1B: 7 QUICK SHORTCUTS (Mobile/Tablet or when Desktop Sidebar is Collapsed - zero desktop flash) -->
+        {{-- BAND 1B: 7 QUICK SHORTCUTS (Mobile/Tablet or when Desktop Sidebar is Collapsed) --}}
         <section
             aria-label="Layanan Cepat Warga"
             data-ai-guide="portal-services-grid"
             :class="sidebarCollapsed ? 'lg:block' : 'lg:hidden'"
-            class="warga-collapsed-shortcuts rounded-2xl border border-black/[0.06] bg-white p-4 shadow-2xs lg:hidden"
+            class="warga-collapsed-shortcuts rounded-2xl border border-[#E6EAE7] bg-white p-4 shadow-[0_1px_2px_rgba(15,76,58,0.04)] lg:hidden"
         >
             <div class="grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
                 @foreach ($quickShortcuts as $sc)
                     <a
                         href="{{ $sc['href'] }}"
                         @if ($sc['guide']) data-ai-guide="{{ $sc['guide'] }}" @endif
-                        class="group flex flex-col items-center gap-2 rounded-xl px-2 py-2.5 text-center transition-colors {{ $sc['accent'] ? 'hover:bg-red-50/70' : 'hover:bg-[#EDF7F2]/70' }}"
+                        class="group flex flex-col items-center gap-2 rounded-xl px-2 py-2.5 text-center transition-colors {{ $sc['accent'] ? 'hover:bg-red-50/70' : 'hover:bg-[#E8F3EE]/70' }}"
                     >
-                        <span class="flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-150 group-hover:-translate-y-0.5 {{ $sc['accent'] ? 'border-red-200 bg-red-50 text-[#D4351C]' : 'border-[#0B5338]/12 bg-[#EDF7F2] text-[#0B5338]' }}">
+                        <span class="flex h-11 w-11 items-center justify-center rounded-xl border transition-transform duration-150 group-hover:-translate-y-0.5 {{ $sc['accent'] ? 'border-red-200 bg-red-50 text-[#DC2626]' : 'border-[#0F4C3A]/12 bg-[#F2F8F5] text-[#0F4C3A]' }}">
                             <i data-lucide="{{ $sc['icon'] }}" class="h-[18px] w-[18px]"></i>
                         </span>
-                        <span class="text-[0.72rem] leading-tight font-semibold {{ $sc['accent'] ? 'text-[#D4351C]' : 'text-[#111827]' }}">
+                        <span class="text-[0.72rem] leading-tight font-semibold {{ $sc['accent'] ? 'text-[#DC2626]' : 'text-[#161B18]' }}">
                             {{ $sc['label'] }}
                         </span>
                     </a>
@@ -152,137 +190,155 @@
             </div>
         </section>
 
-        <!-- BAND 2: 4 ULTRA-CLEAN 3-LINE EDITORIAL CARDS -->
-        <section class="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        {{-- BAND 2: 4-COLUMN METRIC STRIP (NO DUPLICATE 86% METRIC) --}}
+        <section aria-label="Ringkasan Metrik Layanan" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             @if ($totalMyTickets > 0)
-                <a href="{{ route('portal.warga.tickets') }}" class="rounded-2xl border border-black/[0.06] bg-white px-5 py-4 shadow-2xs transition-colors hover:border-[#0B5338]/30">
-                    <p class="text-[0.76rem] font-medium text-[#6B7280]">Tiket Laporan</p>
-                    <p class="font-mono-num mt-1 text-[1.05rem] font-bold text-[#111827]">{{ $totalMyTickets }} Tiket Aktif</p>
-                    <p class="mt-1 text-[0.76rem] font-semibold text-[#0B5338]">{{ $resolvedCount }} selesai ditangani</p>
+                <a href="{{ route('portal.warga.tickets') }}" class="lansia-card rounded-2xl border border-[#E6EAE7] bg-white p-4 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] transition-colors hover:border-[#18755A]/40">
+                    <p class="text-xs font-medium text-[#59635E]">Tiket Laporan</p>
+                    <p class="lansia-scale-title tabular-nums mt-1 text-[17px] font-bold leading-snug text-[#161B18]">
+                        {{ $totalMyTickets }} Tiket Aktif
+                    </p>
+                    <p class="mt-1.5 text-xs font-semibold text-[#135D47]">
+                        {{ $resolvedCount }} selesai ditangani
+                    </p>
                 </a>
 
-                <a href="{{ route('portal.warga.tickets') }}" class="rounded-2xl border border-black/[0.06] bg-white px-5 py-4 shadow-2xs transition-colors hover:border-amber-400/50">
-                    <p class="text-[0.76rem] font-medium text-[#6B7280]">Proses Investigasi</p>
-                    <p class="font-mono-num mt-1 text-[1.05rem] font-bold text-[#111827]">{{ $inProcessCount }} Diproses</p>
-                    <p class="mt-1 text-[0.76rem] font-semibold text-[#B45309]">Pantau progres 5 tahap</p>
+                <a href="{{ route('portal.warga.tickets') }}" class="lansia-card rounded-2xl border border-[#E6EAE7] bg-white p-4 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] transition-colors hover:border-amber-400/50">
+                    <p class="text-xs font-medium text-[#59635E]">Proses Investigasi</p>
+                    <p class="lansia-scale-title tabular-nums mt-1 text-[17px] font-bold leading-snug text-[#161B18]">
+                        {{ $inProcessCount }} Diproses
+                    </p>
+                    <p class="mt-1.5 text-xs font-semibold text-[#C25E00]">
+                        Pantau progres 5 tahap
+                    </p>
                 </a>
             @else
-                <a href="{{ route('portal.warga.maps') }}" class="rounded-2xl border border-black/[0.06] bg-white px-5 py-4 shadow-2xs transition-colors hover:border-[#0B5338]/30">
-                    <p class="text-[0.76rem] font-medium text-[#6B7280]">Loket Terdekat</p>
-                    <p class="mt-1 truncate text-[1.05rem] font-bold text-[#111827]">{{ $offices->first()?->name ?? 'MPP Terdekat' }}</p>
-                    <p class="mt-1 text-[0.76rem] font-semibold text-[#0B5338]">~15 Menit • Lancar</p>
+                <a href="{{ route('portal.warga.maps') }}" class="lansia-card rounded-2xl border border-[#E6EAE7] bg-white p-4 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] transition-colors hover:border-[#18755A]/40">
+                    <p class="text-xs font-medium text-[#59635E]">Loket Terdekat</p>
+                    <p class="lansia-scale-title mt-1 text-[17px] font-bold leading-snug text-[#161B18]">
+                        {{ $offices->first()?->name ?? 'Disdukcapil Terdekat' }}
+                    </p>
+                    <p class="tabular-nums mt-1.5 text-xs font-semibold text-[#135D47]">
+                        ~15 Menit &middot; Lancar
+                    </p>
                 </a>
 
-                <a href="{{ route('portal.warga.studio') }}" class="rounded-2xl border border-black/[0.06] bg-white px-5 py-4 shadow-2xs transition-colors hover:border-[#0B5338]/30">
-                    <p class="text-[0.76rem] font-medium text-[#6B7280]">Dokumen Siap Cetak</p>
-                    <p class="font-mono-num mt-1 text-[1.05rem] font-bold text-[#111827]">4 Draf A4</p>
-                    <p class="mt-1 text-[0.76rem] font-semibold text-[#0B5338]">Gratis Rp 0 • Siap Cetak</p>
+                <a href="{{ route('portal.warga.studio') }}" class="lansia-card rounded-2xl border border-[#E6EAE7] bg-white p-4 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] transition-colors hover:border-[#18755A]/40">
+                    <p class="text-xs font-medium text-[#59635E]">Dokumen Siap Cetak</p>
+                    <p class="lansia-scale-title tabular-nums mt-1 text-[17px] font-bold leading-snug text-[#161B18]">
+                        4 Draf A4
+                    </p>
+                    <p class="mt-1.5 text-xs font-semibold text-[#135D47]">
+                        Gratis Rp 0 &middot; Siap Cetak
+                    </p>
                 </a>
             @endif
 
-            <a href="{{ route('portal.warga.inspector') }}" class="rounded-2xl border border-black/[0.06] bg-white px-5 py-4 shadow-2xs transition-colors hover:border-[#0B5338]/30">
-                <p class="text-[0.76rem] font-medium text-[#6B7280]">Cek Foto Berkas</p>
-                <p class="font-mono-num mt-1 text-[1.05rem] font-bold text-[#111827]">Kompres ≤ 200 KB</p>
-                <p class="mt-1 text-[0.76rem] font-semibold text-[#B45309]">100% Lokal di Perangkat</p>
+            <a href="{{ route('portal.warga.inspector') }}" class="lansia-card rounded-2xl border border-[#E6EAE7] bg-white p-4 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] transition-colors hover:border-[#18755A]/40">
+                <p class="text-xs font-medium text-[#59635E]">Cek Foto Berkas</p>
+                <p class="lansia-scale-title tabular-nums mt-1 text-[17px] font-bold leading-snug text-[#161B18]">
+                    Kompres &le; 200 KB
+                </p>
+                <p class="mt-1.5 text-xs font-semibold text-[#C25E00]">
+                    100% Lokal di Perangkat
+                </p>
             </a>
 
-            <a href="{{ route('portal.warga.radar') }}" class="rounded-2xl border border-black/[0.06] bg-white px-5 py-4 shadow-2xs transition-colors hover:border-[#0B5338]/30">
-                <p class="text-[0.76rem] font-medium text-[#6B7280]">Status Transparansi</p>
-                <p class="font-mono-num mt-1 text-[1.05rem] font-bold text-[#111827]">Skor {{ $cleanAvg }} / 100</p>
-                <p class="mt-1 text-[0.76rem] font-semibold text-[#0B5338]">Zona Hijau Bersih</p>
+            <a href="{{ route('portal.warga.radar') }}" class="lansia-card rounded-2xl border border-[#E6EAE7] bg-white p-4 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] transition-colors hover:border-[#18755A]/40">
+                <p class="text-xs font-medium text-[#59635E]">Estimasi Biaya Resmi</p>
+                <p class="lansia-scale-title tabular-nums mt-1 text-[17px] font-bold leading-snug text-[#0F4C3A]">
+                    Rp 0 (Gratis)
+                </p>
+                <p class="mt-1.5 text-xs font-semibold text-[#135D47]">
+                    e-KTP, KK &amp; Akta &middot; Bebas Pungli
+                </p>
             </a>
         </section>
 
-        <!-- BAND 3: 2-COLUMN WORKSPACE -->
-        <section class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <!-- LEFT: RIWAYAT & PELACAKAN TIKET -->
-            <div class="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs lg:col-span-7">
-                <div>
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-[0.95rem] font-bold text-[#111827]">Riwayat &amp; Pelacakan Tiket</h3>
-                            <p class="text-[0.74rem] text-[#6B7280]">Aktivitas laporan pungli &amp; pengaduan terbaru Anda</p>
-                        </div>
-                        @if ($totalMyTickets > 0)
-                            <a href="{{ route('portal.warga.tickets') }}" data-ai-guide="portal-pantau-tiket" class="inline-flex items-center gap-1 rounded-xl border border-black/10 bg-white px-3 py-1.5 text-[0.74rem] font-bold text-[#111827] transition-colors hover:bg-[#F4F6F5]">
-                                Pantau Semua <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
-                            </a>
-                        @endif
+        {{-- BAND 3: MAIN 2-COLUMN CONTENT GRID (60% LEFT / 40% RIGHT) --}}
+        <section class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
+            {{-- LEFT CARD (7 COLS ~60%): Riwayat & Pelacakan Tiket (Clean Empty State Only) --}}
+            <div class="lansia-card flex flex-col rounded-2xl border border-[#E6EAE7] bg-white p-5 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] sm:p-6 lg:col-span-7">
+                <div class="mb-4 flex items-start justify-between gap-3">
+                    <div>
+                        <h3 class="lansia-scale-title text-[17px] font-bold text-[#161B18]">
+                            Riwayat &amp; Pelacakan Tiket
+                        </h3>
+                        <p class="lansia-scale-text mt-0.5 text-xs text-[#59635E]">
+                            Aktivitas laporan pungli &amp; pengaduan terbaru Anda
+                        </p>
                     </div>
+                    @if ($totalMyTickets > 0)
+                        <a
+                            href="{{ route('portal.warga.tickets') }}"
+                            data-ai-guide="portal-pantau-tiket"
+                            class="inline-flex items-center gap-1 rounded-[0.625rem] border border-[#007E44]/20 bg-gradient-to-b from-[#F2FBF6] to-[#E2F5EB] px-3 py-1.5 text-xs font-semibold text-[#006636] transition-all hover:from-[#E5F7ED] hover:to-[#D0EEDF]"
+                        >
+                            <span>Pantau Semua</span>
+                            <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+                        </a>
+                    @endif
+                </div>
 
-                    <ul class="mt-4 space-y-2.5">
-                        @forelse ($tickets->take(5) as $t)
+                @if ($totalMyTickets > 0)
+                    <ul class="flex-1 space-y-2.5">
+                        @foreach ($tickets->take(5) as $t)
                             @php
                                 $isResolved = $t->status === 'resolved';
                                 $badgeClass = $isResolved
-                                    ? 'bg-[#EDF7F2] text-[#0B5338]'
+                                    ? 'bg-[#E8F3EE] text-[#0F4C3A]'
                                     : 'bg-amber-50 text-amber-800';
                             @endphp
                             <li>
-                                <a href="{{ route('portal.warga.tickets', ['kode' => $t->ticket_code]) }}" class="flex items-center justify-between gap-3 rounded-xl border border-black/[0.05] bg-[#FAFBFA] px-3.5 py-3 transition-colors hover:border-[#0E6245]/30 hover:bg-[#F3FAF6]">
+                                <a
+                                    href="{{ route('portal.warga.tickets', ['kode' => $t->ticket_code]) }}"
+                                    class="flex items-center justify-between gap-3 rounded-xl border border-[#E6EAE7] bg-[#F6F7F5]/60 px-4 py-3 transition-colors hover:border-[#18755A]/40 hover:bg-[#F2F8F5]"
+                                >
                                     <div class="flex min-w-0 items-center gap-3">
-                                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ $isResolved ? 'bg-[#EDF7F2] text-[#0B5338]' : 'border border-black/[0.06] bg-white text-[#374151]' }}">
+                                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ $isResolved ? 'bg-[#E8F3EE] text-[#0F4C3A]' : 'border border-[#E6EAE7] bg-white text-[#59635E]' }}">
                                             <i data-lucide="ticket" class="h-4 w-4"></i>
                                         </span>
                                         <div class="min-w-0">
-                                            <p class="truncate text-[0.82rem] font-bold text-[#111827]">{{ $t->office_name }}</p>
-                                            <p class="font-code text-[0.7rem] text-[#6B7280]">{{ $t->ticket_code }} · {{ $t->city }}</p>
+                                            <p class="truncate text-[13px] font-bold text-[#161B18]">{{ $t->office_name }}</p>
+                                            <p class="tabular-nums text-[11px] text-[#59635E]">{{ $t->ticket_code }} &middot; {{ $t->city }}</p>
                                         </div>
                                     </div>
                                     <div class="flex shrink-0 items-center gap-2.5">
-                                        <span class="hidden rounded-full px-2.5 py-0.5 text-[0.68rem] font-semibold sm:inline-flex {{ $badgeClass }}">
+                                        <span class="hidden rounded-full px-2.5 py-0.5 text-[11px] font-semibold sm:inline-flex {{ $badgeClass }}">
                                             {{ $t->status_label }}
                                         </span>
-                                        <span class="font-mono-num text-[0.78rem] font-semibold {{ $t->pungli_delta > 0 ? 'text-[#D4351C]' : 'text-[#0B5338]' }}">
+                                        <span class="tabular-nums text-xs font-semibold {{ $t->pungli_delta > 0 ? 'text-[#DC2626]' : 'text-[#0F4C3A]' }}">
                                             {{ $t->pungli_delta > 0 ? '+Rp ' . number_format($t->pungli_delta, 0, ',', '.') : 'Rp 0' }}
                                         </span>
                                     </div>
                                 </a>
                             </li>
-                        @empty
-                            <li class="rounded-2xl border border-dashed border-black/10 bg-[#FAFBFA] px-5 py-8 text-center">
-                                <span class="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EDF7F2] text-[#0B5338]">
-                                    <i data-lucide="shield-check" class="h-5 w-5"></i>
-                                </span>
-                                <p class="mt-3 text-[0.86rem] font-bold text-[#111827]">Belum ada tiket laporan</p>
-                                <p class="mt-1 text-[0.76rem] text-[#6B7280]">Jika menemukan pungli atau kendala loket, laporkan secara resmi &amp; pantau progresnya di sini.</p>
-                                <a href="{{ route('portal.warga.create') }}" data-ai-guide="portal-lapor-btn" class="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#0B5338] px-4 py-2 text-[0.78rem] font-bold text-white hover:bg-[#0E6245]">
-                                    <i data-lucide="plus" class="h-3.5 w-3.5"></i> Buat Laporan Baru
-                                </a>
-                            </li>
-                        @endforelse
+                        @endforeach
                     </ul>
-                </div>
-
-                <!-- HIGHLIGHTED EMPATHIC FEATURE: TITIP URUS LANSIA BAHASA IBU -->
-                <a
-                    href="{{ route('family.show', ['token' => 'demo-lansia-mpp']) }}"
-                    class="group mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-[#0B5338]/20 bg-gradient-to-r from-[#EDF7F2] via-[#F4FAF7] to-white p-4 transition-all hover:border-[#0B5338]/40 hover:shadow-xs sm:flex-row sm:items-center"
-                >
-                    <div class="flex items-start gap-3">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0B5338] text-white shadow-2xs">
-                            <i data-lucide="heart-handshake" class="h-5 w-5"></i>
-                        </span>
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-[0.84rem] font-bold text-[#083D29]">Titip Urus Lansia</span>
-                                <span class="inline-flex items-center gap-1 rounded-full bg-[#0B5338] px-2 py-0.5 text-[0.64rem] font-bold text-white">
-                                    <i data-lucide="volume-2" class="h-3 w-3"></i>
-                                    Jawa · Sunda · ID
-                                </span>
-                            </div>
-                            <p class="mt-0.5 text-[0.74rem] text-[#4B5563]">
-                                Kirim panduan huruf besar &amp; suara bahasa daerah ke HP orang tua tanpa perlu login.
-                            </p>
+                @else
+                    {{-- Clean, Spacious Empty State (Titip Urus Lansia moved OUT!) --}}
+                    <div class="flex min-h-[250px] flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-[#D3DBD6] bg-[#F6F7F5]/55 px-6 py-10 text-center">
+                        <div class="mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F3EE] text-[#0F4C3A]">
+                            <i data-lucide="shield-check" class="h-5 w-5"></i>
                         </div>
+                        <h4 class="text-[15.5px] font-bold text-[#161B18]">
+                            Belum ada tiket laporan
+                        </h4>
+                        <p class="lansia-scale-text mt-1.5 max-w-[38ch] text-[13px] leading-relaxed text-[#59635E]">
+                            Jika menemukan pungli atau kendala loket, laporkan secara resmi &amp; pantau progresnya di sini.
+                        </p>
+                        <a
+                            href="{{ route('portal.warga.create') }}"
+                            data-ai-guide="portal-lapor-btn"
+                            class="btn-gov lansia-btn mt-5 px-4 py-2.5 text-[13px] font-semibold"
+                        >
+                            <span>Buat Laporan Baru</span>
+                        </a>
                     </div>
-                    <span class="inline-flex shrink-0 items-center gap-1 self-end text-[0.76rem] font-bold text-[#0B5338] group-hover:translate-x-0.5 transition-transform sm:self-center">
-                        Buka Mode Lansia <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                    </span>
-                </a>
+                @endif
             </div>
 
-            <!-- RIGHT: INTERACTIVE DOMPET AJAIB 3D CARD STACK -->
+            {{-- RIGHT CARD (5 COLS ~40%): Dompet Ajaib 3D --}}
             <div
                 x-data="{
                     activeCard: 'ktp',
@@ -291,7 +347,7 @@
                             title: 'e-KTP Hilang / Rusak',
                             fee: 'Rp 0 (Gratis UU Adminduk)',
                             eta: '~15–30 menit di MPP',
-                            req: 'Bawa STPLK Polsek &amp; fotokopi KK. Tidak perlu pengantar RT/RW.',
+                            req: 'Bawa STPLK Polsek &amp; fotokopi KK. Tidak perlu surat pengantar RT/RW.',
                             url: '{{ route('portal.warga.diagnose', ['q' => 'KTP hilang']) }}'
                         },
                         sim: {
@@ -310,76 +366,124 @@
                         }
                     }
                 }"
-                class="flex flex-col justify-between gap-4 rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs lg:col-span-5"
+                class="lansia-card flex flex-col justify-between rounded-2xl border border-[#E6EAE7] bg-white p-5 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] sm:p-6 lg:col-span-5"
             >
                 <div>
-                    <div class="flex items-center justify-between">
+                    <div class="mb-4 flex items-start justify-between gap-3">
                         <div>
-                            <h3 class="text-[0.95rem] font-bold text-[#111827]">Dompet Ajaib 3D</h3>
-                            <p class="text-[0.74rem] text-[#6B7280]">Klik kartu untuk cek syarat &amp; tarif resmi</p>
+                            <h3 class="lansia-scale-title text-[17px] font-bold text-[#161B18]">
+                                Dompet Ajaib 3D
+                            </h3>
+                            <p class="lansia-scale-text mt-0.5 text-xs text-[#59635E]">
+                                Klik kartu untuk cek syarat &amp; tarif resmi
+                            </p>
                         </div>
-                        <a href="{{ route('portal.warga.dompet') }}" class="rounded-xl border border-black/10 px-3 py-1.5 text-[0.72rem] font-bold text-[#111827] transition-colors hover:bg-[#EDF7F2] hover:text-[#0B5338]">
-                            Buka 3D →
+                        <a
+                            href="{{ route('portal.warga.dompet') }}"
+                            class="btn-gov shrink-0 px-3 py-1.5 text-xs font-semibold"
+                        >
+                            <span>Buka 3D</span>
+                            <span aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
 
-                    <!-- Interactive Card Selector -->
-                    <div class="mt-3.5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#06281E] via-[#0B5338] to-[#15805B] p-4 text-white shadow-sm">
-                        <div class="flex items-center justify-between text-[0.68rem] font-bold tracking-[0.06em] text-white/85 uppercase">
+                    {{-- Interactive Dark Green Wallet Card --}}
+                    <div class="warga-wallet-card-bg rounded-2xl p-4 text-white shadow-sm sm:p-5">
+                        <div class="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-white/75">
                             <span>Dompet Warga</span>
-                            <span>SAKPINTU</span>
+                            <span class="tracking-widest">SAKPINTU</span>
                         </div>
 
-                        <div class="mt-4 flex flex-wrap gap-1.5">
+                        <div class="mt-4 flex items-center gap-2" role="tablist" aria-label="Pilih dokumen dompet">
                             <button
                                 type="button"
+                                role="tab"
+                                :aria-selected="activeCard === 'ktp' ? 'true' : 'false'"
                                 @click="activeCard = 'ktp'"
-                                :class="activeCard === 'ktp' ? 'bg-[#BEF264] text-[#062C1E]' : 'bg-white/15 text-white hover:bg-white/25'"
-                                class="rounded-lg px-2.5 py-1 text-[0.72rem] font-bold transition-colors"
+                                :class="activeCard === 'ktp' ? 'bg-gradient-to-r from-[#D9F99D] to-[#BEF264] text-[#1A2E05] font-bold shadow-xs' : 'bg-white/15 text-white hover:bg-white/25 font-semibold'"
+                                class="rounded-lg px-3 py-1.5 text-xs transition-all"
                             >
                                 e-KTP
                             </button>
                             <button
                                 type="button"
+                                role="tab"
+                                :aria-selected="activeCard === 'sim' ? 'true' : 'false'"
                                 @click="activeCard = 'sim'"
-                                :class="activeCard === 'sim' ? 'bg-[#BEF264] text-[#062C1E]' : 'bg-white/15 text-white hover:bg-white/25'"
-                                class="rounded-lg px-2.5 py-1 text-[0.72rem] font-bold transition-colors"
+                                :class="activeCard === 'sim' ? 'bg-gradient-to-r from-[#D9F99D] to-[#BEF264] text-[#1A2E05] font-bold shadow-xs' : 'bg-white/15 text-white hover:bg-white/25 font-semibold'"
+                                class="rounded-lg px-3 py-1.5 text-xs transition-all"
                             >
                                 SIM C
                             </button>
                             <button
                                 type="button"
+                                role="tab"
+                                :aria-selected="activeCard === 'stnk' ? 'true' : 'false'"
                                 @click="activeCard = 'stnk'"
-                                :class="activeCard === 'stnk' ? 'bg-[#BEF264] text-[#062C1E]' : 'bg-white/15 text-white hover:bg-white/25'"
-                                class="rounded-lg px-2.5 py-1 text-[0.72rem] font-bold transition-colors"
+                                :class="activeCard === 'stnk' ? 'bg-gradient-to-r from-[#D9F99D] to-[#BEF264] text-[#1A2E05] font-bold shadow-xs' : 'bg-white/15 text-white hover:bg-white/25 font-semibold'"
+                                class="rounded-lg px-3 py-1.5 text-xs transition-all"
                             >
                                 STNK
                             </button>
                         </div>
 
-                        <div class="mt-3 flex items-center justify-between text-[0.74rem] text-white/90">
-                            <span class="truncate font-medium">{{ $userName }}</span>
-                            <span class="font-mono-num font-bold text-[#BEF264]" x-text="cards[activeCard].fee"></span>
+                        <div class="mt-5 flex items-center justify-between gap-2 border-t border-white/15 pt-3 text-xs">
+                            <span class="truncate font-medium text-white/80">{{ $userName }}</span>
+                            <span class="tabular-nums text-right font-semibold text-[#D9F99D]" x-text="cards[activeCard].fee"></span>
                         </div>
                     </div>
 
-                    <!-- Dynamic Card Detail Panel -->
-                    <div class="mt-3.5 rounded-xl border border-black/[0.06] bg-[#FAFBFA] p-3.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <p class="text-[0.82rem] font-bold text-[#111827]" x-text="cards[activeCard].title"></p>
-                            <span class="font-mono-num shrink-0 text-[0.7rem] font-semibold text-[#0B5338]" x-text="cards[activeCard].eta"></span>
+                    {{-- Dynamic Requirement Box Underneath --}}
+                    <div class="mt-4 rounded-xl border border-[#E6EAE7] bg-[#F6F7F5] p-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="text-sm font-bold text-[#161B18]" x-text="cards[activeCard].title"></h4>
+                            <span class="tabular-nums shrink-0 text-[11.5px] font-semibold text-[#135D47]" x-text="cards[activeCard].eta"></span>
                         </div>
-                        <p class="mt-1.5 text-[0.75rem] leading-relaxed text-[#4B5563]" x-html="cards[activeCard].req"></p>
-                        <a :href="cards[activeCard].url" class="mt-2.5 inline-flex items-center gap-1 text-[0.74rem] font-bold text-[#0B5338] hover:underline">
-                            Lihat langkah lengkap <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+                        <p class="lansia-scale-text mt-1.5 text-xs leading-relaxed text-[#59635E]" x-html="cards[activeCard].req"></p>
+                        <a
+                            :href="cards[activeCard].url"
+                            class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#0F4C3A] transition-colors hover:text-[#18755A]"
+                        >
+                            <span>Lihat langkah lengkap</span>
+                            <span aria-hidden="true">&rsaquo;</span>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- BAND 4: INTERACTIVE RADAR ZONES & EDUKASI -->
-        <section class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {{-- BAND 4: BOTTOM 3-COLUMN FEATURE ROW (EQUAL-HEIGHT CARDS) --}}
+        <section aria-label="Fitur Tambahan & Edukasi" class="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {{-- Card 1: Titip Urus Lansia (Dedicated Standalone Card!) --}}
+            <div class="lansia-card flex flex-col justify-between rounded-2xl border border-[#E6EAE7] bg-white p-5 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)]">
+                <div>
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="btn-gov !h-10 !w-10 shrink-0 !rounded-xl !p-0 !text-[#D9F99D]">
+                            <i data-lucide="heart-handshake" class="h-5 w-5"></i>
+                        </span>
+                        <span class="btn-gov !rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-wide">
+                            Jawa &middot; Sunda &middot; ID
+                        </span>
+                    </div>
+
+                    <h3 class="lansia-scale-title mt-3.5 text-[15.5px] font-bold text-[#161B18]">
+                        Titip Urus Lansia
+                    </h3>
+                    <p class="lansia-scale-text mt-1.5 text-xs leading-relaxed text-[#59635E]">
+                        Kirim panduan huruf besar &amp; suara bahasa daerah ke HP orang tua tanpa perlu login.
+                    </p>
+                </div>
+
+                <a
+                    href="{{ route('family.show', ['token' => 'demo-lansia-mpp']) }}"
+                    class="btn-gov lansia-btn mt-4 w-fit px-3.5 py-2 text-xs font-semibold"
+                >
+                    <span>Buka Mode Lansia</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </div>
+
+            {{-- Card 2: Radar Pungli · Sebaran Zona --}}
             <div
                 x-data="{
                     hoveredZone: null,
@@ -389,81 +493,108 @@
                         red: { label: 'Zona Merah/Hitam (<70%)', count: {{ $redOffices->count() }}, examples: @js($redExamples) }
                     }
                 }"
-                class="relative rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs"
+                class="lansia-card flex flex-col justify-between rounded-2xl border border-[#E6EAE7] bg-white p-5 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)]"
             >
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="text-[0.9rem] font-bold text-[#111827]">Radar Pungli · Sebaran Zona</h3>
-                        <p class="text-[0.72rem] text-[#6B7280]">{{ $offices->count() }} instansi layanan publik terpantau</p>
+                <div>
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="lansia-scale-title text-[15.5px] font-bold text-[#161B18]">
+                                Radar Pungli &middot; Sebaran Zona
+                            </h3>
+                            <p class="mt-0.5 text-xs text-[#59635E]">
+                                {{ $offices->count() }} instansi layanan publik terpantau
+                            </p>
+                        </div>
+                        <a
+                            href="{{ route('portal.warga.radar') }}"
+                            class="btn-gov shrink-0 px-3 py-1.5 text-xs font-semibold"
+                        >
+                            Lihat Peta &rarr;
+                        </a>
                     </div>
-                    <a href="{{ route('portal.warga.radar') }}" class="text-[0.74rem] font-bold text-[#0B5338] hover:underline">Lihat Peta →</a>
+
+                    <div class="mt-5 flex h-3 w-full gap-0.5 overflow-hidden rounded-full bg-[#F6F7F5]">
+                        @if ($greenPct > 0)
+                            <button
+                                type="button"
+                                @mouseenter="hoveredZone = 'green'"
+                                @mouseleave="hoveredZone = null"
+                                @focus="hoveredZone = 'green'"
+                                @blur="hoveredZone = null"
+                                aria-label="Zona Hijau {{ $greenPct }}%"
+                                class="h-full rounded-l-full bg-gradient-to-b from-[#007E44] to-[#006636] transition-opacity hover:opacity-85"
+                                style="width: {{ $greenPct }}%"
+                            ></button>
+                        @endif
+                        @if ($yellowPct > 0)
+                            <button
+                                type="button"
+                                @mouseenter="hoveredZone = 'yellow'"
+                                @mouseleave="hoveredZone = null"
+                                @focus="hoveredZone = 'yellow'"
+                                @blur="hoveredZone = null"
+                                aria-label="Zona Waspada {{ $yellowPct }}%"
+                                class="h-full bg-[#F59E0B] transition-opacity hover:opacity-85"
+                                style="width: {{ $yellowPct }}%"
+                            ></button>
+                        @endif
+                        @if ($redPct > 0)
+                            <button
+                                type="button"
+                                @mouseenter="hoveredZone = 'red'"
+                                @mouseleave="hoveredZone = null"
+                                @focus="hoveredZone = 'red'"
+                                @blur="hoveredZone = null"
+                                aria-label="Zona Merah/Hitam {{ $redPct }}%"
+                                class="h-full rounded-r-full bg-[#DC2626] transition-opacity hover:opacity-85"
+                                style="width: {{ $redPct }}%"
+                            ></button>
+                        @endif
+                    </div>
+
+                    <div
+                        x-show="hoveredZone"
+                        x-cloak
+                        class="mt-2.5 rounded-xl border border-[#E6EAE7] bg-[#F6F7F5] px-3 py-2 text-[11.5px] text-[#161B18]"
+                    >
+                        <p class="font-bold" x-text="hoveredZone ? zones[hoveredZone].label + ' · ' + zones[hoveredZone].count + ' instansi' : ''"></p>
+                        <p class="truncate text-[#59635E]" x-text="hoveredZone ? 'Contoh: ' + zones[hoveredZone].examples : ''"></p>
+                    </div>
                 </div>
 
-                <!-- Interactive Bar with Hover Tooltips -->
-                <div class="mt-3.5 flex h-3 w-full gap-1 overflow-hidden rounded-full">
-                    @if ($greenPct > 0)
-                        <button
-                            type="button"
-                            @mouseenter="hoveredZone = 'green'"
-                            @mouseleave="hoveredZone = null"
-                            @focus="hoveredZone = 'green'"
-                            @blur="hoveredZone = null"
-                            aria-label="Zona Hijau {{ $greenPct }}%"
-                            class="h-full rounded-l-full bg-[#0E6245] transition-opacity hover:opacity-85"
-                            style="width: {{ $greenPct }}%"
-                        ></button>
-                    @endif
-                    @if ($yellowPct > 0)
-                        <button
-                            type="button"
-                            @mouseenter="hoveredZone = 'yellow'"
-                            @mouseleave="hoveredZone = null"
-                            @focus="hoveredZone = 'yellow'"
-                            @blur="hoveredZone = null"
-                            aria-label="Zona Waspada {{ $yellowPct }}%"
-                            class="h-full bg-amber-400 transition-opacity hover:opacity-85"
-                            style="width: {{ $yellowPct }}%"
-                        ></button>
-                    @endif
-                    @if ($redPct > 0)
-                        <button
-                            type="button"
-                            @mouseenter="hoveredZone = 'red'"
-                            @mouseleave="hoveredZone = null"
-                            @focus="hoveredZone = 'red'"
-                            @blur="hoveredZone = null"
-                            aria-label="Zona Merah/Hitam {{ $redPct }}%"
-                            class="h-full rounded-r-full bg-[#D4351C] transition-opacity hover:opacity-85"
-                            style="width: {{ $redPct }}%"
-                        ></button>
-                    @endif
-                </div>
-
-                <div
-                    x-show="hoveredZone"
-                    x-cloak
-                    class="mt-2.5 rounded-xl border border-black/[0.08] bg-[#FAFBFA] px-3 py-2 text-[0.73rem] text-[#111827]"
-                >
-                    <p class="font-bold" x-text="hoveredZone ? zones[hoveredZone].label + ' · ' + zones[hoveredZone].count + ' instansi' : ''"></p>
-                    <p class="truncate text-[#6B7280]" x-text="hoveredZone ? 'Contoh: ' + zones[hoveredZone].examples : ''"></p>
-                </div>
-
-                <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.74rem]">
-                    <span class="flex items-center gap-1.5 text-[#4B5563]"><span class="h-2 w-2 rounded-full bg-[#0E6245]"></span>Hijau Bersih <strong class="font-mono-num text-[#111827]">{{ $greenPct }}%</strong></span>
-                    <span class="flex items-center gap-1.5 text-[#4B5563]"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Waspada <strong class="font-mono-num text-[#111827]">{{ $yellowPct }}%</strong></span>
-                    <span class="flex items-center gap-1.5 text-[#4B5563]"><span class="h-2 w-2 rounded-full bg-[#D4351C]"></span>Merah/Hitam <strong class="font-mono-num text-[#111827]">{{ $redPct }}%</strong></span>
+                <div class="tabular-nums mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] text-[#59635E]">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="h-2 w-2 rounded-full bg-gradient-to-b from-[#007E44] to-[#006636]"></span>
+                        Hijau Bersih <strong class="text-[#161B18]">{{ $greenPct }}%</strong>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="h-2 w-2 rounded-full bg-[#F59E0B]"></span>
+                        Waspada <strong class="text-[#161B18]">{{ $yellowPct }}%</strong>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="h-2 w-2 rounded-full bg-[#DC2626]"></span>
+                        Merah/Hitam <strong class="text-[#161B18]">{{ $redPct }}%</strong>
+                    </span>
                 </div>
             </div>
 
-            <div class="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs">
+            {{-- Card 3: Pusat Edukasi · Hak Tarif Resmi --}}
+            <div class="lansia-card flex flex-col justify-between rounded-2xl border border-[#E6EAE7] bg-white p-5 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)]">
                 <div>
-                    <h3 class="text-[0.9rem] font-bold text-[#111827]">Pusat Edukasi · Hak Tarif Resmi</h3>
-                    <p class="mt-1 text-[0.78rem] leading-relaxed text-[#4B5563]">
+                    <h3 class="lansia-scale-title text-[15.5px] font-bold text-[#161B18]">
+                        Pusat Edukasi &middot; Hak Tarif Resmi
+                    </h3>
+                    <p class="lansia-scale-text mt-2 text-xs leading-relaxed text-[#59635E]">
                         Pengurusan e-KTP &amp; KK hilang gratis Rp 0 (UU 24/2013). Pelajari 13 panduan layanan &amp; simulasi loket sebelum berangkat.
                     </p>
                 </div>
-                <a href="{{ route('portal.warga.edukasi') }}" class="mt-3 inline-flex items-center gap-1 text-[0.78rem] font-bold text-[#0B5338] hover:underline">
-                    Buka Pusat Edukasi <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+
+                <a
+                    href="{{ route('portal.warga.edukasi') }}"
+                    class="btn-gov lansia-btn mt-4 w-fit px-3.5 py-2 text-xs font-semibold"
+                >
+                    <span>Buka Pusat Edukasi</span>
+                    <span aria-hidden="true">&rarr;</span>
                 </a>
             </div>
         </section>

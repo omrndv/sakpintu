@@ -3,19 +3,36 @@
 @section('title', 'Studio Surat Resmi A4 - SAKPINTU')
 
 @section('content')
-    <section class="no-print border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
-        <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
-            <p class="text-[0.8125rem] font-medium text-[#005A30]">Studio dokumen resmi</p>
-            <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
-                Buat Surat Resmi A4
-            </h1>
-        </div>
-    </section>
+    @if (request()->routeIs('portal.warga.*'))
+        <div
+            x-data="{ ...letterStudio('{{ $initialTemplate }}'), mobileTab: 'form' }"
+            class="mx-auto w-full max-w-[1280px] space-y-5 px-4 pt-6 pb-20 sm:px-6 lg:px-8"
+        >
+            <header class="no-print flex flex-wrap items-start justify-between gap-4">
+                <div class="space-y-1">
+                    <h1 class="text-[1.45rem] leading-tight font-bold tracking-[-0.025em] text-[#111827] sm:text-[1.65rem]">
+                        Buat Surat Resmi A4
+                    </h1>
+                    <p class="text-[0.86rem] text-[#6B7280]">
+                        Studio dokumen resmi siap cetak—isi formulir di kiri, pratinjau kertas A4 diperbarui otomatis.
+                    </p>
+                </div>
+            </header>
+    @else
+        <section class="no-print border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
+            <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+                <p class="text-[0.8125rem] font-medium text-[#005A30]">Studio dokumen resmi</p>
+                <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                    Buat Surat Resmi A4
+                </h1>
+            </div>
+        </section>
 
-    <div
-        x-data="{ ...letterStudio('{{ $initialTemplate }}'), mobileTab: 'form' }"
-        class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
-    >
+        <div
+            x-data="{ ...letterStudio('{{ $initialTemplate }}'), mobileTab: 'form' }"
+            class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
+        >
+    @endif
         @if ($contextService)
             <div class="no-print mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#1D70B8] bg-[#E8F1FA]/50 px-4 py-2.5 text-[0.8rem] text-[#111827]">
                 <span>Template disesuaikan: <strong>{{ $contextService->name }}</strong></span>
@@ -69,8 +86,8 @@
                             <button
                                 type="button"
                                 @click="template = tpl.id"
-                                :class="template === tpl.id ? 'border-[#17191A] bg-[#17191A] text-white' : 'border-[#17191A]/10 bg-[#FAFAF7] text-[#4F5659] hover:text-[#17191A]'"
-                                class="rounded-xl border px-3.5 py-2.5 text-left text-[0.8125rem] font-medium transition-colors"
+                                :class="template === tpl.id ? 'btn-gov border-transparent' : 'border-[#17191A]/10 bg-[#FAFAF7] text-[#4F5659] hover:border-[#007E44]/30 hover:text-[#0B5338]'"
+                                class="rounded-xl border px-3.5 py-2.5 text-left text-[0.8125rem] font-medium transition-all"
                                 x-text="tpl.label"
                             ></button>
                         </template>
@@ -167,6 +184,10 @@
                                 <i data-lucide="printer" class="h-4 w-4"></i>
                                 Cetak / Simpan PDF (A4)
                             </button>
+                            <p class="mt-2 flex items-center justify-center gap-1.5 text-center text-[0.72rem] text-[#6B7280]">
+                                <i data-lucide="lock" class="h-3 w-3 shrink-0 text-[#0B5338]"></i>
+                                <span>Diproses 100% lokal di perangkat. Data KTP tidak disimpan di server.</span>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -175,7 +196,7 @@
             <!-- Right (7 cols): Live A4 Paper Preview -->
             <div
                 :class="mobileTab === 'preview' ? 'block' : 'hidden lg:block'"
-                class="lg:col-span-7 lg:pb-16"
+                class="lg:col-span-7 lg:pb-16 print:!block"
             >
                 <div class="no-print mb-3 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-[0.78rem] font-medium text-[#6B7280]">Pratinjau Kertas A4 (210 × 297 mm)</span>
@@ -189,7 +210,7 @@
                     </button>
                 </div>
 
-                <div class="print-sheet rounded-2xl border border-black/10 bg-white p-5 shadow-sm sm:p-10 lg:p-12 text-[#111827]" style="min-height: 680px;">
+                <div class="print-sheet rounded-2xl border border-black/10 bg-white p-5 text-[#111827] shadow-sm sm:p-10 lg:p-12" style="min-height: 680px; font-family: Georgia, 'Times New Roman', Times, serif;">
                     <!-- Document Header -->
                     <div class="text-center">
                         <h2 class="text-[18px] font-bold tracking-[0.06em] uppercase underline underline-offset-4" x-text="documentTitle()"></h2>
@@ -204,22 +225,22 @@
                                 <tr>
                                     <td class="w-32 py-1 pr-2 align-top text-slate-700 sm:w-44">Nama Lengkap</td>
                                     <td class="w-3 py-1 align-top sm:w-4">:</td>
-                                    <td class="break-words py-1 font-semibold" x-text="form.nama || '........................'"></td>
+                                    <td class="break-words py-1" :class="form.nama.trim() ? 'font-semibold text-[#111827]' : 'italic text-[#9CA3AF]'" x-text="form.nama || '........................'"></td>
                                 </tr>
                                 <tr>
                                     <td class="py-1 pr-2 align-top text-slate-700">NIK</td>
                                     <td class="py-1 align-top">:</td>
-                                    <td class="font-mono-num break-all py-1" x-text="form.nik || '........................'"></td>
+                                    <td class="break-all py-1" :class="form.nik.trim() ? 'text-[#111827]' : 'italic text-[#9CA3AF]'" x-text="form.nik || '........................'"></td>
                                 </tr>
                                 <tr>
                                     <td class="py-1 pr-2 align-top text-slate-700">Tempat, Tgl Lahir</td>
                                     <td class="py-1 align-top">:</td>
-                                    <td class="break-words py-1" x-text="form.ttl || '........................'"></td>
+                                    <td class="break-words py-1" :class="form.ttl.trim() ? 'text-[#111827]' : 'italic text-[#9CA3AF]'" x-text="form.ttl || '........................'"></td>
                                 </tr>
                                 <tr>
                                     <td class="py-1 pr-2 align-top text-slate-700">Alamat</td>
                                     <td class="py-1 align-top">:</td>
-                                    <td class="break-words py-1" x-text="form.alamat || '........................'"></td>
+                                    <td class="break-words py-1" :class="form.alamat.trim() ? 'text-[#111827]' : 'italic text-[#9CA3AF]'" x-text="form.alamat || '........................'"></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -233,12 +254,12 @@
                                         <tr>
                                             <td class="w-40 py-1 align-top text-slate-700">Nama Penerima</td>
                                             <td class="w-4 py-1 align-top">:</td>
-                                            <td class="py-1 font-semibold" x-text="form.penerimaNama || '........................................................'"></td>
+                                            <td class="py-1" :class="form.penerimaNama.trim() ? 'font-semibold text-[#111827]' : 'italic text-[#9CA3AF]'" x-text="form.penerimaNama || '........................................................'"></td>
                                         </tr>
                                         <tr>
                                             <td class="py-1 align-top text-slate-700">NIK Penerima</td>
                                             <td class="py-1 align-top">:</td>
-                                            <td class="font-mono-num py-1" x-text="form.penerimaNik || '........................................................'"></td>
+                                            <td class="py-1" :class="form.penerimaNik.trim() ? 'text-[#111827]' : 'italic text-[#9CA3AF]'" x-text="form.penerimaNik || '........................................................'"></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -246,7 +267,13 @@
                         </template>
 
                         <!-- Main Legal Clause -->
-                        <p class="text-justify" x-text="bodyParagraph()"></p>
+                        <p class="text-justify">
+                            <span x-text="bodyPrefix()"></span>
+                            <span
+                                :class="form.detail.trim() ? 'text-[#111827]' : 'italic text-[#9CA3AF]'"
+                                x-text="bodyDetail()"
+                            ></span><span x-text="bodySuffix()"></span>
+                        </p>
 
                         <p class="text-justify">
                             Demikian surat ini saya buat dengan sebenar-benarnya dalam keadaan sadar dan tanpa paksaan dari pihak mana pun, untuk dipergunakan sebagaimana mestinya dalam pengurusan pelayanan publik. Apabila di kemudian hari ternyata pernyataan ini tidak benar, saya bersedia mempertanggungjawabkannya sesuai peraturan perundang-undangan yang berlaku.
@@ -259,11 +286,11 @@
                             <p><span x-text="form.kota || 'Semarang'"></span>, <span x-text="form.tanggal"></span></p>
                             <p class="mt-1" x-text="template === 'kuasa' ? 'Pemberi Kuasa,' : 'Yang membuat pernyataan,'"></p>
 
-                            <div class="mx-auto my-5 flex h-14 w-28 items-center justify-center border border-dashed border-slate-400 text-[11px] text-slate-400">
+                            <div class="mx-auto my-5 flex h-14 w-28 items-center justify-center border border-dashed border-slate-400 text-[11px] text-slate-400" style="font-family: 'Plus Jakarta Sans', sans-serif;">
                                 Materai Rp 10.000
                             </div>
 
-                            <p class="font-bold underline underline-offset-4" x-text="form.nama || '( Nama Lengkap )'"></p>
+                            <p class="font-bold underline underline-offset-4" :class="form.nama.trim() ? 'text-[#111827]' : 'text-[#9CA3AF]'" x-text="form.nama || '( Nama Lengkap )'"></p>
                         </div>
                     </div>
                 </div>
@@ -334,19 +361,25 @@
                     perubahan: 'Rincian Elemen Data yang Diubah',
                 }[this.template];
             },
-            bodyParagraph() {
+            bodyPrefix() {
+                return {
+                    kehilangan: 'Dengan ini menyatakan dengan sesungguhnya bahwa saya telah mengalami kehilangan dokumen penting berupa: ',
+                    kuasa: 'Untuk bertindak atas nama saya guna mengurus dan menyelesaikan keperluan administrasi berupa: ',
+                    domisili: 'Dengan ini menyatakan bahwa saya benar-benar bertempat tinggal pada alamat tersebut di atas dengan keterangan: ',
+                    perubahan: 'Dengan ini mengajukan permohonan dan menyatakan kebenaran atas perubahan elemen data kependudukan berupa: ',
+                }[this.template];
+            },
+            bodyDetail() {
                 const rawDetail = (this.form.detail || '[uraian rincian keperluan atau kronologi dokumen]').trim();
-                const detail = rawDetail.replace(/\.+$/, '');
-                if (this.template === 'kehilangan') {
-                    return `Dengan ini menyatakan dengan sesungguhnya bahwa saya telah mengalami kehilangan dokumen penting berupa: ${detail}. Surat pernyataan ini dibuat sebagai kelengkapan pengurusan penerbitan kembali dokumen kependudukan/administrasi pada instansi terkait.`;
-                }
-                if (this.template === 'kuasa') {
-                    return `Untuk bertindak atas nama saya guna mengurus dan menyelesaikan keperluan administrasi berupa: ${detail}. Segala hak dan kewajiban yang timbul akibat pemberian kuasa ini menjadi tanggung jawab pemberi kuasa.`;
-                }
-                if (this.template === 'domisili') {
-                    return `Dengan ini menyatakan bahwa saya benar-benar bertempat tinggal pada alamat tersebut di atas dengan keterangan: ${detail}. Surat ini dibuat sebagai kelengkapan administrasi kependudukan/layanan publik.`;
-                }
-                return `Dengan ini mengajukan permohonan dan menyatakan kebenaran atas perubahan elemen data kependudukan berupa: ${detail}, sesuai dengan dokumen bukti otentik yang saya lampirkan.`;
+                return rawDetail.replace(/\.+$/, '');
+            },
+            bodySuffix() {
+                return {
+                    kehilangan: '. Surat pernyataan ini dibuat sebagai kelengkapan pengurusan penerbitan kembali dokumen kependudukan/administrasi pada instansi terkait.',
+                    kuasa: '. Segala hak dan kewajiban yang timbul akibat pemberian kuasa ini menjadi tanggung jawab pemberi kuasa.',
+                    domisili: '. Surat ini dibuat sebagai kelengkapan administrasi kependudukan/layanan publik.',
+                    perubahan: ', sesuai dengan dokumen bukti otentik yang saya lampirkan.',
+                }[this.template];
             }
         }));
     });
