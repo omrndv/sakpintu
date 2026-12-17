@@ -158,6 +158,34 @@ class MapController extends Controller
         ]);
     }
 
+    public function journeyForQuery(string $query, string $city = 'Semarang'): ?array
+    {
+        $q = mb_strtolower(trim($query));
+        if ($q === '') {
+            return null;
+        }
+
+        $offices = PublicOffice::where('city', $city)->get();
+        if ($offices->isEmpty()) {
+            $offices = PublicOffice::where('city', 'Semarang')->get();
+        }
+        if ($offices->isEmpty()) {
+            return null;
+        }
+
+        $refLat = (float) $offices->avg('latitude');
+        $refLng = (float) $offices->avg('longitude');
+
+        $withDistance = $offices->map(function (PublicOffice $office) use ($refLat, $refLng) {
+            return [
+                'model' => $office,
+                'distance_km' => $this->haversineKm($refLat, $refLng, $office->latitude, $office->longitude),
+            ];
+        })->sortBy('distance_km')->values();
+
+        return $this->resolveJourney($q, $withDistance);
+    }
+
     private function resolveJourney(string $q, $sortedOffices): ?array
     {
         if ($q === '') {
