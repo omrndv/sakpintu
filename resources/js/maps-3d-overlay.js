@@ -1,259 +1,265 @@
-import * as maplibregl from 'maplibre-gl';
-import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import 'maplibre-gl/dist/maplibre-gl.css';
+import { Sakpintu3DDiorama } from './maps-3d-diorama.js';
+import { SakpintuReal3DMap } from './maps-3d-real.js';
 
-if (typeof maplibregl.setWorkerUrl === 'function') {
-    maplibregl.setWorkerUrl(maplibreWorkerUrl);
-}
-
-const OPENFREEMAP_LIBERTY = 'https://tiles.openfreemap.org/styles/liberty';
-
+/**
+ * Dual-Engine 3D Orchestrator for SAKPINTU:
+ *  - 'diorama': Sakpintu3DDiorama (Living Animated Architectural 3D City — Ilustrasi Hidup)
+ *  - 'real': SakpintuReal3DMap (Real GPS MapLibre + Three.js Extruded 3D City & Route Tracking)
+ * Lazily boots each engine on demand and pauses the inactive one at 0% GPU.
+ */
 export class Sakpintu3DMap {
-    constructor(container, { onOfficeClick, onRotate } = {}) {
+    constructor(container, opts = {}) {
         this.container = container;
-        this.onOfficeClick = onOfficeClick;
-        this.onRotate = onRotate;
-        this.map = null;
-        this.loaded = false;
-        this.markers = [];
-        this.vehicleMarker = null;
-        this.pendingRoute = null;
+        this.opts = opts;
+        this.variant = opts.variant === 'real' ? 'real' : 'diorama';
+
+        this.dioramaHost = document.createElement('div');
+        this.dioramaHost.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;';
+        this.realHost = document.createElement('div');
+        this.realHost.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:none;';
+
+        this.container.innerHTML = '';
+        this.container.appendChild(this.dioramaHost);
+        this.container.appendChild(this.realHost);
+
+        this.dioramaEngine = null;
+        this.realEngine = null;
+
+        this.currentOffice = null;
+        this.cachedOffices = [];
+        this.cachedJourneySteps = null;
+        this.cachedRouteGeoJson = null;
+        this.lastInitOpts = {};
+        this.theme = 'day';
+        this.vehicleMode = 'motor';
+        this.cameraMode = 'chase';
+        this.soundEnabled = true;
+        this.rideActive = false;
+        this.ridePaused = false;
     }
 
-    async init({ lat, lng, zoom = 13.5 }) {
-        if (this.map) return;
-
-        return new Promise((resolve) => {
-            this.map = new maplibregl.Map({
-                container: this.container,
-                style: OPENFREEMAP_LIBERTY,
-                center: [lng, lat],
-                zoom: Math.max(11, Math.min(17.5, zoom)),
-                pitch: 52,
-                bearing: -18,
-                antialias: true,
-                attributionControl: false,
-            });
-
-            this.map.on('load', () => {
-                this.loaded = true;
-                this.add3DBuildingsLayer();
-                this.addRouteLayer();
-                if (this.pendingRoute) {
-                    this.setRouteGeoJson(this.pendingRoute);
-                    this.pendingRoute = null;
-                }
-                this.onRotate?.(this.map.getBearing(), this.map.getPitch());
-                resolve();
-            });
-
-            this.map.on('rotate', () => {
-                this.onRotate?.(this.map.getBearing(), this.map.getPitch());
-            });
-
-            this.map.on('pitch', () => {
-                this.onRotate?.(this.map.getBearing(), this.map.getPitch());
-            });
-
-            setTimeout(() => {
-                if (!this.loaded) {
-                    this.loaded = true;
-                    resolve();
-                }
-            }, 3500);
-        });
+    activeEngine() {
+        return this.variant === 'real' ? this.realEngine : this.dioramaEngine;
     }
 
-    add3DBuildingsLayer() {
-        try {
-            const style = this.map.getStyle();
-            if (!style?.layers || !style.sources?.openmaptiles) return;
-
-            let labelLayerId;
-            for (const layer of style.layers) {
-                if (layer.type === 'symbol' && layer.layout?.['text-field']) {
-                    labelLayerId = layer.id;
-                    break;
+    async ensureVariantInitialized(variant, initOpts = {}) {
+        if (variant === 'real') {
+            if (!this.realEngine) {
+                this.realEngine = new SakpintuReal3DMap(this.realHost, {
+                    onOfficeClick: this.opts.onOfficeClick,
+                    onRotate: this.opts.onRotate,
+                    onRideProgress: this.opts.onRideProgress,
+                    onRideArrive: this.opts.onRideArrive,
+                });
+                await this.realEngine.init({ ...this.lastInitOpts, ...initOpts, targetOffice: this.currentOffice || initOpts.targetOffice });
+                this.realEngine.setTheme(this.theme);
+                this.realEngine.setVehicleMode(this.vehicleMode);
+                if (this.cachedOffices.length > 0) {
+                    this.realEngine.setMarkers(this.cachedOffices, this.cachedJourneySteps, this.currentOffice?.id ?? null);
                 }
+                if (this.cachedRouteGeoJson) {
+                    this.realEngine.setRouteGeoJson(this.cachedRouteGeoJson);
+                }
+            } else {
+                this.realEngine.setActive(true);
+                this.realEngine.resize();
             }
-
-            if (!this.map.getLayer('sakpintu-3d-buildings')) {
-                this.map.addLayer(
-                    {
-                        id: 'sakpintu-3d-buildings',
-                        source: 'openmaptiles',
-                        'source-layer': 'building',
-                        type: 'fill-extrusion',
-                        minzoom: 13.0,
-                        paint: {
-                            'fill-extrusion-color': [
-                                'interpolate',
-                                ['linear'],
-                                ['coalesce', ['get', 'render_height'], 12],
-                                0, '#E5E7EB',
-                                25, '#CBD5E1',
-                                80, '#94A3B8',
-                            ],
-                            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 12],
-                            'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-                            'fill-extrusion-opacity': 0.85,
-                        },
-                    },
-                    labelLayerId
-                );
-            }
-        } catch {}
-    }
-
-    addRouteLayer() {
-        if (!this.map || this.map.getSource('sakpintu-3d-route')) return;
-        this.map.addSource('sakpintu-3d-route', {
-            type: 'geojson',
-            data: { type: 'FeatureCollection', features: [] },
-        });
-        this.map.addLayer({
-            id: 'sakpintu-3d-route-casing',
-            type: 'line',
-            source: 'sakpintu-3d-route',
-            layout: { 'line-join': 'round', 'line-cap': 'round' },
-            paint: { 'line-color': '#FFFFFF', 'line-width': 8, 'line-opacity': 0.9 },
-        });
-        this.map.addLayer({
-            id: 'sakpintu-3d-route-line',
-            type: 'line',
-            source: 'sakpintu-3d-route',
-            layout: { 'line-join': 'round', 'line-cap': 'round' },
-            paint: { 'line-color': '#1D70B8', 'line-width': 4.5, 'line-opacity': 0.95 },
-        });
-    }
-
-    setView({ lat, lng, zoom }) {
-        if (!this.map) return;
-        this.map.jumpTo({
-            center: [lng, lat],
-            zoom: Math.max(10, Math.min(18, zoom)),
-        });
-    }
-
-    getView() {
-        if (!this.map) return null;
-        const c = this.map.getCenter();
-        return { lat: c.lat, lng: c.lng, zoom: Math.round(this.map.getZoom()) };
-    }
-
-    zoomIn() {
-        this.map?.zoomIn();
-    }
-
-    zoomOut() {
-        this.map?.zoomOut();
-    }
-
-    resetNorth() {
-        if (!this.map) return;
-        this.map.easeTo({
-            bearing: 0,
-            pitch: 0,
-            duration: 500,
-        });
-    }
-
-    getBearing() {
-        return this.map ? this.map.getBearing() : 0;
-    }
-
-    resize() {
-        this.map?.resize();
-    }
-
-    setMarkers(offices, journeySteps = null) {
-        if (!this.map) return;
-        this.markers.forEach((m) => m.remove());
-        this.markers = [];
-
-        const stepByOfficeId = {};
-        if (Array.isArray(journeySteps)) {
-            journeySteps.forEach((st) => {
-                stepByOfficeId[st.office.id] = st.step;
-            });
+            return this.realEngine;
         }
 
-        const list = Array.isArray(journeySteps) ? journeySteps.map((s) => s.office) : offices;
-        const colorHex = (level) => (level === 'green' ? '#16A34A' : level === 'yellow' ? '#EAB308' : level === 'red' ? '#DC2626' : '#111827');
+        if (!this.dioramaEngine) {
+            this.dioramaEngine = new Sakpintu3DDiorama(this.dioramaHost, {
+                onRideProgress: this.opts.onRideProgress,
+                onRideArrive: this.opts.onRideArrive,
+                onRotate: this.opts.onRotate,
+            });
+            this.dioramaEngine.init({ targetOffice: this.currentOffice || initOpts.targetOffice });
+            this.dioramaEngine.setTheme(this.theme);
+            this.dioramaEngine.setSoundEnabled(this.soundEnabled);
+            this.dioramaEngine.setVehicleMode(this.vehicleMode);
+        } else {
+            this.dioramaEngine.setActive(true);
+            this.dioramaEngine.resize();
+        }
+        return this.dioramaEngine;
+    }
 
-        list.forEach((office) => {
-            const stepNum = stepByOfficeId[office.id];
-            const el = document.createElement('button');
-            el.type = 'button';
-            el.style.cssText = `
-                width:${stepNum ? 32 : 24}px;
-                height:${stepNum ? 32 : 24}px;
-                border-radius:9999px;
-                background:${colorHex(office.radar_level)};
-                color:#FFFFFF;
-                border:2.5px solid #FFFFFF;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                font-weight:800;
-                font-size:12px;
-                cursor:pointer;
-                box-shadow:0 6px 14px rgba(0,0,0,0.28);
-            `;
-            el.innerHTML = stepNum ? `${stepNum}` : '<span style="width:7px;height:7px;border-radius:9999px;background:#FFFFFF;"></span>';
-            el.addEventListener('click', () => this.onOfficeClick?.(office));
+    async init(opts = {}) {
+        this.lastInitOpts = opts;
+        if (opts.targetOffice) this.currentOffice = opts.targetOffice;
+        if (opts.variant) this.variant = opts.variant === 'real' ? 'real' : 'diorama';
+        await this.setEngineVariant(this.variant, opts);
+    }
 
-            const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
-                .setLngLat([office.lng, office.lat])
-                .addTo(this.map);
-            this.markers.push(marker);
-        });
+    async setEngineVariant(variant = 'diorama', initOpts = {}) {
+        const next = variant === 'real' ? 'real' : 'diorama';
+        this.variant = next;
+
+        if (next === 'real') {
+            this.dioramaHost.style.display = 'none';
+            this.dioramaEngine?.setActive(false);
+            this.realHost.style.display = 'block';
+            await this.ensureVariantInitialized('real', initOpts);
+            this.realEngine?.setTheme(this.theme);
+            this.realEngine?.setVehicleMode(this.vehicleMode);
+        } else {
+            this.realHost.style.display = 'none';
+            this.realEngine?.setActive(false);
+            this.dioramaHost.style.display = 'block';
+            await this.ensureVariantInitialized('diorama', initOpts);
+            this.dioramaEngine?.setTheme(this.theme);
+            this.dioramaEngine?.setVehicleMode(this.vehicleMode);
+        }
+    }
+
+    setTheme(themeName) {
+        this.theme = themeName;
+        this.dioramaEngine?.setTheme(themeName);
+        this.realEngine?.setTheme(themeName);
+    }
+
+    setSoundEnabled(enabled) {
+        this.soundEnabled = Boolean(enabled);
+        this.dioramaEngine?.setSoundEnabled(enabled);
+    }
+
+    setActive(active) {
+        const a = Boolean(active);
+        if (!a) {
+            this.dioramaEngine?.setActive(false);
+            this.realEngine?.setActive(false);
+            return;
+        }
+        this.activeEngine()?.setActive(true);
+    }
+
+    setCameraMode(mode) {
+        this.cameraMode = mode;
+        this.activeEngine()?.setCameraMode(mode);
+    }
+
+    setVehicleMode(mode) {
+        this.vehicleMode = mode;
+        this.dioramaEngine?.setVehicleMode(mode);
+        this.realEngine?.setVehicleMode(mode);
+    }
+
+    setRideSpeed(mult) {
+        const speed = mult === 2 ? 2 : 1;
+        if (this.dioramaEngine) this.dioramaEngine.rideSpeedMultiplier = speed;
+        if (this.realEngine) this.realEngine.rideSpeedMultiplier = speed;
+    }
+
+    startRideSimulation(coordsLngLat, { mode = 'motor', targetOffice = null, cameraMode = 'chase', speed = 1 } = {}) {
+        if (targetOffice) this.currentOffice = targetOffice;
+        this.vehicleMode = mode;
+        this.cameraMode = cameraMode;
+
+        if (this.variant === 'real' && this.realEngine) {
+            this.realEngine.startRideSimulation(coordsLngLat, {
+                mode,
+                targetOffice: targetOffice || this.currentOffice,
+                cameraMode,
+                speed,
+            });
+            this.rideActive = true;
+            this.ridePaused = false;
+            return true;
+        }
+
+        if (this.dioramaEngine) {
+            this.dioramaEngine.rideSpeedMultiplier = speed === 2 ? 2 : 1;
+            this.dioramaEngine.startRide({
+                mode,
+                targetOffice: targetOffice || this.currentOffice,
+                cameraMode,
+                restart: true,
+            });
+            this.rideActive = true;
+            this.ridePaused = false;
+            return true;
+        }
+
+        return false;
+    }
+
+    pauseRideSimulation() {
+        if (this.variant === 'real') this.realEngine?.pauseRideSimulation();
+        else this.dioramaEngine?.pauseRide();
+        this.ridePaused = true;
+    }
+
+    resumeRideSimulation() {
+        if (this.variant === 'real') this.realEngine?.resumeRideSimulation();
+        else this.dioramaEngine?.resumeRide();
+        this.ridePaused = false;
+    }
+
+    stopRideSimulation() {
+        this.dioramaEngine?.pauseRide();
+        this.realEngine?.stopRideSimulation();
+        this.rideActive = false;
+        this.ridePaused = false;
+    }
+
+    setMarkers(offices, journeySteps = null, selectedOfficeId = null) {
+        this.cachedOffices = Array.isArray(offices) ? offices : [];
+        this.cachedJourneySteps = journeySteps;
+        const active = this.cachedOffices.find((o) => String(o.id) === String(selectedOfficeId)) || this.cachedOffices[0];
+        if (active) {
+            this.currentOffice = active;
+            this.dioramaEngine?.setDestinationOffice(active);
+        }
+        this.realEngine?.setMarkers(this.cachedOffices, journeySteps, selectedOfficeId);
+    }
+
+    flyToOffice(office) {
+        if (!office) return;
+        this.currentOffice = office;
+        this.dioramaEngine?.setDestinationOffice(office);
+        this.realEngine?.flyToOffice(office);
     }
 
     setRouteGeoJson(geometry) {
-        if (!this.map) return;
-        const src = this.map.getSource('sakpintu-3d-route');
-        if (!src) {
-            this.pendingRoute = geometry;
-            return;
-        }
-        if (!geometry) {
-            src.setData({ type: 'FeatureCollection', features: [] });
-            return;
-        }
-        src.setData({
-            type: 'FeatureCollection',
-            features: [{ type: 'Feature', geometry }],
-        });
+        this.cachedRouteGeoJson = geometry;
+        this.realEngine?.setRouteGeoJson(geometry);
     }
 
-    setVehiclePosition(lat, lng, html) {
-        if (!this.map) return;
-        if (!this.vehicleMarker) {
-            const el = document.createElement('div');
-            el.innerHTML = html;
-            this.vehicleMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
-                .setLngLat([lng, lat])
-                .addTo(this.map);
-        } else {
-            this.vehicleMarker.getElement().innerHTML = html;
-            this.vehicleMarker.setLngLat([lng, lat]);
-        }
+    setView(opts) {
+        this.realEngine?.setView(opts);
     }
 
-    clearVehicle() {
-        this.vehicleMarker?.remove();
-        this.vehicleMarker = null;
+    getView() {
+        if (this.variant === 'real') return this.realEngine?.getView() || null;
+        if (this.currentOffice) {
+            return { lat: Number(this.currentOffice.lat), lng: Number(this.currentOffice.lng), zoom: 14 };
+        }
+        return null;
+    }
+
+    zoomIn() {
+        this.activeEngine()?.zoomIn();
+    }
+
+    zoomOut() {
+        this.activeEngine()?.zoomOut();
+    }
+
+    resetNorth() {
+        this.activeEngine()?.resetNorth();
+    }
+
+    resize() {
+        this.activeEngine()?.resize();
     }
 
     destroy() {
-        this.clearVehicle();
-        this.markers.forEach((m) => m.remove());
-        this.markers = [];
-        this.map?.remove();
-        this.map = null;
-        this.loaded = false;
+        this.dioramaEngine?.dispose();
+        this.realEngine?.destroy();
+        this.dioramaEngine = null;
+        this.realEngine = null;
     }
 }
 
-window.createSakpintu3DMap = (container, opts) => new Sakpintu3DMap(container, opts);
+window.createSakpintu3DMap = (container, opts = {}) => new Sakpintu3DMap(container, opts);
+window.createSakpintuDiorama = (container, opts = {}) => new Sakpintu3DDiorama(container, opts);

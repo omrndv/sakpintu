@@ -42,6 +42,12 @@ Route::get('/peta', [MapController::class, 'index'])->name('maps');
 Route::get('/api/peta/search', [MapController::class, 'search'])
     ->middleware('throttle:60,1')
     ->name('maps.search');
+Route::get('/api/peta/place-photo', [MapController::class, 'placePhoto'])
+    ->middleware('throttle:30,1')
+    ->name('maps.place_photo');
+Route::get('/api/peta/office/{office}/live-place', [MapController::class, 'officeLivePlace'])
+    ->middleware('throttle:30,1')
+    ->name('maps.office_live_place');
 
 // Denyut Loket Live: crowd-sourced counter telemetry (blanko habis / server eror / antre / calo)
 Route::get('/api/loket-pulse', [LoketPulseController::class, 'index'])

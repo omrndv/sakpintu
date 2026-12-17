@@ -59,4 +59,13 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
     ],
 
+    'google_places' => [
+        'enabled' => filter_var(env('GOOGLE_MAPS_PLACES_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+        'api_key' => env('GOOGLE_MAPS_PLACES_API_KEY'),
+        'language_code' => env('GOOGLE_MAPS_LANGUAGE', 'id'),
+        'region_code' => env('GOOGLE_MAPS_REGION', 'ID'),
+        'timeout' => (int) env('GOOGLE_MAPS_TIMEOUT', 8),
+        'base_url' => env('GOOGLE_MAPS_PLACES_BASE_URL', 'https://places.googleapis.com/v1'),
+    ],
+
 ];

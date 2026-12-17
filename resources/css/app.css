@@ -26,6 +26,27 @@
     --color-gov-blue-soft: #E8F1FA;
     --color-gov-focus: #FFDD00;
     --color-gov-red: #D4351C;
+
+    /* Semantic Public-Service Category & Integrity Tokens */
+    --color-peta-emerald: #0B5338;
+    --color-peta-emerald-soft: #E8F5EF;
+    --color-peta-surface: #FFFFFF;
+    --color-peta-canvas: #F5FAF7;
+    --color-peta-border: #DCE7E1;
+    --color-cat-sim-bg: #EFF6FF;
+    --color-cat-sim-ink: #1D4ED8;
+    --color-cat-paspor-bg: #E8F5EF;
+    --color-cat-paspor-ink: #0E6245;
+    --color-cat-ktp-bg: #F3E8FF;
+    --color-cat-ktp-ink: #6D28D9;
+    --color-cat-skck-bg: #FFFBEB;
+    --color-cat-skck-ink: #B45309;
+    --color-cat-nib-bg: #ECFDF5;
+    --color-cat-nib-ink: #047857;
+    --color-status-safe: #0E7A50;
+    --color-status-warn: #B45309;
+    --color-status-alert: #C81E1E;
+    --color-status-critical: #111827;
 }
 
 @layer base {
@@ -833,6 +854,136 @@ select.appearance-none {
         animation: none;
         opacity: 0.25;
         transform: scale(1.6);
+    }
+}
+
+/* ===================================================================== */
+/* SAKPINTU 3D CITY MAP BEACONS & INTERACTIVE MOBILE LIQUID-GLASS DOCK   */
+/* ===================================================================== */
+@keyframes sakpintu3dBeaconPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.75);
+        opacity: 0.72;
+    }
+    75%, 100% {
+        transform: translate(-50%, -50%) scale(2.15);
+        opacity: 0;
+    }
+}
+
+@keyframes sakpintu3dFloatPin {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.sakpintu-3d-marker-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sakpintu-3d-marker-wrap:hover,
+.sakpintu-3d-marker-wrap.is-selected {
+    z-index: 30;
+    transform: scale(1.1);
+}
+
+.sakpintu-3d-marker-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    animation: sakpintu3dFloatPin 3.2s ease-in-out infinite;
+    will-change: transform;
+}
+
+.sakpintu-3d-marker-stem {
+    width: 2.5px;
+    height: 22px;
+    border-radius: 9999px;
+    margin-top: -2px;
+}
+
+.sakpintu-3d-marker-base {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    margin-top: -3px;
+}
+
+.sakpintu-3d-marker-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    pointer-events: none;
+    animation: sakpintu3dBeaconPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: transform, opacity;
+}
+
+.sakpintu-3d-marker-label {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    max-width: 196px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 4px 9px;
+    border-radius: 10px;
+    background: rgba(11, 24, 19, 0.88);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.sakpintu-3d-marker-wrap:hover .sakpintu-3d-marker-label,
+.sakpintu-3d-marker-wrap.is-selected .sakpintu-3d-marker-label {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.sakpintu-mobile-sheet-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+}
+
+.sakpintu-dock-glass {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow:
+        0 14px 36px -10px rgba(11, 83, 56, 0.28),
+        0 2px 8px -2px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sakpintu-3d-marker-head,
+    .sakpintu-3d-marker-ring {
+        animation: none;
     }
 }
 

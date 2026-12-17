@@ -317,55 +317,18 @@
                 </div>
             </header>
 
-            <!-- Content Slot (with bottom padding on mobile for Fixed Bottom Bar) -->
-            <main class="flex-1 {{ $isMaps ? 'pb-0' : 'pb-24 lg:pb-6' }}">
+            <!-- Content Slot (with bottom padding on mobile for Unified Floating Dock) -->
+            <main class="flex-1 {{ $isMaps ? 'pb-0' : 'pb-6 lg:pb-6' }}">
                 @yield('content')
             </main>
+
+            @unless ($isMaps)
+                <x-site-footer compact />
+            @endunless
         </div>
 
-        <!-- MOBILE FIXED BOTTOM BAR (App-Like, Replaces Hamburger Drawer on Mobile!) -->
-        <nav
-            aria-label="Navigasi Dashboard Warga"
-            class="no-print fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 backdrop-blur-lg lg:hidden"
-            style="padding-bottom: env(safe-area-inset-bottom);"
-        >
-            <div class="mx-auto grid max-w-lg grid-cols-5 px-1 py-1.5">
-                <a href="{{ route('portal.warga') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 {{ $isHomeOverview ? 'text-[#005A30]' : 'text-[#505A5F]' }}">
-                    <span class="flex h-7 w-12 items-center justify-center rounded-full {{ $isHomeOverview ? 'bg-[#E6F4EC] text-[#005A30]' : '' }}">
-                        <i data-lucide="layout-dashboard" class="h-[1.1rem] w-[1.1rem]"></i>
-                    </span>
-                    <span class="text-[0.64rem] leading-none {{ $isHomeOverview ? 'font-bold' : 'font-medium' }}">Ringkas</span>
-                </a>
-
-                <a href="{{ route('portal.warga.tickets') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 {{ $isTiket ? 'text-[#005A30]' : 'text-[#505A5F]' }}">
-                    <span class="flex h-7 w-12 items-center justify-center rounded-full {{ $isTiket ? 'bg-[#E6F4EC] text-[#005A30]' : '' }}">
-                        <i data-lucide="ticket" class="h-[1.1rem] w-[1.1rem]"></i>
-                    </span>
-                    <span class="text-[0.64rem] leading-none {{ $isTiket ? 'font-bold' : 'font-medium' }}">Tiket</span>
-                </a>
-
-                <a href="{{ route('portal.warga.maps') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 {{ $isMaps ? 'text-[#005A30]' : 'text-[#505A5F]' }}">
-                    <span class="flex h-7 w-12 items-center justify-center rounded-full {{ $isMaps ? 'bg-[#E6F4EC] text-[#005A30]' : '' }}">
-                        <i data-lucide="map-pin" class="h-[1.1rem] w-[1.1rem]"></i>
-                    </span>
-                    <span class="text-[0.64rem] leading-none {{ $isMaps ? 'font-bold' : 'font-medium' }}">Peta</span>
-                </a>
-
-                <a href="{{ route('portal.warga.diagnose') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 {{ $isDiagnose ? 'text-[#005A30]' : 'text-[#505A5F]' }}">
-                    <span class="flex h-7 w-12 items-center justify-center rounded-full {{ $isDiagnose ? 'bg-[#E6F4EC] text-[#005A30]' : '' }}">
-                        <i data-lucide="compass" class="h-[1.1rem] w-[1.1rem]"></i>
-                    </span>
-                    <span class="text-[0.64rem] leading-none {{ $isDiagnose ? 'font-bold' : 'font-medium' }}">Syarat</span>
-                </a>
-
-                <button type="button" @click="moreSheetOpen = !moreSheetOpen" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 {{ $moreActive ? 'text-[#005A30]' : 'text-[#505A5F]' }}">
-                    <span class="flex h-7 w-12 items-center justify-center rounded-full {{ $moreActive ? 'bg-[#E6F4EC] text-[#005A30]' : '' }}">
-                        <i data-lucide="more-horizontal" class="h-[1.1rem] w-[1.1rem]"></i>
-                    </span>
-                    <span class="text-[0.64rem] leading-none {{ $moreActive ? 'font-bold' : 'font-medium' }}">Lainnya</span>
-                </button>
-            </div>
-        </nav>
+        <!-- UNIFIED 3D BENTO COLLAPSIBLE LIQUID-GLASS MOBILE DOCK (Consistent with Landing Page & Peta!) -->
+        <x-mobile-bottom-dock context="warga" />
 
         <!-- MOBILE "LAINNYA" BOTTOM SHEET (Swipe down, wheel-overscroll, click handle/×/backdrop to close) -->
         <div

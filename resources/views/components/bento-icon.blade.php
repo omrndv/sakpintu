@@ -21,6 +21,10 @@
         'upload-cloud' => 'indigo',
         'user' => 'teal',
         'login' => 'teal',
+        'bell-alert' => 'coral',
+        'headphones' => 'emerald',
+        'heart-handshake' => 'coral',
+        'book-open' => 'blue',
     ];
 
     $resolvedTone = $tone ?? ($defaultTones[$name] ?? 'emerald');
@@ -180,6 +184,50 @@
                         <stop offset="100%" stop-color="#1D70B8"/>
                     </linearGradient>
                     @break
+                @case('bell-alert')
+                    <linearGradient id="{{ $uid }}_a" x1="7" y1="5" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FB7185"/>
+                        <stop offset="52%" stop-color="#E11D48"/>
+                        <stop offset="100%" stop-color="#9F1239"/>
+                    </linearGradient>
+                    <linearGradient id="{{ $uid }}_b" x1="14" y1="26" x2="22" y2="32" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FDE047"/>
+                        <stop offset="100%" stop-color="#D97706"/>
+                    </linearGradient>
+                    @break
+                @case('headphones')
+                    <linearGradient id="{{ $uid }}_a" x1="5" y1="5" x2="31" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#34D399"/>
+                        <stop offset="52%" stop-color="#059669"/>
+                        <stop offset="100%" stop-color="#064E3B"/>
+                    </linearGradient>
+                    <linearGradient id="{{ $uid }}_b" x1="10" y1="16" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38BDF8"/>
+                        <stop offset="100%" stop-color="#0284C7"/>
+                    </linearGradient>
+                    @break
+                @case('heart-handshake')
+                    <linearGradient id="{{ $uid }}_a" x1="5" y1="6" x2="31" y2="31" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FB7185"/>
+                        <stop offset="50%" stop-color="#EC4899"/>
+                        <stop offset="100%" stop-color="#BE185D"/>
+                    </linearGradient>
+                    <linearGradient id="{{ $uid }}_b" x1="10" y1="12" x2="26" y2="25" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FEF08A"/>
+                        <stop offset="100%" stop-color="#F59E0B"/>
+                    </linearGradient>
+                    @break
+                @case('book-open')
+                    <linearGradient id="{{ $uid }}_a" x1="5" y1="6" x2="31" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38BDF8"/>
+                        <stop offset="52%" stop-color="#2563EB"/>
+                        <stop offset="100%" stop-color="#1E3A8A"/>
+                    </linearGradient>
+                    <linearGradient id="{{ $uid }}_b" x1="16" y1="6" x2="22" y2="29" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FDE047"/>
+                        <stop offset="100%" stop-color="#F59E0B"/>
+                    </linearGradient>
+                    @break
             @endswitch
         </defs>
 
@@ -312,6 +360,43 @@
                     <rect x="19.5" y="5" width="11.5" height="11.5" rx="3.5" fill="url(#{{ $uid }}_b)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
                     <rect x="5" y="19.5" width="11.5" height="11.5" rx="3.5" fill="url(#{{ $uid }}_b)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
                     <rect x="19.5" y="19.5" width="11.5" height="11.5" rx="3.5" fill="url(#{{ $uid }}_a)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+                </g>
+                @break
+
+            @case('bell-alert')
+                <g filter="url(#{{ $uid }}_ds)">
+                    <circle cx="18" cy="27.8" r="3.4" fill="url(#{{ $uid }}_b)" stroke="rgba(255,255,255,0.85)" stroke-width="0.9"/>
+                    <path d="M18 5.2C12.8 5.2 9.2 9.1 9.2 14.3V19.6L6.8 23.2C6.3 24 6.8 25 7.8 25H28.2C29.2 25 29.7 24 29.2 23.2L26.8 19.6V14.3C26.8 9.1 23.2 5.2 18 5.2Z" fill="url(#{{ $uid }}_a)" stroke="rgba(255,255,255,0.88)" stroke-width="1.1" stroke-linejoin="round"/>
+                    <path d="M18 5.2C12.8 5.2 9.2 9.1 9.2 14.3V19.6L6.8 23.2C6.3 24 6.8 25 7.8 25H28.2C29.2 25 29.7 24 29.2 23.2L26.8 19.6V14.3C26.8 9.1 23.2 5.2 18 5.2Z" fill="url(#{{ $uid }}_spec)"/>
+                    <circle cx="25.5" cy="9.5" r="3.2" fill="#FDE047" stroke="#FFFFFF" stroke-width="1"/>
+                </g>
+                @break
+
+            @case('headphones')
+                <g filter="url(#{{ $uid }}_ds)">
+                    <path d="M7.5 19V16.8C7.5 10.8 12.2 6 18 6C23.8 6 28.5 10.8 28.5 16.8V19" stroke="url(#{{ $uid }}_a)" stroke-width="3.4" stroke-linecap="round"/>
+                    <rect x="5" y="16.5" width="6.2" height="11" rx="3.1" fill="url(#{{ $uid }}_b)" stroke="rgba(255,255,255,0.88)" stroke-width="1"/>
+                    <rect x="24.8" y="16.5" width="6.2" height="11" rx="3.1" fill="url(#{{ $uid }}_b)" stroke="rgba(255,255,255,0.88)" stroke-width="1"/>
+                    <path d="M27.5 26.5C27.5 29 25 30.5 21 30.5H18.8" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="17.8" cy="30.5" r="2.2" fill="#34D399" stroke="#FFFFFF" stroke-width="0.9"/>
+                </g>
+                @break
+
+            @case('heart-handshake')
+                <g filter="url(#{{ $uid }}_ds)">
+                    <path d="M18 30.5C18 30.5 6 23.4 6 14.2C6 9.8 9.4 6.5 13.4 6.5C15.8 6.5 17.5 7.8 18 9.4C18.5 7.8 20.2 6.5 22.6 6.5C26.6 6.5 30 9.8 30 14.2C30 23.4 18 30.5 18 30.5Z" fill="url(#{{ $uid }}_a)" stroke="rgba(255,255,255,0.88)" stroke-width="1.1" stroke-linejoin="round"/>
+                    <path d="M18 30.5C18 30.5 6 23.4 6 14.2C6 9.8 9.4 6.5 13.4 6.5C15.8 6.5 17.5 7.8 18 9.4C18.5 7.8 20.2 6.5 22.6 6.5C26.6 6.5 30 9.8 30 14.2C30 23.4 18 30.5 18 30.5Z" fill="url(#{{ $uid }}_spec)"/>
+                    <path d="M13 17.5L16.5 21L23.5 14" stroke="url(#{{ $uid }}_b)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                @break
+
+            @case('book-open')
+                <g filter="url(#{{ $uid }}_ds)">
+                    <path d="M5.5 9C5.5 7.6 6.6 6.5 8 6.5H15C16.7 6.5 18 7.8 18 9.5V29C18 27.6 16.9 26.5 15.5 26.5H8C6.6 26.5 5.5 25.4 5.5 24V9Z" fill="url(#{{ $uid }}_a)" stroke="rgba(255,255,255,0.88)" stroke-width="1"/>
+                    <path d="M30.5 9C30.5 7.6 29.4 6.5 28 6.5H21C19.3 6.5 18 7.8 18 9.5V29C18 27.6 19.1 26.5 20.5 26.5H28C29.4 26.5 30.5 25.4 30.5 24V9Z" fill="#EFF6FF" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
+                    <rect x="21" y="11.5" width="6.5" height="2" rx="1" fill="#3B82F6"/>
+                    <rect x="21" y="15.8" width="6.5" height="2" rx="1" fill="#93C5FD"/>
+                    <path d="M11 6.5H14.5V16L12.75 14.2L11 16V6.5Z" fill="url(#{{ $uid }}_b)"/>
                 </g>
                 @break
         @endswitch
