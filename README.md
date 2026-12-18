@@ -80,7 +80,7 @@
 
 ## 5. Akun Demo Penjurian
 
-Jika `php artisan db:seed` dijalankan (atau melalui tombol Demo Juri di `/masuk`), seluruh akun demo memakai password `password`:
+Untuk mencoba alur warga dan petugas secara lokal (`php artisan db:seed`), tersedia akun simulasi berikut (akses Super Admin tidak dipublikasikan di repository demi keamanan):
 
 | Peran | Email | Akses Utama |
 | :--- | :--- | :--- |
@@ -88,7 +88,6 @@ Jika `php artisan db:seed` dijalankan (atau melalui tombol Demo Juri di `/masuk`
 | Customer Service | `cs@sakpintu.id` | Verifikasi Tiket Anti-Spam & Konsol Live Chat CS |
 | Instansi Kepolisian | `polisi@sakpintu.id` | Tindak Lanjut Tiket Terverifikasi (Kepolisian) |
 | Instansi Pemda | `pemda@sakpintu.id` | Tindak Lanjut Tiket Terverifikasi (Pemda) |
-| Super Admin | `admin@sakpintu.id` | Moderasi, Kelola Radar Instansi, Konten, Audit & Pengaturan |
 
 ---
 
