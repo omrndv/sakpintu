@@ -187,7 +187,7 @@
                                 <p
                                     class="mt-1.5 text-[0.74rem] font-semibold"
                                     :class="pungliDelta() > 0 ? 'text-[#D4351C]' : 'text-[#0B5338]'"
-                                    x-text="pungliDelta() > 0 ? ('Selisih +' + formatRupiah(pungliDelta()) + ' di atas tarif resmi (' + formatRupiah(officialFee()) + ')') : ('Sesuai tarif resmi (' + formatRupiah(officialFee()) + ') — tidak ada selisih pungli')"
+                                    x-text="pungliDelta() > 0 ? ('Selisih +' + formatRupiah(pungliDelta()) + ' di atas tarif resmi (' + formatRupiah(officialFee()) + ')') : ('Sesuai tarif resmi (' + formatRupiah(officialFee()) + ') - tidak ada selisih pungli')"
                                 ></p>
                             </template>
                             @error('amount_asked') <p class="mt-1 text-[0.74rem] text-red-600">{{ $message }}</p> @enderror

@@ -152,44 +152,50 @@
         @endif
 
         <!-- Symmetric 4x3 Module Grid (12 cards) -->
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 pb-24 md:grid-cols-2 lg:grid-cols-3 lg:pb-0">
             @foreach ($gridModules as $mod)
                 @php
                     $style = $categoryStyles[$mod['category']] ?? $categoryStyles['alat-bantuan'];
                     $icon = $resolveIcon($mod['icon'] ?? null);
+                    $modImg = $mod['image'] ?? 'images/sakpintu/hero-edukasi.png';
+                    $isContain = ($mod['image_fit'] ?? 'cover') === 'contain';
                 @endphp
                 <a
                     href="{{ route('portal.warga.edukasi.show', $mod['slug']) }}"
                     x-show="matches('{{ $mod['slug'] }}', '{{ $mod['category'] }}')"
-                    class="group flex flex-col justify-between rounded-2xl border border-black/8 bg-white p-5 transition-all hover:border-[#0B5338]/35 hover:shadow-md"
+                    class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-black/8 bg-white transition-all hover:border-[#0B5338]/35 hover:shadow-md"
                 >
                     <div>
-                        <div class="flex items-start justify-between gap-2.5">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border {{ $style['iconBox'] }}">
-                                    <i data-lucide="{{ $icon }}" class="h-4 w-4"></i>
-                                </span>
-                                <span class="rounded-lg border px-2.5 py-0.5 text-[0.7rem] font-bold {{ $style['badge'] }}">
-                                    {{ $mod['category_label'] }}
-                                </span>
-                            </div>
+                        <div class="relative aspect-[16/9] w-full overflow-hidden border-b border-black/[0.06] {{ $isContain ? 'bg-gradient-to-br from-[#ECF6F0] via-[#F6FBF8] to-[#E3F0E8] p-4' : 'bg-[#F2F1EC]' }}">
+                            <img
+                                src="{{ asset($modImg) }}"
+                                alt="{{ $mod['title'] }}"
+                                loading="lazy"
+                                decoding="async"
+                                class="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04] {{ $isContain ? 'object-contain drop-shadow-[0_10px_16px_rgba(7,61,48,0.14)]' : 'object-cover' }}"
+                            >
+                            <span class="absolute bottom-2.5 left-2.5 rounded-full border px-2.5 py-0.5 text-[0.68rem] font-bold shadow-xs backdrop-blur-xs {{ $style['badge'] }}">
+                                {{ $mod['category_label'] }}
+                            </span>
                             @if (! empty($mod['read_time']))
-                                <span class="inline-flex shrink-0 items-center gap-1 pt-1 text-[0.72rem] font-medium text-[#6B7280]">
-                                    <i data-lucide="clock" class="h-3 w-3"></i>
-                                    {{ $mod['read_time'] }} baca
+                                <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-white/92 px-2 py-0.5 text-[0.68rem] font-semibold text-[#374151] shadow-xs backdrop-blur-xs">
+                                    <i data-lucide="clock" class="h-3 w-3 text-[#0B5338]"></i>
+                                    {{ $mod['read_time'] }}
                                 </span>
                             @endif
                         </div>
 
-                        <h2 class="mt-3 text-[0.98rem] leading-snug font-bold text-[#111827] group-hover:text-[#0B5338]">
-                            {{ $mod['title'] }}
-                        </h2>
-                        <p class="mt-1.5 text-[0.8rem] leading-relaxed text-[#6B7280]">
-                            {{ $mod['summary'] }}
-                        </p>
+                        <div class="p-4 sm:p-5">
+                            <h2 class="text-[0.95rem] leading-snug font-bold text-[#111827] group-hover:text-[#0B5338] sm:text-[0.98rem]">
+                                {{ $mod['title'] }}
+                            </h2>
+                            <p class="mt-1.5 line-clamp-2 text-[0.8rem] leading-relaxed text-[#6B7280]">
+                                {{ $mod['summary'] }}
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="mt-4 flex items-center justify-between border-t border-black/6 pt-3 text-[0.76rem] font-semibold text-[#0B5338]">
+                    <div class="mx-4 mb-4 flex items-center justify-between border-t border-black/6 pt-3 text-[0.76rem] font-semibold text-[#0B5338] sm:mx-5">
                         <span>Baca Panduan</span>
                         <i data-lucide="arrow-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"></i>
                     </div>

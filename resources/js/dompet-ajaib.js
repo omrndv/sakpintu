@@ -463,9 +463,9 @@ window.dompetAjaibApp = function (config) {
             const missing = this.missingCardCount();
             const pct = this.walletFillPercent();
             if (missing === 0) {
-                return `${pct}% Terlindungi — Semua Dokumen Lengkap di Dompet`;
+                return `${pct}% Terlindungi - Semua Dokumen Lengkap di Dompet`;
             }
-            return `${pct}% Terlindungi — ${missing} Dokumen Kritis Belum Lengkap`;
+            return `${pct}% Terlindungi - ${missing} Dokumen Kritis Belum Lengkap`;
         },
 
         stepDependencyHint(step) {

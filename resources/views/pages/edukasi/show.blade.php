@@ -23,28 +23,33 @@
             </a>
         </nav>
 
-        {{-- Editorial Header Block --}}
-        <header class="mt-8 max-w-3xl sm:mt-10">
-            <div class="flex flex-wrap items-center gap-3.5">
-                <x-bento-icon :name="$module['icon']" size="md" />
-                <div>
-                    <p class="text-[0.8125rem] font-semibold text-[#00703C]">{{ $module['category_label'] }}</p>
-                    <p class="tabular-nums mt-0.5 flex items-center gap-1.5 text-xs text-[#6E767A]">
-                        <i data-lucide="clock" class="h-3.5 w-3.5" aria-hidden="true"></i>
-                        <span>Estimasi baca {{ $module['read_time'] }} · Akses publik tanpa login</span>
-                    </p>
+        {{-- Editorial Split Header Block (Copy + Visual Illustration Card) --}}
+        @php
+            $detailImg = $module['image'] ?? 'images/sakpintu/hero-edukasi.png';
+            $detailIsContain = ($module['image_fit'] ?? 'cover') === 'contain';
+        @endphp
+        <header class="mt-6 grid grid-cols-1 items-center gap-6 sm:mt-10 lg:grid-cols-12 lg:gap-10">
+            <div class="order-2 lg:order-1 lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-3">
+                    <x-bento-icon :name="$module['icon']" size="md" />
+                    <div>
+                        <p class="text-[0.8125rem] font-semibold text-[#00703C]">{{ $module['category_label'] }}</p>
+                        <p class="tabular-nums mt-0.5 flex items-center gap-1.5 text-xs text-[#6E767A]">
+                            <i data-lucide="clock" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                            <span>Estimasi baca {{ $module['read_time'] }} · Akses publik tanpa login</span>
+                        </p>
+                    </div>
                 </div>
-            </div>
 
-            <h1 class="mt-5 text-[1.875rem] font-semibold leading-[1.15] tracking-[-0.025em] text-[#17191A] sm:text-[2.375rem]">
-                {{ $module['title'] }}
-            </h1>
-            <p class="mt-4 text-[1.0625rem] leading-[1.68] text-[#4F5659]">
-                {{ $module['summary'] }}
-            </p>
+                <h1 class="mt-4 text-[1.65rem] font-semibold leading-[1.15] tracking-[-0.025em] text-[#17191A] sm:mt-5 sm:text-[2.375rem]">
+                    {{ $module['title'] }}
+                </h1>
+                <p class="mt-3 text-[0.96rem] leading-[1.65] text-[#4F5659] sm:mt-4 sm:text-[1.0625rem]">
+                    {{ $module['summary'] }}
+                </p>
 
-            {{-- Primary Actions + Save / Studied Controls --}}
-            <div class="mt-7 flex flex-wrap items-center gap-2.5">
+                {{-- Primary Actions + Save / Studied Controls --}}
+                <div class="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7">
                 @foreach ($module['actions'] as $action)
                     @if (! empty($action['action']) && $action['action'] === 'open-chat')
                         <button
@@ -106,6 +111,19 @@
                     <i data-lucide="check-circle-2" class="h-4 w-4" aria-hidden="true"></i>
                     <span x-text="isStudied ? 'Sudah Dipelajari' : 'Tandai Selesai'">Tandai Selesai</span>
                 </button>
+                </div>
+            </div>
+
+            {{-- Visual Illustration Stage (Top on Mobile, Right Column on Desktop) --}}
+            <div class="order-1 lg:order-2 lg:col-span-5">
+                <div class="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E2E1DC] shadow-[0_14px_34px_-14px_rgba(7,61,48,0.16)] sm:aspect-[4/3] {{ $detailIsContain ? 'bg-gradient-to-br from-[#ECF6F0] via-[#F7FBF9] to-[#E2EFE8] p-5' : 'bg-[#F2F1EC]' }}">
+                    <img
+                        src="{{ asset($detailImg) }}"
+                        alt="{{ $module['title'] }}"
+                        fetchpriority="high"
+                        class="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] {{ $detailIsContain ? 'object-contain drop-shadow-[0_16px_24px_rgba(7,61,48,0.18)]' : 'object-cover' }}"
+                    >
+                </div>
             </div>
         </header>
 
@@ -297,8 +315,7 @@
             <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <p class="text-xs font-semibold tracking-[0.08em] text-[#00703C] uppercase">Lanjutkan Belajar</p>
-                        <h2 id="heading-related" class="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-[#17191A] sm:text-2xl">
+                        <h2 id="heading-related" class="text-xl font-semibold tracking-[-0.02em] text-[#17191A] sm:text-2xl">
                             Materi terkait lainnya
                         </h2>
                     </div>

@@ -998,7 +998,7 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Surat Kehilangan (STPLK) gratis Rp 0; PNBP SKCK resmi Rp 30.000.',
             ],
             [
-                'name' => 'Unit Layanan Paspor (Imigrasi) — MPP Kabupaten Banyumas',
+                'name' => 'Unit Layanan Paspor (Imigrasi) - MPP Kabupaten Banyumas',
                 'slug' => 'ulp-imigrasi-mpp-banyumas-purwokerto',
                 'type' => 'imigrasi',
                 'category_label' => 'Layanan Imigrasi (Paspor)',

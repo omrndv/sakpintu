@@ -3,7 +3,7 @@ import { SakpintuReal3DMap } from './maps-3d-real.js';
 
 /**
  * Dual-Engine 3D Orchestrator for SAKPINTU:
- *  - 'diorama': Sakpintu3DDiorama (Living Animated Architectural 3D City — Ilustrasi Hidup)
+ *  - 'diorama': Sakpintu3DDiorama (Living Animated Architectural 3D City - Ilustrasi Hidup)
  *  - 'real': SakpintuReal3DMap (Real GPS MapLibre + Three.js Extruded 3D City & Route Tracking)
  * Lazily boots each engine on demand and pauses the inactive one at 0% GPU.
  */

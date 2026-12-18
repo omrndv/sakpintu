@@ -14,15 +14,14 @@
                         Buat Surat Resmi A4
                     </h1>
                     <p class="text-[0.86rem] text-[#6B7280]">
-                        Studio dokumen resmi siap cetak—isi formulir di kiri, pratinjau kertas A4 diperbarui otomatis.
+                        Studio dokumen resmi siap cetak - isi formulir di kiri, pratinjau kertas A4 diperbarui otomatis.
                     </p>
                 </div>
             </header>
     @else
         <section class="no-print border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
             <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
-                <p class="text-[0.8125rem] font-medium text-[#005A30]">Studio dokumen resmi</p>
-                <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                <h1 class="text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
                     Buat Surat Resmi A4
                 </h1>
             </div>

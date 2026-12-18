@@ -4,9 +4,6 @@
         {{-- 1. SECTION HEADER --}}
         <div class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div class="max-w-[60ch]">
-                <p class="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-[#00703C]">
-                    JALUR BELAJAR UTAMA
-                </p>
                 <h2 id="jalur-heading" class="section-heading mb-3.5">
                     Persiapan sebelum ke loket dalam 5 tahap
                 </h2>

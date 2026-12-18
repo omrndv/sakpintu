@@ -48,9 +48,9 @@ class SyncGooglePlaceIdsCommand extends Command
             if ($placeId !== null) {
                 $office->forceFill(['provider_place_id' => $placeId])->save();
                 $matched++;
-                $this->line("✓ {$office->city} — {$office->name} => {$placeId}");
+                $this->line("✓ {$office->city} - {$office->name} => {$placeId}");
             } else {
-                $this->warn("✗ Tidak ditemukan kecocokan: {$office->city} — {$office->name}");
+                $this->warn("✗ Tidak ditemukan kecocokan: {$office->city} - {$office->name}");
             }
         }
 

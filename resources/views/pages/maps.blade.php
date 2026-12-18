@@ -49,195 +49,9 @@
         x-ref="mapViewport"
         @keydown.escape.window="detailModalOpen = false; mobileMenuOpen = false; notifOpen = false; layerMenuOpen = false; legendOpen = false"
         @keydown.window="if (($event.metaKey || $event.ctrlKey) && $event.key.toLowerCase() === 'k') { $event.preventDefault(); focusSearchBox(); }"
-        class="flex h-dvh w-full flex-col overflow-hidden bg-[#F5FAF7] text-[#111827] {{ $isWargaPortal ? 'lg:h-[calc(100dvh-4rem)]' : '' }}"
+        class="flex w-full flex-col overflow-hidden bg-[#F5FAF7] text-[#111827] {{ $isWargaPortal ? 'h-[calc(100dvh-4rem)]' : 'h-dvh lg:h-[calc(100dvh-4.5rem-1px)]' }}"
     >
         @unless ($isWargaPortal)
-            <!-- ===================================================================== -->
-            <!-- DESKTOP TOP NAVBAR (Logo + 5 Pill Nav Items + Saka AI + Bell + Akun)  -->
-            <!-- ===================================================================== -->
-            <header class="no-print sticky top-0 z-[600] hidden shrink-0 border-b border-[#DCE7E1] bg-white/98 backdrop-blur-md lg:block">
-                <div class="mx-auto flex h-[68px] max-w-[1680px] items-center justify-between gap-4 px-5 xl:px-6">
-                    <!-- Left: Logo SAKPINTU + Tagline -->
-                    <a href="{{ route('home') }}" class="group flex shrink-0 items-center gap-2.5">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F5EF] text-[#0E6245]">
-                            <svg class="h-6 w-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                                <path d="M6 31V15C6 8.37258 11.3726 3 18 3C24.6274 3 30 8.37258 30 15V31" stroke="#0E6245" stroke-width="3.6" stroke-linecap="round"/>
-                                <path d="M12.5 31V16.5C12.5 13.4624 14.9624 11 18 11C21.0376 11 23.5 13.4624 23.5 16.5V31" stroke="#15805B" stroke-width="3.2" stroke-linecap="round"/>
-                                <path d="M18 17.5V31" stroke="#0B5338" stroke-width="3" stroke-linecap="round"/>
-                            </svg>
-                        </span>
-                        <span class="flex flex-col leading-none">
-                            <span class="text-[1.0625rem] font-extrabold tracking-[0.02em] text-[#0B5338]">SAKPINTU</span>
-                            <span class="mt-0.5 text-[0.7rem] font-medium text-[#4B5563]">Satu Akses Layanan Publik Terpadu</span>
-                        </span>
-                    </a>
-
-                    <!-- Center: Primary Navigation -->
-                    <nav aria-label="Navigasi utama" class="flex items-center gap-1">
-                        <a href="{{ route('home') }}" data-ai-guide="nav-home" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-[0.875rem] font-semibold text-[#4B5563] transition-colors hover:bg-[#F3FBF7] hover:text-[#0B5338]">
-                            <i data-lucide="home" class="h-4 w-4"></i>
-                            <span>Beranda</span>
-                        </a>
-
-                        <!-- Layanan Dropdown -->
-                        <div x-data="{ layananOpen: false }" @keydown.escape.window="layananOpen = false" class="relative">
-                            <button
-                                type="button"
-                                @click="layananOpen = !layananOpen"
-                                :aria-expanded="layananOpen.toString()"
-                                data-ai-guide="nav-tools"
-                                class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-[0.875rem] font-semibold text-[#4B5563] transition-colors hover:bg-[#F3FBF7] hover:text-[#0B5338]"
-                            >
-                                <i data-lucide="list-checks" class="h-4 w-4"></i>
-                                <span>Layanan</span>
-                                <i data-lucide="chevron-down" class="h-3.5 w-3.5 transition-transform duration-150" :class="layananOpen ? 'rotate-180' : ''"></i>
-                            </button>
-
-                            <div
-                                x-show="layananOpen"
-                                x-cloak
-                                x-transition.opacity.duration.150ms
-                                @click.outside="layananOpen = false"
-                                class="absolute left-1/2 z-50 mt-2.5 w-64 -translate-x-1/2 rounded-2xl border border-[#DCE7E1] bg-white p-1.5 shadow-xl"
-                            >
-                                @foreach ($toolsNav as $tool)
-                                    <a href="{{ route($tool['route']) }}" class="block rounded-xl px-3 py-2.5 transition-colors hover:bg-[#E8F5EF]">
-                                        <p class="text-[0.84rem] font-bold text-[#0F172A]">{{ $tool['label'] }}</p>
-                                        <p class="text-[0.75rem] text-[#4B5563]">{{ $tool['desc'] }}</p>
-                                    </a>
-                                @endforeach
-                            </div>
-                        </div>
-
-                        <a href="{{ route('maps') }}" aria-current="page" data-ai-guide="nav-peta" class="relative inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#0B5338] px-4 py-2 text-[0.875rem] font-bold text-white shadow-xs">
-                            <i data-lucide="map-pin" class="h-4 w-4"></i>
-                            <span>Peta</span>
-                        </a>
-
-                        <a href="{{ route('dompet.ajaib') }}" data-ai-guide="nav-dompet" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-[0.875rem] font-semibold text-[#4B5563] transition-colors hover:bg-[#F3FBF7] hover:text-[#0B5338]">
-                            <i data-lucide="wallet" class="h-4 w-4"></i>
-                            <span>Dompet Ajaib</span>
-                        </a>
-
-                        <a href="{{ route('edukasi.index') }}" data-ai-guide="nav-edukasi" class="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 text-[0.875rem] font-semibold text-[#4B5563] transition-colors hover:bg-[#F3FBF7] hover:text-[#0B5338]">
-                            <i data-lucide="book-open" class="h-4 w-4"></i>
-                            <span>Edukasi</span>
-                        </a>
-                    </nav>
-
-                    <!-- Right: Saka AI + Bell Alert + Auth -->
-                    <div class="flex shrink-0 items-center gap-2.5">
-                        <button
-                            type="button"
-                            @click="$dispatch('open-sakpintu-chat')"
-                            aria-label="Buka Asisten Saka AI dan Live Chat CS"
-                            class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#BBF7D0] bg-[#E8F5EF] px-3.5 py-1.5 text-[0.8125rem] font-semibold text-[#0B5338] transition-colors hover:border-[#86EFAC] hover:bg-[#D8EFE4]"
-                        >
-                            <i data-lucide="bot" class="h-4 w-4"></i>
-                            <span>Saka AI</span>
-                        </button>
-
-                        <!-- Notification Bell for Peringatan Lapangan Live -->
-                        <div class="relative">
-                            <button
-                                type="button"
-                                @click="notifOpen = !notifOpen"
-                                title="Peringatan Lapangan Live"
-                                aria-label="Peringatan Lapangan Live"
-                                class="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE7E1] bg-white text-[#111827] shadow-2xs transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
-                            >
-                                <i data-lucide="bell" class="h-4.5 w-4.5"></i>
-                                <span class="pointer-events-none absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
-                                    <span class="absolute inline-flex h-full w-full animate-ping motion-reduce:animate-none rounded-full bg-rose-400 opacity-75"></span>
-                                    <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
-                                </span>
-                            </button>
-
-                            <div
-                                x-show="notifOpen"
-                                x-cloak
-                                x-transition.opacity.duration.150ms
-                                @click.outside="notifOpen = false"
-                                class="absolute right-0 z-50 mt-2 w-80 rounded-2xl border border-[#DCE7E1] bg-white p-3.5 shadow-xl"
-                            >
-                                <div class="flex items-center justify-between border-b border-gray-100 pb-2">
-                                    <p class="text-[0.84rem] font-bold text-[#0F172A]">Peringatan Lapangan Live</p>
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[0.7rem] font-bold text-red-700">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
-                                        Live
-                                    </span>
-                                </div>
-                                <div class="mt-2.5 rounded-xl border border-red-100 bg-[#FFF5F5] p-3">
-                                    <p class="text-[0.84rem] font-bold text-[#111827]" x-text="primaryAlertTitle()"></p>
-                                    <p class="mt-1 text-[0.75rem] text-[#4B5563]" x-text="primaryAlertMeta()"></p>
-                                    <button
-                                        type="button"
-                                        @click="notifOpen = false; openPrimaryAlert()"
-                                        class="mt-2.5 inline-flex items-center gap-1 text-[0.78rem] font-bold text-red-700 hover:underline"
-                                    >
-                                        <span>Lihat detail peringatan</span>
-                                        <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        @auth
-                            <div x-data="{ profileOpen: false }" class="relative">
-                                <button
-                                    type="button"
-                                    @click="profileOpen = !profileOpen"
-                                    class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#DCE7E1] bg-white py-1 pr-3 pl-1.5 text-[0.8125rem] font-semibold text-[#111827] hover:border-[#0E6245]"
-                                >
-                                    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#0B5338] text-[0.75rem] font-bold text-white">
-                                        {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
-                                    </span>
-                                    <span class="max-w-[7rem] truncate">{{ \Illuminate\Support\Str::words(auth()->user()->name, 1, '') }}</span>
-                                    <i data-lucide="chevron-down" class="h-3.5 w-3.5 text-[#6B7280]"></i>
-                                </button>
-                                <div
-                                    x-show="profileOpen"
-                                    x-cloak
-                                    @click.outside="profileOpen = false"
-                                    class="absolute right-0 z-50 mt-2 w-56 rounded-2xl border border-[#DCE7E1] bg-white p-1.5 shadow-xl"
-                                >
-                                    <div class="border-b border-gray-100 px-3 py-2">
-                                        <p class="truncate text-[0.82rem] font-bold text-[#0F172A]">{{ auth()->user()->name }}</p>
-                                        <p class="text-[0.72rem] text-[#4B5563]">{{ auth()->user()->role_label }}</p>
-                                    </div>
-                                    <div class="py-1">
-                                        @if (auth()->user()->isStaff())
-                                            <a href="{{ route('admin.portal') }}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-[0.82rem] font-semibold text-[#111827] hover:bg-[#E8F5EF]">
-                                                <i data-lucide="layout-dashboard" class="h-4 w-4 text-[#0E6245]"></i>
-                                                Dashboard Admin
-                                            </a>
-                                        @endif
-                                        <a href="{{ route('portal.warga') }}" class="flex items-center gap-2 rounded-xl px-3 py-2 text-[0.82rem] font-semibold text-[#111827] hover:bg-[#E8F5EF]">
-                                            <i data-lucide="ticket" class="h-4 w-4 text-[#0E6245]"></i>
-                                            Dashboard Warga
-                                        </a>
-                                    </div>
-                                    <form action="{{ route('logout') }}" method="POST" class="border-t border-gray-100 pt-1">
-                                        @csrf
-                                        <button type="submit" class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-[0.82rem] font-semibold text-red-700 hover:bg-red-50">
-                                            <i data-lucide="log-out" class="h-4 w-4"></i>
-                                            Keluar
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        @else
-                            <a
-                                href="{{ route('login') }}"
-                                class="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl bg-[#0B5338] px-4 py-2 text-[0.875rem] font-semibold text-white shadow-xs transition-colors hover:bg-[#0E6245]"
-                            >
-                                <i data-lucide="log-in" class="h-4 w-4"></i>
-                                <span>Masuk</span>
-                            </a>
-                        @endauth
-                    </div>
-                </div>
-            </header>
 
             <!-- ===================================================================== -->
             <!-- ===================================================================== -->
@@ -306,18 +120,79 @@
                             <i data-lucide="map-pin" class="h-3.5 w-3.5 shrink-0"></i>
                             <span class="truncate" x-text="selectedCity === 'Semua' ? 'GPS' : selectedCity"></span>
                         </button>
-                        <button
-                            type="button"
-                            @click="openPrimaryAlert()"
-                            title="Peringatan Lapangan Live"
-                            aria-label="Peringatan Lapangan Live"
-                            class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#DCE7E1] bg-white text-rose-600 sm:h-9 sm:w-9"
-                        >
-                            <i data-lucide="bell" class="h-4 w-4"></i>
-                            <span class="pointer-events-none absolute top-1 right-1 flex h-2 w-2">
-                                <span class="relative inline-flex h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
-                            </span>
-                        </button>
+                        <div class="relative">
+                            <button
+                                type="button"
+                                @click="notifOpen = !notifOpen"
+                                :aria-expanded="notifOpen.toString()"
+                                title="Notifikasi & Peringatan Lapangan"
+                                aria-label="Notifikasi dan Peringatan Lapangan"
+                                class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#DCE7E1] bg-white text-[#111827] transition-colors hover:border-[#0B5338]/30 sm:h-9 sm:w-9"
+                            >
+                                <i data-lucide="bell" class="h-4 w-4"></i>
+                                <span x-show="alerts.length > 0" class="pointer-events-none absolute top-1 right-1 flex h-2 w-2">
+                                    <span class="relative inline-flex h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                                </span>
+                            </button>
+
+                            <!-- Mobile Notifications Dropdown (Never jumps straight into an office modal) -->
+                            <div
+                                x-show="notifOpen"
+                                x-cloak
+                                x-transition.opacity.duration.150ms
+                                @click.outside="notifOpen = false"
+                                class="absolute right-0 z-[650] mt-2 w-[min(320px,calc(100vw-1.5rem))] rounded-2xl border border-[#DCE7E1] bg-white p-3.5 shadow-2xl"
+                            >
+                                <div class="flex items-center justify-between border-b border-black/[0.06] pb-2.5">
+                                    <div>
+                                        <p class="text-[0.84rem] font-bold text-[#0F172A]">Notifikasi Lapangan</p>
+                                        <p class="text-[0.7rem] text-[#6B7280]" x-text="'Wilayah ' + selectedCity"></p>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1 rounded-full bg-[#EDF7F2] px-2 py-0.5 text-[0.68rem] font-bold text-[#0B5338]">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-[#00703C]"></span>
+                                        Live
+                                    </span>
+                                </div>
+
+                                <template x-if="alerts.length > 0">
+                                    <div class="mt-2.5 max-h-60 space-y-2 overflow-y-auto">
+                                        <template x-for="(al, aIdx) in alerts.slice(0, 4)" :key="al.id || aIdx">
+                                            <div class="rounded-xl border border-rose-100 bg-rose-50/60 p-2.5">
+                                                <p class="text-[0.8rem] font-bold text-[#111827]" x-text="al.title || al.office_name || 'Peringatan Loket'"></p>
+                                                <p class="mt-0.5 text-[0.72rem] text-[#4B5563]" x-text="al.note || al.message || primaryAlertMeta()"></p>
+                                                <button
+                                                    type="button"
+                                                    @click="notifOpen = false; openPrimaryAlert()"
+                                                    class="mt-1.5 inline-flex items-center gap-1 text-[0.74rem] font-bold text-rose-700 hover:underline"
+                                                >
+                                                    <span>Lihat di Peta</span>
+                                                    <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+                                                </button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+
+                                <template x-if="alerts.length === 0">
+                                    <div class="mt-2.5 rounded-xl border border-[#00703C]/15 bg-[#F2F8F5] p-3 text-center">
+                                        <p class="text-[0.8rem] font-bold text-[#0B5338]">Semua loket terpantau aman</p>
+                                        <p class="mt-1 text-[0.72rem] leading-relaxed text-[#4B5563]">
+                                            Belum ada laporan gangguan antrean atau pungli aktif di <span class="font-semibold" x-text="selectedCity"></span> hari ini.
+                                        </p>
+                                    </div>
+                                </template>
+
+                                <div class="mt-2.5 border-t border-black/[0.06] pt-2.5">
+                                    <a
+                                        href="{{ route('radar') }}"
+                                        class="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#F3F4F6] py-2 text-[0.76rem] font-semibold text-[#111827] transition-colors hover:bg-[#E8F5EF] hover:text-[#0B5338]"
+                                    >
+                                        <span>Buka Radar &amp; Laporan Warga</span>
+                                        <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -381,20 +256,6 @@
                     </div>
                 </div>
 
-                <!-- Row 3: Compact 5-Column Fit-To-Width Layanan Populer -->
-                <div class="mt-2 grid grid-cols-5 gap-1">
-                    @foreach ($popularServices as $svc)
-                        <button
-                            type="button"
-                            @click="pickQuickChip('{{ $svc['q'] }}', '{{ $svc['service'] }}')"
-                            :class="activeServiceKey() === '{{ $svc['service'] }}' ? 'border-[#0B5338] bg-[#E8F5EF] ring-1 ring-[#0B5338]' : 'border-[#E2ECE7] bg-white'"
-                            class="flex min-h-[44px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-1 transition-colors"
-                        >
-                            <x-peta.service-icon :type="$svc['icon']" size="sm" />
-                            <span class="max-w-full truncate text-[0.65rem] font-semibold text-[#111827]">{{ $svc['label'] === 'NIB UMKM' ? 'NIB' : $svc['label'] }}</span>
-                        </button>
-                    @endforeach
-                </div>
                 </div>
             </header>
         @endunless
@@ -964,15 +825,16 @@
                             </div>
                         </div>
 
-                        <!-- Mobile Compact Filter + Legend Strip over Map (Hidden during Active Navigation!) -->
-                        <div x-show="!navPanelOpen" class="scrollbar-none pointer-events-auto mr-14 flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:hidden">
-                            <button type="button" @click="radarFilter = 'all'; runSearch()" :class="radarFilter === 'all' ? 'bg-[#111827] text-white border-[#111827]' : 'bg-white/95 text-[#111827] border-[#DCE7E1]'" class="min-h-[34px] shrink-0 rounded-full border px-3 py-1 text-[0.74rem] font-semibold shadow-xs">Semua</button>
-                            <button type="button" @click="radarFilter = 'green'; runSearch()" :class="radarFilter === 'green' ? 'bg-[#0B5338] text-white border-[#0B5338]' : 'bg-white/95 text-[#0B5338] border-[#DCE7E1]'" class="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-[0.74rem] font-semibold shadow-xs"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Aman</button>
-                            <button type="button" @click="radarFilter = 'yellow'; runSearch()" :class="radarFilter === 'yellow' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white/95 text-amber-800 border-[#DCE7E1]'" class="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-[0.74rem] font-semibold shadow-xs"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Waspada</button>
-                            <button type="button" @click="radarFilter = 'red'; runSearch()" :class="radarFilter === 'red' ? 'bg-red-600 text-white border-red-600' : 'bg-white/95 text-red-700 border-[#DCE7E1]'" class="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-[0.74rem] font-semibold shadow-xs"><span class="h-2 w-2 rounded-full bg-red-500"></span>Ada Laporan</button>
-                            <button type="button" @click="legendOpen = !legendOpen" class="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-full border border-[#DCE7E1] bg-white/95 px-2.5 py-1 text-[0.74rem] font-semibold text-[#111827] shadow-xs">
-                                <i data-lucide="info" class="h-3.5 w-3.5 text-[#0B5338]"></i>
-                                <span>Info</span>
+                        <!-- Mobile Compact Filter Segmented Pill Bar over Map (Fits Cleanly on 360px-390px Without Clipping) -->
+                        <div x-show="!navPanelOpen" class="pointer-events-auto mr-12 flex items-center gap-1 lg:hidden">
+                            <div class="scrollbar-none inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-[#DCE7E1]/95 bg-white/95 p-0.5 shadow-[0_4px_14px_rgba(15,23,42,0.08)] backdrop-blur-md">
+                                <button type="button" @click="radarFilter = 'all'; runSearch()" :class="radarFilter === 'all' ? 'bg-[#111827] text-white shadow-2xs' : 'text-[#374151] hover:bg-[#F3F4F6]'" class="shrink-0 rounded-full px-2 py-1 text-[0.68rem] font-semibold transition-colors">Semua</button>
+                                <button type="button" @click="radarFilter = 'green'; runSearch()" :class="radarFilter === 'green' ? 'bg-[#0B5338] text-white shadow-2xs' : 'text-[#0B5338] hover:bg-[#E8F5EF]'" class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[0.68rem] font-semibold transition-colors"><span class="h-1.5 w-1.5 rounded-full" :class="radarFilter === 'green' ? 'bg-emerald-300' : 'bg-emerald-500'"></span>Aman</button>
+                                <button type="button" @click="radarFilter = 'yellow'; runSearch()" :class="radarFilter === 'yellow' ? 'bg-amber-500 text-white shadow-2xs' : 'text-amber-800 hover:bg-amber-50'" class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[0.68rem] font-semibold transition-colors"><span class="h-1.5 w-1.5 rounded-full" :class="radarFilter === 'yellow' ? 'bg-amber-100' : 'bg-amber-400'"></span>Waspada</button>
+                                <button type="button" @click="radarFilter = 'red'; runSearch()" :class="radarFilter === 'red' ? 'bg-red-600 text-white shadow-2xs' : 'text-red-700 hover:bg-red-50'" class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[0.68rem] font-semibold transition-colors"><span class="h-1.5 w-1.5 rounded-full" :class="radarFilter === 'red' ? 'bg-red-200' : 'bg-red-500'"></span>Rawan</button>
+                            </div>
+                            <button type="button" @click="legendOpen = !legendOpen" aria-label="Info warna radar" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#DCE7E1]/95 bg-white/95 text-[#0B5338] shadow-[0_4px_14px_rgba(15,23,42,0.08)] backdrop-blur-md">
+                                <i data-lucide="info" class="h-3.5 w-3.5"></i>
                             </button>
                         </div>
                     </div>
@@ -1856,7 +1718,7 @@
 
                 <!-- Mobile GPS Denied Notice -->
                 <div x-show="gpsDenied" x-cloak class="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[0.78rem] text-amber-950">
-                    <p class="font-bold">Izin lokasi ditolak — pilih kota manual:</p>
+                    <p class="font-bold">Izin lokasi ditolak - pilih kota manual:</p>
                     <select x-model="selectedCity" @change="onCityChange()" aria-label="Pilih kota manual" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-2.5 py-2 text-[0.82rem] font-semibold text-[#111827]">
                         <option value="Semua">Semua Kota</option>
                         <template x-for="c in cities" :key="'mob-city-' + c">
@@ -2021,10 +1883,7 @@
             <div class="w-full max-w-lg overflow-hidden rounded-3xl border border-[#DCE7E1] bg-white p-5 shadow-2xl sm:p-6">
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#E8F5EF] px-2.5 py-0.5 text-[0.7rem] font-bold text-[#0B5338]">
-                            Mode 3D Interaktif
-                        </span>
-                        <h3 id="heading-choose-3d" class="mt-2 text-[1.125rem] font-extrabold text-[#0F172A]">
+                        <h3 id="heading-choose-3d" class="text-[1.125rem] font-extrabold text-[#0F172A]">
                             Pilih Tampilan 3D SAKPINTU
                         </h3>
                         <p class="mt-0.5 text-[0.8125rem] text-[#4B5563]">
@@ -2976,6 +2835,7 @@
                     if (!window.L || map) return;
                     map = L.map('sakpintu-map', {
                         zoomControl: false,
+                        attributionControl: false,
                         zoomSnap: 1,
                         zoomDelta: 1,
                         wheelDebounceTime: 40,

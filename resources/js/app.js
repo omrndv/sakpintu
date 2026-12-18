@@ -1,6 +1,9 @@
 import Alpine from 'alpinejs';
 import { registerSakaAssistant } from './ai-guide/sakaController';
 import { registerEducationCenter } from './edukasi';
+import { registerHeroOfficerParallax } from './hero-officer-parallax';
+import { registerWargaOnboardingTour } from './warga-onboarding-tour';
+import { initGlobalGsap } from './global-gsap';
 import {
     createIcons,
     Activity,
@@ -436,8 +439,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     registerSakaAssistant(Alpine);
     registerEducationCenter(Alpine);
+    registerHeroOfficerParallax(Alpine);
+    registerWargaOnboardingTour(Alpine);
     Alpine.start();
     window.refreshLucideIcons();
+    initGlobalGsap();
 
     // Scroll-triggered blur-to-sharp reveal observer
     const revealNodes = document.querySelectorAll('[data-reveal]');

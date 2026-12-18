@@ -46,8 +46,7 @@
     <section class="no-print border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
         <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
             @unless ($isWargaPortal)
-                <p class="text-[0.8125rem] font-medium text-[#005A30]">Diagnosa lintas-instansi</p>
-                <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                <h1 class="text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
                     Diagnosa Urusan &amp; Lembar Siap ke Loket
                 </h1>
             @endunless
@@ -693,8 +692,7 @@
                     <div class="rounded-2xl border-t-4 border-[#00703C] border-x border-b border-x-black/[0.08] border-b-black/[0.08] bg-[#F3F2F1] p-4 shadow-2xs sm:p-5">
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <p class="text-[0.68rem] font-bold tracking-[0.06em] text-[#005A30] uppercase">Ringkasan Persiapan</p>
-                                <h2 class="mt-0.5 text-[1.2rem] font-bold tracking-[-0.02em] text-[#111827]">Lembar Siap ke Loket</h2>
+                                <h2 class="text-[1.2rem] font-bold tracking-[-0.02em] text-[#111827]">Lembar Siap ke Loket</h2>
                             </div>
                             <span class="rounded-md bg-white px-2 py-0.5 text-[0.7rem] font-bold text-[#111827] border border-black/10" x-text="city"></span>
                         </div>
@@ -934,8 +932,7 @@
                 <!-- Header -->
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <span class="inline-block rounded-md bg-[#E6F4EC] px-2 py-0.5 text-[0.68rem] font-bold text-[#005A30] uppercase">Contoh Bentuk Berkas</span>
-                        <h3 class="mt-1.5 text-[1.05rem] font-bold text-[#111827]" x-text="previewDoc.title"></h3>
+                        <h3 class="text-[1.05rem] font-bold text-[#111827]" x-text="previewDoc.title"></h3>
                     </div>
                     <button
                         type="button"

@@ -292,6 +292,8 @@ return [
     'modules' => [
         [
             'slug' => 'administrasi-kependudukan',
+            'image' => 'images/sakpintu/usecase-ktp.jpg',
+            'image_fit' => 'cover',
             'category' => 'kependudukan-keluarga',
             'category_label' => 'Kependudukan & Darurat',
             'title' => 'Administrasi Kependudukan (KTP-el, KK, KIA, Akta & Domisili)',
@@ -339,11 +341,13 @@ return [
             ],
             'actions' => [
                 ['label' => 'Cek Syarat di Diagnosa', 'route' => 'diagnose', 'params' => ['q' => 'KTP hilang atau rusak'], 'style' => 'primary'],
-                ['label' => 'Cari Disdukcapil / MPP di Peta', 'route' => 'maps', 'params' => [], 'style' => 'secondary'],
+                ['label' => 'Cari Disdukcapil / MPP di Peta', 'route' => 'maps', 'params' => ['q' => 'buat KTP', 'service' => 'ktp'], 'style' => 'secondary'],
             ],
         ],
         [
             'slug' => 'layanan-kepolisian',
+            'image' => 'images/sakpintu/usecase-sim.jpg',
+            'image_fit' => 'cover',
             'category' => 'kepolisian-kendaraan',
             'category_label' => 'Kepolisian & Kendaraan',
             'title' => 'Layanan Kepolisian (SIM, SKCK & Surat Kehilangan STPLK)',
@@ -391,12 +395,14 @@ return [
             ],
             'actions' => [
                 ['label' => 'Diagnosa Syarat SIM / SKCK', 'route' => 'diagnose', 'params' => ['q' => 'buat SIM baru'], 'style' => 'primary'],
-                ['label' => 'Lihat Satpas & Polsek di Peta', 'route' => 'maps', 'params' => [], 'style' => 'secondary'],
+                ['label' => 'Lihat Satpas & Polsek di Peta', 'route' => 'maps', 'params' => ['q' => 'ingin buat sim', 'service' => 'sim'], 'style' => 'secondary'],
                 ['label' => 'Buat Draf Surat Kehilangan', 'route' => 'studio', 'params' => ['template' => 'kehilangan'], 'style' => 'ghost'],
             ],
         ],
         [
             'slug' => 'dokumen-kendaraan-samsat',
+            'image' => 'images/offices/satpas.jpg',
+            'image_fit' => 'cover',
             'category' => 'kepolisian-kendaraan',
             'category_label' => 'Kepolisian & Kendaraan',
             'title' => 'Kendaraan Bermotor (STNK, BPKB, Pajak & Kehilangan)',
@@ -444,12 +450,14 @@ return [
             ],
             'actions' => [
                 ['label' => 'Cek Alur STNK di Diagnosa', 'route' => 'diagnose', 'params' => ['q' => 'STNK hilang'], 'style' => 'primary'],
-                ['label' => 'Cari Samsat di Peta', 'route' => 'maps', 'params' => [], 'style' => 'secondary'],
+                ['label' => 'Cari Samsat di Peta', 'route' => 'maps', 'params' => ['q' => 'Samsat STNK'], 'style' => 'secondary'],
                 ['label' => 'Cek Selisih di Radar', 'route' => 'radar', 'params' => [], 'style' => 'ghost'],
             ],
         ],
         [
             'slug' => 'layanan-keimigrasian-paspor',
+            'image' => 'images/sakpintu/usecase-paspor.jpg',
+            'image_fit' => 'cover',
             'category' => 'imigrasi-usaha',
             'category_label' => 'Imigrasi & Usaha',
             'title' => 'Keimigrasian & Paspor (Baru, Penggantian & Hilang)',
@@ -491,11 +499,13 @@ return [
             ],
             'actions' => [
                 ['label' => 'Cek Syarat Paspor di Diagnosa', 'route' => 'diagnose', 'params' => ['q' => 'bikin paspor'], 'style' => 'primary'],
-                ['label' => 'Cari Kantor Imigrasi di Peta', 'route' => 'maps', 'params' => [], 'style' => 'secondary'],
+                ['label' => 'Cari Kantor Imigrasi di Peta', 'route' => 'maps', 'params' => ['q' => 'bikin paspor', 'service' => 'paspor'], 'style' => 'secondary'],
             ],
         ],
         [
             'slug' => 'perizinan-usaha-nib-umkm',
+            'image' => 'images/sakpintu/usecase-nib.jpg',
+            'image_fit' => 'cover',
             'category' => 'imigrasi-usaha',
             'category_label' => 'Imigrasi & Usaha',
             'title' => 'Perizinan Usaha & NIB UMKM (Pengenalan OSS)',
@@ -536,11 +546,13 @@ return [
             ],
             'actions' => [
                 ['label' => 'Cek Panduan NIB di Diagnosa', 'route' => 'diagnose', 'params' => ['q' => 'NIB UMKM'], 'style' => 'primary'],
-                ['label' => 'Cari MPP Pendampingan di Peta', 'route' => 'maps', 'params' => [], 'style' => 'secondary'],
+                ['label' => 'Cari MPP Pendampingan di Peta', 'route' => 'maps', 'params' => ['q' => 'nib umkm', 'service' => 'nib'], 'style' => 'secondary'],
             ],
         ],
         [
             'slug' => 'panduan-dompet-hilang',
+            'image' => 'images/sakpintu/edu-dompet.jpg',
+            'image_fit' => 'cover',
             'category' => 'kependudukan-keluarga',
             'category_label' => 'Kependudukan & Darurat',
             'title' => 'Panduan Darurat Dompet Hilang Lintas-Instansi',
@@ -593,6 +605,8 @@ return [
         ],
         [
             'slug' => 'anti-pungli-dan-hak-warga',
+            'image' => 'images/offices/mpp.jpg',
+            'image_fit' => 'cover',
             'category' => 'anti-pungli-privasi',
             'category_label' => 'Hak Warga & Privasi',
             'title' => 'Anti-Pungli & Hak Warga atas Transparansi Tarif',
@@ -645,6 +659,8 @@ return [
         ],
         [
             'slug' => 'persiapan-foto-dan-berkas',
+            'image' => 'images/sakpintu/edu-berkas.jpg',
+            'image_fit' => 'cover',
             'category' => 'alat-bantuan',
             'category_label' => 'Persiapan Berkas & Bantuan',
             'title' => 'Persiapan Foto & Kualitas Berkas Sebelum Unggah',
@@ -691,6 +707,8 @@ return [
         ],
         [
             'slug' => 'panduan-surat-resmi-a4',
+            'image' => 'images/offices/dukcapil.jpg',
+            'image_fit' => 'cover',
             'category' => 'alat-bantuan',
             'category_label' => 'Persiapan Berkas & Bantuan',
             'title' => 'Membuat Draf Surat Resmi A4 (Kehilangan, Kuasa, Domisili)',
@@ -737,6 +755,8 @@ return [
         ],
         [
             'slug' => 'peta-navigasi-dan-indeks-radar',
+            'image' => 'images/sakpintu/edu-peta.jpg',
+            'image_fit' => 'cover',
             'category' => 'alat-bantuan',
             'category_label' => 'Persiapan Berkas & Bantuan',
             'title' => 'Menggunakan Peta Instansi, GPS & Indeks Radar 4 Warna',
@@ -782,6 +802,8 @@ return [
         ],
         [
             'slug' => 'keamanan-digital-dan-privasi-data',
+            'image' => 'images/sakpintu/edu-keamanan.jpg',
+            'image_fit' => 'cover',
             'category' => 'anti-pungli-privasi',
             'category_label' => 'Hak Warga & Privasi',
             'title' => 'Keamanan Digital: Melindungi NIK, KK, OTP & Cegah Phishing',
@@ -834,6 +856,8 @@ return [
         ],
         [
             'slug' => 'pengaduan-dan-pelacakan-tiket',
+            'image' => 'images/offices/polsek.jpg',
+            'image_fit' => 'cover',
             'category' => 'anti-pungli-privasi',
             'category_label' => 'Hak Warga & Privasi',
             'title' => 'Alur Pengaduan Resmi, Bukti Aman & Pelacakan Tiket',
@@ -885,6 +909,8 @@ return [
         ],
         [
             'slug' => 'asisten-warga-ai-dan-cs',
+            'image' => 'images/sakpintu/portal-warga-woman.jpg',
+            'image_fit' => 'cover',
             'category' => 'alat-bantuan',
             'category_label' => 'Persiapan Berkas & Bantuan',
             'title' => 'Menggunakan Asisten Warga (Saka AI) & Eskalasi CS Manusia',

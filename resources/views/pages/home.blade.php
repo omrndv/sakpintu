@@ -3,28 +3,25 @@
 @section('title', 'SAKPINTU - Satu Pintu Kesiapan Layanan Publik')
 
 @section('content')
-    @vite(['resources/js/leaflet-bundle.js'])
+    @vite(['resources/js/leaflet-bundle.js', 'resources/js/home-gsap.js'])
 
+    <div data-home-gsap-root class="overflow-x-clip">
     <!-- 1. WARM EDITORIAL SPLIT HERO (Full-Viewport Balanced 12-Col Grid) -->
     <section class="home-hero-grain flex min-h-[calc(100svh-4.5rem)] items-center bg-[#FAFAF7] py-12 sm:py-16 lg:py-20">
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
                 <!-- Left Column: Plain Civic Copy + Focused Search + Quiet Secondary Action -->
                 <div class="lg:col-span-6">
-                    <p class="text-[0.8125rem] font-medium text-[#005A30]">
-                        Panduan resmi layanan publik · Gratis
-                    </p>
-
-                    <h1 class="mt-4 text-[2.25rem] leading-[1.06] font-semibold tracking-[-0.03em] text-[#17191A] sm:text-[3rem] lg:text-[3.375rem]">
+                    <h1 data-gsap-hero-item class="text-[2.25rem] leading-[1.06] font-semibold tracking-[-0.03em] text-[#17191A] sm:text-[3rem] lg:text-[3.375rem]">
                         Urus layanan publik lebih cepat dan bebas pungli
                     </h1>
 
-                    <p class="mt-6 max-w-xl text-[1.0625rem] leading-[1.65] text-[#4F5659]">
+                    <p data-gsap-hero-item class="mt-6 max-w-xl text-[1.0625rem] leading-[1.65] text-[#4F5659]">
                         Cek syarat berkas, tarif resmi, dan urutan loket sebelum berangkat agar tidak bolak-balik.
                     </p>
 
                     <!-- Primary Action: Instant Command Search (Preserves Saka AI data-ai-guide hooks) -->
-                    <form action="{{ route('diagnose') }}" method="GET" class="mt-8 max-w-xl">
+                    <form data-gsap-hero-item action="{{ route('diagnose') }}" method="GET" class="mt-8 max-w-xl">
                         <div class="flex flex-col gap-2 rounded-xl border border-[#17191A]/15 bg-white p-2 shadow-[0_2px_12px_rgba(23,25,26,0.04)] sm:flex-row sm:items-center">
                             <div class="flex flex-1 items-center gap-3 px-3" data-ai-guide="home-search-input">
                                 <i data-lucide="search" class="h-4 w-4 shrink-0 text-[#6E767A]"></i>
@@ -36,7 +33,7 @@
                                     class="w-full appearance-none border-0 bg-transparent py-2 text-[16px] text-[#17191A] placeholder:text-[#6E767A] focus:outline-none focus:ring-0 sm:text-[0.9375rem]"
                                 >
                             </div>
-                            <button type="submit" data-ai-guide="home-search-submit" class="btn-gov min-h-[44px] shrink-0 px-5 py-2.5 text-[0.9375rem]">
+                            <button type="submit" data-gsap-magnetic data-ai-guide="home-search-submit" class="btn-gov min-h-[44px] shrink-0 px-5 py-2.5 text-[0.9375rem]">
                                 Cek Syarat
                                 <i data-lucide="arrow-right" class="h-4 w-4"></i>
                             </button>
@@ -44,9 +41,10 @@
                     </form>
 
                     <!-- Quiet Secondary Actions -->
-                    <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <div data-gsap-hero-item class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                             href="{{ route('dompet.ajaib') }}"
+                            data-gsap-magnetic
                             data-ai-guide="home-btn-dompet"
                             class="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#17191A]/15 bg-white px-4 py-2 text-[0.875rem] font-medium text-[#17191A] transition-colors hover:border-[#17191A]/30 hover:bg-[#F2F1EC]"
                         >
@@ -64,14 +62,14 @@
                     </div>
 
                     <!-- Quiet Key Facts Strip -->
-                    <dl class="mt-10 grid grid-cols-3 gap-6 border-t border-[#17191A]/[0.08] pt-6">
+                    <dl data-gsap-hero-item class="mt-10 grid grid-cols-3 gap-6 border-t border-[#17191A]/[0.08] pt-6">
                         <div>
                             <dt class="text-[0.75rem] text-[#6E767A]">Skor bebas pungli</dt>
-                            <dd class="font-mono-num mt-1 text-[1.25rem] font-medium text-[#17191A]">{{ $stats['clean_rate'] }}%</dd>
+                            <dd data-gsap-count="{{ $stats['clean_rate'] }}" data-gsap-suffix="%" class="font-mono-num mt-1 text-[1.25rem] font-medium text-[#17191A]">{{ $stats['clean_rate'] }}%</dd>
                         </div>
                         <div>
                             <dt class="text-[0.75rem] text-[#6E767A]">Loket terpantau</dt>
-                            <dd class="font-mono-num mt-1 text-[1.25rem] font-medium text-[#17191A]">24 loket</dd>
+                            <dd data-gsap-count="24" data-gsap-suffix=" loket" class="font-mono-num mt-1 text-[1.25rem] font-medium text-[#17191A]">24 loket</dd>
                         </div>
                         <div>
                             <dt class="text-[0.75rem] text-[#6E767A]">Biaya layanan web</dt>
@@ -80,44 +78,47 @@
                     </dl>
                 </div>
 
-                <!-- Right Column: Clean Batik Officer Photo + Double Doorway Arch, Subtle Parallax & Greeting -->
+                <!-- Right Column: Batik Officer Portrait with Smooth Multi-Layer Depth Parallax & Organic Entrance -->
                 <div class="flex items-end justify-center lg:col-span-6 lg:justify-end">
                     <div
-                        x-data="{ px: 0, py: 0 }"
-                        @mousemove="if (!document.documentElement.classList.contains('mode-nyaman')) { const r = $el.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - 0.5; py = (e.clientY - r.top) / r.height - 0.5; }"
-                        @mouseleave="px = 0; py = 0"
-                        class="relative flex w-full max-w-[400px] items-end justify-center sm:max-w-[440px] lg:max-w-[480px]"
-                        style="mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%);"
+                        x-data="heroOfficerParallax()"
+                        class="relative flex w-full max-w-[360px] items-end justify-center pt-6 sm:max-w-[440px] lg:max-w-[480px]"
+                        style="perspective: 1100px; mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%);"
                     >
-                        {{-- Doorway Arches Wrapper (Handles fade-in cleanly without overriding translateX centering) --}}
+                        {{-- Doorway Arches Wrapper (Back & Mid Parallax Layers) --}}
                         <div aria-hidden="true" class="home-hero-arch-enter pointer-events-none absolute inset-0">
-                            {{-- Outer Double Arch Line (1px stroke, subtle parallax on cursor move) --}}
+                            {{-- Outer Double Arch Line (Back Layer) --}}
                             <div class="absolute bottom-0 left-1/2 h-[88%] w-[82%] -translate-x-[47%]">
                                 <div
-                                    class="h-full w-full rounded-t-full border border-[#D6E2DC] transition-transform duration-300 ease-out"
-                                    :style="`transform: translate3d(${(px * 12).toFixed(1)}px, ${(py * 8).toFixed(1)}px, 0)`"
+                                    class="h-full w-full rounded-t-full border border-[#D6E2DC] will-change-transform"
+                                    :style="outerArchStyle"
                                 ></div>
                             </div>
 
-                            {{-- Inner Sage Doorway Arch with Subtle Kawung Motif (centered, subtle parallax) --}}
+                            {{-- Inner Sage Doorway Arch with Subtle Kawung Motif (Mid Layer) --}}
                             <div class="absolute bottom-0 left-1/2 h-[85%] w-[82%] -translate-x-1/2">
                                 <div
-                                    class="home-arch-kawung h-full w-full rounded-t-full bg-[#E3EFE8] transition-transform duration-300 ease-out"
-                                    :style="`transform: translate3d(${(px * 6).toFixed(1)}px, ${(py * 4).toFixed(1)}px, 0)`"
+                                    class="home-arch-kawung h-full w-full rounded-t-full bg-[#E3EFE8] will-change-transform"
+                                    :style="innerArchStyle"
                                 ></div>
                             </div>
                         </div>
 
+                        {{-- Foreground Officer Portrait (Counter-Parallax + Organic Rise + Gentle Float) --}}
                         <div class="home-hero-officer-enter relative z-10 w-full">
-                            <img
-                                src="{{ asset('images/sakpintu/hero-officer.webp') }}"
-                                alt="Petugas layanan publik SAKPINTU berbaju batik memandu warga menyiapkan berkas"
-                                width="651"
-                                height="686"
-                                fetchpriority="high"
-                                decoding="async"
-                                class="h-auto w-full select-none object-contain"
-                            >
+                            <div class="home-hero-officer-float">
+                                <div class="will-change-transform" :style="officerStyle">
+                                    <img
+                                        src="{{ asset('images/sakpintu/hero-officer.webp') }}"
+                                        alt="Petugas layanan publik SAKPINTU berbaju batik memandu warga menyiapkan berkas"
+                                        width="651"
+                                        height="686"
+                                        fetchpriority="high"
+                                        decoding="async"
+                                        class="block h-auto w-full select-none object-contain object-bottom"
+                                    >
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -126,7 +127,7 @@
     </section>
 
     <!-- 2. QUIET INSTITUTIONS REFERENCE STRIP -->
-    <section class="border-y border-[#17191A]/[0.08] bg-white pt-12 pb-14 sm:pt-14 sm:pb-16">
+    <section data-gsap-section="institutions" class="border-y border-[#17191A]/[0.08] bg-white pt-12 pb-14 sm:pt-14 sm:pb-16">
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             @php
                 $institutionLogos = [
@@ -143,21 +144,23 @@
                 Rujukan resmi lintas instansi &amp; pengawasan publik
             </p>
 
-            <div class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-[#17191A]/[0.08]">
+            <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-0 lg:divide-x lg:divide-[#17191A]/[0.08]">
                 @foreach ($institutionLogos as $inst)
-                    <div class="flex items-center gap-3 {{ $loop->first ? 'lg:pr-5' : ($loop->last ? 'lg:pl-5' : 'lg:px-5') }}">
-                        <img
-                            src="{{ asset($inst['logo']) }}"
-                            alt="{{ $inst['alt'] }}"
-                            class="{{ $inst['wide'] ? 'h-4 w-auto max-w-[3rem] sm:h-5 sm:max-w-[4.25rem]' : 'h-7 w-7' }} shrink-0 object-contain"
-                            loading="lazy"
-                            decoding="async"
-                        >
+                    <div data-gsap-inst class="flex items-center gap-2.5 rounded-xl border border-[#17191A]/[0.06] bg-[#FAFAF7]/70 px-3 py-2.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:py-0 {{ $loop->first ? 'lg:pl-0 lg:pr-5' : ($loop->last ? 'lg:pl-5 lg:pr-0' : 'lg:px-5') }}">
+                        <span class="flex h-8 w-9 shrink-0 items-center justify-center lg:w-auto">
+                            <img
+                                src="{{ asset($inst['logo']) }}"
+                                alt="{{ $inst['alt'] }}"
+                                class="{{ $inst['wide'] ? 'max-h-5 max-w-[2.25rem] sm:max-w-[3.25rem] lg:h-5 lg:max-w-[4.25rem]' : 'h-7 w-7' }} object-contain"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </span>
                         <div class="min-w-0">
-                            <p class="text-[0.8125rem] font-semibold leading-tight text-[#17191A]">
+                            <p class="truncate text-[0.78rem] font-semibold leading-tight text-[#17191A] sm:text-[0.8125rem]">
                                 {{ $inst['name'] }}
                             </p>
-                            <p class="text-[0.75rem] leading-tight text-[#6E767A]">
+                            <p class="mt-0.5 truncate text-[0.7rem] leading-tight text-[#6E767A] sm:text-[0.75rem]">
                                 {{ $inst['scope'] }}
                             </p>
                         </div>
@@ -169,7 +172,7 @@
 
     <!-- 3. INTERACTIVE 4-TAB CORE FEATURES SHOWCASE -->
     <section
-        data-reveal
+        data-gsap-section="features"
         x-data="{
             activeTab: 'dompet',
             tabs: {
@@ -227,11 +230,10 @@
     >
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="max-w-2xl">
-                <p class="text-[0.8125rem] font-medium text-[#005A30]">Fitur utama</p>
-                <h2 class="mt-3 text-[1.75rem] leading-[1.14] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                <h2 data-gsap-feature-header class="text-[1.75rem] leading-[1.14] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
                     Semua kebutuhan sebelum ke loket dalam satu tempat
                 </h2>
-                <p class="mt-4 text-[1rem] leading-relaxed text-[#4F5659]">
+                <p data-gsap-feature-header class="mt-4 text-[1rem] leading-relaxed text-[#4F5659]">
                     Dari urutan syarat dan pengecekan foto berkas hingga pengawasan tarif resmi lintas-instansi.
                 </p>
             </div>
@@ -240,6 +242,7 @@
             <div class="mt-10 grid grid-cols-2 gap-2 border-b border-[#17191A]/10 pb-3 sm:flex sm:flex-wrap sm:items-center sm:gap-8 sm:pb-0">
                 <button
                     type="button"
+                    data-gsap-feature-tab
                     @click="activeTab = 'dompet'"
                     class="rounded-lg border px-3.5 py-2.5 text-left text-[0.875rem] font-medium transition-colors sm:rounded-none sm:border-0 sm:border-b-2 sm:px-0 sm:py-3.5"
                     :class="activeTab === 'dompet' ? 'border-[#00703C] bg-[#EAF4EE] text-[#005A30] sm:bg-transparent sm:text-[#17191A]' : 'border-[#17191A]/10 bg-white text-[#4F5659] hover:text-[#17191A] sm:border-transparent sm:bg-transparent'"
@@ -248,6 +251,7 @@
                 </button>
                 <button
                     type="button"
+                    data-gsap-feature-tab
                     @click="activeTab = 'peta'"
                     class="rounded-lg border px-3.5 py-2.5 text-left text-[0.875rem] font-medium transition-colors sm:rounded-none sm:border-0 sm:border-b-2 sm:px-0 sm:py-3.5"
                     :class="activeTab === 'peta' ? 'border-[#00703C] bg-[#EAF4EE] text-[#005A30] sm:bg-transparent sm:text-[#17191A]' : 'border-[#17191A]/10 bg-white text-[#4F5659] hover:text-[#17191A] sm:border-transparent sm:bg-transparent'"
@@ -256,6 +260,7 @@
                 </button>
                 <button
                     type="button"
+                    data-gsap-feature-tab
                     @click="activeTab = 'berkas'"
                     class="rounded-lg border px-3.5 py-2.5 text-left text-[0.875rem] font-medium transition-colors sm:rounded-none sm:border-0 sm:border-b-2 sm:px-0 sm:py-3.5"
                     :class="activeTab === 'berkas' ? 'border-[#00703C] bg-[#EAF4EE] text-[#005A30] sm:bg-transparent sm:text-[#17191A]' : 'border-[#17191A]/10 bg-white text-[#4F5659] hover:text-[#17191A] sm:border-transparent sm:bg-transparent'"
@@ -264,6 +269,7 @@
                 </button>
                 <button
                     type="button"
+                    data-gsap-feature-tab
                     @click="activeTab = 'saka'"
                     class="rounded-lg border px-3.5 py-2.5 text-left text-[0.875rem] font-medium transition-colors sm:rounded-none sm:border-0 sm:border-b-2 sm:px-0 sm:py-3.5"
                     :class="activeTab === 'saka' ? 'border-[#00703C] bg-[#EAF4EE] text-[#005A30] sm:bg-transparent sm:text-[#17191A]' : 'border-[#17191A]/10 bg-white text-[#4F5659] hover:text-[#17191A] sm:border-transparent sm:bg-transparent'"
@@ -273,10 +279,9 @@
             </div>
 
             <!-- Active Tab Content Panel -->
-            <div class="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-                <div class="lg:col-span-5">
-                    <p class="text-[0.8125rem] font-medium text-[#005A30]" x-text="tabs[activeTab].kicker"></p>
-                    <h3 class="mt-3 text-[1.5rem] leading-[1.18] font-semibold tracking-[-0.02em] text-[#17191A] sm:text-[1.875rem]" x-text="tabs[activeTab].title"></h3>
+            <div data-gsap-feature-panel class="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+                <div data-gsap-feature-card class="lg:col-span-5">
+                    <h3 class="text-[1.5rem] leading-[1.18] font-semibold tracking-[-0.02em] text-[#17191A] sm:text-[1.875rem]" x-text="tabs[activeTab].title"></h3>
                     <p class="mt-4 text-[0.9375rem] leading-[1.65] text-[#4F5659]" x-text="tabs[activeTab].desc"></p>
 
                     <div class="mt-8">
@@ -289,7 +294,7 @@
 
                 <!-- Right Clean Split: Structured Checklist Card + Clean Photo (Zero Text Over Photo, Zero Duplicate Stat) -->
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-12 lg:col-span-7">
-                    <div class="flex flex-col justify-between rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:col-span-7 sm:p-8">
+                    <div data-gsap-feature-card class="flex flex-col justify-between rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:col-span-7 sm:p-8">
                         <div>
                             <div class="flex items-center justify-between gap-3 border-b border-[#17191A]/[0.08] pb-4">
                                 <span class="text-[0.75rem] font-medium text-[#6E767A]" x-text="tabs[activeTab].badge"></span>
@@ -308,7 +313,7 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-col justify-between rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:col-span-5 sm:p-7">
+                    <div data-gsap-feature-card class="flex flex-col justify-between rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:col-span-5 sm:p-7">
                         {{-- Mini UI Preview: Tab 1 (Simulasi Alur) --}}
                         <div x-show="activeTab === 'dompet'" class="flex h-full flex-col justify-between gap-5">
                             <div>
@@ -400,19 +405,18 @@
 
     <!-- 4. REAL LIVE OPENSTREETMAP RADAR + CLEAN PINS + SEARCH FORM -->
     <section
-        data-reveal
+        data-gsap-section="radar"
         x-data="homeRadarMap({
             mppImg: '{{ asset('images/offices/mpp.jpg') }}',
             dukcapilImg: '{{ asset('images/offices/dukcapil.jpg') }}',
             satpasImg: '{{ asset('images/offices/satpas.jpg') }}',
         })"
-        style="content-visibility: auto; contain-intrinsic-size: 1px 650px;"
         class="border-y border-[#17191A]/[0.08] bg-[#F2F1EC] py-20 sm:py-24 lg:py-32"
     >
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
                 <!-- Left: Modern Clean Map (CartoDB Voyager) -->
-                <div class="lg:col-span-6">
+                <div data-gsap-radar-map class="lg:col-span-6">
                     <div class="relative isolate z-0 overflow-hidden rounded-2xl border border-[#17191A]/10 bg-[#EAE9E4] shadow-[0_12px_32px_-16px_rgba(23,25,26,0.14)]">
                         <div x-ref="homeMapCanvas" class="h-[380px] w-full sm:h-[420px]"></div>
 
@@ -446,9 +450,8 @@
                 </div>
 
                 <!-- Right: Headline + Structured Search Form -->
-                <div class="lg:col-span-6">
-                    <p class="text-[0.8125rem] font-medium text-[#005A30]">Peta &amp; skor kebersihan loket</p>
-                    <h2 class="mt-3 text-[1.75rem] leading-[1.14] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                <div data-gsap-radar-copy class="lg:col-span-6">
+                    <h2 class="text-[1.75rem] leading-[1.14] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
                         Cek zona aman dan rute loket sebelum berangkat
                     </h2>
                     <p class="mt-4 text-[1rem] leading-relaxed text-[#4F5659]">
@@ -502,10 +505,10 @@
                     </form>
 
                     <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[0.8125rem] text-[#4F5659]">
-                        <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#00703C]"></span> Aman (90-100%)</span>
-                        <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#C27803]"></span> Waspada (70-89%)</span>
-                        <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#C81E1E]"></span> Rawan (40-69%)</span>
-                        <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#17191A]"></span> Kritis (&lt;40%)</span>
+                        <span data-gsap-legend class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#00703C]"></span> Aman (90-100%)</span>
+                        <span data-gsap-legend class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#C27803]"></span> Waspada (70-89%)</span>
+                        <span data-gsap-legend class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#C81E1E]"></span> Rawan (40-69%)</span>
+                        <span data-gsap-legend class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-[#17191A]"></span> Kritis (&lt;40%)</span>
                     </div>
                 </div>
             </div>
@@ -513,59 +516,54 @@
     </section>
 
     <!-- 5. 4 REAL-WORLD USE CASE EDITORIAL CARDS (Clean Photo Top + Spacious Body, Zero Overlay Clutter) -->
-    <section data-reveal style="content-visibility: auto; contain-intrinsic-size: 1px 620px;" class="bg-[#FAFAF7] py-20 sm:py-24 lg:py-32">
+    <section data-gsap-section="usecases" class="bg-[#FAFAF7] py-20 sm:py-24 lg:py-32">
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="max-w-2xl">
-                <p class="text-[0.8125rem] font-medium text-[#005A30]">Situasi harian warga</p>
-                <h2 class="mt-3 text-[1.75rem] leading-[1.14] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                <h2 data-gsap-usecase-header class="text-[1.75rem] leading-[1.14] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
                     Pilih keperluan yang sering diurus
                 </h2>
-                <p class="mt-4 text-[1rem] leading-relaxed text-[#4F5659]">
+                <p data-gsap-usecase-header class="mt-4 text-[1rem] leading-relaxed text-[#4F5659]">
                     Klik salah satu situasi di bawah untuk langsung melihat syarat dan tarif resminya.
                 </p>
             </div>
 
             <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-                <a href="{{ route('dompet.ajaib') }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
+                <a data-gsap-usecase-card href="{{ route('dompet.ajaib') }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
                         <img src="{{ asset('images/sakpintu/usecase-ktp.jpg') }}" alt="Dompet & KTP hilang" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-mono-num text-[0.75rem] font-medium text-[#005A30]">Simulasi Alur</p>
-                        <h3 class="mt-2 text-[1.0625rem] font-semibold text-[#17191A]">Dompet &amp; KTP hilang</h3>
+                        <h3 class="text-[1.0625rem] font-semibold text-[#17191A]">Dompet &amp; KTP hilang</h3>
                         <p class="mt-2 text-[0.875rem] leading-relaxed text-[#4F5659]">Urutan otomatis Polsek → Dukcapil → Satpas → Samsat.</p>
                     </div>
                 </a>
 
-                <a href="{{ route('diagnose', ['q' => 'Buat SIM C baru']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
+                <a data-gsap-usecase-card href="{{ route('diagnose', ['q' => 'Buat SIM C baru']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
                         <img src="{{ asset('images/sakpintu/usecase-sim.jpg') }}" alt="Buat & perpanjang SIM" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-mono-num text-[0.75rem] font-medium text-[#005A30]">Tarif resmi</p>
-                        <h3 class="mt-2 text-[1.0625rem] font-semibold text-[#17191A]">Buat &amp; perpanjang SIM</h3>
+                        <h3 class="text-[1.0625rem] font-semibold text-[#17191A]">Buat &amp; perpanjang SIM</h3>
                         <p class="mt-2 text-[0.875rem] leading-relaxed text-[#4F5659]">Cek tarif PP 76/2020 dan rute klinik kesehatan ke Satpas.</p>
                     </div>
                 </a>
 
-                <a href="{{ route('diagnose', ['q' => 'Bikin Paspor baru dan SKCK untuk beasiswa']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
+                <a data-gsap-usecase-card href="{{ route('diagnose', ['q' => 'Bikin Paspor baru dan SKCK untuk beasiswa']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
                         <img src="{{ asset('images/sakpintu/usecase-paspor.jpg') }}" alt="Paspor & SKCK" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-mono-num text-[0.75rem] font-medium text-[#005A30]">Kompres ≤200KB</p>
-                        <h3 class="mt-2 text-[1.0625rem] font-semibold text-[#17191A]">Paspor &amp; SKCK</h3>
+                        <h3 class="text-[1.0625rem] font-semibold text-[#17191A]">Paspor &amp; SKCK</h3>
                         <p class="mt-2 text-[0.875rem] leading-relaxed text-[#4F5659]">Siapkan foto berkas siap unggah untuk portal M-Paspor &amp; Presisi.</p>
                     </div>
                 </a>
 
-                <a href="{{ route('diagnose', ['q' => 'Daftar NIB UMKM gratis lewat OSS']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
+                <a data-gsap-usecase-card href="{{ route('diagnose', ['q' => 'Daftar NIB UMKM gratis lewat OSS']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
                         <img src="{{ asset('images/sakpintu/usecase-nib.jpg') }}" alt="Izin usaha NIB UMKM" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
-                        <p class="font-mono-num text-[0.75rem] font-medium text-[#005A30]">Gratis Rp 0</p>
-                        <h3 class="mt-2 text-[1.0625rem] font-semibold text-[#17191A]">Izin usaha NIB UMKM</h3>
+                        <h3 class="text-[1.0625rem] font-semibold text-[#17191A]">Izin usaha NIB UMKM</h3>
                         <p class="mt-2 text-[0.875rem] leading-relaxed text-[#4F5659]">Daftar mandiri OSS atau dibantu gratis di loket MPP terdekat.</p>
                     </div>
                 </a>
@@ -575,15 +573,14 @@
 
     <!-- 6. SPLIT HELP + FAQ ACCORDION -->
     <section
-        data-reveal
+        data-gsap-section="faq"
         x-data="{ openFaq: 0 }"
         class="border-t border-[#17191A]/[0.08] bg-[#F2F1EC] py-20 sm:py-24 lg:py-32"
     >
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-                <div class="lg:col-span-5">
-                    <p class="text-[0.8125rem] font-medium text-[#005A30]">Tanya jawab cepat</p>
-                    <h2 class="mt-3 text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.125rem]">
+                <div data-gsap-faq-left class="lg:col-span-5">
+                    <h2 class="text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.125rem]">
                         Masih bingung mulai dari mana
                     </h2>
                     <p class="mt-4 text-[0.9375rem] leading-[1.65] text-[#4F5659]">
@@ -608,7 +605,7 @@
                     </div>
                 </div>
 
-                <div class="divide-y divide-[#17191A]/[0.08] rounded-2xl border border-[#17191A]/[0.08] bg-white px-6 py-2 sm:px-8 lg:col-span-7">
+                <div data-gsap-faq-right class="divide-y divide-[#17191A]/[0.08] rounded-2xl border border-[#17191A]/[0.08] bg-white px-6 py-2 sm:px-8 lg:col-span-7">
                     @php
                         $homeFaqs = [
                             [
@@ -630,7 +627,10 @@
                         ];
                     @endphp
                     @foreach ($homeFaqs as $idx => $faq)
-                        <div class="py-5">
+                        <div
+                            @pointerenter="if ($event.pointerType === 'mouse') openFaq = {{ $idx }}"
+                            class="py-5"
+                        >
                             <button
                                 type="button"
                                 @click="openFaq = openFaq === {{ $idx }} ? null : {{ $idx }}"
@@ -649,6 +649,7 @@
             </div>
         </div>
     </section>
+    </div>
 
     @push('scripts')
     <script>

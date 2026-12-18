@@ -15,6 +15,16 @@
             'panduan-dompet-hilang' => 'surat-kehilangan-polisi',
         ];
         $preFillServiceSlug = $serviceSlugMap[$module['slug']] ?? null;
+        $mapQueryMap = [
+            'administrasi-kependudukan' => ['q' => 'buat KTP', 'service' => 'ktp'],
+            'layanan-kepolisian' => ['q' => 'ingin buat sim', 'service' => 'sim'],
+            'dokumen-kendaraan-samsat' => ['q' => 'Samsat STNK'],
+            'layanan-keimigrasian-paspor' => ['q' => 'bikin paspor', 'service' => 'paspor'],
+            'perizinan-usaha-nib-umkm' => ['q' => 'nib umkm', 'service' => 'nib'],
+        ];
+        $wargaMapUrl = route('portal.warga.maps', $mapQueryMap[$module['slug']] ?? []);
+        $wargaModImg = $module['image'] ?? 'images/sakpintu/hero-edukasi.png';
+        $wargaIsContain = ($module['image_fit'] ?? 'cover') === 'contain';
         $laporUrl = route('portal.warga.create', $preFillServiceSlug ? ['service' => $preFillServiceSlug] : []);
 
         $feeText = $module['official_fee'] ?? match ($module['slug']) {
@@ -66,7 +76,15 @@
         <!-- 2-Column Editorial Layout: 65% Article Left + 35% Fakta Cepat Right -->
         <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
             <!-- Left Column (8 cols): Main Article -->
-            <article class="rounded-2xl border border-black/8 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-8 lg:col-span-8">
+            <article class="overflow-hidden rounded-2xl border border-black/8 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] lg:col-span-8">
+                <div class="relative aspect-[16/8] w-full overflow-hidden border-b border-black/[0.06] sm:aspect-[16/7] {{ $wargaIsContain ? 'bg-gradient-to-br from-[#ECF6F0] via-[#F6FBF8] to-[#E3F0E8] p-5' : 'bg-[#F2F1EC]' }}">
+                    <img
+                        src="{{ asset($wargaModImg) }}"
+                        alt="{{ $module['title'] }}"
+                        class="h-full w-full {{ $wargaIsContain ? 'object-contain drop-shadow-[0_12px_20px_rgba(7,61,48,0.16)]' : 'object-cover' }}"
+                    >
+                </div>
+                <div class="p-5 sm:p-8">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="rounded-lg border border-[#007E44]/15 bg-[#EDF7F2] px-2.5 py-1 text-[0.72rem] font-bold text-[#0B5338]">
                         {{ $module['category_label'] }}
@@ -116,15 +134,20 @@
                     </div>
                 @endif
 
-                <div class="mt-7 flex flex-wrap items-center gap-3 border-t border-black/8 pt-5">
-                    <a href="{{ $laporUrl }}" class="btn-gov px-4 py-2.5 text-[0.82rem] font-bold">
-                        <i data-lucide="plus" class="h-4 w-4" stroke-width="2.5"></i>
-                        <span>Laporkan Pungli di Layanan Ini</span>
+                <div class="mt-7 flex flex-wrap items-center gap-2.5 border-t border-black/8 pt-5">
+                    <a href="{{ $wargaMapUrl }}" class="btn-gov px-4 py-2.5 text-[0.82rem] font-bold">
+                        <i data-lucide="map-pin" class="h-4 w-4"></i>
+                        <span>Lihat Instansi di Peta</span>
+                    </a>
+                    <a href="{{ $laporUrl }}" class="inline-flex items-center gap-1.5 rounded-[0.625rem] border border-rose-200 bg-rose-50/70 px-4 py-2.5 text-[0.82rem] font-semibold text-rose-700 transition-colors hover:bg-rose-100">
+                        <i data-lucide="shield-alert" class="h-4 w-4"></i>
+                        <span>Laporkan Pungli</span>
                     </a>
                     <a href="{{ route('portal.warga.inspector') }}" class="inline-flex items-center gap-1.5 rounded-[0.625rem] border border-[#007E44]/20 bg-gradient-to-b from-[#F2FBF6] to-[#E2F5EB] px-4 py-2.5 text-[0.82rem] font-semibold text-[#006636] transition-all hover:from-[#E5F7ED] hover:to-[#D0EEDF]">
                         <i data-lucide="scan-eye" class="h-4 w-4"></i>
-                        <span>Cek Kelengkapan Berkas</span>
+                        <span>Cek Berkas</span>
                     </a>
+                </div>
                 </div>
             </article>
 

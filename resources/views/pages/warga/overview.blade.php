@@ -28,11 +28,11 @@
             ?? $offices->first();
 
         $mobileServices = [
-            ['label' => 'SIM', 'icon' => 'car', 'bg' => 'bg-[#EFF6FF] text-[#2563EB] border-[#DBEAFE]', 'href' => route('portal.warga.diagnose', ['q' => 'SIM'])],
-            ['label' => 'Paspor', 'icon' => 'book-open', 'bg' => 'bg-[#ECFDF5] text-[#059669] border-[#D1FAE5]', 'href' => route('portal.warga.diagnose', ['q' => 'Paspor'])],
-            ['label' => 'KTP', 'icon' => 'id-card', 'bg' => 'bg-[#F5F3FF] text-[#7C3AED] border-[#EDE9FE]', 'href' => route('portal.warga.diagnose', ['q' => 'KTP'])],
-            ['label' => 'SKCK', 'icon' => 'shield-check', 'bg' => 'bg-[#FFFBEB] text-[#D97706] border-[#FEF3C7]', 'href' => route('portal.warga.diagnose', ['q' => 'SKCK'])],
-            ['label' => 'NIB UMKM', 'icon' => 'building-2', 'bg' => 'bg-[#F0FDFA] text-[#0F766E] border-[#CCFBF1]', 'href' => route('portal.warga.diagnose', ['q' => 'NIB UMKM'])],
+            ['label' => 'SIM', 'service' => 'sim', 'href' => route('portal.warga.diagnose', ['q' => 'SIM'])],
+            ['label' => 'Paspor', 'service' => 'paspor', 'href' => route('portal.warga.diagnose', ['q' => 'Paspor'])],
+            ['label' => 'KTP', 'service' => 'ktp', 'href' => route('portal.warga.diagnose', ['q' => 'KTP'])],
+            ['label' => 'SKCK', 'service' => 'skck', 'href' => route('portal.warga.diagnose', ['q' => 'SKCK'])],
+            ['label' => 'NIB UMKM', 'service' => 'nib', 'href' => route('portal.warga.diagnose', ['q' => 'NIB UMKM'])],
         ];
 
         $quickShortcuts = [
@@ -82,40 +82,93 @@
     <div
         x-data="{
             slide: 0,
+            touchStartX: 0,
+            touchDeltaX: 0,
+            autoTimer: null,
             slides: [
                 {
                     title: 'Layanan Publik Kini Lebih Dekat!',
-                    subtitle: 'Akses mudah, cepat, dan bebas pungli.',
-                    href: '{{ route('portal.warga.diagnose') }}'
+                    subtitle: 'Akses syarat, tarif resmi, dan peta loket bebas pungli.',
+                    cta: 'Cek Syarat',
+                    href: '{{ route('portal.warga.diagnose') }}',
+                    image: '{{ asset('images/sakpintu/portal-warga-citizen.webp') }}',
+                    alt: 'Warga SAKPINTU menyapa',
+                    isCutout: true
                 },
                 {
                     title: 'Cek Tarif Resmi & Radar Pungli',
-                    subtitle: 'Pantau skor kebersihan {{ $offices->count() }} instansi.',
-                    href: '{{ route('portal.warga.radar') }}'
+                    subtitle: 'Pantau skor kebersihan {{ $offices->count() }} instansi di sekitarmu.',
+                    cta: 'Buka Radar',
+                    href: '{{ route('portal.warga.radar') }}',
+                    image: '{{ asset('images/sakpintu/portal-warga-woman.jpg') }}',
+                    alt: 'Warga perempuan SAKPINTU mengecek layanan di ponsel',
+                    isCutout: false
                 },
                 {
                     title: 'Laporkan Pungli Secara Aman',
-                    subtitle: 'Identitas pelapor disamarkan otomatis.',
-                    href: '{{ route('portal.warga.create') }}'
+                    subtitle: 'Identitas pelapor disamarkan & progres tiket terpantau live.',
+                    cta: 'Buat Laporan',
+                    href: '{{ route('portal.warga.create') }}',
+                    image: '{{ asset('images/sakpintu/portal-warga-couple.jpg') }}',
+                    alt: 'Warga SAKPINTU bersama mendukung layanan bebas pungli',
+                    isCutout: false
                 }
-            ]
+            ],
+            init() {
+                this.startAuto();
+            },
+            startAuto() {
+                clearInterval(this.autoTimer);
+                this.autoTimer = setInterval(() => {
+                    this.nextSlide();
+                }, 5500);
+            },
+            nextSlide() {
+                this.slide = (this.slide + 1) % this.slides.length;
+            },
+            prevSlide() {
+                this.slide = (this.slide - 1 + this.slides.length) % this.slides.length;
+            },
+            goTo(idx) {
+                this.slide = idx;
+                this.startAuto();
+            },
+            onTouchStart(e) {
+                this.touchStartX = e.touches[0].clientX;
+                this.touchDeltaX = 0;
+                clearInterval(this.autoTimer);
+            },
+            onTouchMove(e) {
+                this.touchDeltaX = e.touches[0].clientX - this.touchStartX;
+            },
+            onTouchEnd() {
+                if (this.touchDeltaX < -42) {
+                    this.nextSlide();
+                } else if (this.touchDeltaX > 42) {
+                    this.prevSlide();
+                }
+                this.touchDeltaX = 0;
+                this.startAuto();
+            }
         }"
-        class="space-y-4 px-4 pt-3 pb-24 lg:hidden"
+        class="space-y-4 px-4 pt-3 pb-28 lg:hidden"
     >
         {{-- Mode Lansia Active Banner (Mobile) --}}
         <div
-            x-show="modeLansia"
+            x-show="modeLansia || fontScale !== 100"
             x-cloak
             class="flex items-center justify-between gap-2 rounded-2xl bg-[#0F4C3A] px-4 py-3 text-white"
         >
-            <p class="text-xs font-medium"><strong>Mode Lansia Aktif</strong> · Teks &amp; kontras diperbesar</p>
-            <button type="button" @click="toggleLansia(false)" class="shrink-0 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-semibold">
-                Matikan
+            <p class="text-xs font-medium">
+                <strong>Mode Lansia</strong> · Teks <span x-text="fontScale + '%'"></span>
+            </p>
+            <button type="button" @click="lansiaModalOpen = true" class="shrink-0 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-semibold">
+                Atur
             </button>
         </div>
 
         {{-- 1. Native App Search Bar --}}
-        <form action="{{ route('portal.warga.diagnose') }}" method="GET">
+        <form data-tour-step="search" action="{{ route('portal.warga.diagnose') }}" method="GET">
             <div class="flex items-center gap-2 rounded-2xl border border-black/[0.08] bg-white p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
                 <input
                     type="text"
@@ -126,75 +179,121 @@
                 <button
                     type="submit"
                     aria-label="Cari layanan"
-                    class="btn-gov flex h-10 w-10 shrink-0 items-center justify-center !rounded-xl !p-0"
+                    class="btn-gov flex h-[40px] w-[40px] shrink-0 items-center justify-center !rounded-xl !p-0"
                 >
-                    <i data-lucide="search" class="h-4 w-4 text-white"></i>
+                    <i data-lucide="search" class="h-[16px] w-[16px] text-white"></i>
                 </button>
             </div>
         </form>
 
-        {{-- 2. 5 Pastel Squircle Shortcuts (SIM, Paspor, KTP, SKCK, NIB UMKM) --}}
-        <section aria-label="Layanan Populer">
-            <div class="grid grid-cols-5 gap-2">
+        {{-- 2. 5 Vibrant 3D Bento Squircle Shortcuts (SIM, Paspor, KTP, SKCK, NIB UMKM) --}}
+        <section data-tour-step="tools" aria-label="Layanan Populer">
+            <div class="grid grid-cols-5 gap-1.5">
                 @foreach ($mobileServices as $ms)
                     <a href="{{ $ms['href'] }}" class="group flex flex-col items-center gap-1.5 text-center transition-transform active:scale-95">
-                        <span class="flex h-12 w-12 items-center justify-center rounded-[15px] border {{ $ms['bg'] }} shadow-[0_2px_6px_rgba(0,0,0,0.03)]">
-                            <i data-lucide="{{ $ms['icon'] }}" class="h-5 w-5 stroke-[2]"></i>
-                        </span>
+                        <x-peta.service-icon :type="$ms['service']" size="md" class="!h-[48px] !w-[48px] !rounded-[16px] shadow-[0_4px_12px_rgba(11,83,56,0.10)]" />
                         <span class="text-[11px] leading-tight font-semibold text-[#161B18]">{{ $ms['label'] }}</span>
                     </a>
                 @endforeach
             </div>
         </section>
 
-        {{-- 3. Compact Green App Banner Carousel + Flush-Bottom Sage Arch Citizen --}}
-        <section aria-label="Sorotan Layanan">
-            <div class="warga-hero-banner-bg relative overflow-hidden rounded-2xl px-4 pt-4 text-white shadow-[0_10px_26px_-8px_rgba(15,76,58,0.36)]">
-                <div class="grid grid-cols-12 items-end gap-2">
-                    <div class="z-10 col-span-7 space-y-1.5 pb-4">
-                        <h2 class="text-[1.08rem] leading-snug font-bold tracking-tight text-white" x-text="slides[slide].title"></h2>
-                        <p class="lansia-scale-text text-[11.5px] leading-relaxed text-white/85" x-text="slides[slide].subtitle"></p>
-                        <div class="pt-1">
-                            <a
-                                :href="slides[slide].href"
-                                class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0F4C3A] shadow-sm transition-transform active:scale-95"
-                                aria-label="Buka layanan"
-                            >
-                                <i data-lucide="chevron-right" class="h-4 w-4"></i>
-                            </a>
-                        </div>
-                    </div>
+        {{-- 3. Swipeable Interactive Green App Banner Carousel (Fixed-Pixel Visuals so Font Scaling Never Distorts Images) --}}
+        <section data-tour-step="banner" aria-label="Sorotan Layanan">
+            <div
+                @touchstart.passive="onTouchStart($event)"
+                @touchmove.passive="onTouchMove($event)"
+                @touchend.passive="onTouchEnd()"
+                class="warga-hero-banner-bg relative overflow-hidden rounded-2xl text-white shadow-[0_10px_26px_-8px_rgba(15,76,58,0.36)] touch-pan-y select-none"
+            >
+                <div
+                    class="flex transition-transform duration-400 ease-out"
+                    :style="`transform: translateX(-${slide * 100}%)`"
+                >
+                    <template x-for="(s, idx) in slides" :key="idx">
+                        <div class="w-full shrink-0 px-4 pt-4">
+                            <div class="grid grid-cols-12 items-end gap-2">
+                                <div class="z-10 col-span-7 space-y-1.5 pb-4">
+                                    <h2 class="text-[1.05rem] leading-snug font-bold tracking-tight text-white" x-text="s.title"></h2>
+                                    <p class="text-[0.76rem] leading-relaxed text-white/85" x-text="s.subtitle"></p>
+                                    <div class="pt-1.5">
+                                        <a
+                                            :href="s.href"
+                                            class="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[0.75rem] font-bold text-[#0F4C3A] shadow-sm transition-transform active:scale-95"
+                                        >
+                                            <span x-text="s.cta"></span>
+                                            <i data-lucide="chevron-right" class="h-[14px] w-[14px]"></i>
+                                        </a>
+                                    </div>
+                                </div>
 
-                    <div class="relative col-span-5 flex h-[142px] items-end justify-center self-end">
-                        <div aria-hidden="true" class="absolute inset-x-0.5 bottom-0 h-[120px] rounded-t-full border-x border-t border-white/50 bg-[#E7F0EA]"></div>
-                        <img
-                            src="{{ asset('images/sakpintu/portal-warga-citizen.webp') }}"
-                            alt="Warga SAKPINTU"
-                            width="636"
-                            height="766"
-                            class="relative z-10 h-[138px] w-auto select-none object-contain object-bottom drop-shadow-md"
-                        >
-                    </div>
+                                {{-- Fixed Pixel Visual Stage (Immune to Mode Lansia Font Scaling) --}}
+                                <div class="relative col-span-5 flex h-[142px] items-end justify-center self-end">
+                                    <template x-if="s.isCutout">
+                                        <div class="relative flex h-[142px] w-full items-end justify-center">
+                                            <div aria-hidden="true" class="absolute inset-x-[2px] bottom-0 h-[120px] rounded-t-full border-x border-t border-white/50 bg-[#E7F0EA]"></div>
+                                            <img
+                                                :src="s.image"
+                                                :alt="s.alt"
+                                                width="636"
+                                                height="766"
+                                                class="relative z-10 h-[138px] w-auto select-none object-contain object-bottom drop-shadow-md"
+                                            >
+                                        </div>
+                                    </template>
+                                    <template x-if="!s.isCutout">
+                                        <div class="relative h-[128px] w-full overflow-hidden rounded-t-full border-x border-t border-white/55 bg-[#E7F0EA] shadow-inner">
+                                            <img
+                                                :src="s.image"
+                                                :alt="s.alt"
+                                                loading="lazy"
+                                                decoding="async"
+                                                class="h-full w-full select-none object-cover object-top"
+                                            >
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
                 </div>
             </div>
 
-            {{-- Carousel Dots --}}
-            <div class="mt-2.5 flex items-center justify-center gap-1.5">
-                <template x-for="(s, idx) in slides" :key="idx">
-                    <button
-                        type="button"
-                        @click="slide = idx"
-                        :aria-label="'Slide ' + (idx + 1)"
-                        :class="slide === idx ? 'w-5 bg-[#006636]' : 'w-1.5 bg-[#D1D5DB]'"
-                        class="h-1.5 rounded-full transition-all"
-                    ></button>
-                </template>
+            {{-- Interactive Carousel Controls (Dots + Prev/Next) --}}
+            <div class="mt-2.5 flex items-center justify-center gap-2">
+                <button
+                    type="button"
+                    @click="prevSlide(); startAuto()"
+                    aria-label="Slide sebelumnya"
+                    class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-white text-[#4B5563] shadow-2xs ring-1 ring-black/[0.06] active:scale-95"
+                >
+                    <svg class="h-[12px] w-[12px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="flex items-center gap-1.5">
+                    <template x-for="(s, idx) in slides" :key="idx">
+                        <button
+                            type="button"
+                            @click="goTo(idx)"
+                            :aria-label="'Slide ' + (idx + 1)"
+                            :class="slide === idx ? 'w-5 bg-[#006636]' : 'w-1.5 bg-[#D1D5DB]'"
+                            class="h-1.5 rounded-full transition-all duration-200"
+                        ></button>
+                    </template>
+                </div>
+                <button
+                    type="button"
+                    @click="nextSlide(); startAuto()"
+                    aria-label="Slide berikutnya"
+                    class="flex h-[24px] w-[24px] items-center justify-center rounded-full bg-white text-[#4B5563] shadow-2xs ring-1 ring-black/[0.06] active:scale-95"
+                >
+                    <svg class="h-[12px] w-[12px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
             </div>
         </section>
 
         {{-- 4. Instansi Terpantau / Terdekat --}}
         @if ($featuredOffice)
-            <section aria-label="Instansi Terpantau" class="space-y-2.5">
+            <section data-tour-step="map" aria-label="Instansi Terpantau" class="space-y-2.5">
                 <div class="flex items-center justify-between">
                     <h3 class="text-[0.95rem] font-bold text-[#111827]">Instansi Terdekat</h3>
                     <a href="{{ route('portal.warga.maps') }}" class="inline-flex items-center gap-1 text-[0.78rem] font-semibold text-[#006636]">
@@ -255,7 +354,7 @@
         @endif
 
         {{-- 5. Quick Actions Grid (Buat Laporan & Tiket + Titip Urus Lansia) --}}
-        <section aria-label="Aksi Cepat Warga" class="grid grid-cols-2 gap-2.5">
+        <section data-tour-step="report" aria-label="Aksi Cepat Warga" class="grid grid-cols-2 gap-2.5">
             <a
                 href="{{ route('portal.warga.create') }}"
                 class="flex items-center gap-2.5 rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
@@ -394,7 +493,7 @@
             :class="sidebarCollapsed ? 'lg:block' : 'lg:hidden'"
             class="warga-collapsed-shortcuts rounded-2xl border border-[#E6EAE7] bg-white p-4 shadow-[0_1px_2px_rgba(15,76,58,0.04)] lg:hidden"
         >
-            <div class="grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
+            <div data-tour-step="search" class="grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
                 @foreach ($quickShortcuts as $sc)
                     <a
                         href="{{ $sc['href'] }}"
