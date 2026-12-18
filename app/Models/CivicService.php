@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Cache;
 
 class CivicService extends Model
 {
-    public const CACHE_KEY_ORDERED = 'sakpintu:civic_services:ordered';
+    public const CACHE_KEY_ORDERED = 'sakpintu:civic_services:ordered:v2';
 
     protected static function booted(): void
     {
@@ -28,11 +28,18 @@ class CivicService extends Model
      */
     public static function cachedOrdered(): Collection
     {
-        return Cache::remember(
+        $rows = Cache::remember(
             self::CACHE_KEY_ORDERED,
             600,
-            static fn (): Collection => static::query()->orderBy('priority_order')->get()
+            static fn (): array => static::query()
+                ->orderBy('priority_order')
+                ->toBase()
+                ->get()
+                ->map(static fn (object $row): array => (array) $row)
+                ->all()
         );
+
+        return static::hydrate($rows);
     }
     protected $fillable = [
         'slug',

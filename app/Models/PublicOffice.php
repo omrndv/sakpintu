@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Cache;
 
 class PublicOffice extends Model
 {
-    public const CACHE_KEY_ACTIVE = 'sakpintu:public_offices:active';
+    public const CACHE_KEY_ACTIVE = 'sakpintu:public_offices:active:v2';
 
     protected static function booted(): void
     {
@@ -27,15 +27,20 @@ class PublicOffice extends Model
      */
     public static function cachedActive(): Collection
     {
-        return Cache::remember(
+        $rows = Cache::remember(
             self::CACHE_KEY_ACTIVE,
             600,
-            static fn (): Collection => static::query()
+            static fn (): array => static::query()
                 ->where('is_active', true)
                 ->orderBy('city')
                 ->orderBy('name')
+                ->toBase()
                 ->get()
+                ->map(static fn (object $row): array => (array) $row)
+                ->all()
         );
+
+        return static::hydrate($rows);
     }
     protected $fillable = [
         'name',
