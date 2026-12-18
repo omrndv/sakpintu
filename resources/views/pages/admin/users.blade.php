@@ -17,7 +17,7 @@
                 'role' => $normalizedRole,
                 'role_label' => $u->role_label,
                 'agency_type' => $u->agency_type ?: 'ombudsman',
-                'agency_name' => $u->agency_name ?: '—',
+                'agency_name' => $u->agency_name ?: '-',
                 'is_self' => $u->is($user),
                 'is_demo_locked' => $isDemoLocked,
                 'joined' => $u->created_at?->translatedFormat('d M Y') ?? '-',

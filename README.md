@@ -1,118 +1,112 @@
-# SAKPINTU — Satu Pintu Kesiapan Layanan Publik
+# SAKPINTU - Satu Pintu Kesiapan Layanan Publik
 
-> *"Satu pintu sebelum ke loket — anti bolak-balik, anti pungli."*
+> *"Satu pintu sebelum ke loket: anti bolak-balik, anti pungli."*
 
-**SAKPINTU** adalah aplikasi web **Civic-Tech / Smart Governance** untuk warga Indonesia (semua kalangan umur: remaja hingga lansia), dikembangkan untuk **TECHCOMFEST 2027 — Web Application Competition (Sub-Tema 1: Smart Governance & Public Service — SDG 16: Peace, Justice, and Strong Institutions)**.
+**SAKPINTU** adalah platform web **Civic-Tech & Smart Governance** bagi warga Indonesia lintas generasi (remaja hingga lansia) yang dikembangkan untuk **TECHCOMFEST 2027: Web Application Competition (Sub-Tema 1: Smart Governance & Public Service, selaras SDG 16: Peace, Justice, and Strong Institutions)**.
 
----
-
-## Ringkasan Masalah yang Diselesaikan
-
-1. **Bolak-balik antar instansi** karena warga tidak tahu urutan prasyarat lintas-instansi (contoh: dompet hilang harus ke Polsek → Dukcapil → Satpas → Samsat).
-2. **Penolakan berkas di loket / portal online** karena foto buram, pencahayaan kurang, atau ukuran file melebihi batas (≤200 KB).
-3. **Pungli & ketidakpastian tarif** di kantor layanan publik akibat kurangnya transparansi tarif resmi PNBP dan ketiadaan kanal pelaporan yang mudah dilacak.
-4. **Hambatan aksesibilitas** bagi masyarakat umum & lansia terhadap situs birokrasi yang rumit.
+- **Live Demo:** [https://sakpintu.my.id](https://sakpintu.my.id)
+- **Fokus Dampak:** Menutup celah informasi sebelum warga datang ke loket fisik melalui urutan prasyarat lintas-instansi, validasi berkas *on-device* tanpa unggah server, radar transparansi tarif 4 warna, dan pemandu suara AI yang ramah lansia.
 
 ---
 
-## Fitur yang Sudah Dibangun Saat Ini (Fase 1 – Fase 3)
+## 1. Latar Belakang & Masalah Nyata
 
-### 1. Diagnosa Kasus & Rantai Lintas-Instansi (`/diagnosa`)
-- Pencarian bahasa alami (mis. *"Dompet hilang isinya KTP, SIM, STNK"* atau *"Bikin SIM baru"*).
-- Menampilkan urutan tahap lintas-instansi, checklist syarat persisten, modal **"Lihat Contoh Berkas"**, dasar hukum resmi (UU/PP PNBP), dan tautan portal resmi.
-
-### 2. Peta Instansi, Navigasi GPS & Radar Pungli 4 Warna (`/peta`)
-- Peta interaktif **OpenStreetMap + Leaflet + OSRM road routing** dengan 24 instansi publik (Semarang, Jakarta, Bandung, Surabaya, Yogyakarta).
-- Pencarian berbasis tujuan multi-stop (mis. *"ingin buat SIM"* → `1. Tes Kesehatan → 2. Uji Praktik → 3. Cetak SIM`).
-- **Indeks Radar Pungli 4 Warna** di peta:
-  - 🟢 **Hijau (90–100%)**: Bersih / bebas pungli
-  - 🟡 **Kuning (70–89%)**: Waspada
-  - 🔴 **Merah (40–69%)**: Rawan pungli
-  - ⚫ **Hitam (<40%)**: Zona kritis pungli
-- GPS akurasi tinggi + **Live Navigation HUD turn-by-turn** (`watchPosition`) bagi pengguna yang login.
-
-### 3. Cek & Kompres Foto Berkas On-Device (`/inspektor-berkas`)
-- Berjalan **100% lokal di browser** (HTML5 Canvas API, tanpa pernah mengunggah foto KTP/KK ke server).
-- Mendeteksi ketajaman (*Laplacian blur variance*), pencahayaan, dan kompresi 1-klik siap unggah (≤200 KB / ≤500 KB).
-
-### 4. Studio Surat Resmi A4 (`/studio-surat`)
-- Editor interaktif dengan pratinjau kertas A4 real-time (*Surat Kehilangan, Surat Kuasa, Surat Domisili, Perubahan Data*) siap cetak / simpan PDF gratis.
-
-### 5. Radar Anti-Pungli & Kalkulator Selisih Tarif (`/radar-transparansi`)
-- Menghitung selisih dugaan pungli terhadap tarif resmi negara + generator draft laporan siap salin ke **SP4N-LAPOR!**.
-- Tabel indeks kebersihan instansi & laporan warga.
-
-### 6. Portal Warga (`/portal-warga`) & Portal Admin Multi-Role (`/admin`)
-- **Portal Warga:** Sidebar desktop collapsible + **Bottom Bar Mobile**, akses seluruh layanan di dalam dashboard (`/portal-warga/peta`, `/diagnosa`, `/berkas`, `/surat`, `/radar`), kirim tiket laporan pungli (dengan unggah bukti foto opsional), dan lacak status tiket (`SKP-2026-XXXX`).
-- **Portal Admin Multi-Role:** Sidebar dark collapsible + Bottom Bar Mobile, mendukung 4 role:
-  - `citizen` (Warga)
-  - `cs` (Customer Service — verifikasi tiket sebelum memperbarui skor peta anti-spam, serta membalas Live Chat warga)
-  - `agency` (Instansi: Kepolisian/Propam, Pemda/Inspektorat, Imigrasi, Ombudsman — menindaklanjuti tiket terverifikasi)
-  - `super_admin` (Kelola 24 instansi radar peta, filter kota/warna, dan manajemen role akun)
-
-### 7. Live Chat Asisten AI → CS Manusia (Handover ala Shopee)
-- Widget Live Chat AJAX polling (`2.5s`) yang diawali bot AI lokal (`LocalChatBotService`, siap di-swap ke Gemini API) dengan tombol eskalasi **"Chat dengan Agen (CS Manusia)"** langsung ke konsol CS di `/admin`.
-
-### 8. Pusat Edukasi Warga & Civic Quest (`/edukasi`)
-- **Route publik tanpa login:** `/edukasi` (`edukasi.index`), `/edukasi/{slug}` (`edukasi.show`, mengembalikan `404` untuk slug tidak valid), serta redirect permanen `/edukasii` → `/edukasi`.
-- **Sumber data terstruktur:** Seluruh 13 modul materi, jalur belajar 5 tahap, simulator Civic Quest (3 skenario data sintetis), checklist kesiapan, FAQ, dan daftar rujukan resmi dikelola terpusat di `config/education.php` dan `app/Services/EducationCatalogService.php`.
-- **Motion & Aksesibilitas:** Koreografi SVG hero finite (berhenti otomatis tanpa loop) serta reveal ringan yang di-scope pada `.edu-page`, menghormati `prefers-reduced-motion: reduce`, tetap terbaca tanpa JavaScript (Blade SSR), dan menyimpan progres lokal tanpa PII di `localStorage` (`sakpintu:education:v1`).
-- **Pengujian:** Jalankan `php artisan test --filter=EducationCenterTest` untuk memverifikasi route publik, redirect `/edukasii`, detail modul, slug tidak valid (`404`), dan integrasi navigasi/CTA.
+1. **Bolak-balik antar instansi:** Warga sering ditolak di loket karena tidak mengetahui rantai prasyarat lintas-instansi (contoh: dompet hilang wajib berurutan ke Polsek -> Dukcapil -> Satpas -> Samsat).
+2. **Penolakan berkas digital:** Foto KTP/KK sering gagal unggah di portal resmi (M-Paspor, IKD, Presisi) karena buram, kurang cahaya, atau ukuran file melebihi batas (<=200 KB).
+3. **Ketidakpastian tarif & risiko pungli:** Kurangnya rujukan tarif resmi PNBP per layanan dan minimnya kanal pelaporan warga yang terverifikasi serta mudah dilacak.
+4. **Kesenjangan aksesibilitas:** Portal birokrasi umumnya padat teks dan kurang ramah bagi pengguna awam maupun lansia.
 
 ---
 
-## Design System & UX
+## 2. Solusi & Fitur Unggulan (Nilai Pembeda Lomba)
 
-- **Palet Warna (GOV.UK Modern — Ramah Semua Umur 15–70 Tahun):**
-  - Canvas Utama: `#FFFFFF` (Putih Murni)
-  - Surface / Band: `#F3F2F1` (Abu Terang Netral)
-  - Teks Utama: `#0B0C0C` (Hitam Pekat — WCAG AAA 19.6:1)
-  - Primary CTA: `#00703C` (Hijau GOV.UK, hover `#005A30`, tint `#E6F4EC`)
-  - Info / Link Accent: `#1D70B8` (Biru GOV.UK)
-  - Focus Ring Aksesibilitas: `#FFDD00` + outline `#0B0C0C`
-- **Navigasi Responsif:** Collapsible desktop sidebar pada kedua dashboard + Fixed Bottom Bar pada tampilan mobile (tanpa hamburger drawer di dashboard).
-- **Timezone:** `Asia/Jakarta` (WIB, `+07:00`), Locale `id`.
+### A. Simulasi Alur "Dompet Ajaib 3D" (`/dompet-ajaib`)
+- Interaksi visual 3D (dengan *fallback* Mode Ringkas 2D) untuk memilih kartu/dokumen yang hilang (e-KTP, SIM, STNK, ATM) tanpa mengetik.
+- Otomatis menyusun urutan kantor lintas-instansi, estimasi waktu berangkat/jam istirahat loket, dasar hukum, serta rute alternatif jika loket tutup.
+
+### B. Diagnosa Syarat & Rantai Lintas-Instansi (`/diagnosa`)
+- Pencarian bahasa alami (mis. *"Dompet hilang isinya KTP, SIM, STNK"* atau *"Bikin Paspor baru"*).
+- Menampilkan tahapan berurutan, checklist berkas persisten, rujukan resmi UU/PP PNBP, serta peringatan kendala loket terkini (*Denyut Loket Live*).
+
+### C. Peta Instansi, Navigasi GPS & Radar Pungli 4 Warna (`/peta`)
+- Peta interaktif **OpenStreetMap + Leaflet + OSRM Routing** dengan mode **3D Diorama & 3D Real City (MapLibre GL + Three.js)** yang dimuat secara *lazy on-demand*.
+- **Radar Transparansi 4 Warna** berbasis laporan warga terverifikasi:
+  - **Hijau (90-100%):** Aman / bersih pungli
+  - **Kuning (70-89%):** Waspada
+  - **Merah (40-69%):** Rawan / ada laporan
+  - **Hitam (<40%):** Zona kritis
+- Dilengkapi pencarian berbasis tujuan multi-stop, info *Denyut Loket Live* (blanko habis, server gangguan, antre padat), dan navigasi *turn-by-turn*.
+
+### D. Inspektor Berkas On-Device (`/inspektor-berkas`) & Studio Surat A4 (`/studio-surat`)
+- **Privasi 100% lokal di browser:** Deteksi ketajaman (*Laplacian blur variance*), pencahayaan, dan kompresi 1-klik ke <=200 KB / <=500 KB via HTML5 Canvas API tanpa pernah mengirim foto KTP/KK ke server.
+- **Studio Surat Resmi A4:** Generator surat siap cetak/PDF gratis (*Surat Kehilangan, Surat Kuasa, Surat Domisili, Perubahan Data*).
+
+### E. Radar Anti-Pungli (`/radar-transparansi`) & Paket Keluarga (`/paket-keluarga/{token}`)
+- Kalkulator selisih tarif terhadap PNBP resmi + pembuat draft laporan siap salin ke **SP4N-LAPOR!**.
+- Fitur **Titip Urus / Paket Keluarga** tanpa login yang ramah lansia (teks besar, panduan audio, dan tombol kabar cepat WhatsApp ke keluarga).
+
+### F. Asisten Suara AI "Saka" & Eskalasi Live Chat CS
+- Pemandu suara Bahasa Indonesia dengan *guided spotlight* lintas halaman (Gemini Tool Calling + Neural TTS dengan *fallback* lokal).
+- Mendukung eskalasi langsung ke petugas **CS Manusia** lewat konsol Live Chat di Portal Admin.
+
+### G. Pusat Edukasi Warga & Civic Quest (`/edukasi`)
+- 13 modul layanan publik terstruktur, jalur belajar 5 tahap, dan 3 simulator kasus interaktif (*Civic Quest*) yang dapat diakses gratis tanpa login.
+
+### H. Portal Warga (`/portal-warga`) & Portal Admin Multi-Role (`/admin`)
+- **Portal Warga:** Mode Lansia (pengaturan skala huruf 90%-140% + kontras tinggi), pelaporan pungli dengan unggah bukti terproteksi, dan pelacakan tiket (`SKP-2026-XXXX`).
+- **Portal Admin Multi-Role:** Memisahkan hak akses `super_admin`, `cs` (verifikasi tiket anti-spam & Live Chat), dan `agency` (Kepolisian/Propam, Pemda/Inspektorat, Imigrasi, Ombudsman) lengkap dengan log audit dan laporan eksekutif.
 
 ---
 
-## Tech Stack
+## 3. Alur Demo Penjurian (3 Menit)
 
-- **Backend:** Laravel 13 (PHP 8.4+), SQLite / MySQL, Eloquent MVC
-- **Frontend:** Blade Templates, Tailwind CSS v4, Alpine.js, Lucide Icons (tree-shaken via Vite)
-- **Maps & Routing:** Leaflet.js, OpenStreetMap, OSRM Public Routing API
-- **Client-Side Processing:** HTML5 Canvas API (Laplacian Blur Detection & Iterative JPEG Compression)
-
----
-
-## Akun Demo Lokal (`php artisan db:seed`)
-
-Password semua akun demo: `password`
-
-| Role | Email | Akses Utama |
-|---|---|---|
-| Warga | `warga@sakpintu.id` | Dashboard Warga, Navigasi Live, Buat & Lacak Tiket |
-| Customer Service | `cs@sakpintu.id` | Verifikasi Tiket & Konsol Live Chat CS |
-| Instansi Kepolisian | `polisi@sakpintu.id` | Tindak Lanjut Tiket Instansi Kepolisian |
-| Instansi Pemda | `pemda@sakpintu.id` | Tindak Lanjut Tiket Instansi Pemda |
-| Super Admin | `admin@sakpintu.id` | Semua Fitur + Kelola Radar 24 Instansi & Role User |
+1. **Beranda (`/`):** Ketik *"KTP hilang"* pada kolom pencarian atau klik **Simulasi Urutan Dokumen** (`/dompet-ajaib`) untuk melihat penyusunan otomatis urutan Polsek -> Dukcapil -> Satpas.
+2. **Peta & Radar 4 Warna (`/peta`):** Pilih kota (mis. Semarang), bandingkan skor kebersihan instansi, cek *Denyut Loket*, dan coba tombol **Mode 3D**.
+3. **Cek Berkas & Surat A4 (`/inspektor-berkas`, `/studio-surat`):** Uji deteksi blur & kompresi foto <=200 KB langsung di browser, lalu cetak pratinjau Surat Kehilangan A4.
+4. **Saka AI & Edukasi (`/edukasi`):** Buka tombol **Tanya Saka AI** di kanan bawah atau coba simulator *Civic Quest*.
+5. **Alur Pelaporan End-to-End (`/masuk`):** Gunakan tombol **Akses Cepat Demo Juri** untuk berpindah peran antara **Warga** (buat tiket) -> **CS** (verifikasi & Live Chat) -> **Instansi** (tindak lanjut) -> **Super Admin** (kelola radar & moderasi).
 
 ---
 
-## Menjalankan Secara Lokal
+## 4. Arsitektur & Teknologi
+
+- **Backend:** Laravel 13 (PHP 8.3+), SQLite (WAL mode) / MySQL, Eloquent MVC, Policy & Role Middleware, Cache otomatis dengan invalidasi model.
+- **Frontend:** Blade SSR, Tailwind CSS v4, Alpine.js, Vite 8 (*code-splitting* & *lazy dynamic import* untuk Leaflet, MapLibre GL, dan Three.js), Lucide Icons.
+- **Pemetaan & 3D:** Leaflet.js, OpenStreetMap, OSRM Routing API, MapLibre GL, Three.js.
+- **Privasi & Keamanan:** Pemrosesan foto 100% *client-side* (HTML5 Canvas), proteksi CSRF & rate limiting pada seluruh endpoint publik, *security headers* (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), serta pembatasan akses file bukti tiket lewat `PungliTicketPolicy`.
+- **Optimasi Performa:** Aset gambar terkompresi WebP, *immutable HTTP caching* di `public/.htaccess`, *lazy-loading* peta & engine 3D, serta caching konfigurasi/instansi.
+
+---
+
+## 5. Akun Demo Penjurian
+
+Jika `php artisan db:seed` dijalankan (atau melalui tombol Demo Juri di `/masuk`), seluruh akun demo memakai password `password`:
+
+| Peran | Email | Akses Utama |
+| :--- | :--- | :--- |
+| Warga | `warga@sakpintu.id` | Dashboard Warga, Mode Lansia, Buat & Lacak Tiket |
+| Customer Service | `cs@sakpintu.id` | Verifikasi Tiket Anti-Spam & Konsol Live Chat CS |
+| Instansi Kepolisian | `polisi@sakpintu.id` | Tindak Lanjut Tiket Terverifikasi (Kepolisian) |
+| Instansi Pemda | `pemda@sakpintu.id` | Tindak Lanjut Tiket Terverifikasi (Pemda) |
+| Super Admin | `admin@sakpintu.id` | Moderasi, Kelola Radar Instansi, Konten, Audit & Pengaturan |
+
+---
+
+## 6. Instalasi & Pengujian Lokal
 
 ```bash
 composer install
 npm install
+cp .env.example .env
+php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
-npm run dev
+npm run build
 php artisan serve
 ```
 
-> Catatan: Jalankan `php artisan serve` dan `npm run dev` di terminal terpisah.
+Untuk verifikasi pengujian otomatis:
 
----
-
-## Tantangan / Fokus Pengembangan Berikutnya
-
-Saat ini fitur inti sudah berjalan lengkap, namun sedang mencari **1–2 "Fitur GONG" (Killer Feature)** yang benar-benar **tidak bisa digantikan oleh sekadar mencari di Google atau bertanya ke ChatGPT**, agar SAKPINTU punya nilai pembeda kuat di lomba **TECHCOMFEST 2027** dan bermanfaat nyata bagi warga Indonesia lintas generasi.
+```bash
+php artisan test
+```

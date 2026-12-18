@@ -158,7 +158,7 @@
 
                     <!-- Sub-description (Desktop) -->
                     <p class="mt-4 hidden max-w-[370px] text-[0.9375rem] leading-[1.6] text-[#374151] lg:block">
-                        Satu pintu kesiapan layanan publik Indonesia — cek urutan syarat antar-instansi, tarif resmi negara, indeks bebas pungli per loket, dan laporan resmi.
+                        Satu pintu kesiapan layanan publik Indonesia: cek urutan syarat antar-instansi, tarif resmi negara, indeks bebas pungli per loket, dan laporan resmi.
                     </p>
 
                     <!-- 3 Horizontal Feature Highlights (Desktop) -->
