@@ -23,9 +23,12 @@
         $greenExamples = $greenOffices->take(2)->pluck('name')->implode(', ') ?: 'MPP & Disdukcapil';
         $yellowExamples = $yellowOffices->take(2)->pluck('name')->implode(', ') ?: 'Polsek & Satpas';
         $redExamples = $redOffices->take(2)->pluck('name')->implode(', ') ?: 'Loket rawan pungli';
-        $featuredOffice = $offices->first(fn ($o) => $o->type === 'mpp' && str_contains(mb_strtolower($o->city), 'semarang'))
-            ?? $offices->firstWhere('type', 'mpp')
-            ?? $offices->first();
+        $featuredOffice = $initialFeaturedOffice ?? (
+            $offices->first(fn ($o) => $o->type === 'mpp' && str_contains(mb_strtolower($o->city), 'semarang'))
+                ?? $offices->firstWhere('type', 'mpp')
+                ?? $offices->first()
+        );
+        $resolvedUserCity = $userCity ?? 'Semarang';
 
         $mobileServices = [
             ['label' => 'SIM', 'service' => 'sim', 'href' => route('portal.warga.diagnose', ['q' => 'SIM'])],
@@ -151,7 +154,7 @@
                 this.startAuto();
             }
         }"
-        class="space-y-4 px-4 pt-3 pb-28 lg:hidden"
+        class="mx-auto w-full max-w-2xl space-y-4 px-4 pt-3 pb-28 sm:px-6 lg:hidden"
     >
         {{-- Mode Lansia Active Banner (Mobile) --}}
         <div
@@ -207,8 +210,8 @@
                 class="warga-hero-banner-bg relative overflow-hidden rounded-2xl text-white shadow-[0_10px_26px_-8px_rgba(15,76,58,0.36)] touch-pan-y select-none"
             >
                 <div
-                    class="flex transition-transform duration-400 ease-out"
-                    :style="`transform: translateX(-${slide * 100}%)`"
+                    class="flex transform-gpu will-change-transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    :style="`transform: translate3d(-${slide * 100}%, 0, 0)`"
                 >
                     <template x-for="(s, idx) in slides" :key="idx">
                         <div class="w-full shrink-0 px-4 pt-4">
@@ -291,59 +294,89 @@
             </div>
         </section>
 
-        {{-- 4. Instansi Terpantau / Terdekat --}}
+        {{-- 4. Instansi Terpantau / Terdekat (Foto Asli + Adaptif Kota/GPS Akun) --}}
         @if ($featuredOffice)
-            <section data-tour-step="map" aria-label="Instansi Terpantau" class="space-y-2.5">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-[0.95rem] font-bold text-[#111827]">Instansi Terdekat</h3>
-                    <a href="{{ route('portal.warga.maps') }}" class="inline-flex items-center gap-1 text-[0.78rem] font-semibold text-[#006636]">
+            <section
+                data-tour-step="map"
+                aria-label="Instansi Terpantau"
+                x-data="wargaNearestOffice(@js($featuredOffice), @js($resolvedUserCity))"
+                class="space-y-2.5"
+            >
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex min-w-0 items-center gap-2">
+                        <h3 class="text-[0.95rem] font-bold text-[#111827] sm:text-base">Instansi Terdekat</h3>
+                        <button
+                            type="button"
+                            @click="detectGps(false)"
+                            :title="gpsStatus === 'loading' ? 'Mendeteksi lokasi terdekat...' : 'Perbarui lokasi GPS'"
+                            class="inline-flex max-w-[165px] items-center gap-1 rounded-full border border-[#007E44]/20 bg-[#EDF7F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#006636] transition-transform duration-150 active:scale-95"
+                        >
+                            <i data-lucide="map-pin" class="h-3 w-3 shrink-0" :class="gpsStatus === 'loading' ? 'animate-pulse' : ''"></i>
+                            <span class="truncate" x-text="locationBadge"></span>
+                        </button>
+                    </div>
+                    <a href="{{ route('portal.warga.maps') }}" class="inline-flex shrink-0 items-center gap-1 text-[0.78rem] font-semibold text-[#006636] transition-opacity hover:opacity-80">
                         <span>Lihat Semua</span>
                         <span aria-hidden="true">&rarr;</span>
                     </a>
                 </div>
 
-                {{-- Office Card --}}
+                {{-- Office Card with Real Photo --}}
                 <a
-                    href="{{ route('portal.warga.maps') }}"
-                    class="flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-white p-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-transform active:scale-[0.99]"
+                    :href="office.maps_url || '{{ route('portal.warga.maps') }}'"
+                    class="group flex items-center gap-3.5 rounded-2xl border border-black/[0.06] bg-white p-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out hover:border-[#007E44]/25 hover:shadow-[0_6px_18px_rgba(15,76,58,0.08)] active:scale-[0.985] sm:p-3.5"
                 >
-                    <div class="relative flex h-20 w-20 shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl border border-[#007E44]/15 bg-gradient-to-br from-[#EDF7F2] to-[#D4EBDD] text-[#0F4C3A]">
-                        <i data-lucide="building-2" class="h-7 w-7 stroke-[1.75]"></i>
-                        <span class="mt-1 rounded bg-white/85 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#006636]">
-                            {{ strtoupper($featuredOffice->type ?: 'MPP') }}
-                        </span>
+                    <div class="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-black/[0.06] bg-[#E8F3EE] sm:h-24 sm:w-24">
+                        <img
+                            :src="office.photo_url"
+                            :alt="office.name"
+                            width="96"
+                            height="96"
+                            loading="eager"
+                            decoding="async"
+                            class="h-full w-full transform-gpu object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                        >
+                        <span
+                            class="absolute bottom-1 left-1 rounded-md bg-black/65 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur-[2px]"
+                            x-text="office.type_label || 'MPP'"
+                        ></span>
                     </div>
                     <div class="min-w-0 flex-1 space-y-1">
-                        <p class="line-clamp-2 text-[0.86rem] leading-snug font-bold text-[#111827]">
-                            {{ $featuredOffice->name }}
+                        <p class="line-clamp-2 text-[0.86rem] leading-snug font-bold text-[#111827] sm:text-[0.94rem]" x-text="office.name">
+                            {{ $featuredOffice['name'] ?? $featuredOffice->name ?? '' }}
                         </p>
-                        <p class="truncate text-[0.72rem] text-[#6B7280]">
-                            {{ $featuredOffice->address ?: $featuredOffice->city }}
+                        <p class="truncate text-[0.72rem] text-[#6B7280] sm:text-[0.78rem]" x-text="office.address || office.city">
+                            {{ ($featuredOffice['address'] ?? $featuredOffice->address ?? '') ?: ($featuredOffice['city'] ?? $featuredOffice->city ?? '') }}
                         </p>
                         <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                             <span class="font-mono-num rounded-full bg-[#EDF7F2] px-2 py-0.5 text-[10.5px] font-bold text-[#006636]">
-                                {{ $featuredOffice->clean_rate }}% Bersih
+                                <span x-text="office.clean_rate"></span>% Bersih
                             </span>
                             <span class="rounded-full bg-[#E8F3EE] px-2 py-0.5 text-[10.5px] font-semibold text-[#0F4C3A]">
                                 Buka
                             </span>
+                            <template x-if="distanceLabel">
+                                <span class="font-mono-num rounded-full bg-[#F3F4F6] px-2 py-0.5 text-[10.5px] font-semibold text-[#374151]" x-text="distanceLabel"></span>
+                            </template>
                         </div>
                     </div>
-                    <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-[#9CA3AF]"></i>
+                    <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-[#9CA3AF] transition-transform duration-200 group-hover:translate-x-0.5"></i>
                 </a>
 
                 {{-- Route Action Strip --}}
                 <a
-                    href="{{ route('portal.warga.maps') }}"
-                    class="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-3.5 py-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] active:scale-[0.99] transition-transform"
+                    :href="office.maps_url || '{{ route('portal.warga.maps') }}'"
+                    class="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-3.5 py-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out hover:border-[#007E44]/25 active:scale-[0.985]"
                 >
                     <div class="flex min-w-0 items-center gap-3">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EDF7F2] text-[#006636]">
                             <i data-lucide="map-pin" class="h-4 w-4"></i>
                         </span>
                         <div class="min-w-0">
-                            <p class="text-[0.82rem] font-bold text-[#111827]">Ikuti rute menuju lokasi</p>
-                            <p class="truncate text-[0.72rem] text-[#6B7280]">{{ $offices->count() }} instansi terpantau di Peta Loket</p>
+                            <p class="text-[0.82rem] font-bold text-[#111827] sm:text-[0.86rem]">Ikuti rute menuju lokasi</p>
+                            <p class="truncate text-[0.72rem] text-[#6B7280]">
+                                <span x-text="office.city"></span> &middot; {{ $offices->count() }} instansi terpantau di Peta Loket
+                            </p>
                         </div>
                     </div>
                     <span class="btn-gov flex h-8 w-8 shrink-0 items-center justify-center !rounded-full !p-0">
@@ -921,3 +954,131 @@
         </section>
     </div>
 @endsection
+
+@push('scripts')
+    <script type="application/json" id="warga-offices-json">@json($officeCards ?? [])</script>
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('wargaNearestOffice', (initialOffice, fallbackCity) => ({
+                offices: [],
+                office: initialOffice || {},
+                city: fallbackCity || 'Semarang',
+                distanceKm: null,
+                gpsStatus: 'idle',
+
+                get locationBadge() {
+                    if (this.gpsStatus === 'loading') return 'Mendeteksi...';
+                    if (this.distanceKm !== null) {
+                        return `${this.office.city || this.city} · ${this.distanceLabel}`;
+                    }
+                    return this.office.city || this.city;
+                },
+
+                get distanceLabel() {
+                    if (this.distanceKm === null || Number.isNaN(this.distanceKm)) return '';
+                    return this.distanceKm < 1
+                        ? `${Math.max(100, Math.round(this.distanceKm * 1000))} m`
+                        : `${this.distanceKm.toFixed(1).replace('.', ',')} km`;
+                },
+
+                init() {
+                    try {
+                        const raw = document.getElementById('warga-offices-json')?.textContent;
+                        if (raw) this.offices = JSON.parse(raw);
+                    } catch (_) {
+                        this.offices = [];
+                    }
+
+                    // 1. Instant match from cached GPS coords or saved city
+                    try {
+                        localStorage.removeItem('sakpintu_manual_city');
+                        const savedCoords = JSON.parse(localStorage.getItem('sakpintu_user_coords') || 'null');
+                        if (savedCoords && typeof savedCoords.lat === 'number' && typeof savedCoords.lng === 'number') {
+                            this.pickByCoords(savedCoords.lat, savedCoords.lng);
+                        } else {
+                            const savedCity = localStorage.getItem('sakpintu_user_city');
+                            if (savedCity) this.pickByCity(savedCity);
+                        }
+                    } catch (_) {}
+
+                    // 2. Always auto-detect fresh location automatically
+                    this.detectGps(true);
+                },
+
+                haversineKm(lat1, lng1, lat2, lng2) {
+                    const toRad = (d) => (d * Math.PI) / 180;
+                    const R = 6371;
+                    const dLat = toRad(lat2 - lat1);
+                    const dLng = toRad(lng2 - lng1);
+                    const a = Math.sin(dLat / 2) ** 2 +
+                        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+                    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                },
+
+                pickByCoords(lat, lng) {
+                    if (!this.offices.length) return;
+                    let best = null;
+                    let bestDist = Infinity;
+                    for (const item of this.offices) {
+                        if (!item.lat || !item.lng) continue;
+                        const d = this.haversineKm(lat, lng, item.lat, item.lng);
+                        // Slight preference for active offices
+                        const score = item.is_active === false ? d + 50 : d;
+                        if (score < bestDist) {
+                            bestDist = score;
+                            best = { item, dist: d };
+                        }
+                    }
+                    if (best) {
+                        this.office = best.item;
+                        this.city = best.item.city;
+                        this.distanceKm = best.dist;
+                        this.persistCity(best.item.city);
+                    }
+                },
+
+                pickByCity(cityName) {
+                    if (!this.offices.length || !cityName) return;
+                    const needle = cityName.toLowerCase();
+                    const match =
+                        this.offices.find((o) => o.is_active && o.type === 'mpp' && (o.city || '').toLowerCase().includes(needle)) ||
+                        this.offices.find((o) => o.is_active && (o.city || '').toLowerCase().includes(needle)) ||
+                        this.offices.find((o) => (o.city || '').toLowerCase().includes(needle));
+                    if (match) {
+                        this.office = match;
+                        this.city = match.city;
+                        this.distanceKm = null;
+                        this.persistCity(match.city);
+                    }
+                },
+
+                persistCity(cityName) {
+                    try {
+                        localStorage.setItem('sakpintu_user_city', cityName);
+                        document.cookie = `sakpintu_user_city=${encodeURIComponent(cityName)}; path=/; max-age=2592000; SameSite=Lax`;
+                    } catch (_) {}
+                },
+
+                detectGps(silent = false) {
+                    if (!navigator.geolocation) return;
+                    if (!silent) this.gpsStatus = 'loading';
+                    navigator.geolocation.getCurrentPosition(
+                        (pos) => {
+                            const lat = pos.coords.latitude;
+                            const lng = pos.coords.longitude;
+                            try {
+                                localStorage.setItem('sakpintu_user_coords', JSON.stringify({ lat, lng, ts: Date.now() }));
+                            } catch (_) {}
+                            this.pickByCoords(lat, lng);
+                            this.gpsStatus = 'ready';
+                        },
+                        () => {
+                            this.gpsStatus = 'idle';
+                        },
+                        { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
+                    );
+                },
+            }));
+        });
+    </script>
+@endpush

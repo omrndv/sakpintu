@@ -34,14 +34,74 @@ class CitizenPortalController extends Controller
             ]));
         }
 
-        $offices = PublicOffice::orderBy('city')->orderBy('name')->get(['id', 'name', 'city', 'type', 'address', 'clean_rate']);
+        $offices = PublicOffice::orderBy('city')
+            ->orderBy('name')
+            ->get([
+                'id',
+                'name',
+                'slug',
+                'city',
+                'type',
+                'address',
+                'latitude',
+                'longitude',
+                'clean_rate',
+                'opening_hours',
+                'photo_url',
+                'photo_source',
+                'is_active',
+            ]);
         $tickets = PungliTicket::with(['service', 'office'])
             ->where('user_id', auth()->id())
             ->latest()
             ->get();
 
+        $userCity = trim((string) ($request->cookie('sakpintu_user_city')
+            ?: ($tickets->first()?->city ?? '')
+            ?: 'Semarang'));
+
+        $officeCards = $offices->map(function (PublicOffice $office) {
+            $localReal = $office->resolveLocalRealPhotoPath();
+            $fallbackPhoto = match ($office->type) {
+                'dukcapil' => '/images/offices/dukcapil-thumb.webp',
+                'satpas' => '/images/offices/satpas-thumb.webp',
+                'imigrasi' => '/images/offices/imigrasi.jpg',
+                'klinik_sim' => '/images/offices/klinik.jpg',
+                'polsek' => '/images/offices/polsek.jpg',
+                default => '/images/offices/mpp-thumb.webp',
+            };
+
+            return [
+                'id' => $office->id,
+                'name' => $office->name,
+                'slug' => $office->slug,
+                'city' => $office->city,
+                'type' => $office->type,
+                'type_label' => strtoupper((string) ($office->type ?: 'MPP')),
+                'address' => $office->address ?: $office->city,
+                'lat' => (float) $office->latitude,
+                'lng' => (float) $office->longitude,
+                'clean_rate' => (int) $office->clean_rate,
+                'opening_hours' => $office->opening_hours ?: 'Senin–Jumat 08.00–15.00',
+                'is_active' => (bool) ($office->is_active ?? true),
+                'photo_url' => $office->photo_url ?: ($localReal ?: $fallbackPhoto),
+                'is_real_photo' => ! empty($office->photo_url) || $localReal !== null,
+                'maps_url' => route('portal.warga.maps', ['q' => $office->name, 'city' => $office->city]),
+            ];
+        })->values();
+
+        $needleCity = mb_strtolower($userCity);
+        $initialFeaturedOffice = $officeCards->first(fn (array $o) => $o['is_active'] && $o['type'] === 'mpp' && str_contains(mb_strtolower($o['city']), $needleCity))
+            ?? $officeCards->first(fn (array $o) => $o['is_active'] && str_contains(mb_strtolower($o['city']), $needleCity))
+            ?? $officeCards->first(fn (array $o) => $o['type'] === 'mpp' && str_contains(mb_strtolower($o['city']), 'semarang'))
+            ?? $officeCards->firstWhere('type', 'mpp')
+            ?? $officeCards->first();
+
         return view('pages.warga.overview', [
             'offices' => $offices,
+            'officeCards' => $officeCards,
+            'initialFeaturedOffice' => $initialFeaturedOffice,
+            'userCity' => $userCity,
             'tickets' => $tickets,
         ]);
     }
