@@ -1,12 +1,3 @@
-import { gsap } from 'gsap';
-
-/**
- * SAKPINTU Portal Warga Interactive Spotlight Onboarding Tour (7 Steps)
- *
- * Uses a 4-panel blurred backdrop around the exact bounding rect of the
- * highlighted element so the active feature stays 100% razor-sharp while the
- * rest of the page is softly dimmed and blurred, animated smoothly with GSAP.
- */
 export function registerWargaOnboardingTour(Alpine) {
     Alpine.data('wargaOnboardingTour', (config = {}) => ({
         isOpen: false,
@@ -249,12 +240,13 @@ export function registerWargaOnboardingTour(Alpine) {
         },
 
         _animateCard() {
-            if (!this.$refs.tourCard) return;
-            gsap.killTweensOf(this.$refs.tourCard);
-            gsap.fromTo(
-                this.$refs.tourCard,
-                { y: 10, opacity: 0, scale: 0.97 },
-                { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: 'power3.out', clearProps: 'transform' }
+            if (!this.$refs.tourCard || typeof this.$refs.tourCard.animate !== 'function') return;
+            this.$refs.tourCard.animate(
+                [
+                    { transform: 'translateY(10px) scale(0.97)', opacity: 0 },
+                    { transform: 'translateY(0) scale(1)', opacity: 1 },
+                ],
+                { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
             );
         },
 

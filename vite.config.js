@@ -10,6 +10,7 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/dompet-ajaib.js',
+                'resources/js/edukasi.js',
                 'resources/js/home-gsap.js',
                 'resources/js/leaflet-bundle.js',
                 'resources/js/maps-3d-overlay.js',

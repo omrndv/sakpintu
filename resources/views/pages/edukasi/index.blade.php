@@ -3,6 +3,7 @@
 @section('title', 'Pusat Edukasi Warga - SAKPINTU')
 
 @section('content')
+@vite(['resources/js/edukasi.js'])
 @php
     $searchIndex = collect($modules)->map(fn (array $m) => [
         'slug' => $m['slug'],

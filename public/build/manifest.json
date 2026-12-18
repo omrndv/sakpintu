@@ -1,8 +1,4 @@
 {
-  "_ScrollTrigger-PHyRlFVX.js": {
-    "file": "assets/ScrollTrigger-PHyRlFVX.js",
-    "name": "ScrollTrigger"
-  },
   "_fonts-CqzYN8cO.css": {
     "file": "assets/fonts-CqzYN8cO.css",
     "src": "_fonts-CqzYN8cO.css"
@@ -158,7 +154,7 @@
     "src": "node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs"
   },
   "resources/css/app.css": {
-    "file": "assets/app-C6f9AqDN.css",
+    "file": "assets/app-1Gawm4FM.css",
     "name": "app",
     "names": [
       "app.css"
@@ -167,19 +163,10 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-MxxQvITh.js",
+    "file": "assets/app-Bo5W8td7.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true,
-    "imports": [
-      "_preload-helper-BPf9s95w.js"
-    ],
-    "dynamicImports": [
-      "resources/js/edukasi.js",
-      "resources/js/hero-officer-parallax.js",
-      "resources/js/warga-onboarding-tour.js",
-      "resources/js/global-gsap.js"
-    ]
+    "isEntry": true
   },
   "resources/js/dompet-ajaib.js": {
     "file": "assets/dompet-ajaib-DWSZ_F5M.js",
@@ -215,35 +202,18 @@
     ]
   },
   "resources/js/edukasi.js": {
-    "file": "assets/edukasi-BM9Slnpa.js",
+    "file": "assets/edukasi-CRMeyfxn.js",
     "name": "edukasi",
     "src": "resources/js/edukasi.js",
-    "isDynamicEntry": true
-  },
-  "resources/js/global-gsap.js": {
-    "file": "assets/global-gsap-C50vLM7n.js",
-    "name": "global-gsap",
-    "src": "resources/js/global-gsap.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "_gsap-Dm7UF3sG.js",
-      "_ScrollTrigger-PHyRlFVX.js"
-    ]
-  },
-  "resources/js/hero-officer-parallax.js": {
-    "file": "assets/hero-officer-parallax-DNybyF79.js",
-    "name": "hero-officer-parallax",
-    "src": "resources/js/hero-officer-parallax.js",
-    "isDynamicEntry": true
+    "isEntry": true
   },
   "resources/js/home-gsap.js": {
-    "file": "assets/home-gsap-xr_Wkpuh.js",
+    "file": "assets/home-gsap-Dln9cNS_.js",
     "name": "home-gsap",
     "src": "resources/js/home-gsap.js",
     "isEntry": true,
     "imports": [
       "_gsap-Dm7UF3sG.js",
-      "_ScrollTrigger-PHyRlFVX.js",
       "_preload-helper-BPf9s95w.js"
     ],
     "dynamicImports": [
@@ -289,15 +259,6 @@
       "_maplibre-gl-DW3Ith2S.js",
       "_three.module-6wXo3WXM.js",
       "_maps-3d-diorama-bSwLIxRI.js"
-    ]
-  },
-  "resources/js/warga-onboarding-tour.js": {
-    "file": "assets/warga-onboarding-tour-DPgAP_fO.js",
-    "name": "warga-onboarding-tour",
-    "src": "resources/js/warga-onboarding-tour.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "_gsap-Dm7UF3sG.js"
     ]
   }
 }

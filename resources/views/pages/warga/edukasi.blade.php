@@ -3,6 +3,7 @@
 @section('title', 'Pusat Edukasi Warga - SAKPINTU')
 
 @section('content')
+    @vite(['resources/js/edukasi.js'])
     @php
         $modulesCollection = collect($modules);
         $featuredModule = $modulesCollection->firstWhere('slug', 'anti-pungli-dan-hak-warga') ?? $modulesCollection->first();

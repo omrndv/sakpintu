@@ -1316,3 +1316,11 @@ export function registerEducationCenter(Alpine) {
         },
     }));
 }
+
+if (typeof document !== 'undefined') {
+    document.addEventListener('alpine:init', () => {
+        if (window.Alpine) {
+            registerEducationCenter(window.Alpine);
+        }
+    });
+}

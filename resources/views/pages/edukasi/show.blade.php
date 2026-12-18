@@ -3,6 +3,7 @@
 @section('title', $module['title'] . ' - Pusat Edukasi SAKPINTU')
 
 @section('content')
+@vite(['resources/js/edukasi.js'])
 <div
     class="edu-page edu-detail bg-[#FAFAF7] pt-8 sm:pt-12 {{ empty($relatedModules) ? 'pb-16 sm:pb-24' : '' }}"
     x-data="sakpintuEducationDetail({ slug: @js($module['slug']) })"

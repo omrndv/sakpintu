@@ -3,6 +3,7 @@
 @section('title', $module['title'] . ' - Pusat Edukasi SAKPINTU')
 
 @section('content')
+    @vite(['resources/js/edukasi.js'])
     @php
         $requirementsList = $module['requirements'] ?? $module['checklist'] ?? [];
 

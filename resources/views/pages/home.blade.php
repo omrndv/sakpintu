@@ -633,10 +633,7 @@
                         ];
                     @endphp
                     @foreach ($homeFaqs as $idx => $faq)
-                        <div
-                            @pointerenter="if ($event.pointerType === 'mouse') openFaq = {{ $idx }}"
-                            class="py-5"
-                        >
+                        <div class="py-5">
                             <button
                                 type="button"
                                 @click="openFaq = openFaq === {{ $idx }} ? null : {{ $idx }}"

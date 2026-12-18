@@ -33,7 +33,6 @@ function initHomeGsap() {
             });
         }
 
-        // Animated stat counters in Hero strip
         document.querySelectorAll('[data-gsap-count]').forEach((el) => {
             const target = Number(el.getAttribute('data-gsap-count'));
             const suffix = el.getAttribute('data-gsap-suffix') || '';
@@ -51,29 +50,6 @@ function initHomeGsap() {
             });
         });
 
-        // Subtle magnetic micro-interaction on primary CTA buttons (desktop pointer only)
-        if (window.matchMedia?.('(pointer: fine)').matches) {
-            document.querySelectorAll('[data-gsap-magnetic]').forEach((btn) => {
-                const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
-                const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
-
-                btn.addEventListener('pointermove', (e) => {
-                    if (document.documentElement.classList.contains('mode-nyaman')) return;
-                    const r = btn.getBoundingClientRect();
-                    const dx = ((e.clientX - r.left) / r.width - 0.5) * 7;
-                    const dy = ((e.clientY - r.top) / r.height - 0.5) * 5;
-                    xTo(dx);
-                    yTo(dy);
-                });
-
-                btn.addEventListener('pointerleave', () => {
-                    xTo(0);
-                    yTo(0);
-                });
-            });
-        }
-
-        // 2. INSTITUTIONS REFERENCE STRIP
         const instSection = document.querySelector('[data-gsap-section="institutions"]');
         if (instSection) {
             const items = instSection.querySelectorAll('[data-gsap-inst]');

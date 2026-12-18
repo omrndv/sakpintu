@@ -1,5 +1,7 @@
 import Alpine from 'alpinejs';
 import { registerSakaAssistant } from './ai-guide/sakaController';
+import { registerHeroOfficerParallax } from './hero-officer-parallax';
+import { registerWargaOnboardingTour } from './warga-onboarding-tour';
 import {
     createIcons,
     Activity,
@@ -256,15 +258,10 @@ if (typeof window !== 'undefined' && typeof MutationObserver !== 'undefined') {
 
 window.sakpintuGo = (url) => {
     if (!url) return;
-    document.body.style.transition = 'opacity 160ms ease-out, transform 160ms ease-out';
-    document.body.style.opacity = '0.88';
-    document.body.style.transform = 'scale(0.992)';
-    setTimeout(() => {
-        window.location.href = url;
-    }, 130);
+    window.location.href = url;
 };
 
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', () => {
     Alpine.directive('sheet-dismiss', (el, { expression }, { evaluate }) => {
         if (!expression) return;
 
@@ -422,32 +419,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     registerSakaAssistant(Alpine);
-
-    const lazyRegistrations = [];
-    if (document.querySelector('[x-data*="sakpintuEducation"]')) {
-        lazyRegistrations.push(import('./edukasi').then((m) => m.registerEducationCenter(Alpine)));
-    }
-    if (document.querySelector('[x-data*="heroOfficerParallax"]')) {
-        lazyRegistrations.push(import('./hero-officer-parallax').then((m) => m.registerHeroOfficerParallax(Alpine)));
-    }
-    if (document.querySelector('[x-data*="wargaOnboardingTour"]')) {
-        lazyRegistrations.push(import('./warga-onboarding-tour').then((m) => m.registerWargaOnboardingTour(Alpine)));
-    }
-    if (lazyRegistrations.length > 0) {
-        await Promise.all(lazyRegistrations);
-    }
+    registerHeroOfficerParallax(Alpine);
+    registerWargaOnboardingTour(Alpine);
 
     Alpine.start();
     window.refreshLucideIcons();
-
-    if (!document.documentElement.classList.contains('mode-nyaman') && !document.querySelector('[data-home-gsap-root]')) {
-        const loadGsap = () => import('./global-gsap').then((m) => m.initGlobalGsap());
-        if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(loadGsap, { timeout: 1200 });
-        } else {
-            setTimeout(loadGsap, 60);
-        }
-    }
 
     // Scroll-triggered blur-to-sharp reveal observer
     const revealNodes = document.querySelectorAll('[data-reveal]');

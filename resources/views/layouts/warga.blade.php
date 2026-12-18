@@ -105,7 +105,7 @@
         <!-- DESKTOP-ONLY COLLAPSIBLE CITIZEN SIDEBAR (Editorial & Clean, Zero FOUC) -->
         <aside
             :class="[sidebarCollapsed ? 'w-[4.5rem]' : 'w-64', sidebarAnimating ? 'transition-[width] duration-200 ease-out' : '']"
-            class="sakpintu-sidebar-aside no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col justify-between border-r border-black/[0.06] bg-white text-[#111827] lg:flex"
+            class="sakpintu-sidebar-aside no-print sticky top-0 z-20 hidden h-dvh w-64 shrink-0 flex-col justify-between border-r border-black/[0.06] bg-white text-[#111827] lg:flex"
         >
             <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
                 <!-- Sidebar Brand Header + Collapse Toggle -->
