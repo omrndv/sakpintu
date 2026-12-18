@@ -67,7 +67,7 @@
                             </div>
                             <div class="book-levitate relative z-10 flex flex-col items-center">
                                 <img
-                                    src="{{ asset('images/sakpintu/hero-edukasi.png') }}"
+                                    src="{{ asset('images/sakpintu/hero-edukasi.webp') }}"
                                     alt=""
                                     class="h-auto w-[142px] max-w-none select-none object-contain drop-shadow-[0_14px_20px_rgba(7,61,48,0.18)] sm:w-[190px]"
                                 />
@@ -247,7 +247,7 @@
             <div x-show="visibleCount > 0" class="grid grid-cols-1 gap-6 sm:gap-7 md:grid-cols-3">
                 @foreach ($modules as $mod)
                     @php
-                        $modImg = $mod['image'] ?? 'images/sakpintu/hero-edukasi.png';
+                        $modImg = $mod['image'] ?? 'images/sakpintu/hero-edukasi.webp';
                         $isContain = ($mod['image_fit'] ?? 'cover') === 'contain';
                     @endphp
                     <article

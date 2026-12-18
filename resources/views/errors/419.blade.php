@@ -3,7 +3,7 @@
 @section('code', '419')
 @section('accent', 'amber')
 @section('tag', 'Sesi Kedaluwarsa')
-@section('image', asset('images/sakpintu/error-504.png'))
+@section('image', asset('images/sakpintu/error-504.webp'))
 @section('image_alt', 'Warga memeriksa jam tangan karena sesi halaman kedaluwarsa')
 
 @section('title', 'Sesi halaman telah kedaluwarsa')

@@ -1,12 +1,3 @@
-import { Sakpintu3DDiorama } from './maps-3d-diorama.js';
-import { SakpintuReal3DMap } from './maps-3d-real.js';
-
-/**
- * Dual-Engine 3D Orchestrator for SAKPINTU:
- *  - 'diorama': Sakpintu3DDiorama (Living Animated Architectural 3D City - Ilustrasi Hidup)
- *  - 'real': SakpintuReal3DMap (Real GPS MapLibre + Three.js Extruded 3D City & Route Tracking)
- * Lazily boots each engine on demand and pauses the inactive one at 0% GPU.
- */
 export class Sakpintu3DMap {
     constructor(container, opts = {}) {
         this.container = container;
@@ -45,6 +36,7 @@ export class Sakpintu3DMap {
     async ensureVariantInitialized(variant, initOpts = {}) {
         if (variant === 'real') {
             if (!this.realEngine) {
+                const { SakpintuReal3DMap } = await import('./maps-3d-real.js');
                 this.realEngine = new SakpintuReal3DMap(this.realHost, {
                     onOfficeClick: this.opts.onOfficeClick,
                     onRotate: this.opts.onRotate,
@@ -68,6 +60,7 @@ export class Sakpintu3DMap {
         }
 
         if (!this.dioramaEngine) {
+            const { Sakpintu3DDiorama } = await import('./maps-3d-diorama.js');
             this.dioramaEngine = new Sakpintu3DDiorama(this.dioramaHost, {
                 onRideProgress: this.opts.onRideProgress,
                 onRideArrive: this.opts.onRideArrive,

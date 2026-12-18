@@ -3,7 +3,7 @@
 @section('code', '404')
 @section('accent', 'emerald')
 @section('tag', 'Tidak Ditemukan')
-@section('image', asset('images/sakpintu/error-404.png'))
+@section('image', asset('images/sakpintu/error-404.webp'))
 @section('image_alt', 'Warga melihat peta mencari halaman yang tidak ditemukan')
 
 @section('title', 'Halaman yang Anda cari tidak ditemukan')

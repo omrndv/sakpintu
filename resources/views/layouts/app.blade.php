@@ -7,6 +7,9 @@
     <title>@yield('title', 'SAKPINTU - Satu Pintu Kesiapan Layanan Publik')</title>
     <meta name="description" content="Satu pintu untuk urusan layanan publik lintas-instansi: diagnosa syarat, peta instansi & radar pungli 4 warna, cek foto berkas, buat surat resmi A4, portal pelaporan, dan live chat CS.">
     <link rel="icon" type="image/png" href="{{ asset('images/sakpintu/logo-sakpintu.png') }}">
+    @if (request()->routeIs('home'))
+        <link rel="preload" as="image" href="{{ asset('images/sakpintu/hero-officer.webp') }}" fetchpriority="high">
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body x-data="{ moreSheetOpen: false }" class="min-h-dvh flex flex-col bg-[#FAFAF7] text-[#17191A] selection:bg-[#FFDD00] selection:text-[#17191A]">
@@ -46,6 +49,9 @@
                 <img
                     src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
                     alt="Logo SAKPINTU"
+                    width="32"
+                    height="32"
+                    decoding="async"
                     class="h-8 w-8 shrink-0 rounded-lg object-contain"
                 >
                 <span class="text-[0.9375rem] font-semibold tracking-[0.02em] text-[#17191A]">SAKPINTU</span>

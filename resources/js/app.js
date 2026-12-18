@@ -1,9 +1,5 @@
 import Alpine from 'alpinejs';
 import { registerSakaAssistant } from './ai-guide/sakaController';
-import { registerEducationCenter } from './edukasi';
-import { registerHeroOfficerParallax } from './hero-officer-parallax';
-import { registerWargaOnboardingTour } from './warga-onboarding-tour';
-import { initGlobalGsap } from './global-gsap';
 import {
     createIcons,
     Activity,
@@ -14,11 +10,9 @@ import {
     ArrowUpRight,
     Banknote,
     Bell,
-    Bike,
     BookOpen,
     Bookmark,
     Bot,
-    Briefcase,
     Building2,
     Calendar,
     Car,
@@ -47,8 +41,6 @@ import {
     FileText,
     FileWarning,
     Filter,
-    Footprints,
-    GitBranch,
     Globe,
     GraduationCap,
     Grid,
@@ -79,13 +71,9 @@ import {
     Maximize2,
     Menu,
     MessageCircle,
-    MessageSquarePlus,
     Minimize2,
     Minus,
-    MoreHorizontal,
     Navigation,
-    PanelLeftClose,
-    PanelLeftOpen,
     Pause,
     Pencil,
     Phone,
@@ -94,7 +82,6 @@ import {
     Printer,
     Receipt,
     RotateCcw,
-    RotateCw,
     Route,
     Scale,
     ScanEye,
@@ -120,7 +107,6 @@ import {
     Wallet,
     WifiOff,
     X,
-    XCircle,
 } from 'lucide';
 
 window.Alpine = Alpine;
@@ -134,11 +120,9 @@ const iconSet = {
     ArrowUpRight,
     Banknote,
     Bell,
-    Bike,
     BookOpen,
     Bookmark,
     Bot,
-    Briefcase,
     Building2,
     Calendar,
     Car,
@@ -167,8 +151,6 @@ const iconSet = {
     FileText,
     FileWarning,
     Filter,
-    Footprints,
-    GitBranch,
     Globe,
     GraduationCap,
     Grid,
@@ -199,13 +181,9 @@ const iconSet = {
     Maximize2,
     Menu,
     MessageCircle,
-    MessageSquarePlus,
     Minimize2,
     Minus,
-    MoreHorizontal,
     Navigation,
-    PanelLeftClose,
-    PanelLeftOpen,
     Pause,
     Pencil,
     Phone,
@@ -214,7 +192,6 @@ const iconSet = {
     Printer,
     Receipt,
     RotateCcw,
-    RotateCw,
     Route,
     Scale,
     ScanEye,
@@ -240,21 +217,28 @@ const iconSet = {
     Wallet,
     WifiOff,
     X,
-    XCircle,
 };
 
 let lucideRaf = null;
+let isRenderingLucide = false;
 window.refreshLucideIcons = () => {
     if (lucideRaf) cancelAnimationFrame(lucideRaf);
     lucideRaf = requestAnimationFrame(() => {
-        createIcons({ icons: iconSet });
         lucideRaf = null;
+        if (!document.querySelector('[data-lucide]')) return;
+        isRenderingLucide = true;
+        try {
+            createIcons({ icons: iconSet });
+        } finally {
+            isRenderingLucide = false;
+        }
     });
 };
 
 if (typeof window !== 'undefined' && typeof MutationObserver !== 'undefined') {
     document.addEventListener('DOMContentLoaded', () => {
         const observer = new MutationObserver((mutations) => {
+            if (isRenderingLucide) return;
             for (const m of mutations) {
                 if (m.addedNodes && m.addedNodes.length > 0) {
                     for (const node of m.addedNodes) {
@@ -280,7 +264,7 @@ window.sakpintuGo = (url) => {
     }, 130);
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
     Alpine.directive('sheet-dismiss', (el, { expression }, { evaluate }) => {
         if (!expression) return;
 
@@ -438,12 +422,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     registerSakaAssistant(Alpine);
-    registerEducationCenter(Alpine);
-    registerHeroOfficerParallax(Alpine);
-    registerWargaOnboardingTour(Alpine);
+
+    const lazyRegistrations = [];
+    if (document.querySelector('[x-data*="sakpintuEducation"]')) {
+        lazyRegistrations.push(import('./edukasi').then((m) => m.registerEducationCenter(Alpine)));
+    }
+    if (document.querySelector('[x-data*="heroOfficerParallax"]')) {
+        lazyRegistrations.push(import('./hero-officer-parallax').then((m) => m.registerHeroOfficerParallax(Alpine)));
+    }
+    if (document.querySelector('[x-data*="wargaOnboardingTour"]')) {
+        lazyRegistrations.push(import('./warga-onboarding-tour').then((m) => m.registerWargaOnboardingTour(Alpine)));
+    }
+    if (lazyRegistrations.length > 0) {
+        await Promise.all(lazyRegistrations);
+    }
+
     Alpine.start();
     window.refreshLucideIcons();
-    initGlobalGsap();
+
+    if (!document.documentElement.classList.contains('mode-nyaman') && !document.querySelector('[data-home-gsap-root]')) {
+        const loadGsap = () => import('./global-gsap').then((m) => m.initGlobalGsap());
+        if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadGsap, { timeout: 1200 });
+        } else {
+            setTimeout(loadGsap, 60);
+        }
+    }
 
     // Scroll-triggered blur-to-sharp reveal observer
     const revealNodes = document.querySelectorAll('[data-reveal]');

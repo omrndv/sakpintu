@@ -3,7 +3,7 @@
 @section('code', '502')
 @section('accent', 'sky')
 @section('tag', 'Bad Gateway')
-@section('image', asset('images/sakpintu/error-500.png'))
+@section('image', asset('images/sakpintu/error-500.webp'))
 @section('image_alt', 'Tim teknis SAKPINTU menangani koneksi gateway')
 
 @section('title', 'Koneksi antar server sedang terganggu')

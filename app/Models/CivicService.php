@@ -2,11 +2,38 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Cache;
 
 class CivicService extends Model
 {
+    public const CACHE_KEY_ORDERED = 'sakpintu:civic_services:ordered';
+
+    protected static function booted(): void
+    {
+        static::saved(static fn () => static::clearCache());
+        static::deleted(static fn () => static::clearCache());
+    }
+
+    public static function clearCache(): void
+    {
+        Cache::forget(self::CACHE_KEY_ORDERED);
+        Cache::forget('sakpintu:home:stats');
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public static function cachedOrdered(): Collection
+    {
+        return Cache::remember(
+            self::CACHE_KEY_ORDERED,
+            600,
+            static fn (): Collection => static::query()->orderBy('priority_order')->get()
+        );
+    }
     protected $fillable = [
         'slug',
         'name',

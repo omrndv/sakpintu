@@ -3,7 +3,7 @@
 @section('code', '401')
 @section('accent', 'amber')
 @section('tag', 'Perlu Masuk Akun')
-@section('image', asset('images/sakpintu/error-403.png'))
+@section('image', asset('images/sakpintu/error-403.webp'))
 @section('image_alt', 'Petugas keamanan SAKPINTU meminta verifikasi akun')
 
 @section('title', 'Anda perlu masuk akun terlebih dahulu')

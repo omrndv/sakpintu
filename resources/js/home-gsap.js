@@ -3,6 +3,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+let homeLeafletPromise = null;
+window.__loadHomeLeaflet = () => {
+    if (!homeLeafletPromise) {
+        homeLeafletPromise = import('./leaflet-bundle.js');
+    }
+    return homeLeafletPromise;
+};
+window.dispatchEvent(new CustomEvent('sakpintu:home-leaflet-loader-ready'));
+
 function initHomeGsap() {
     const root = document.querySelector('[data-home-gsap-root]');
     if (!root) return;
@@ -13,16 +22,14 @@ function initHomeGsap() {
     }
 
     const ctx = gsap.context(() => {
-        // 1. HERO ENTRANCE TIMELINE
         const heroItems = gsap.utils.toArray('[data-gsap-hero-item]');
         if (heroItems.length) {
             gsap.from(heroItems, {
-                y: 26,
-                opacity: 0,
-                duration: 0.72,
-                stagger: 0.085,
+                y: 14,
+                duration: 0.55,
+                stagger: 0.065,
                 ease: 'power3.out',
-                clearProps: 'transform,opacity',
+                clearProps: 'transform',
             });
         }
 

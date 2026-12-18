@@ -9,6 +9,8 @@
         src="{{ asset('images/sakpintu/nusantara-map.png') }}"
         alt=""
         aria-hidden="true"
+        width="1024"
+        height="410"
         loading="lazy"
         decoding="async"
         class="pointer-events-none absolute inset-x-0 top-1/2 mx-auto w-[94%] max-w-5xl -translate-y-1/2 opacity-[0.12] mix-blend-soft-light select-none"
@@ -47,6 +49,10 @@
                     <img
                         src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
                         alt="Logo SAKPINTU"
+                        width="28"
+                        height="28"
+                        loading="lazy"
+                        decoding="async"
                         class="h-7 w-7 shrink-0 rounded-md bg-white p-0.5 object-contain"
                     >
                     <span class="text-[1rem] font-semibold tracking-[0.02em] text-white">SAKPINTU</span>
@@ -56,13 +62,13 @@
                 </p>
                 <div class="flex flex-wrap items-center gap-2.5 pt-1">
                     <a href="https://www.lapor.go.id/" target="_blank" rel="noopener noreferrer" aria-label="SP4N-LAPOR" title="SP4N-LAPOR!" class="inline-flex h-9 items-center justify-center rounded-lg bg-white/95 px-2.5 shadow-2xs transition-colors hover:bg-white">
-                        <img src="{{ asset('images/institutions/span-lapor.png') }}" alt="Logo SP4N-LAPOR!" loading="lazy" decoding="async" class="h-5 w-auto object-contain">
+                        <img src="{{ asset('images/institutions/span-lapor.png') }}" alt="Logo SP4N-LAPOR!" width="72" height="20" loading="lazy" decoding="async" class="h-5 w-auto object-contain">
                     </a>
                     <a href="https://ombudsman.go.id/" target="_blank" rel="noopener noreferrer" aria-label="Ombudsman RI" title="Ombudsman RI" class="inline-flex h-9 items-center justify-center rounded-lg bg-white/95 px-2.5 shadow-2xs transition-colors hover:bg-white">
-                        <img src="{{ asset('images/institutions/ombudsman.svg') }}" alt="Logo Ombudsman RI" loading="lazy" decoding="async" class="h-5 w-auto object-contain">
+                        <img src="{{ asset('images/institutions/ombudsman.svg') }}" alt="Logo Ombudsman RI" width="72" height="20" loading="lazy" decoding="async" class="h-5 w-auto object-contain">
                     </a>
                     <a href="{{ route('portal.warga') }}" aria-label="Portal Laporan SAKPINTU" title="Portal Warga" class="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-white/95 px-2.5 text-[0.75rem] font-semibold text-[#17191A] shadow-2xs transition-colors hover:bg-white">
-                        <img src="{{ asset('images/sakpintu/logo-sakpintu.png') }}" alt="Logo SAKPINTU" loading="lazy" decoding="async" class="h-4.5 w-4.5 object-contain">
+                        <img src="{{ asset('images/sakpintu/logo-sakpintu.png') }}" alt="Logo SAKPINTU" width="18" height="18" loading="lazy" decoding="async" class="h-4.5 w-4.5 object-contain">
                         <span>Portal</span>
                     </a>
                 </div>

@@ -2,10 +2,41 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class PublicOffice extends Model
 {
+    public const CACHE_KEY_ACTIVE = 'sakpintu:public_offices:active';
+
+    protected static function booted(): void
+    {
+        static::saved(static fn () => static::clearCache());
+        static::deleted(static fn () => static::clearCache());
+    }
+
+    public static function clearCache(): void
+    {
+        Cache::forget(self::CACHE_KEY_ACTIVE);
+        Cache::forget('sakpintu:home:stats');
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public static function cachedActive(): Collection
+    {
+        return Cache::remember(
+            self::CACHE_KEY_ACTIVE,
+            600,
+            static fn (): Collection => static::query()
+                ->where('is_active', true)
+                ->orderBy('city')
+                ->orderBy('name')
+                ->get()
+        );
+    }
     protected $fillable = [
         'name',
         'slug',
@@ -142,7 +173,7 @@ class PublicOffice extends Model
 
     public function resolveLocalRealPhotoPath(): ?string
     {
-        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+        foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
             $rel = "/images/offices/real/{$this->slug}.{$ext}";
             if (is_file(public_path(ltrim($rel, '/')))) {
                 return $rel;

@@ -109,7 +109,7 @@
                 {{-- Hero Illustration PNG --}}
                 <img
                     id="customBookImg"
-                    src="{{ asset('images/sakpintu/hero-edukasi.png') }}"
+                    src="{{ asset('images/sakpintu/hero-edukasi.webp') }}"
                     alt="Ilustrasi SAKPINTU Edukasi: belajar, simulasi, dan siap mengurus layanan publik"
                     class="h-auto w-[320px] select-none object-contain drop-shadow-[0_24px_30px_rgba(7,61,48,0.18)] sm:w-[390px] lg:w-[410px]"
                 />

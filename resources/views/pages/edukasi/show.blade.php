@@ -25,7 +25,7 @@
 
         {{-- Editorial Split Header Block (Copy + Visual Illustration Card) --}}
         @php
-            $detailImg = $module['image'] ?? 'images/sakpintu/hero-edukasi.png';
+            $detailImg = $module['image'] ?? 'images/sakpintu/hero-edukasi.webp';
             $detailIsContain = ($module['image_fit'] ?? 'cover') === 'contain';
         @endphp
         <header class="mt-6 grid grid-cols-1 items-center gap-6 sm:mt-10 lg:grid-cols-12 lg:gap-10">

@@ -3,7 +3,7 @@
 @section('code', '503')
 @section('accent', 'sky')
 @section('tag', 'Pemeliharaan Sistem')
-@section('image', asset('images/sakpintu/error-500.png'))
+@section('image', asset('images/sakpintu/error-500.webp'))
 @section('image_alt', 'Tim teknis SAKPINTU melakukan pemeliharaan sistem')
 
 @section('title', 'SAKPINTU sedang dalam pemeliharaan')

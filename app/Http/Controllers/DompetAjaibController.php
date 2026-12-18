@@ -55,9 +55,10 @@ class DompetAjaibController extends Controller
     private function buildPlan(array $selectedCards, string $city, int $startHour): array
     {
         $home = self::CITY_HOMES[$city];
-        $offices = PublicOffice::where('city', $city)->get();
+        $allActive = PublicOffice::cachedActive();
+        $offices = $allActive->where('city', $city)->values();
         if ($offices->isEmpty()) {
-            $offices = PublicOffice::where('city', 'Semarang')->get();
+            $offices = $allActive->where('city', 'Semarang')->values();
         }
 
         $findOffice = function (callable $matcher, ?int $excludeId = null) use ($offices): ?PublicOffice {

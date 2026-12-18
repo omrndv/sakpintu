@@ -3,7 +3,7 @@
 @section('code', '504')
 @section('accent', 'amber')
 @section('tag', 'Gateway Timeout')
-@section('image', asset('images/sakpintu/error-504.png'))
+@section('image', asset('images/sakpintu/error-504.webp'))
 @section('image_alt', 'Warga melihat jam tangan menunggu respons server yang habis waktu')
 
 @section('title', 'Waktu tunggu koneksi ke server habis')

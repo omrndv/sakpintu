@@ -1,6 +1,4 @@
 import gsap from 'gsap';
-import { Wallet3DController } from './dompet/wallet3d';
-import { Map3DController } from './dompet/map3d';
 
 function supportsWebGL() {
     try {
@@ -64,10 +62,12 @@ window.dompetAjaibApp = function (config) {
             });
         },
 
-        mountWallet3D() {
+        async mountWallet3D() {
             const el = this.$refs.walletCanvas;
             if (!el || this.simpleMode2D || this.wallet3d) return;
             try {
+                const { Wallet3DController } = await import('./dompet/wallet3d');
+                if (this.simpleMode2D || this.wallet3d) return;
                 this.wallet3d = new Wallet3DController(el, {
                     initialSelected: this.selectedCards,
                     onToggleCard: (key) => this.toggleCard(key),
@@ -84,6 +84,8 @@ window.dompetAjaibApp = function (config) {
             const el = this.$refs.map3dCanvas;
             if (!el || this.simpleMode2D) return;
             if (!this.map3d) {
+                const { Map3DController } = await import('./dompet/map3d');
+                if (this.simpleMode2D || this.map3d) return;
                 this.map3d = new Map3DController(el, {
                     onStepClick: (idx) => {
                         this.activeStepIndex = idx;

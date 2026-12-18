@@ -7,14 +7,16 @@ use App\Models\PublicOffice;
 use App\Models\RuleSuggestion;
 use App\Models\TransparencyReport;
 use App\Services\CivicDiagnosisService;
-use App\Services\EducationCatalogService;
 use App\Services\LoketTelemetryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class SakpintuController extends Controller
 {
+    public const HOME_STATS_CACHE_KEY = 'sakpintu:home:stats';
+
     private const PILOT_CITIES = ['Semarang', 'Jakarta', 'Bandung', 'Surabaya', 'Yogyakarta'];
 
     public function __construct(
@@ -23,51 +25,24 @@ class SakpintuController extends Controller
 
     public function home(): View
     {
-        $services = CivicService::orderBy('priority_order')->get();
-        $categories = $services->pluck('category')->unique()->values();
+        $stats = Cache::remember(self::HOME_STATS_CACHE_KEY, 300, static function (): array {
+            $summary = TransparencyReport::query()
+                ->where('status', 'verified')
+                ->selectRaw('COUNT(*) as total_reports, SUM(CASE WHEN pungli_delta = 0 THEN 1 ELSE 0 END) as clean_reports')
+                ->first();
 
-        $totalReports = TransparencyReport::where('status', 'verified')->count();
-        $cleanReports = TransparencyReport::where('status', 'verified')->where('pungli_delta', 0)->count();
-        $cleanRate = $totalReports > 0 ? (int) round(($cleanReports / $totalReports) * 100) : 100;
-        $avgWait = (int) round(TransparencyReport::where('status', 'verified')->avg('wait_minutes') ?? 35);
-        $freeServicesCount = $services->where('official_fee', 0)->count();
+            $totalReports = (int) ($summary->total_reports ?? 0);
+            $cleanReports = (int) ($summary->clean_reports ?? 0);
+            $cleanRate = $totalReports > 0 ? (int) round(($cleanReports / $totalReports) * 100) : 100;
 
-        $allOffices = PublicOffice::query()
-            ->orderByDesc('clean_rate')
-            ->get();
-
-        $officesByCity = [];
-        foreach (self::PILOT_CITIES as $city) {
-            $cityOffices = $allOffices
-                ->where('city', $city)
-                ->sortBy(fn (PublicOffice $office) => $office->type === 'klinik_sim' ? 1 : 0)
-                ->take(4)
-                ->values()
-                ->map(fn (PublicOffice $office) => $office->toMapPayload())
-                ->all();
-
-            if (! empty($cityOffices)) {
-                $officesByCity[$city] = $cityOffices;
-            }
-        }
-
-        $educationModulesCount = count(app(EducationCatalogService::class)->modules());
+            return [
+                'clean_rate' => $cleanRate,
+                'total_reports' => $totalReports,
+            ];
+        });
 
         return view('pages.home', [
-            'services' => $services,
-            'categories' => $categories,
-            'pilotCities' => self::PILOT_CITIES,
-            'officesByCity' => $officesByCity,
-            'stats' => [
-                'services_count' => $services->count(),
-                'free_count' => $freeServicesCount,
-                'clean_rate' => $cleanRate,
-                'avg_wait' => $avgWait,
-                'total_reports' => $totalReports,
-                'offices_count' => $allOffices->count() ?: 24,
-                'cities_count' => $allOffices->pluck('city')->unique()->count() ?: count(self::PILOT_CITIES),
-                'education_modules' => $educationModulesCount,
-            ],
+            'stats' => $stats,
         ]);
     }
 
@@ -81,7 +56,7 @@ class SakpintuController extends Controller
             $city = 'Semarang';
         }
 
-        $services = CivicService::orderBy('priority_order')->get();
+        $services = CivicService::cachedOrdered();
         $result = null;
 
         if ($docsParam !== '') {

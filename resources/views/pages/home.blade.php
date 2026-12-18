@@ -3,7 +3,7 @@
 @section('title', 'SAKPINTU - Satu Pintu Kesiapan Layanan Publik')
 
 @section('content')
-    @vite(['resources/js/leaflet-bundle.js', 'resources/js/home-gsap.js'])
+    @vite(['resources/js/home-gsap.js'])
 
     <div data-home-gsap-root class="overflow-x-clip">
     <!-- 1. WARM EDITORIAL SPLIT HERO (Full-Viewport Balanced 12-Col Grid) -->
@@ -131,12 +131,12 @@
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             @php
                 $institutionLogos = [
-                    ['name' => 'Dukcapil', 'scope' => 'e-KTP & KK', 'logo' => 'images/institutions/kemendagri.svg', 'alt' => 'Logo Kemendagri Dukcapil', 'wide' => false],
-                    ['name' => 'Polri', 'scope' => 'STPLK & SKCK', 'logo' => 'images/institutions/polri.svg', 'alt' => 'Logo Kepolisian Negara RI', 'wide' => false],
-                    ['name' => 'Imigrasi', 'scope' => 'Paspor RI', 'logo' => 'images/institutions/imigrasi.svg', 'alt' => 'Logo Direktorat Jenderal Imigrasi', 'wide' => false],
-                    ['name' => 'Korlantas', 'scope' => 'SIM & Samsat', 'logo' => 'images/institutions/korlantas.svg', 'alt' => 'Logo Korlantas Polri', 'wide' => false],
-                    ['name' => 'OSS · BKPM', 'scope' => 'NIB UMKM', 'logo' => 'images/institutions/bkpm.png', 'alt' => 'Logo Kementerian Investasi / BKPM', 'wide' => true],
-                    ['name' => 'Ombudsman RI', 'scope' => 'Pengawasan', 'logo' => 'images/institutions/ombudsman.svg', 'alt' => 'Logo Ombudsman Republik Indonesia', 'wide' => true],
+                    ['name' => 'Dukcapil', 'scope' => 'e-KTP & KK', 'logo' => 'images/institutions/kemendagri.webp', 'alt' => 'Logo Kemendagri Dukcapil', 'wide' => false, 'w' => 28, 'h' => 28],
+                    ['name' => 'Polri', 'scope' => 'STPLK & SKCK', 'logo' => 'images/institutions/polri.webp', 'alt' => 'Logo Kepolisian Negara RI', 'wide' => false, 'w' => 28, 'h' => 28],
+                    ['name' => 'Imigrasi', 'scope' => 'Paspor RI', 'logo' => 'images/institutions/imigrasi.svg', 'alt' => 'Logo Direktorat Jenderal Imigrasi', 'wide' => false, 'w' => 28, 'h' => 28],
+                    ['name' => 'Korlantas', 'scope' => 'SIM & Samsat', 'logo' => 'images/institutions/korlantas.svg', 'alt' => 'Logo Korlantas Polri', 'wide' => false, 'w' => 28, 'h' => 28],
+                    ['name' => 'OSS · BKPM', 'scope' => 'NIB UMKM', 'logo' => 'images/institutions/bkpm.png', 'alt' => 'Logo Kementerian Investasi / BKPM', 'wide' => true, 'w' => 68, 'h' => 20],
+                    ['name' => 'Ombudsman RI', 'scope' => 'Pengawasan', 'logo' => 'images/institutions/ombudsman.svg', 'alt' => 'Logo Ombudsman Republik Indonesia', 'wide' => true, 'w' => 68, 'h' => 20],
                 ];
             @endphp
 
@@ -151,6 +151,8 @@
                             <img
                                 src="{{ asset($inst['logo']) }}"
                                 alt="{{ $inst['alt'] }}"
+                                width="{{ $inst['w'] }}"
+                                height="{{ $inst['h'] }}"
                                 class="{{ $inst['wide'] ? 'max-h-5 max-w-[2.25rem] sm:max-w-[3.25rem] lg:h-5 lg:max-w-[4.25rem]' : 'h-7 w-7' }} object-contain"
                                 loading="lazy"
                                 decoding="async"
@@ -407,9 +409,9 @@
     <section
         data-gsap-section="radar"
         x-data="homeRadarMap({
-            mppImg: '{{ asset('images/offices/mpp.jpg') }}',
-            dukcapilImg: '{{ asset('images/offices/dukcapil.jpg') }}',
-            satpasImg: '{{ asset('images/offices/satpas.jpg') }}',
+            mppImg: '{{ asset('images/offices/mpp-thumb.webp') }}',
+            dukcapilImg: '{{ asset('images/offices/dukcapil-thumb.webp') }}',
+            satpasImg: '{{ asset('images/offices/satpas-thumb.webp') }}',
         })"
         class="border-y border-[#17191A]/[0.08] bg-[#F2F1EC] py-20 sm:py-24 lg:py-32"
     >
@@ -432,6 +434,10 @@
                                         x-show="activePinData().photo"
                                         :src="activePinData().photo"
                                         :alt="activePinData().name"
+                                        width="44"
+                                        height="44"
+                                        loading="lazy"
+                                        decoding="async"
                                         class="h-11 w-11 shrink-0 rounded-lg border border-[#17191A]/10 object-cover"
                                     >
                                     <div class="min-w-0">
@@ -530,7 +536,7 @@
             <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
                 <a data-gsap-usecase-card href="{{ route('dompet.ajaib') }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
-                        <img src="{{ asset('images/sakpintu/usecase-ktp.jpg') }}" alt="Dompet & KTP hilang" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img src="{{ asset('images/sakpintu/usecase-ktp.webp') }}" alt="Dompet & KTP hilang" width="900" height="675" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
                         <h3 class="text-[1.0625rem] font-semibold text-[#17191A]">Dompet &amp; KTP hilang</h3>
@@ -540,7 +546,7 @@
 
                 <a data-gsap-usecase-card href="{{ route('diagnose', ['q' => 'Buat SIM C baru']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
-                        <img src="{{ asset('images/sakpintu/usecase-sim.jpg') }}" alt="Buat & perpanjang SIM" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img src="{{ asset('images/sakpintu/usecase-sim.webp') }}" alt="Buat & perpanjang SIM" width="900" height="675" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
                         <h3 class="text-[1.0625rem] font-semibold text-[#17191A]">Buat &amp; perpanjang SIM</h3>
@@ -550,7 +556,7 @@
 
                 <a data-gsap-usecase-card href="{{ route('diagnose', ['q' => 'Bikin Paspor baru dan SKCK untuk beasiswa']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
-                        <img src="{{ asset('images/sakpintu/usecase-paspor.jpg') }}" alt="Paspor & SKCK" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img src="{{ asset('images/sakpintu/usecase-paspor.webp') }}" alt="Paspor & SKCK" width="900" height="675" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
                         <h3 class="text-[1.0625rem] font-semibold text-[#17191A]">Paspor &amp; SKCK</h3>
@@ -560,7 +566,7 @@
 
                 <a data-gsap-usecase-card href="{{ route('diagnose', ['q' => 'Daftar NIB UMKM gratis lewat OSS']) }}" class="card-spring group flex flex-col overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white">
                     <div class="aspect-[16/10] overflow-hidden bg-[#F2F1EC]">
-                        <img src="{{ asset('images/sakpintu/usecase-nib.jpg') }}" alt="Izin usaha NIB UMKM" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                        <img src="{{ asset('images/sakpintu/usecase-nib.webp') }}" alt="Izin usaha NIB UMKM" width="900" height="675" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
                     </div>
                     <div class="flex flex-1 flex-col p-6">
                         <h3 class="text-[1.0625rem] font-semibold text-[#17191A]">Izin usaha NIB UMKM</h3>
@@ -721,25 +727,39 @@
                 },
 
                 init() {
-                    const boot = () => {
+                    const ensureAndMount = async () => {
+                        if (this.map || !this.$refs.homeMapCanvas) return;
+                        if (!window.L) {
+                            if (typeof window.__loadHomeLeaflet === 'function') {
+                                await window.__loadHomeLeaflet();
+                            } else {
+                                await new Promise((resolve) => {
+                                    window.addEventListener('sakpintu:home-leaflet-loader-ready', async () => {
+                                        if (typeof window.__loadHomeLeaflet === 'function') {
+                                            await window.__loadHomeLeaflet();
+                                        }
+                                        resolve();
+                                    }, { once: true });
+                                });
+                            }
+                        }
+                        this.mountMap();
+                    };
+
+                    this.$nextTick(() => {
                         if (this.map || !this.$refs.homeMapCanvas) return;
                         if ('IntersectionObserver' in window) {
                             const io = new IntersectionObserver((entries) => {
                                 if (entries.some((e) => e.isIntersecting)) {
                                     io.disconnect();
-                                    this.mountMap();
+                                    ensureAndMount();
                                 }
-                            }, { rootMargin: '250px 0px' });
+                            }, { rootMargin: '300px 0px' });
                             io.observe(this.$refs.homeMapCanvas);
                         } else {
-                            this.mountMap();
+                            ensureAndMount();
                         }
-                    };
-                    if (window.L) {
-                        this.$nextTick(boot);
-                    } else {
-                        window.addEventListener('sakpintu:leaflet-ready', boot, { once: true });
-                    }
+                    });
                 },
 
                 mountMap() {

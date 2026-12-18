@@ -157,7 +157,7 @@
                 @php
                     $style = $categoryStyles[$mod['category']] ?? $categoryStyles['alat-bantuan'];
                     $icon = $resolveIcon($mod['icon'] ?? null);
-                    $modImg = $mod['image'] ?? 'images/sakpintu/hero-edukasi.png';
+                    $modImg = $mod['image'] ?? 'images/sakpintu/hero-edukasi.webp';
                     $isContain = ($mod['image_fit'] ?? 'cover') === 'contain';
                 @endphp
                 <a

@@ -58,9 +58,10 @@ class MapController extends Controller
 
         $ref = self::CITY_CENTERS[$defaultCity];
 
-        $offices = PublicOffice::where('city', $defaultCity)
-            ->where('is_active', true)
-            ->get()
+        $allActiveOffices = PublicOffice::cachedActive();
+
+        $offices = $allActiveOffices
+            ->where('city', $defaultCity)
             ->map(fn (PublicOffice $o) => [
                 'model' => $o,
                 'dist' => $this->haversineKm($ref['lat'], $ref['lng'], $o->latitude, $o->longitude),
@@ -86,10 +87,7 @@ class MapController extends Controller
             return $payload;
         })->values();
 
-        $allOfficesCatalog = PublicOffice::where('is_active', true)
-            ->orderBy('city')
-            ->orderBy('name')
-            ->get()
+        $allOfficesCatalog = $allActiveOffices
             ->map(function (PublicOffice $o) {
                 $refCity = self::CITY_CENTERS[$o->city] ?? ['lat' => $o->latitude, 'lng' => $o->longitude];
                 $dist = $this->haversineKm($refCity['lat'], $refCity['lng'], $o->latitude, $o->longitude);

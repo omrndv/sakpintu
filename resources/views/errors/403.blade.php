@@ -3,7 +3,7 @@
 @section('code', '403')
 @section('accent', 'red')
 @section('tag', 'Akses Dibatasi')
-@section('image', asset('images/sakpintu/error-403.png'))
+@section('image', asset('images/sakpintu/error-403.webp'))
 @section('image_alt', 'Petugas keamanan SAKPINTU memberi isyarat akses dibatasi')
 
 @section('title', 'Maaf, Anda tidak memiliki izin akses')

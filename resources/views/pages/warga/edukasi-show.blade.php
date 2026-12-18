@@ -23,7 +23,7 @@
             'perizinan-usaha-nib-umkm' => ['q' => 'nib umkm', 'service' => 'nib'],
         ];
         $wargaMapUrl = route('portal.warga.maps', $mapQueryMap[$module['slug']] ?? []);
-        $wargaModImg = $module['image'] ?? 'images/sakpintu/hero-edukasi.png';
+        $wargaModImg = $module['image'] ?? 'images/sakpintu/hero-edukasi.webp';
         $wargaIsContain = ($module['image_fit'] ?? 'cover') === 'contain';
         $laporUrl = route('portal.warga.create', $preFillServiceSlug ? ['service' => $preFillServiceSlug] : []);
 

@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Cache;
 
 class SystemSetting extends Model
 {
+    public const CACHE_KEY = 'sakpintu:system_settings:all';
+
     protected $primaryKey = 'key';
 
     public $incrementing = false;
@@ -18,19 +20,46 @@ class SystemSetting extends Model
         'value',
     ];
 
+    protected static function booted(): void
+    {
+        static::saved(static fn () => static::clearCache());
+        static::deleted(static fn () => static::clearCache());
+    }
+
+    public static function clearCache(): void
+    {
+        app()->forgetInstance(self::CACHE_KEY);
+        Cache::forget(self::CACHE_KEY);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function allMap(): array
+    {
+        if (app()->bound(self::CACHE_KEY)) {
+            return app()->make(self::CACHE_KEY);
+        }
+
+        try {
+            $map = Cache::remember(
+                self::CACHE_KEY,
+                600,
+                static fn (): array => static::query()->pluck('value', 'key')->all()
+            );
+            app()->instance(self::CACHE_KEY, $map);
+
+            return $map;
+        } catch (\Throwable) {
+            return [];
+        }
+    }
+
     public static function getValue(string $key, mixed $default = null): mixed
     {
-        try {
-            if (! Schema::hasTable('system_settings')) {
-                return $default;
-            }
+        $map = static::allMap();
 
-            $record = static::find($key);
-
-            return $record !== null ? $record->value : $default;
-        } catch (\Throwable) {
-            return $default;
-        }
+        return array_key_exists($key, $map) && $map[$key] !== null ? $map[$key] : $default;
     }
 
     public static function setValue(string $key, mixed $value): void
@@ -39,6 +68,7 @@ class SystemSetting extends Model
             ['key' => $key],
             ['value' => $value === null ? null : (string) $value]
         );
+        static::clearCache();
     }
 
     /**

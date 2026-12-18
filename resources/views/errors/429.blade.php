@@ -3,7 +3,7 @@
 @section('code', '429')
 @section('accent', 'amber')
 @section('tag', 'Batas Permintaan')
-@section('image', asset('images/sakpintu/error-504.png'))
+@section('image', asset('images/sakpintu/error-504.webp'))
 @section('image_alt', 'Warga menunggu sejenak karena terlalu banyak permintaan')
 
 @section('title', 'Terlalu banyak permintaan dalam waktu singkat')

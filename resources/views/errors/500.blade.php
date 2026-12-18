@@ -3,7 +3,7 @@
 @section('code', '500')
 @section('accent', 'sky')
 @section('tag', 'Gangguan Server')
-@section('image', asset('images/sakpintu/error-500.png'))
+@section('image', asset('images/sakpintu/error-500.webp'))
 @section('image_alt', 'Tim teknis SAKPINTU sedang memeriksa kendala server')
 
 @section('title', 'Terjadi kendala pada sistem kami')
