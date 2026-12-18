@@ -11,6 +11,7 @@
         <link rel="preload" as="image" href="{{ asset('images/sakpintu/hero-officer.webp') }}" fetchpriority="high">
     @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('head')
 </head>
 <body x-data="{ moreSheetOpen: false }" class="min-h-dvh flex flex-col bg-[#FAFAF7] text-[#17191A] selection:bg-[#FFDD00] selection:text-[#17191A]">
     <div id="scroll-progress-bar" class="no-print scroll-progress-bar" aria-hidden="true"></div>

@@ -61,13 +61,15 @@ export class Map3DController {
             if (loadingBadge.parentNode) loadingBadge.remove();
         };
 
-        let styleToUse = OPENFREEMAP_LIBERTY;
+        let styleToUse = RASTER_FALLBACK_STYLE;
         try {
             const ctrl = new AbortController();
             const timer = setTimeout(() => ctrl.abort(), 3200);
             const probe = await fetch(OPENFREEMAP_LIBERTY, { signal: ctrl.signal });
             clearTimeout(timer);
-            if (!probe.ok) styleToUse = RASTER_FALLBACK_STYLE;
+            if (probe.ok) {
+                styleToUse = await probe.json();
+            }
         } catch {
             styleToUse = RASTER_FALLBACK_STYLE;
         }
@@ -89,6 +91,7 @@ export class Map3DController {
             this.map.on('load', () => {
                 this.loaded = true;
                 removeLoadingBadge();
+                this.map.resize();
                 this.add3DBuildingsLayer();
                 this.addRouteLayers();
                 resolve();

@@ -2,8 +2,13 @@
 
 @section('title', 'Dompet Ajaib 3D - Penuhkan Lagi Dompetmu | SAKPINTU')
 
-@section('content')
+@push('head')
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+    <link rel="preconnect" href="https://router.project-osrm.org" crossorigin>
     @vite(['resources/js/dompet-ajaib.js'])
+@endpush
+
+@section('content')
 
     <style>
         @media print {

@@ -2,6 +2,11 @@
 
 @section('title', 'Peta Layanan Publik & Radar Pungli - SAKPINTU')
 
+@push('head')
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+    <link rel="preconnect" href="https://router.project-osrm.org" crossorigin>
+@endpush
+
 @section('content')
     @vite(['resources/js/leaflet-bundle.js', 'resources/js/maps-3d-overlay.js'])
 

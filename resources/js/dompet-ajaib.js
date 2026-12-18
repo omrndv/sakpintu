@@ -89,12 +89,13 @@ window.dompetAjaibApp = function (config) {
                 });
                 await this.map3d.init(this.plan.home);
             }
+            this.map3d.resize();
             await this.map3d.renderPlan(this.plan, {
                 activeIndex: this.activeStepIndex,
                 completedIds: this.completedStepIds,
                 hour: this.currentHour,
             });
-            this.map3d.resize();
+            this.$nextTick(() => this.map3d?.resize());
         },
 
         toggleSimpleMode() {
