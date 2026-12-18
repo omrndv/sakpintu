@@ -4,7 +4,6 @@
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             {{-- LEFT (5 cols): Header, Progress & Reset --}}
             <div class="lg:col-span-5">
-                <p class="edu-s5-eyebrow">Checklist Kesiapan Warga</p>
                 <h2 id="heading-checklist" class="edu-s5-title">Sudah siap berangkat ke loket?</h2>
                 <p class="edu-s5-subtitle">
                     Centang poin yang sudah siap. Tersimpan lokal di browser Anda.
@@ -103,7 +102,7 @@
                         <div class="ready-banner-inner">
                             <div class="flex items-center gap-3 px-5 py-4 text-[0.885rem] font-semibold leading-[1.45] text-[#073D30]">
                                 <i data-lucide="check-circle-2" class="h-[19px] w-[19px] shrink-0 text-[#00703C]" aria-hidden="true"></i>
-                                <span>Semua kesiapan terpenuhi — Anda siap berangkat ke loket dengan tenang.</span>
+                                <span>Semua kesiapan terpenuhi - Anda siap berangkat ke loket dengan tenang.</span>
                             </div>
                         </div>
                     </div>
@@ -119,7 +118,6 @@
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             {{-- LEFT (5 cols): FAQ Intro & Ask Saka AI --}}
             <div class="lg:col-span-5">
-                <p class="edu-s5-eyebrow">Pertanyaan Umum</p>
                 <h2 id="heading-faq" class="edu-s5-title">Hal yang sering ditanyakan warga</h2>
                 <p class="edu-s5-subtitle">
                     Jawaban ringkas soal tarif resmi, privasi berkas, dan alur laporan.

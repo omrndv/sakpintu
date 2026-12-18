@@ -10,6 +10,12 @@
         if (localStorage.getItem('sakpintu_warga_sidebar_collapsed') === '1') {
             document.documentElement.classList.add('sidebar-is-collapsed');
         }
+        (function () {
+            const savedScale = Number(localStorage.getItem('sakpintu_warga_font_scale') || 100);
+            if (savedScale >= 90 && savedScale <= 140 && savedScale !== 100) {
+                document.documentElement.style.fontSize = savedScale + '%';
+            }
+        })();
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -17,13 +23,42 @@
     class="min-h-dvh bg-[#F6F7F5] text-[#161B18] selection:bg-[#FFDD00] selection:text-[#161B18]"
     x-data="{
         modeLansia: localStorage.getItem('sakpintu_warga_lansia') === '1',
-        toggleLansia(val) {
+        lansiaModalOpen: false,
+        fontScale: Math.min(140, Math.max(90, Number(localStorage.getItem('sakpintu_warga_font_scale') || 100))),
+        applyFontScale(val) {
+            const clamped = Math.min(140, Math.max(90, Math.round(val / 10) * 10));
+            this.fontScale = clamped;
+            document.documentElement.style.fontSize = clamped + '%';
+            localStorage.setItem('sakpintu_warga_font_scale', String(clamped));
+            if (clamped > 100 && !this.modeLansia) {
+                this.toggleLansia(true);
+            } else if (clamped === 100 && this.modeLansia && localStorage.getItem('sakpintu_warga_lansia_manual') !== '1') {
+                this.toggleLansia(false);
+            }
+        },
+        stepFontScale(delta) {
+            this.applyFontScale(this.fontScale + delta);
+        },
+        resetFontScale() {
+            localStorage.removeItem('sakpintu_warga_lansia_manual');
+            this.applyFontScale(100);
+            this.toggleLansia(false);
+        },
+        toggleLansia(val, isManual = false) {
             this.modeLansia = typeof val === 'boolean' ? val : !this.modeLansia;
             document.body.classList.toggle('mode-lansia', this.modeLansia);
             localStorage.setItem('sakpintu_warga_lansia', this.modeLansia ? '1' : '0');
+            if (isManual) {
+                localStorage.setItem('sakpintu_warga_lansia_manual', this.modeLansia ? '1' : '0');
+                if (this.modeLansia && this.fontScale === 100) {
+                    this.applyFontScale(110);
+                } else if (!this.modeLansia && this.fontScale > 100) {
+                    this.applyFontScale(100);
+                }
+            }
         }
     }"
-    x-init="document.body.classList.toggle('mode-lansia', modeLansia)"
+    x-init="document.body.classList.toggle('mode-lansia', modeLansia); document.documentElement.style.fontSize = fontScale + '%';"
 >
     @php
         $isHomeOverview = request()->routeIs('portal.warga');
@@ -132,6 +167,7 @@
 
                     <a
                         href="{{ route('portal.warga.maps') }}"
+                        data-tour-step="map"
                         title="Peta Loket"
                         :class="sidebarCollapsed ? 'justify-center px-2' : 'px-3'"
                         class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[0.8125rem] transition-colors {{ $isMaps ? 'acru-nav-active' : 'font-medium text-[#4B5563] hover:bg-[#F6F8F7] hover:text-[#111827]' }}"
@@ -289,6 +325,15 @@
                 </div>
 
                 <div class="flex shrink-0 items-center gap-2 sm:gap-2.5">
+                    <button
+                        type="button"
+                        @click="$dispatch('sakpintu:start-warga-tour')"
+                        aria-label="Mulai panduan fitur Portal Warga"
+                        title="Panduan Singkat Portal Warga"
+                        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/[0.08] bg-white text-[#4B5563] shadow-2xs transition-colors hover:border-[#007E44]/30 hover:bg-[#F2FBF6] hover:text-[#006636]"
+                    >
+                        <i data-lucide="help-circle" class="h-4 w-4"></i>
+                    </button>
                     <a
                         href="{{ route('portal.warga.tickets') }}"
                         aria-label="Notifikasi & Status Tiket"
@@ -300,19 +345,21 @@
                     </a>
                     <button
                         type="button"
-                        @click="toggleLansia()"
-                        :aria-pressed="modeLansia ? 'true' : 'false'"
-                        title="Aktifkan Mode Lansia (Teks Besar & Kontras Tinggi)"
-                        :class="modeLansia ? 'btn-gov !text-[#D9F99D] border-transparent' : 'bg-gradient-to-b from-[#F2FBF6] to-[#E2F5EB] text-[#006636] border-[#007E44]/20 hover:from-[#E5F7ED] hover:to-[#D0EEDF]'"
+                        data-tour-step="lansia"
+                        @click="lansiaModalOpen = true"
+                        :aria-expanded="lansiaModalOpen ? 'true' : 'false'"
+                        title="Atur Ukuran Teks & Mode Lansia"
+                        :class="(modeLansia || fontScale !== 100) ? 'btn-gov !text-[#D9F99D] border-transparent' : 'bg-gradient-to-b from-[#F2FBF6] to-[#E2F5EB] text-[#006636] border-[#007E44]/20 hover:from-[#E5F7ED] hover:to-[#D0EEDF]'"
                         class="lansia-btn inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-[0.625rem] border px-2.5 py-1.5 text-xs font-semibold transition-all md:px-3.5 md:text-[0.8125rem]"
                     >
                         <i data-lucide="heart-handshake" class="h-3.5 w-3.5 shrink-0"></i>
-                        <span class="hidden sm:inline" x-text="modeLansia ? 'Mode Lansia: Aktif' : 'Mode Lansia'">Mode Lansia</span>
-                        <span class="sm:hidden">Lansia</span>
+                        <span class="hidden sm:inline" x-text="fontScale !== 100 ? `Lansia · ${fontScale}%` : (modeLansia ? 'Mode Lansia: Aktif' : 'Mode Lansia')">Mode Lansia</span>
+                        <span class="sm:hidden" x-text="fontScale !== 100 ? `${fontScale}%` : 'Lansia'">Lansia</span>
                     </button>
                     @if (! $isLapor)
                         <a
                             href="{{ route('portal.warga.create') }}"
+                            data-tour-step="report"
                             class="btn-gov lansia-btn hidden px-4 py-2 text-[0.8125rem] font-semibold sm:inline-flex"
                         >
                             <i data-lucide="plus" class="h-4 w-4" stroke-width="2.5"></i>
@@ -333,55 +380,129 @@
             <main class="flex-1 {{ $isMaps ? 'pb-0' : 'pb-6 lg:pb-6' }}">
                 @yield('content')
             </main>
-
-            @unless ($isMaps)
-                <x-site-footer compact />
-            @endunless
         </div>
 
-        @if ($isMaps)
-            <!-- UNIFIED 3D BENTO COLLAPSIBLE LIQUID-GLASS MOBILE DOCK (Consistent with Landing Page & Peta!) -->
-            <x-mobile-bottom-dock context="warga" />
-        @else
-            <!-- MOBILE FIXED BOTTOM BAR (Android Super-App Style with Raised Center FAB) -->
-            <nav
-                aria-label="Navigasi Dashboard Warga"
-                class="no-print fixed inset-x-0 bottom-0 z-50 border-t border-black/10 bg-white/95 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] backdrop-blur-lg lg:hidden"
-                style="padding-bottom: env(safe-area-inset-bottom);"
+        <!-- UNIFIED MOBILE BOTTOM DOCK (Consistent with Landing Page: Peta Center Highlighted + Auto-Hide on Scroll) -->
+        <x-mobile-bottom-dock context="warga" />
+
+        <!-- MODE LANSIA & PENGATURAN UKURAN TEKS POP-UP -->
+        <div
+            x-show="lansiaModalOpen"
+            x-cloak
+            x-transition.opacity.duration.150ms
+            @click.self="lansiaModalOpen = false"
+            @keydown.escape.window="lansiaModalOpen = false"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Pengaturan Mode Lansia dan Ukuran Teks"
+            class="no-print fixed inset-0 z-[70] flex items-center justify-center bg-black/45 p-4 backdrop-blur-xs"
+        >
+            <div
+                @click.outside="lansiaModalOpen = false"
+                class="w-full max-w-[360px] rounded-3xl border border-[#DCE7E1] bg-white p-5 shadow-2xl"
+                style="font-size: 16px;"
             >
-                <div class="mx-auto grid max-w-lg grid-cols-5 items-end px-1 pt-1 pb-1.5">
-                    <a href="{{ route('portal.warga') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1 {{ $isHomeOverview ? 'text-[#006636]' : 'text-[#59635E]' }}">
-                        <i data-lucide="home" class="h-[1.2rem] w-[1.2rem] {{ $isHomeOverview ? 'stroke-[2.25]' : 'stroke-[1.75]' }}"></i>
-                        <span class="text-[0.65rem] leading-none {{ $isHomeOverview ? 'font-bold' : 'font-medium' }}">Beranda</span>
-                    </a>
-
-                    <a href="{{ route('portal.warga.maps') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1 {{ $isMaps ? 'text-[#006636]' : 'text-[#59635E]' }}">
-                        <i data-lucide="map-pin" class="h-[1.2rem] w-[1.2rem] {{ $isMaps ? 'stroke-[2.25]' : 'stroke-[1.75]' }}"></i>
-                        <span class="text-[0.65rem] leading-none {{ $isMaps ? 'font-bold' : 'font-medium' }}">Peta</span>
-                    </a>
-
-                    <!-- Center Raised Action Button (Cek Berkas / Scan) -->
-                    <a href="{{ route('portal.warga.inspector') }}" aria-label="Cek & Scan Berkas" class="flex flex-col items-center justify-center gap-1 pb-0.5">
-                        <span class="btn-gov -mt-5 flex h-13 w-13 items-center justify-center !rounded-full shadow-lg ring-4 ring-white">
-                            <i data-lucide="scan-line" class="h-5 w-5 text-white"></i>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E8F5EF] text-[#006636]">
+                            <i data-lucide="heart-handshake" class="h-5 w-5"></i>
                         </span>
-                        <span class="text-[0.63rem] leading-none font-semibold {{ $isInspector ? 'text-[#006636]' : 'text-[#59635E]' }}">Scan</span>
-                    </a>
-
-                    <button type="button" @click="moreSheetOpen = !moreSheetOpen" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1 {{ $moreActive && !$isInspector ? 'text-[#006636]' : 'text-[#59635E]' }}">
-                        <i data-lucide="grid-2x2" class="h-[1.2rem] w-[1.2rem] stroke-[1.75]"></i>
-                        <span class="text-[0.65rem] leading-none {{ $moreActive && !$isInspector ? 'font-bold' : 'font-medium' }}">Layanan</span>
+                        <div>
+                            <h3 class="text-[16px] font-bold text-[#111827]">Mode Lansia &amp; Teks</h3>
+                            <p class="text-[12px] text-[#59635E]">Perbesar teks tanpa merusak gambar</p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        @click="lansiaModalOpen = false"
+                        aria-label="Tutup pengaturan lansia"
+                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F3F4F6] text-[#111827] hover:bg-black/10"
+                    >
+                        <i data-lucide="x" class="h-4 w-4"></i>
                     </button>
-
-                    <a href="{{ route('portal.warga.tickets') }}" class="flex flex-col items-center justify-center gap-1 rounded-xl py-1 {{ $isTiket ? 'text-[#006636]' : 'text-[#59635E]' }}">
-                        <i data-lucide="user" class="h-[1.2rem] w-[1.2rem] {{ $isTiket ? 'stroke-[2.25]' : 'stroke-[1.75]' }}"></i>
-                        <span class="text-[0.65rem] leading-none {{ $isTiket ? 'font-bold' : 'font-medium' }}">Tiket</span>
-                    </a>
                 </div>
-            </nav>
-        @endif
 
-        <!-- MOBILE "LAINNYA" BOTTOM SHEET (Swipe down, wheel-overscroll, click handle/×/backdrop to close) -->
+                {{-- Font Size Stepper (- / 100% / +) --}}
+                <div class="mt-4 rounded-2xl border border-[#E5EAE7] bg-[#F7FAF8] p-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[13px] font-semibold text-[#161B18]">Ukuran Huruf</span>
+                        <span class="font-mono-num rounded-full bg-[#E8F5EF] px-2.5 py-0.5 text-[12px] font-bold text-[#006636]" x-text="fontScale + '%'">100%</span>
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between gap-2.5">
+                        <button
+                            type="button"
+                            @click="stepFontScale(-10)"
+                            :disabled="fontScale <= 90"
+                            aria-label="Perkecil ukuran huruf"
+                            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D1DDD6] bg-white text-[18px] font-bold text-[#111827] shadow-2xs transition-colors hover:border-[#006636] hover:text-[#006636] disabled:opacity-40"
+                        >
+                            −
+                        </button>
+
+                        <div class="flex-1 text-center">
+                            <div class="h-2 w-full overflow-hidden rounded-full bg-[#DCE7E1]">
+                                <div
+                                    class="h-full rounded-full bg-[#006636] transition-all duration-200"
+                                    :style="`width: ${((fontScale - 90) / 50) * 100}%`"
+                                ></div>
+                            </div>
+                            <p class="mt-1.5 text-[11px] font-medium text-[#59635E]" x-text="fontScale === 100 ? 'Ukuran Standar (Default)' : (fontScale > 100 ? 'Lebih Besar & Mudah Dibaca' : 'Lebih Ringkas')"></p>
+                        </div>
+
+                        <button
+                            type="button"
+                            @click="stepFontScale(10)"
+                            :disabled="fontScale >= 140"
+                            aria-label="Perbesar ukuran huruf"
+                            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D1DDD6] bg-white text-[18px] font-bold text-[#111827] shadow-2xs transition-colors hover:border-[#006636] hover:text-[#006636] disabled:opacity-40"
+                        >
+                            +
+                        </button>
+                    </div>
+                </div>
+
+                {{-- High Contrast Toggle --}}
+                <div class="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-[#E5EAE7] bg-white px-4 py-3">
+                    <div>
+                        <p class="text-[13px] font-bold text-[#111827]">Kontras &amp; Garis Tegas</p>
+                        <p class="text-[11.5px] text-[#59635E]">Batas kartu lebih jelas untuk dibaca</p>
+                    </div>
+                    <button
+                        type="button"
+                        role="switch"
+                        :aria-checked="modeLansia ? 'true' : 'false'"
+                        @click="toggleLansia(!modeLansia, true)"
+                        :class="modeLansia ? 'bg-[#006636]' : 'bg-[#D1D5DB]'"
+                        class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors"
+                    >
+                        <span
+                            :class="modeLansia ? 'translate-x-5.5' : 'translate-x-0.5'"
+                            class="inline-block h-5 w-5 rounded-full bg-white shadow-xs transition-transform"
+                        ></span>
+                    </button>
+                </div>
+
+                <div class="mt-4 flex items-center gap-2">
+                    <button
+                        type="button"
+                        @click="resetFontScale()"
+                        class="flex-1 rounded-xl border border-[#D1DDD6] bg-white py-2.5 text-[13px] font-semibold text-[#4B5563] transition-colors hover:bg-[#F3F4F6]"
+                    >
+                        Reset 100%
+                    </button>
+                    <button
+                        type="button"
+                        @click="lansiaModalOpen = false"
+                        class="btn-gov flex-1 py-2.5 text-[13px] font-semibold"
+                    >
+                        Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE "LAYANAN & AKUN WARGA" BOTTOM SHEET (Clean Editorial Style, Consistent with SAKPINTU) -->
         <div
             x-show="moreSheetOpen"
             x-cloak
@@ -396,7 +517,7 @@
                 @click.outside="moreSheetOpen = false"
                 x-sheet-dismiss="moreSheetOpen = false"
                 data-sheet-scroll
-                class="max-h-[85dvh] w-full overscroll-contain overflow-y-auto rounded-t-3xl bg-white p-5 pb-8 shadow-2xl"
+                class="max-h-[85dvh] w-full overscroll-contain overflow-y-auto rounded-t-3xl bg-[#FAFAF7] p-5 pb-8 shadow-2xl"
             >
                 <button
                     type="button"
@@ -405,52 +526,72 @@
                     aria-label="Tutup menu layanan"
                     class="mx-auto mb-3 flex w-full cursor-grab items-center justify-center py-1 active:cursor-grabbing"
                 >
-                    <span class="h-1.5 w-11 rounded-full bg-black/20"></span>
+                    <span class="h-1.5 w-11 rounded-full bg-black/15"></span>
                 </button>
                 <div class="flex items-center justify-between gap-2">
-                    <p class="text-[0.7rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Layanan & Akun Warga</p>
+                    <p class="text-[0.875rem] font-bold text-[#161B18]">Layanan Portal Warga</p>
                     <button
                         type="button"
                         @click="moreSheetOpen = false"
                         aria-label="Tutup menu"
-                        class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#F3F2F1] text-[#111827] hover:bg-black/10"
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#111827] hover:bg-[#F2F1EC]"
                     >
                         <i data-lucide="x" class="h-4 w-4"></i>
                     </button>
                 </div>
-                <div class="mt-3 grid grid-cols-2 gap-2">
-                    <a href="{{ route('portal.warga.create') }}" class="group flex items-center gap-2.5 rounded-2xl border border-red-100 bg-white p-2.5 text-[#0B0C0C] shadow-2xs">
-                        <x-bento-icon name="shield-alert" size="sm" />
-                        <span class="text-[0.8rem] font-bold">Buat Laporan</span>
+
+                <div class="mt-3.5 grid grid-cols-2 gap-2.5">
+                    <a href="{{ route('portal.warga.diagnose') }}" class="flex items-center gap-2.5 rounded-2xl border border-black/[0.07] bg-white p-3 text-[#161B18] shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors hover:border-[#00703C]/30">
+                        <x-bento-icon name="compass" size="sm" />
+                        <span class="text-[0.8rem] font-semibold">Cek Syarat</span>
                     </a>
-                    <a href="{{ route('portal.warga.inspector') }}" class="group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-2.5 text-[#0B0C0C] shadow-2xs">
+                    <a href="{{ route('portal.warga.inspector') }}" class="flex items-center gap-2.5 rounded-2xl border border-black/[0.07] bg-white p-3 text-[#161B18] shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors hover:border-[#00703C]/30">
                         <x-bento-icon name="scan-eye" size="sm" />
-                        <span class="text-[0.8rem] font-bold">Cek Berkas</span>
+                        <span class="text-[0.8rem] font-semibold">Cek Berkas</span>
                     </a>
-                    <a href="{{ route('portal.warga.studio') }}" class="group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-2.5 text-[#0B0C0C] shadow-2xs">
+                    <a href="{{ route('portal.warga.studio') }}" class="flex items-center gap-2.5 rounded-2xl border border-black/[0.07] bg-white p-3 text-[#161B18] shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors hover:border-[#00703C]/30">
                         <x-bento-icon name="file-text" size="sm" />
-                        <span class="text-[0.8rem] font-bold">Buat Surat</span>
+                        <span class="text-[0.8rem] font-semibold">Buat Surat A4</span>
                     </a>
-                    <a href="{{ route('portal.warga.radar') }}" class="group flex items-center gap-2.5 rounded-2xl border border-black/[0.08] bg-white p-2.5 text-[#0B0C0C] shadow-2xs">
+                    <a href="{{ route('portal.warga.radar') }}" class="flex items-center gap-2.5 rounded-2xl border border-black/[0.07] bg-white p-3 text-[#161B18] shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors hover:border-[#00703C]/30">
                         <x-bento-icon name="shield-check" size="sm" />
-                        <span class="text-[0.8rem] font-bold">Radar Pungli</span>
+                        <span class="text-[0.8rem] font-semibold">Radar Pungli</span>
+                    </a>
+                    <a href="{{ route('portal.warga.create') }}" class="flex items-center gap-2.5 rounded-2xl border border-rose-200/80 bg-rose-50/40 p-3 text-[#161B18] shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-colors hover:border-rose-300">
+                        <x-bento-icon name="shield-alert" size="sm" />
+                        <span class="text-[0.8rem] font-semibold">Buat Laporan</span>
+                    </a>
+                    <a href="{{ route('portal.warga.edukasi') }}" class="flex items-center gap-2.5 rounded-2xl border border-black/[0.07] bg-white p-3 text-[#161B18] shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-colors hover:border-[#00703C]/30">
+                        <x-bento-icon name="book-open" size="sm" />
+                        <span class="text-[0.8rem] font-semibold">Pusat Edukasi</span>
                     </a>
                 </div>
 
-                <div class="mt-3 space-y-2 border-t border-black/[0.06] pt-3">
-                    <a href="{{ route('home') }}" class="flex items-center justify-between rounded-xl border border-black/[0.08] bg-[#F3F2F1] px-3.5 py-2.5 text-[0.8rem] font-semibold text-[#0B0C0C]">
-                        <span>Beranda Publik</span>
-                        <i data-lucide="external-link" class="h-4 w-4 text-[#505A5F]"></i>
+                <div class="mt-3.5 space-y-2.5 border-t border-black/[0.07] pt-3.5">
+                    <a href="{{ route('home') }}" class="flex items-center justify-between rounded-2xl border border-black/[0.07] bg-white px-4 py-3 text-[0.82rem] font-semibold text-[#161B18] shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
+                        <span class="inline-flex items-center gap-2">
+                            <i data-lucide="home" class="h-4 w-4 text-[#006636]"></i>
+                            Beranda Publik
+                        </span>
+                        <i data-lucide="arrow-up-right" class="h-4 w-4 text-[#59635E]"></i>
                     </a>
                     @auth
-                        <div class="flex items-center justify-between rounded-xl bg-[#0B0C0C] px-3.5 py-2.5 text-white">
-                            <div class="min-w-0">
-                                <p class="truncate text-[0.82rem] font-bold">{{ auth()->user()->name }}</p>
-                                <p class="text-[0.68rem] text-emerald-300">{{ auth()->user()->role_label }}</p>
+                        <div class="flex items-center justify-between gap-3 rounded-2xl border border-[#00703C]/18 bg-[#EDF7F2] px-4 py-3">
+                            <div class="flex min-w-0 items-center gap-3">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#006636] text-[0.875rem] font-bold text-white shadow-xs">
+                                    {{ strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="truncate text-[0.85rem] font-bold text-[#161B18]">{{ auth()->user()->name }}</p>
+                                    <p class="text-[0.72rem] font-medium text-[#006636]">{{ auth()->user()->role_label }}</p>
+                                </div>
                             </div>
-                            <form action="{{ route('logout') }}" method="POST">
+                            <form action="{{ route('logout') }}" method="POST" class="shrink-0">
                                 @csrf
-                                <button type="submit" class="rounded-lg bg-white/15 px-3 py-1.5 text-[0.75rem] font-bold text-white hover:bg-red-600">Keluar</button>
+                                <button type="submit" class="inline-flex items-center gap-1.5 rounded-xl border border-black/10 bg-white px-3.5 py-2 text-[0.78rem] font-semibold text-[#B42318] shadow-2xs transition-colors hover:border-red-200 hover:bg-red-50">
+                                    <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+                                    Keluar
+                                </button>
                             </form>
                         </div>
                     @else
@@ -461,6 +602,7 @@
         </div>
     </div>
 
+    <x-warga-onboarding-tour />
     @include('components.live-chat-widget')
     @stack('scripts')
 </body>

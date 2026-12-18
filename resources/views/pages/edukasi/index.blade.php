@@ -48,67 +48,86 @@
         {{-- Subtle 48px Architectural Hairline Grid --}}
         <div class="arch-canvas-grid" aria-hidden="true"></div>
 
-        <div class="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12">
+        <div class="mx-auto w-full max-w-7xl px-5 sm:px-10 lg:px-12">
             <div class="edu-grid">
-                {{-- LEFT COLUMN: Content & Hierarchy --}}
+                {{-- LEFT COLUMN: Content & Hierarchy (With Inline Right Floating Laptop on Mobile!) --}}
                 <div>
-                    <span class="hero-eyebrow">PUSAT EDUKASI WARGA</span>
+                    <div class="grid grid-cols-12 items-center gap-2 lg:block">
+                        <div class="col-span-7 lg:col-span-12">
+                            <h1 id="edu-hero-title" class="hero-heading">
+                                Warga cerdas, urusan publik
+                                <span class="hero-highlight">lebih mudah</span>
+                            </h1>
+                        </div>
 
-                    <h1 id="edu-hero-title" class="hero-heading">
-                        Warga cerdas, urusan publik
-                        <span class="hero-highlight">lebih mudah</span>
-                    </h1>
+                        {{-- Mobile Floating Laptop Visual (Right Side of Hero Headline on First Screen!) --}}
+                        <div class="relative col-span-5 flex items-center justify-center lg:hidden" aria-hidden="true">
+                            <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                                <span class="h-[132px] w-[132px] rounded-full border border-dashed border-[#00703C]/20 sm:h-[168px] sm:w-[168px]"></span>
+                            </div>
+                            <div class="book-levitate relative z-10 flex flex-col items-center">
+                                <img
+                                    src="{{ asset('images/sakpintu/hero-edukasi.png') }}"
+                                    alt=""
+                                    class="h-auto w-[142px] max-w-none select-none object-contain drop-shadow-[0_14px_20px_rgba(7,61,48,0.18)] sm:w-[190px]"
+                                />
+                                <div class="book-shadow mt-1 !h-[10px] !w-[74%]"></div>
+                            </div>
+                        </div>
+                    </div>
 
                     <p class="hero-subtitle">
                         Pahami prosedurnya, kenali hak Anda, dan persiapkan semuanya sebelum berangkat ke loket.
                     </p>
 
-                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                    <div class="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                         <a
                             href="#katalog-edukasi"
                             data-ai-guide="edu-cta-learn"
-                            class="edu-hero-btn-primary w-full sm:w-auto"
+                            class="edu-hero-btn-primary !px-3.5 text-[0.84rem] sm:!px-[1.375rem] sm:text-[0.9375rem]"
                         >
                             <span>Mulai belajar</span>
-                            <i data-lucide="arrow-right" class="btn-arrow h-4 w-4" aria-hidden="true"></i>
+                            <i data-lucide="arrow-right" class="btn-arrow h-4 w-4 shrink-0" aria-hidden="true"></i>
                         </a>
                         <a
                             href="#civic-quest"
                             data-ai-guide="edu-cta-simulator"
-                            class="edu-hero-btn-secondary w-full sm:w-auto"
+                            class="edu-hero-btn-secondary !px-3.5 text-[0.84rem] sm:!px-[1.375rem] sm:text-[0.9375rem]"
                         >
-                            <i data-lucide="play" class="h-4 w-4 text-[#00703C]" aria-hidden="true"></i>
+                            <i data-lucide="play" class="h-4 w-4 shrink-0 text-[#00703C]" aria-hidden="true"></i>
                             <span>Coba simulasi</span>
                         </a>
                     </div>
 
-                    {{-- Bottom 3 Feature Points Row --}}
-                    <div class="trust-row">
-                        <div class="trust-item">
-                            <span class="trust-icon-box" aria-hidden="true">
-                                <i data-lucide="graduation-cap" class="h-[18px] w-[18px]" stroke-width="1.9"></i>
+                    {{-- Bottom 3 Feature Points Row (Compact 3-Col Strip on Mobile, Flex Row on Desktop) --}}
+                    <div class="trust-row !mt-6 !grid !grid-cols-3 !gap-2 !pt-5 sm:!mt-10 sm:!flex sm:!flex-wrap sm:!gap-x-7 sm:!pt-7">
+                        <div class="trust-item !flex-col !items-start !gap-1.5 sm:!flex-row sm:!items-center sm:!gap-2.5">
+                            <span class="trust-icon-box !h-8 !w-8 sm:!h-9 sm:!w-9" aria-hidden="true">
+                                <i data-lucide="graduation-cap" class="h-4 w-4 sm:h-[18px] sm:w-[18px]" stroke-width="1.9"></i>
                             </span>
-                            <span class="trust-label">Modul lengkap<br>&amp; terstruktur</span>
+                            <span class="trust-label !text-[0.72rem] leading-tight sm:!text-[0.82rem]">Modul lengkap<br>&amp; terstruktur</span>
                         </div>
 
-                        <div class="trust-item">
-                            <span class="trust-icon-box" aria-hidden="true">
-                                <i data-lucide="route" class="h-[18px] w-[18px]" stroke-width="1.9"></i>
+                        <div class="trust-item !flex-col !items-start !gap-1.5 sm:!flex-row sm:!items-center sm:!gap-2.5">
+                            <span class="trust-icon-box !h-8 !w-8 sm:!h-9 sm:!w-9" aria-hidden="true">
+                                <i data-lucide="route" class="h-4 w-4 sm:h-[18px] sm:w-[18px]" stroke-width="1.9"></i>
                             </span>
-                            <span class="trust-label">Simulasi kasus<br>nyata</span>
+                            <span class="trust-label !text-[0.72rem] leading-tight sm:!text-[0.82rem]">Simulasi kasus<br>nyata</span>
                         </div>
 
-                        <div class="trust-item">
-                            <span class="trust-icon-box" aria-hidden="true">
-                                <i data-lucide="shield-check" class="h-[18px] w-[18px]" stroke-width="1.9"></i>
+                        <div class="trust-item !flex-col !items-start !gap-1.5 sm:!flex-row sm:!items-center sm:!gap-2.5">
+                            <span class="trust-icon-box !h-8 !w-8 sm:!h-9 sm:!w-9" aria-hidden="true">
+                                <i data-lucide="shield-check" class="h-4 w-4 sm:h-[18px] sm:w-[18px]" stroke-width="1.9"></i>
                             </span>
-                            <span class="trust-label">Materi resmi<br>&amp; terverifikasi</span>
+                            <span class="trust-label !text-[0.72rem] leading-tight sm:!text-[0.82rem]">Materi resmi<br>&amp; terverifikasi</span>
                         </div>
                     </div>
                 </div>
 
-                {{-- RIGHT COLUMN: Floating Book Stage & Live Line Animations --}}
-                @include('pages.edukasi.partials.hero-visual')
+                {{-- RIGHT COLUMN (Desktop): Full Floating Book Stage & Live Line Animations --}}
+                <div class="hidden lg:block">
+                    @include('pages.edukasi.partials.hero-visual')
+                </div>
             </div>
         </div>
     </section>
@@ -119,7 +138,6 @@
             {{-- 1. Header Row --}}
             <div class="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
                 <div>
-                    <span class="catalog-eyebrow">KATALOG MATERI EDUKASI</span>
                     <h2 id="heading-katalog" class="catalog-heading">
                         Cari topik atau layanan yang ingin dipahami
                     </h2>
@@ -225,46 +243,53 @@
                 </div>
             </div>
 
-            {{-- 3. 3-Card Horizontal Paginated Grid --}}
-            <div x-show="visibleCount > 0" class="grid grid-cols-1 gap-7 md:grid-cols-3">
+            {{-- 3. 3-Card Horizontal Paginated Grid (With Rich Editorial Illustrations) --}}
+            <div x-show="visibleCount > 0" class="grid grid-cols-1 gap-6 sm:gap-7 md:grid-cols-3">
                 @foreach ($modules as $mod)
+                    @php
+                        $modImg = $mod['image'] ?? 'images/sakpintu/hero-edukasi.png';
+                        $isContain = ($mod['image_fit'] ?? 'cover') === 'contain';
+                    @endphp
                     <article
                         x-show="isModuleOnPage('{{ $mod['slug'] }}')"
                         @if ($loop->index >= 3) x-cloak @endif
                         @click="openDrawer('{{ $mod['slug'] }}')"
-                        class="module-card group flex cursor-pointer flex-col justify-between"
+                        class="module-card group flex cursor-pointer flex-col justify-between !overflow-hidden !p-0"
                     >
                         <div>
-                            {{-- Top Row: Bento Icon + Duration Pill --}}
-                            <div class="mb-5 flex items-start justify-between gap-3">
-                                <div class="flex h-[72px] items-center">
-                                    <x-bento-icon :name="$mod['icon']" size="md" />
-                                </div>
-
-                                <span class="tabular-nums inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#F2F1EC] px-2.5 py-1 text-xs font-medium text-[#6E767A]">
-                                    <i data-lucide="clock" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                            {{-- Top Visual Illustration Banner --}}
+                            <div class="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E2E1DC]/70 {{ $isContain ? 'bg-gradient-to-br from-[#ECF6F0] via-[#F5FAF7] to-[#E4F0E9] p-4' : 'bg-[#F2F1EC]' }}">
+                                <img
+                                    src="{{ asset($modImg) }}"
+                                    alt="{{ $mod['title'] }}"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.04] {{ $isContain ? 'object-contain drop-shadow-[0_10px_18px_rgba(7,61,48,0.16)]' : 'object-cover' }}"
+                                >
+                                <span class="tabular-nums absolute top-3 right-3 inline-flex items-center gap-1 rounded-full border border-white/60 bg-white/92 px-2.5 py-1 text-[0.7rem] font-semibold text-[#17191A] shadow-xs backdrop-blur-xs">
+                                    <i data-lucide="clock" class="h-3 w-3 text-[#00703C]" aria-hidden="true"></i>
                                     <span>{{ $mod['read_time'] }}</span>
+                                </span>
+                                <span class="absolute bottom-3 left-3 inline-flex items-center rounded-full border border-white/60 bg-white/92 px-2.5 py-0.5 text-[0.68rem] font-semibold text-[#00703C] shadow-xs backdrop-blur-xs">
+                                    {{ $mod['category_label'] }}
                                 </span>
                             </div>
 
-                            {{-- Category Label --}}
-                            <div class="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#00703C]">
-                                <span>{{ $mod['category_label'] }}</span>
+                            <div class="p-5 pb-0 sm:p-6 sm:pb-0">
+                                {{-- Card Title --}}
+                                <h3 class="mb-2 text-[1.0625rem] font-semibold leading-[1.35] tracking-[-0.015em] text-[#17191A] transition-colors group-hover:text-[#00703C] sm:text-[1.125rem]">
+                                    {{ $mod['title'] }}
+                                </h3>
+
+                                {{-- Concise Description --}}
+                                <p class="line-clamp-3 text-[0.84rem] leading-relaxed text-[#4F5659] sm:text-sm">
+                                    {{ $mod['summary'] }}
+                                </p>
                             </div>
-
-                            {{-- Card Title --}}
-                            <h3 class="mb-2.5 text-[1.125rem] font-semibold leading-[1.35] tracking-[-0.015em] text-[#17191A] group-hover:text-[#00703C]">
-                                {{ $mod['title'] }}
-                            </h3>
-
-                            {{-- Concise Description --}}
-                            <p class="text-sm leading-relaxed text-[#4F5659]">
-                                {{ $mod['summary'] }}
-                            </p>
                         </div>
 
                         {{-- Card Footer --}}
-                        <div class="mt-6 flex items-center justify-between gap-3 border-t border-[#E2E1DC]/80 pt-5">
+                        <div class="mx-5 mt-5 flex items-center justify-between gap-3 border-t border-[#E2E1DC]/80 py-4 sm:mx-6 sm:mt-6">
                             <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#00703C]">
                                 <span>Pelajari</span>
                                 <i data-lucide="arrow-right" class="pelajari-arrow h-4 w-4" aria-hidden="true"></i>

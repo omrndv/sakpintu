@@ -17,7 +17,7 @@
                         Cek &amp; Kompres Foto Berkas
                     </h1>
                     <p class="text-[0.86rem] text-[#6B7280]">
-                        Pemeriksa kualitas berkas on-device—cek ketajaman, pencahayaan, dan kompres ukuran langsung di perangkat.
+                        Pemeriksa kualitas berkas on-device - cek ketajaman, pencahayaan, dan kompres ukuran langsung di perangkat.
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-2 rounded-xl border border-[#007E44]/20 bg-[#EDF7F2] px-3.5 py-2 text-[0.8rem] font-semibold text-[#006636]">
@@ -30,8 +30,7 @@
             <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <p class="text-[0.8125rem] font-medium text-[#005A30]">Pemeriksa kualitas berkas</p>
-                        <h1 class="mt-1.5 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
+                        <h1 class="text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
                             Cek &amp; Kompres Foto Berkas
                         </h1>
                     </div>
@@ -444,8 +443,9 @@
                 img.src = dataUrl;
             },
             runAnalysis(img, fileSize) {
-                const w = 320;
-                const h = Math.max(120, Math.round((img.height / img.width) * w));
+                // Analyze at higher resolution (up to 640px) so out-of-focus blur is not masked by downscaling
+                const w = Math.min(640, Math.max(360, img.width));
+                const h = Math.max(180, Math.round((img.height / img.width) * w));
                 const canvas = document.createElement('canvas');
                 canvas.width = w;
                 canvas.height = h;
@@ -454,39 +454,84 @@
 
                 const { data } = ctx.getImageData(0, 0, w, h);
                 const gray = new Float32Array(w * h);
-                let sum = 0;
 
                 for (let i = 0; i < w * h; i++) {
-                    const lum = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
-                    gray[i] = lum;
-                    sum += lum;
+                    gray[i] = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
                 }
 
-                const meanLum = sum / (w * h);
+                // Focus on central 56% document core to ignore outer white borders, letterboxing, and hand edges
+                const xStart = Math.max(2, Math.floor(w * 0.22));
+                const xEnd = Math.min(w - 2, Math.floor(w * 0.78));
+                const yStart = Math.max(2, Math.floor(h * 0.24));
+                const yEnd = Math.min(h - 2, Math.floor(h * 0.76));
 
-                // Laplacian variance for blur / sharpness detection
-                let lapSum = 0;
-                let lapSqSum = 0;
-                let count = 0;
-                for (let y = 1; y < h - 1; y++) {
-                    for (let x = 1; x < w - 1; x++) {
-                        const idx = y * w + x;
-                        const lap = -4 * gray[idx] + gray[idx - 1] + gray[idx + 1] + gray[idx - w] + gray[idx + w];
-                        lapSum += lap;
-                        lapSqSum += lap * lap;
-                        count++;
+                let lumSum = 0;
+                let lumCount = 0;
+                for (let y = yStart; y < yEnd; y++) {
+                    for (let x = xStart; x < xEnd; x++) {
+                        lumSum += gray[y * w + x];
+                        lumCount++;
                     }
                 }
-                const lapMean = lapSum / count;
-                const lapVar = (lapSqSum / count) - (lapMean * lapMean);
+                const meanLum = lumCount > 0 ? (lumSum / lumCount) : 140;
 
-                const sharpnessScore = Math.min(100, Math.round((lapVar / 180) * 100));
-                const sharpnessOk = lapVar >= 75;
-                const sharpnessLabel = sharpnessOk ? `Tajam (${sharpnessScore}/100)` : `Buram (${sharpnessScore}/100)`;
+                // 4x4 tile-based median Laplacian variance + crisp text-stroke edge density
+                const gridCols = 4;
+                const gridRows = 4;
+                const tileW = Math.max(8, Math.floor((xEnd - xStart) / gridCols));
+                const tileH = Math.max(8, Math.floor((yEnd - yStart) / gridRows));
+                const tileVars = [];
+                let strongEdges = 0;
+                let totalInterior = 0;
 
-                const lightingOk = meanLum >= 75 && meanLum <= 242;
+                for (let gr = 0; gr < gridRows; gr++) {
+                    for (let gc = 0; gc < gridCols; gc++) {
+                        const tx0 = xStart + gc * tileW;
+                        const tx1 = Math.min(xEnd, tx0 + tileW);
+                        const ty0 = yStart + gr * tileH;
+                        const ty1 = Math.min(yEnd, ty0 + tileH);
+
+                        let tSum = 0;
+                        let tSq = 0;
+                        let tCnt = 0;
+
+                        for (let y = ty0; y < ty1; y++) {
+                            for (let x = tx0; x < tx1; x++) {
+                                const idx = y * w + x;
+                                const lap = -4 * gray[idx] + gray[idx - 1] + gray[idx + 1] + gray[idx - w] + gray[idx + w];
+                                tSum += lap;
+                                tSq += lap * lap;
+                                tCnt++;
+                                if (Math.abs(lap) >= 24) strongEdges++;
+                                totalInterior++;
+                            }
+                        }
+
+                        if (tCnt > 0) {
+                            const tMean = tSum / tCnt;
+                            tileVars.push(Math.max(0, (tSq / tCnt) - (tMean * tMean)));
+                        }
+                    }
+                }
+
+                tileVars.sort((a, b) => a - b);
+                const mid = Math.floor(tileVars.length / 2);
+                const medianLapVar = tileVars.length
+                    ? (tileVars.length % 2 === 0 ? (tileVars[mid - 1] + tileVars[mid]) / 2 : tileVars[mid])
+                    : 0;
+                const edgeDensity = totalInterior > 0 ? (strongEdges / totalInterior) : 0;
+
+                const varPart = Math.min(1, medianLapVar / 260) * 65;
+                const edgePart = Math.min(1, edgeDensity / 0.065) * 35;
+                const sharpnessScore = Math.min(100, Math.round(varPart + edgePart));
+                const sharpnessOk = sharpnessScore >= 58 && medianLapVar >= 80 && edgeDensity >= 0.025;
+                const sharpnessLabel = sharpnessOk
+                    ? `Tajam (${sharpnessScore}/100)`
+                    : (sharpnessScore >= 40 ? `Kurang Tajam (${sharpnessScore}/100)` : `Buram (${sharpnessScore}/100)`);
+
+                const lightingOk = meanLum >= 75 && meanLum <= 240;
                 const lightingScore = lightingOk ? Math.min(100, Math.round(82 + (1 - Math.abs(meanLum - 165) / 165) * 18)) : Math.max(25, Math.round((meanLum / 90) * 60));
-                const lightingLabel = meanLum < 75 ? 'Terlalu Gelap' : meanLum > 242 ? 'Terlalu Silau' : 'Ideal & Terbaca';
+                const lightingLabel = meanLum < 75 ? 'Terlalu Gelap' : meanLum > 240 ? 'Terlalu Silau' : 'Ideal & Terbaca';
 
                 const preset = this.currentPreset();
                 const sizeKb = Math.round(fileSize / 1024);
@@ -496,7 +541,10 @@
                     ? `Ukuran file sudah di bawah batas ${preset.maxKb} KB untuk ${preset.name}.`
                     : `Melebihi batas ${preset.maxKb} KB untuk ${preset.name}. Klik tombol Kompres di bawah.`;
 
-                const overallScore = Math.round(sharpnessScore * 0.45 + lightingScore * 0.30 + (sizeOk ? 100 : 40) * 0.25);
+                let overallScore = Math.round(sharpnessScore * 0.50 + lightingScore * 0.25 + (sizeOk ? 100 : 40) * 0.25);
+                if (!sharpnessOk) {
+                    overallScore = Math.min(overallScore, 54);
+                }
 
                 const tips = [];
                 if (!sharpnessOk) tips.push('Foto terdeteksi kurang tajam/goyang. Ambil ulang di permukaan datar agar NIK & nama tidak ditolak.');

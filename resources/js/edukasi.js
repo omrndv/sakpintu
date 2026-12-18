@@ -113,7 +113,7 @@ const LEARNING_PATH_SCENARIOS = [
                 agency: 'Disdukcapil / MPP / Instansi Terkait',
                 tariff: 'Rp 0 (Gratis) untuk Dukcapil',
                 tariffFree: true,
-                trap: 'Perubahan data KK atau penggantian KTP-el rusak tidak memerlukan surat kehilangan polisi—cukup bawa dokumen lama yang asli.'
+                trap: 'Perubahan data KK atau penggantian KTP-el rusak tidak memerlukan surat kehilangan polisi - cukup bawa dokumen lama yang asli.'
             },
             {
                 shortTitle: 'Susun urutan antar-instansi',
@@ -200,7 +200,7 @@ const LEARNING_PATH_SCENARIOS = [
                 agency: 'Bank Penerbit & Persiapan Mandiri',
                 tariff: 'Rp 0 (Gratis untuk pemblokiran)',
                 tariffFree: true,
-                trap: 'Hindari mengunggah foto KTP atau STNK lama ke media sosial untuk meminta bantuan pencarian—data NIK sangat rawan disalahgunakan.'
+                trap: 'Hindari mengunggah foto KTP atau STNK lama ke media sosial untuk meminta bantuan pencarian - data NIK sangat rawan disalahgunakan.'
             },
             {
                 shortTitle: 'Buat STPLK di SPKT',
@@ -374,7 +374,7 @@ const LEARNING_PATH_SCENARIOS = [
                 agency: 'Direktorat Jenderal Imigrasi',
                 tariff: 'Mulai Rp 350.000 – Rp 950.000 (sesuai jenis & masa berlaku)',
                 tariffFree: false,
-                trap: 'Tidak semua Unit Layanan Paspor (ULP) di mal menyediakan kuota E-Paspor—selalu cek ketersediaannya sebelum memilih lokasi.'
+                trap: 'Tidak semua Unit Layanan Paspor (ULP) di mal menyediakan kuota E-Paspor - selalu cek ketersediaannya sebelum memilih lokasi.'
             },
             {
                 shortTitle: 'Daftar kuota M-Paspor',
@@ -390,7 +390,7 @@ const LEARNING_PATH_SCENARIOS = [
                 agency: 'Aplikasi M-Paspor / Kantor Imigrasi',
                 tariff: 'Rp 0 (Gratis untuk pendaftaran aplikasi)',
                 tariffFree: true,
-                trap: 'Jangan membeli "jasa cari kuota M-Paspor" dari pihak tidak resmi—kuota baru biasanya dibuka rutin oleh kantor imigrasi di hari Jumat.'
+                trap: 'Jangan membeli "jasa cari kuota M-Paspor" dari pihak tidak resmi - kuota baru biasanya dibuka rutin oleh kantor imigrasi di hari Jumat.'
             },
             {
                 shortTitle: 'Cek kesesuaian 3 berkas',
@@ -484,7 +484,7 @@ const CQ_SCENARIOS = [
                         daysAdded: 0,
                         costAdded: 0,
                         riskTriggered: true,
-                        impact: 'NIK dan data pribadi Anda tersebar luas di ruang publik — rawan disalahgunakan untuk pinjol ilegal atau phishing.',
+                        impact: 'NIK dan data pribadi Anda tersebar luas di ruang publik - rawan disalahgunakan untuk pinjol ilegal atau phishing.',
                         rule: 'Sesuai UU Perlindungan Data Pribadi (UU PDP), NIK dan foto KTP adalah data sensitif yang tidak boleh dipublikasikan.'
                     }
                 ]
@@ -510,7 +510,7 @@ const CQ_SCENARIOS = [
                         daysAdded: 1,
                         costAdded: 0,
                         riskTriggered: false,
-                        impact: 'Berkas tidak bisa diproses karena syarat wajib kehilangan STNK belum terpenuhi — Anda harus kembali besoknya.',
+                        impact: 'Berkas tidak bisa diproses karena syarat wajib kehilangan STNK belum terpenuhi - Anda harus kembali besoknya.',
                         rule: 'Pengurusan STNK hilang di Samsat wajib melampirkan STPLK, BPKB asli/fotokopi, dan KTP pemilik kendaraan.'
                     },
                     {
@@ -700,7 +700,7 @@ const CQ_SCENARIOS = [
         debrief: {
             takeaways: [
                 'Bedakan layanan gratis Rp 0 (Dukcapil, STPLK SPKT) dengan layanan ber-PNBP resmi yang wajib memiliki bukti setor sah.',
-                'Tolak pungli secara tenang dan berbasis aturan — hindari konfrontasi emosional yang merugikan diri sendiri.',
+                'Tolak pungli secara tenang dan berbasis aturan - hindari konfrontasi emosional yang merugikan diri sendiri.',
                 'Laporkan indikasi pungli dengan data faktual (waktu, nomor loket, kronologi) melalui SP4N-LAPOR! atau Portal Warga.'
             ],
             scriptTitle: 'Skrip Sopan Menolak Pungli di Loket',
@@ -726,7 +726,7 @@ const CQ_SCENARIOS = [
                         costAdded: 0,
                         riskTriggered: false,
                         impact: 'Pantulan putih hilang sepenuhnya; seluruh 16 digit NIK dan pasfoto terbaca jelas oleh sistem OCR portal.',
-                        rule: 'Permukaan laminasi KTP-el mudah memantulkan flash — gunakan cahaya ruangan/alami yang merata tanpa flash.'
+                        rule: 'Permukaan laminasi KTP-el mudah memantulkan flash - gunakan cahaya ruangan/alami yang merata tanpa flash.'
                     },
                     {
                         key: 'B',

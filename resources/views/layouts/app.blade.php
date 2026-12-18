@@ -29,14 +29,13 @@
         $isFullBleedMap = request()->routeIs('maps');
     @endphp
 
-    @unless ($isFullBleedMap)
-    <!-- Top Navigation Bar -->
+    <!-- Top Navigation Bar (Consistent across all pages including /peta) -->
     <header
         x-data="{ scrolled: false }"
         x-init="scrolled = window.scrollY > 12"
         @scroll.window.passive="scrolled = window.scrollY > 12"
         :class="scrolled && '!border-[#17191A]/[0.08] !bg-[#FAFAF7]/85 backdrop-blur-md shadow-[0_1px_12px_rgba(23,25,26,0.04)]'"
-        class="no-print sticky top-0 z-40 border-b border-transparent bg-transparent transition-all duration-200"
+        class="no-print sticky top-0 z-[600] border-b {{ $isFullBleedMap ? 'hidden lg:block border-[#17191A]/[0.08] bg-[#FAFAF7]/95 backdrop-blur-md' : 'border-transparent bg-transparent' }} transition-all duration-200"
     >
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 sm:px-10 lg:h-[72px] lg:px-12">
             <!-- Brand -->
@@ -216,7 +215,6 @@
             </div>
         </div>
     </header>
-    @endunless
 
     <!-- Main Workspace -->
     <main class="flex-1 {{ $isFullBleedMap ? 'pb-0' : 'pb-24 lg:pb-0' }}">
@@ -255,7 +253,7 @@
                 <span class="h-1.5 w-11 rounded-full bg-black/20"></span>
             </button>
             <div class="flex items-center justify-between gap-2">
-                <p class="text-[0.72rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Menu Lainnya</p>
+                <p class="text-[0.72rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Layanan SAKPINTU</p>
                 <button
                     type="button"
                     @click="moreSheetOpen = false"
@@ -266,11 +264,32 @@
                 </button>
             </div>
             <div class="mt-3 grid grid-cols-1 gap-2">
-                <a href="{{ route('edukasi.index') }}" class="group flex items-center gap-3 rounded-2xl border {{ request()->routeIs('edukasi.*') ? 'border-[#00703C] bg-[#E6F4EC]' : 'border-black/[0.08] bg-[#F3F2F1]' }} p-3.5">
+                <a href="{{ route('diagnose') }}" class="group flex items-center gap-3 rounded-2xl border {{ request()->routeIs('diagnose') ? 'border-[#00703C] bg-[#E6F4EC]' : 'border-black/[0.08] bg-[#F3F2F1]' }} p-3.5">
                     <x-bento-icon name="compass" size="md" />
                     <div>
-                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Pusat Edukasi Warga</p>
-                        <p class="text-[0.72rem] text-[#505A5F]">Pelajari prosedur, hak warga &amp; simulasi loket</p>
+                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Diagnosa Syarat</p>
+                        <p class="text-[0.72rem] text-[#505A5F]">Urutan syarat &amp; tarif resmi lintas-instansi</p>
+                    </div>
+                </a>
+                <a href="{{ route('inspector') }}" class="group flex items-center gap-3 rounded-2xl border {{ request()->routeIs('inspector') ? 'border-[#00703C] bg-[#E6F4EC]' : 'border-black/[0.08] bg-[#F3F2F1]' }} p-3.5">
+                    <x-bento-icon name="scan-eye" size="md" />
+                    <div>
+                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Cek Berkas</p>
+                        <p class="text-[0.72rem] text-[#505A5F]">Deteksi blur &amp; kompres foto berkas ≤200KB</p>
+                    </div>
+                </a>
+                <a href="{{ route('studio') }}" class="group flex items-center gap-3 rounded-2xl border {{ request()->routeIs('studio') ? 'border-[#00703C] bg-[#E6F4EC]' : 'border-black/[0.08] bg-[#F3F2F1]' }} p-3.5">
+                    <x-bento-icon name="file-text" size="md" />
+                    <div>
+                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Studio Surat A4</p>
+                        <p class="text-[0.72rem] text-[#505A5F]">Buat &amp; cetak surat pernyataan resmi gratis</p>
+                    </div>
+                </a>
+                <a href="{{ route('radar') }}" class="group flex items-center gap-3 rounded-2xl border {{ request()->routeIs('radar') ? 'border-[#00703C] bg-[#E6F4EC]' : 'border-black/[0.08] bg-[#F3F2F1]' }} p-3.5">
+                    <x-bento-icon name="shield-alert" size="md" />
+                    <div>
+                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Radar Anti-Pungli</p>
+                        <p class="text-[0.72rem] text-[#505A5F]">Kalkulator selisih pungli &amp; laporan warga</p>
                     </div>
                 </a>
                 <a href="{{ route('portal.warga') }}" class="group flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3.5">
@@ -278,20 +297,6 @@
                     <div>
                         <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Portal Warga &amp; Lacak Laporan</p>
                         <p class="text-[0.72rem] text-[#505A5F]">Kirim laporan resmi &amp; pantau tindak lanjut</p>
-                    </div>
-                </a>
-                <a href="{{ route('studio') }}" class="group flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3.5">
-                    <x-bento-icon name="file-text" size="md" />
-                    <div>
-                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Studio Surat A4</p>
-                        <p class="text-[0.72rem] text-[#505A5F]">Buat &amp; cetak surat pernyataan resmi gratis</p>
-                    </div>
-                </a>
-                <a href="{{ route('radar') }}" class="group flex items-center gap-3 rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-3.5">
-                    <x-bento-icon name="shield-alert" size="md" />
-                    <div>
-                        <p class="text-[0.875rem] font-bold text-[#0B0C0C]">Radar Anti-Pungli</p>
-                        <p class="text-[0.72rem] text-[#505A5F]">Kalkulator selisih pungli &amp; laporan warga</p>
                     </div>
                 </a>
                 @auth

@@ -68,9 +68,14 @@
             },
             selectTicket(id) {
                 this.selectedId = id;
+                if (window.innerWidth < 1024) {
+                    this.$nextTick(() => {
+                        document.getElementById('ticket-detail-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                }
             }
         }"
-        class="mx-auto w-full max-w-[1280px] space-y-6 px-4 py-6 sm:px-6 lg:px-8"
+        class="mx-auto w-full max-w-[1280px] space-y-4 px-4 pt-4 pb-28 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8 lg:pb-10"
     >
         @if (session('ticket_success'))
             <div class="animate-fade-up rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[0.875rem] font-semibold text-emerald-900">
@@ -79,74 +84,81 @@
         @endif
 
         <!-- Page Header -->
-        <header class="no-print flex flex-wrap items-start justify-between gap-4">
-            <div class="space-y-1">
-                <h1 class="text-[1.45rem] leading-tight font-bold tracking-[-0.025em] text-[#111827] sm:text-[1.75rem]">
-                    Tiket Laporan &amp; Pengaduan
+        <header class="no-print flex items-start justify-between gap-3">
+            <div class="min-w-0 space-y-0.5">
+                <h1 class="text-[1.35rem] leading-tight font-bold tracking-[-0.025em] text-[#111827] sm:text-[1.75rem]">
+                    Tiket Laporan
                 </h1>
-                <p class="text-[0.875rem] text-[#6B7280]">
-                    Klik tiket untuk melihat detail pelacakan dan status tindak lanjut.
+                <p class="text-[0.82rem] leading-snug text-[#6B7280] sm:text-[0.875rem]">
+                    Pantau status verifikasi dan tindak lanjut laporan Anda.
                 </p>
             </div>
+            <a
+                href="{{ route('portal.warga.create') }}"
+                class="btn-gov shrink-0 !rounded-xl px-3.5 py-2 text-[0.78rem] font-semibold sm:hidden"
+            >
+                <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+                Lapor
+            </a>
         </header>
 
-        <!-- Search + Filter Row -->
+        <!-- Search + Single-Row Scrollable Filter Pills -->
         <div class="no-print space-y-3">
             <form action="{{ route('portal.warga.tickets') }}" method="GET">
-                <div class="flex items-center gap-2 rounded-2xl border border-black/[0.08] bg-white p-2 shadow-2xs transition-colors focus-within:border-[#0B5338]">
+                <div class="flex items-center gap-1.5 rounded-2xl border border-black/[0.08] bg-white p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-colors focus-within:border-[#0B5338]">
                     <i data-lucide="search" class="ml-2.5 h-4 w-4 shrink-0 text-[#9CA3AF]"></i>
                     <input
                         type="text"
                         name="kode"
                         value="{{ $lookupCode }}"
-                        placeholder="Lacak kode tiket (misal: SKP-2026-0101)..."
-                        class="font-code w-full border-0 bg-transparent py-1.5 text-[0.9rem] text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none"
+                        placeholder="Cari kode tiket (SKP-2026-...)"
+                        class="font-code w-full min-w-0 border-0 bg-transparent py-1.5 text-[0.85rem] text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none sm:text-[0.9rem]"
                     >
-                    <button type="submit" class="btn-gov shrink-0 px-5 py-2 text-[0.84rem] font-semibold">
+                    <button type="submit" class="btn-gov shrink-0 !rounded-xl px-4 py-2 text-[0.8rem] font-semibold sm:px-5">
                         Lacak
                     </button>
                 </div>
             </form>
 
-            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter status tiket">
+            <div class="scrollbar-none -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:px-0" role="tablist" aria-label="Filter status tiket">
                 <button
                     type="button"
                     @click="statusFilter = 'all'"
-                    :class="statusFilter === 'all' ? 'bg-[#0B5338] text-white border-[#0B5338]' : 'bg-white text-[#4B5563] border-black/[0.08] hover:border-[#0B5338]/30 hover:text-[#111827]'"
-                    class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.8rem] font-semibold transition-colors"
+                    :class="statusFilter === 'all' ? 'bg-[#0B5338] text-white border-[#0B5338] shadow-xs' : 'bg-white text-[#4B5563] border-black/[0.08] hover:border-[#0B5338]/30 hover:text-[#111827]'"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.76rem] font-semibold transition-colors sm:px-3.5 sm:text-[0.8rem]"
                 >
                     <span>Semua</span>
-                    <span class="font-mono-num rounded-full px-1.5 py-0.5 text-[0.7rem]" :class="statusFilter === 'all' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#4B5563]'">{{ $countAll }}</span>
+                    <span class="font-mono-num rounded-full px-1.5 py-0.5 text-[0.68rem] leading-none" :class="statusFilter === 'all' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#4B5563]'">{{ $countAll }}</span>
                 </button>
 
                 <button
                     type="button"
                     @click="statusFilter = 'pending'"
-                    :class="statusFilter === 'pending' ? 'bg-[#0B5338] text-white border-[#0B5338]' : 'bg-white text-[#4B5563] border-black/[0.08] hover:border-[#0B5338]/30 hover:text-[#111827]'"
-                    class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.8rem] font-semibold transition-colors"
+                    :class="statusFilter === 'pending' ? 'bg-[#0B5338] text-white border-[#0B5338] shadow-xs' : 'bg-white text-[#4B5563] border-black/[0.08] hover:border-[#0B5338]/30 hover:text-[#111827]'"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.76rem] font-semibold transition-colors sm:px-3.5 sm:text-[0.8rem]"
                 >
-                    <span>Menunggu Verifikasi</span>
-                    <span class="font-mono-num rounded-full px-1.5 py-0.5 text-[0.7rem]" :class="statusFilter === 'pending' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#4B5563]'">{{ $countPending }}</span>
+                    <span>Menunggu</span>
+                    <span class="font-mono-num rounded-full px-1.5 py-0.5 text-[0.68rem] leading-none" :class="statusFilter === 'pending' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#4B5563]'">{{ $countPending }}</span>
                 </button>
 
                 <button
                     type="button"
                     @click="statusFilter = 'progress'"
-                    :class="statusFilter === 'progress' ? 'bg-[#0B5338] text-white border-[#0B5338]' : 'bg-white text-[#4B5563] border-black/[0.08] hover:border-[#0B5338]/30 hover:text-[#111827]'"
-                    class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.8rem] font-semibold transition-colors"
+                    :class="statusFilter === 'progress' ? 'bg-[#0B5338] text-white border-[#0B5338] shadow-xs' : 'bg-white text-[#4B5563] border-black/[0.08] hover:border-[#0B5338]/30 hover:text-[#111827]'"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.76rem] font-semibold transition-colors sm:px-3.5 sm:text-[0.8rem]"
                 >
                     <span>Diproses</span>
-                    <span class="font-mono-num rounded-full px-1.5 py-0.5 text-[0.7rem]" :class="statusFilter === 'progress' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#4B5563]'">{{ $countProgress }}</span>
+                    <span class="font-mono-num rounded-full px-1.5 py-0.5 text-[0.68rem] leading-none" :class="statusFilter === 'progress' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#4B5563]'">{{ $countProgress }}</span>
                 </button>
 
                 <button
                     type="button"
                     @click="statusFilter = 'done'"
-                    :class="statusFilter === 'done' ? 'bg-[#0B5338] text-white border-[#0B5338]' : 'bg-white text-[#4B5563] border-black/[0.08] hover:border-[#0B5338]/30 hover:text-[#111827]'"
-                    class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[0.8rem] font-semibold transition-colors"
+                    :class="statusFilter === 'done' ? 'bg-[#0B5338] text-white border-[#0B5338] shadow-xs' : 'bg-white text-[#4B5563] border-black/[0.08] hover:border-[#0B5338]/30 hover:text-[#111827]'"
+                    class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.76rem] font-semibold transition-colors sm:px-3.5 sm:text-[0.8rem]"
                 >
                     <span>Selesai</span>
-                    <span class="font-mono-num rounded-full px-1.5 py-0.5 text-[0.7rem]" :class="statusFilter === 'done' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#4B5563]'">{{ $countDone }}</span>
+                    <span class="font-mono-num rounded-full px-1.5 py-0.5 text-[0.68rem] leading-none" :class="statusFilter === 'done' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#4B5563]'">{{ $countDone }}</span>
                 </button>
             </div>
         </div>
@@ -245,39 +257,47 @@
                             type="button"
                             @click="selectTicket({{ $ticket->id }})"
                             x-show="statusFilter === 'all' || statusFilter === '{{ $filterGroup }}'"
-                            :class="selectedId === {{ $ticket->id }} ? 'border-[#0B5338] ring-1 ring-[#0B5338]/20 shadow-sm' : 'border-black/[0.08] hover:border-black/20'"
-                            class="w-full rounded-2xl border bg-white p-5 text-left transition-all"
+                            :class="selectedId === {{ $ticket->id }} ? 'border-[#0B5338]/60 bg-[#FAFDFB] ring-2 ring-[#0B5338]/12 shadow-sm' : 'border-black/[0.07] bg-white hover:border-black/20 shadow-[0_2px_8px_rgba(0,0,0,0.025)]'"
+                            class="w-full rounded-2xl border p-4 text-left transition-all active:scale-[0.99] sm:p-5"
                         >
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-code rounded-md bg-[#EDF7F2] px-2.5 py-1 text-[0.74rem] font-semibold text-[#0B5338]">
-                                        #{{ $ticket->ticket_code }}
-                                    </span>
-                                    <span class="rounded-full px-2.5 py-0.5 text-[0.74rem] font-semibold {{ $ticket->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($ticket->status === 'rejected' ? 'bg-red-100 text-red-900' : 'bg-amber-100 text-amber-900') }}">
-                                        {{ $ticket->status_label }}
-                                    </span>
-                                </div>
-                                <span class="font-mono-num shrink-0 text-[0.9rem] font-bold {{ $ticket->pungli_delta > 0 ? 'text-[#D4351C]' : 'text-[#0B5338]' }}">
-                                    {{ $ticket->pungli_delta > 0 ? '+Rp ' . number_format($ticket->pungli_delta, 0, ',', '.') : 'Rp 0' }}
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-code inline-flex items-center gap-1.5 rounded-lg bg-[#EDF7F2] px-2.5 py-1 text-[0.72rem] font-semibold text-[#0B5338]">
+                                    #{{ $ticket->ticket_code }}
+                                </span>
+                                <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[0.7rem] font-semibold {{ $ticket->status === 'resolved' ? 'bg-emerald-100 text-emerald-900' : ($ticket->status === 'rejected' ? 'bg-red-100 text-red-900' : 'bg-amber-100 text-amber-900') }}">
+                                    {{ $ticket->status_label }}
                                 </span>
                             </div>
 
-                            <h2 class="mt-3 text-[1rem] leading-snug font-bold text-[#111827]">
+                            <h2 class="mt-2.5 line-clamp-2 text-[0.95rem] leading-snug font-bold text-[#111827] sm:text-[1rem]">
                                 @if ($ticket->city && ! str_contains(mb_strtolower($ticket->office_name), mb_strtolower($ticket->city)))
                                     {{ $ticket->office_name }} - {{ $ticket->city }}
                                 @else
                                     {{ $ticket->office_name }}
                                 @endif
                             </h2>
-                            <p class="mt-1 text-[0.82rem] text-[#6B7280]">
-                                {{ $ticket->service?->short_name ?? 'Layanan Publik' }} • {{ $ticket->created_at->translatedFormat('d M Y') }}
+                            <p class="mt-1 text-[0.78rem] text-[#6B7280]">
+                                {{ $ticket->service?->short_name ?? 'Layanan Publik' }} &middot; {{ $ticket->created_at->translatedFormat('d M Y') }}
                             </p>
+
+                            <div class="mt-3 flex items-center justify-between border-t border-black/[0.05] pt-2.5">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[0.72rem] font-medium text-[#6B7280]">Selisih:</span>
+                                    <span class="font-mono-num rounded-md px-2 py-0.5 text-[0.78rem] font-bold {{ $ticket->pungli_delta > 0 ? 'bg-red-50 text-[#D4351C]' : 'bg-emerald-50 text-[#0B5338]' }}">
+                                        {{ $ticket->pungli_delta > 0 ? '+Rp ' . number_format($ticket->pungli_delta, 0, ',', '.') : 'Rp 0' }}
+                                    </span>
+                                </div>
+                                <span class="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-[#0B5338]">
+                                    <span>Detail</span>
+                                    <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+                                </span>
+                            </div>
                         </button>
                     @endforeach
                 </div>
 
                 <!-- Right Column: Sticky Detail Pelacakan Panel -->
-                <aside class="lg:sticky lg:top-20 lg:col-span-5">
+                <aside id="ticket-detail-panel" class="scroll-mt-20 lg:sticky lg:top-20 lg:col-span-5">
                     <template x-if="selectedTicket">
                         <div class="rounded-2xl border border-black/[0.08] bg-white p-5 shadow-2xs sm:p-6 space-y-5">
                             <!-- Top Code & Masked Name -->

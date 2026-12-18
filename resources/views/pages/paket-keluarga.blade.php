@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
     <title>Panduan ke Loket untuk {{ $packet->recipient_name }} - SAKPINTU</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230B0C0C'/%3E%3Cpath d='M10 22V13a6 6 0 0 1 12 0v9' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='15' r='2.5' fill='%2300703C'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="{{ asset('images/sakpintu/logo-sakpintu.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         @keyframes familyWave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
@@ -14,7 +14,7 @@
         @media (prefers-reduced-motion: reduce) { .family-wave-bar { animation: none; transform: scaleY(0.7); } }
     </style>
 </head>
-<body class="min-h-dvh bg-[#FAFAF7] text-[#17191A]">
+<body class="min-h-dvh bg-[#F6F7F5] text-[#161B18]">
     @php
         $mapsUrl = ($packet->office_lat && $packet->office_lng)
             ? 'https://www.google.com/maps/dir/?api=1&destination='.$packet->office_lat.','.$packet->office_lng
@@ -29,80 +29,108 @@
             ttsUrl: @js(route('saka.tts')),
             pingUrl: @js(route('family.ping', ['token' => $packet->token])),
         })"
-        class="mx-auto flex min-h-dvh w-full max-w-xl flex-col px-5 pt-5 pb-10"
+        class="min-h-dvh w-full"
     >
-        <header class="flex items-center justify-between gap-3">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="SAKPINTU beranda">
-                <span class="flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] border-[#17191A] bg-white">
-                    <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M6 20V11a6 6 0 0 1 12 0v9" />
-                        <circle cx="12" cy="13.5" r="2.2" fill="#17191A" stroke="none" />
-                    </svg>
-                </span>
-                <span class="text-base font-semibold tracking-[0.02em]">SAKPINTU</span>
-            </a>
-            <div class="inline-flex rounded-xl border border-[#17191A]/15 bg-white p-1" role="group" aria-label="Pilih bahasa suara">
-                @foreach ($scripts as $code => $script)
-                    <button
-                        type="button"
-                        @click="setLanguage('{{ $code }}')"
-                        :aria-pressed="language === '{{ $code }}' ? 'true' : 'false'"
-                        class="min-h-[44px] min-w-[64px] rounded-lg px-3 text-[0.9375rem] font-semibold transition-colors"
-                        :class="language === '{{ $code }}' ? 'bg-[#17191A] text-white' : 'text-[#17191A] hover:bg-[#F2F1EC]'"
-                    >{{ $script['short'] }}</button>
-                @endforeach
+        <!-- Clean Official Top Navbar (Consistent with SAKPINTU Branding) -->
+        <header class="sticky top-0 z-40 border-b border-black/[0.07] bg-white/95 backdrop-blur-md">
+            <div class="mx-auto flex h-16 max-w-2xl items-center justify-between gap-3 px-4 sm:px-6">
+                <a href="{{ auth()->check() ? route('portal.warga') : route('home') }}" class="flex min-w-0 items-center gap-2.5" aria-label="Kembali ke SAKPINTU">
+                    <img
+                        src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
+                        alt="Logo SAKPINTU"
+                        class="h-8 w-8 shrink-0 rounded-lg object-contain"
+                    >
+                    <div class="min-w-0 leading-tight">
+                        <span class="block text-[0.9375rem] font-bold tracking-[0.02em] text-[#111827]">SAKPINTU</span>
+                        <span class="block text-[0.68rem] font-semibold text-[#006636]">Mode Lansia · Tanpa Login</span>
+                    </div>
+                </a>
+
+                <div class="inline-flex shrink-0 rounded-xl border border-[#DCE7E1] bg-[#F7FAF8] p-1" role="group" aria-label="Pilih bahasa suara">
+                    @foreach ($scripts as $code => $script)
+                        <button
+                            type="button"
+                            @click="setLanguage('{{ $code }}')"
+                            :aria-pressed="language === '{{ $code }}' ? 'true' : 'false'"
+                            class="min-h-[38px] rounded-lg px-2.5 text-[0.82rem] font-bold transition-all sm:px-3.5 sm:text-[0.875rem]"
+                            :class="language === '{{ $code }}' ? 'bg-[#006636] text-white shadow-xs' : 'text-[#4B5563] hover:text-[#111827]'"
+                        >{{ $script['short'] }}</button>
+                    @endforeach
+                </div>
             </div>
         </header>
 
-        <main class="mt-7 flex-1 space-y-5">
-            <section aria-labelledby="family-title">
-                <p class="text-[1.0625rem] font-medium text-[#005A30]">Panduan untuk {{ $packet->recipient_name }}</p>
-                <h1 id="family-title" class="mt-1 text-[2rem] leading-[1.15] font-semibold tracking-[-0.02em]">{{ $packet->service_title }}</h1>
-                <p class="mt-3 text-[1.125rem] leading-relaxed text-[#4F5659]">
-                    Dikirim oleh {{ $packet->creator_name }}. Tujuan: <strong class="font-semibold text-[#17191A]">{{ $packet->office_name }}</strong>.
-                </p>
+        <main class="mx-auto w-full max-w-2xl flex-1 space-y-5 px-4 pt-6 pb-14 sm:px-6">
+            <!-- Hero Summary Card -->
+            <section aria-labelledby="family-title" class="rounded-3xl border border-black/[0.07] bg-white p-5 shadow-[0_4px_20px_rgba(15,76,58,0.05)] sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EDF7F2] px-3 py-1 text-[0.82rem] font-bold text-[#006636]">
+                        <i data-lucide="heart-handshake" class="h-4 w-4"></i>
+                        <span>Untuk {{ $packet->recipient_name }}</span>
+                    </span>
+                    <span class="text-[0.82rem] font-medium text-[#6B7280]">Dari {{ $packet->creator_name }}</span>
+                </div>
+
+                <h1 id="family-title" class="mt-3.5 text-[1.65rem] leading-[1.18] font-bold tracking-[-0.02em] text-[#111827] sm:text-[2.1rem]">
+                    {{ $packet->service_title }}
+                </h1>
+
+                <div class="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#00703C]/15 bg-[#F4FAF6] px-4 py-3 text-[0.98rem] text-[#161B18]">
+                    <i data-lucide="map-pin" class="mt-0.5 h-5 w-5 shrink-0 text-[#006636]"></i>
+                    <div>
+                        <span class="block text-[0.76rem] font-semibold text-[#59635E]">Lokasi Tujuan</span>
+                        <strong class="font-bold text-[#111827]">{{ $packet->office_name }}</strong>
+                    </div>
+                </div>
             </section>
 
-            <!-- Saka voice card -->
-            <section class="rounded-2xl border-2 border-[#00703C] bg-white p-5" aria-labelledby="voice-title" data-ai-guide="family-voice-card">
-                <div class="flex items-center justify-between gap-3">
-                    <div>
-                        <h2 id="voice-title" class="text-[1.125rem] font-semibold">Suara Saka</h2>
-                        <p class="text-[1rem] text-[#4F5659]" x-text="speaking ? 'Sedang dibacakan' : 'Tekan tombol hijau untuk mendengarkan'"></p>
+            <!-- Saka Voice Card (Elevated Editorial Emerald Design) -->
+            <section class="overflow-hidden rounded-3xl border border-[#00703C]/25 bg-white shadow-[0_10px_28px_-12px_rgba(11,83,56,0.18)]" aria-labelledby="voice-title" data-ai-guide="family-voice-card">
+                <div class="warga-hero-banner-bg flex items-center justify-between gap-3 px-5 py-4 text-white sm:px-6">
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white ring-1 ring-white/25">
+                            <i data-lucide="headphones" class="h-5 w-5"></i>
+                        </span>
+                        <div>
+                            <h2 id="voice-title" class="text-[1.0625rem] font-bold text-white">Pemandu Suara Saka</h2>
+                            <p class="text-[0.84rem] text-white/80" x-text="speaking ? 'Sedang membacakan panduan...' : 'Tekan tombol di bawah untuk mendengarkan'"></p>
+                        </div>
                     </div>
-                    <div class="flex h-9 items-end gap-1" aria-hidden="true" x-show="speaking" x-cloak>
-                        <span class="family-wave-bar h-7 w-1.5 rounded bg-[#00703C]" style="animation-delay:0ms"></span>
-                        <span class="family-wave-bar h-9 w-1.5 rounded bg-[#00703C]" style="animation-delay:120ms"></span>
-                        <span class="family-wave-bar h-5 w-1.5 rounded bg-[#00703C]" style="animation-delay:240ms"></span>
-                        <span class="family-wave-bar h-8 w-1.5 rounded bg-[#00703C]" style="animation-delay:360ms"></span>
+                    <div class="flex h-8 items-end gap-1" aria-hidden="true" x-show="speaking" x-cloak>
+                        <span class="family-wave-bar h-6 w-1.5 rounded bg-[#A7F3D0]" style="animation-delay:0ms"></span>
+                        <span class="family-wave-bar h-8 w-1.5 rounded bg-[#A7F3D0]" style="animation-delay:120ms"></span>
+                        <span class="family-wave-bar h-4 w-1.5 rounded bg-[#A7F3D0]" style="animation-delay:240ms"></span>
+                        <span class="family-wave-bar h-7 w-1.5 rounded bg-[#A7F3D0]" style="animation-delay:360ms"></span>
                     </div>
                 </div>
 
-                <p class="mt-4 text-[1.25rem] leading-relaxed font-semibold" x-text="current.greeting"></p>
-                <p class="mt-2 text-[1.0625rem] leading-relaxed text-[#4F5659]" x-text="current.detail"></p>
+                <div class="p-5 sm:p-6">
+                    <p class="text-[1.2rem] leading-relaxed font-bold text-[#111827] sm:text-[1.3rem]" x-text="current.greeting"></p>
+                    <p class="mt-2.5 text-[1.02rem] leading-relaxed text-[#4B5563]" x-text="current.detail"></p>
 
-                <button
-                    type="button"
-                    @click="toggleSpeech()"
-                    class="btn-gov mt-5 min-h-[60px] w-full px-5 text-[1.125rem]"
-                >
-                    <i data-lucide="headphones" class="h-5 w-5" aria-hidden="true"></i>
-                    <span x-text="speaking ? 'Hentikan suara' : 'Dengarkan suara Saka'"></span>
-                </button>
-                <p class="mt-3 text-[0.9375rem] leading-snug text-[#6E767A]">
-                    Suara dibacakan mesin berbahasa Indonesia, jadi logat daerah mungkin belum sempurna. Teks di atas tetap bisa dibaca.
-                </p>
+                    <button
+                        type="button"
+                        @click="toggleSpeech()"
+                        class="btn-gov mt-5 min-h-[56px] w-full !rounded-2xl px-5 text-[1.0625rem] font-bold shadow-md"
+                    >
+                        <i data-lucide="volume-2" class="h-5 w-5" aria-hidden="true"></i>
+                        <span x-text="speaking ? 'Hentikan Suara Saka' : 'Dengarkan Suara Saka'"></span>
+                    </button>
+                    <p class="mt-3 text-center text-[0.82rem] leading-snug text-[#6B7280]">
+                        Suara dibacakan otomatis. Teks besar di atas tetap bisa dibaca langsung atau ditunjukkan ke petugas loket.
+                    </p>
+                </div>
             </section>
 
             <!-- Checklist -->
             @if (! empty($packet->checklist_items))
-                <section aria-labelledby="bawa-title" class="rounded-2xl border border-[#17191A]/10 bg-white p-5">
-                    <h2 id="bawa-title" class="text-[1.125rem] font-semibold">Yang perlu dibawa</h2>
-                    <ul class="mt-3 space-y-3">
+                <section aria-labelledby="bawa-title" class="rounded-3xl border border-black/[0.07] bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] sm:p-6">
+                    <h2 id="bawa-title" class="text-[1.125rem] font-bold text-[#111827]">Berkas yang Perlu Dibawa</h2>
+                    <ul class="mt-3.5 space-y-2.5">
                         @foreach ($packet->checklist_items as $idx => $item)
                             <li>
-                                <label class="flex min-h-[48px] cursor-pointer items-start gap-3 text-[1.0625rem] leading-snug">
-                                    <input type="checkbox" class="mt-1 h-6 w-6 shrink-0 accent-[#00703C]" x-model="checked" value="{{ $idx }}">
+                                <label class="flex min-h-[52px] cursor-pointer items-center gap-3.5 rounded-2xl border border-black/[0.06] bg-[#FAFAF7] px-4 py-3 text-[1.02rem] leading-snug font-medium text-[#111827] transition-colors has-[:checked]:border-[#00703C]/30 has-[:checked]:bg-[#EDF7F2]">
+                                    <input type="checkbox" class="h-6 w-6 shrink-0 rounded accent-[#006636]" x-model="checked" value="{{ $idx }}">
                                     <span>{{ $item }}</span>
                                 </label>
                             </li>

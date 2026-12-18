@@ -1326,7 +1326,7 @@ export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, sc
 }
 
 /**
- * Lightweight Sculpted Ambient Traffic Car (Aerodynamic Fastback Profile — ZERO boxes, 10x lighter for 60fps Mobile!).
+ * Lightweight Sculpted Ambient Traffic Car (Aerodynamic Fastback Profile - ZERO boxes, 10x lighter for 60fps Mobile!).
  */
 let _sharedTrafficBodyGeo = null;
 let _sharedTrafficCabinGeo = null;
@@ -1969,7 +1969,7 @@ export class Sakpintu3DDiorama {
             }
         });
 
-        // 6. Sunlit Glass Skyline Towers (Textured reflective towers — NO flat dull gray slabs!)
+        // 6. Sunlit Glass Skyline Towers (Textured reflective towers - NO flat dull gray slabs!)
         const skylineCoords = [
             [-78, -94, 16, 46, 16], [-48, -110, 18, 58, 18], [-16, -122, 16, 42, 16],
             [18, -118, 17, 52, 17], [52, -106, 18, 64, 18], [82, -90, 16, 44, 16],

@@ -1,14 +1,10 @@
-{{-- Section 4: Civic Quest — Dark Forest Stage + Focused Simulation Theater Modal --}}
+{{-- Section 4: Civic Quest - Dark Forest Stage + Focused Simulation Theater Modal --}}
 <section id="civic-quest" class="bg-[#FAFAF7]" aria-labelledby="cq-heading">
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div class="civic-stage">
             <div class="relative z-10 grid grid-cols-1 items-stretch lg:grid-cols-12">
                 {{-- LEFT (6 cols): Editorial Copy & Primary CTA --}}
                 <div class="flex flex-col justify-center p-7 sm:p-10 lg:col-span-6 lg:py-12 lg:pr-8 lg:pl-12">
-                    <p class="mb-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#8CD9BC]">
-                        Civic Quest · Simulasi Keputusan
-                    </p>
-
                     <h2 id="cq-heading" class="stage-heading mb-4">
                         Latih keputusan sebelum menghadapi loket nyata
                     </h2>
