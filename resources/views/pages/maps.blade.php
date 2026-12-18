@@ -20,32 +20,35 @@
             ['label' => 'SKCK', 'q' => 'buat skck', 'service' => 'skck', 'icon' => 'skck'],
             ['label' => 'NIB UMKM', 'q' => 'nib umkm', 'service' => 'nib', 'icon' => 'nib'],
         ];
+        $mapsBootstrapConfig = [
+            'cities' => $cities,
+            'cityCenters' => $cityCenters,
+            'initialCity' => $initialCity ?? 'Semarang',
+            'initialQuery' => $initialQuery,
+            'initialOffices' => $initialOffices,
+            'allOffices' => $allOfficesCatalog ?? $initialOffices,
+            'initialAlerts' => $initialAlerts ?? [],
+            'googlePlacesConfigured' => (bool) ($googlePlacesConfigured ?? false),
+            'goalChips' => array_map(fn ($s) => ['label' => $s['label'], 'q' => $s['q'], 'service' => $s['service']], $popularServices),
+            'searchUrl' => route('maps.search'),
+            'livePlaceUrlBase' => url('/api/peta/office'),
+            'pulseUrl' => route('loket.pulse.store'),
+            'diagnoseUrl' => route('diagnose'),
+            'officePhotos' => [
+                'mpp' => asset('images/offices/mpp.jpg'),
+                'satpas' => asset('images/offices/satpas.jpg'),
+                'dukcapil' => asset('images/offices/dukcapil.jpg'),
+                'polsek' => asset('images/offices/polsek.jpg'),
+                'imigrasi' => asset('images/offices/imigrasi.jpg'),
+                'klinik_sim' => asset('images/offices/klinik.jpg'),
+            ],
+        ];
     @endphp
 
+    <script type="application/json" id="sakpintu-maps-bootstrap">@json($mapsBootstrapConfig)</script>
+
     <div
-        x-data="sakpintuMaps({
-            cities: @js($cities),
-            cityCenters: @js($cityCenters),
-            initialCity: @js($initialCity ?? 'Semarang'),
-            initialQuery: @js($initialQuery),
-            initialOffices: @js($initialOffices),
-            allOffices: @js($allOfficesCatalog ?? $initialOffices),
-            initialAlerts: @js($initialAlerts ?? []),
-            googlePlacesConfigured: @js((bool) ($googlePlacesConfigured ?? false)),
-            goalChips: @js(array_map(fn ($s) => ['label' => $s['label'], 'q' => $s['q'], 'service' => $s['service']], $popularServices)),
-            searchUrl: '{{ route('maps.search') }}',
-            livePlaceUrlBase: '{{ url('/api/peta/office') }}',
-            pulseUrl: '{{ route('loket.pulse.store') }}',
-            diagnoseUrl: '{{ route('diagnose') }}',
-            officePhotos: {
-                mpp: '{{ asset('images/offices/mpp.jpg') }}',
-                satpas: '{{ asset('images/offices/satpas.jpg') }}',
-                dukcapil: '{{ asset('images/offices/dukcapil.jpg') }}',
-                polsek: '{{ asset('images/offices/polsek.jpg') }}',
-                imigrasi: '{{ asset('images/offices/imigrasi.jpg') }}',
-                klinik_sim: '{{ asset('images/offices/klinik.jpg') }}',
-            },
-        })"
+        x-data="sakpintuMaps()"
         x-ref="mapViewport"
         @keydown.escape.window="detailModalOpen = false; mobileMenuOpen = false; notifOpen = false; layerMenuOpen = false; legendOpen = false"
         @keydown.window="if (($event.metaKey || $event.ctrlKey) && $event.key.toLowerCase() === 'k') { $event.preventDefault(); focusSearchBox(); }"
@@ -2057,6 +2060,10 @@
 <script>
     document.addEventListener('alpine:init', () => {
         Alpine.data('sakpintuMaps', (config) => {
+            if (!config) {
+                const el = document.getElementById('sakpintu-maps-bootstrap');
+                config = el ? JSON.parse(el.textContent || '{}') : {};
+            }
             let map = null;
             let streetLayer = null;
             let satelliteLayer = null;
