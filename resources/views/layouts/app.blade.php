@@ -30,6 +30,7 @@
     @endphp
 
     @unless ($isFullBleedMap)
+    <x-system-announcement-banner />
     <!-- Top Navigation Bar -->
     <header
         x-data="{ scrolled: false }"
@@ -322,7 +323,9 @@
                         <x-bento-icon name="login" size="md" />
                         <div>
                             <p class="text-[0.875rem] font-bold">Masuk Portal Warga / Admin</p>
-                            <p class="text-[0.72rem] text-white/75">Pilih role demo (Warga, CS, Polisi, Pemda, Admin)</p>
+                            <p class="text-[0.72rem] text-white/75">
+                                {{ \App\Services\DemoDataResetService::isDemoStaffMode() ? 'Akses cepat demo juri (Warga, CS, Polisi, Pemda, Admin)' : 'Masuk ke akun warga, CS, atau instansi pengawas' }}
+                            </p>
                         </div>
                     </a>
                 @endauth

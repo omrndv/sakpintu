@@ -4,15 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="robots" content="noindex, nofollow">
     <title>Masuk - SAKPINTU</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230B5338'/%3E%3Cpath d='M10 22V13a6 6 0 0 1 12 0v9' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='15' r='2.5' fill='%23E8F5EF'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="{{ asset('images/sakpintu/logo-sakpintu.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="h-dvh max-h-dvh overflow-hidden bg-[#EDF7F2] text-[#111827] antialiased selection:bg-[#0E6245] selection:text-white lg:h-auto lg:max-h-none lg:min-h-dvh lg:overflow-visible">
+<body class="min-h-dvh overflow-x-hidden bg-[#EDF7F2] text-[#111827] antialiased selection:bg-[#0E6245] selection:text-white">
     @php
         $openGoogleModalInitially = request()->boolean('google_modal') || $errors->has('google_name') || $errors->has('google_email');
         $googleOAuthReady = (bool) ($googleOAuthConfigured ?? false);
         $demoAllowed = (bool) config('sakpintu.demo_login', false);
+        $demoStaffAllowed = \App\Services\DemoDataResetService::isDemoStaffMode();
     @endphp
 
     <div
@@ -26,11 +28,11 @@
         }"
         @resize.window="isMobile = window.innerWidth < 1024"
         @keydown.escape.window="googleModalOpen = false; demoMenuOpen = false"
-        class="relative flex h-dvh max-h-dvh w-full flex-col justify-between overflow-hidden lg:h-auto lg:max-h-none lg:min-h-dvh lg:flex-row lg:items-center lg:justify-center lg:overflow-visible lg:p-6 xl:p-10"
+        class="relative flex min-h-dvh w-full flex-col justify-between lg:flex-row lg:items-center lg:justify-center lg:p-6 xl:p-10"
         style="background: radial-gradient(circle at 12% 14%, #F6FCF9 0%, #EDF7F2 50%, #E1F2EA 100%);"
     >
-        <!-- Main Split-Screen Card (Desktop) / Single-Viewport Hero + White Sheet (Mobile) -->
-        <div class="relative flex h-full max-h-full w-full flex-col justify-between overflow-hidden bg-white lg:grid lg:h-auto lg:max-h-none lg:max-w-[1160px] lg:grid-cols-[1.16fr_1fr] lg:rounded-3xl lg:border lg:border-[#0B5338]/10 lg:shadow-[0_28px_70px_-24px_rgba(11,83,56,0.18)]">
+        <!-- Main Split-Screen Card (Desktop) / Hero + White Sheet (Mobile) -->
+        <div class="relative flex min-h-dvh w-full flex-col justify-between bg-white lg:grid lg:min-h-0 lg:max-w-[1160px] lg:grid-cols-[1.16fr_1fr] lg:overflow-hidden lg:rounded-3xl lg:border lg:border-[#0B5338]/10 lg:shadow-[0_28px_70px_-24px_rgba(11,83,56,0.18)]">
 
             <!-- ================================================================= -->
             <!-- LEFT COLUMN (Desktop) / COMPACT ~22% HEADER (Mobile)              -->
@@ -226,65 +228,13 @@
                 class="relative z-20 -mt-5 flex min-h-0 flex-1 flex-col justify-between rounded-t-[28px] bg-white px-5 pt-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_-10px_rgba(11,83,56,0.12)] sm:px-8 sm:pt-5 sm:pb-5 lg:mt-0 lg:flex-none lg:rounded-none lg:px-10 lg:py-8 lg:shadow-none xl:px-12"
             >
 
-                <!-- Top-Right Pill: Mode Demo Cepat Instansi -->
+                <!-- Top-Right Mode Badge (if Demo Jury Mode is active) -->
                 <div class="relative mx-auto flex w-full max-w-[360px] justify-end">
-                    @if ($demoAllowed)
-                        <div class="relative">
-                            <button
-                                type="button"
-                                @click="demoMenuOpen = !demoMenuOpen"
-                                :aria-expanded="demoMenuOpen.toString()"
-                                class="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-amber-200/90 bg-[#FFFBEB] px-2.5 py-1 text-[0.68rem] font-semibold text-[#78350F] shadow-2xs transition-colors hover:border-amber-300 hover:bg-amber-50 lg:min-h-[34px] lg:border-[#0E6245]/15 lg:bg-[#F4FAF7] lg:px-3 lg:py-1.5 lg:text-[0.72rem] lg:text-[#1F2937] lg:hover:border-[#0E6245]/35 lg:hover:bg-[#E8F5EF]"
-                            >
-                                <!-- Lightning icon (SVG) -->
-                                <svg class="h-3.5 w-3.5 shrink-0 text-[#D97706]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/>
-                                </svg>
-                                <span>Mode Demo Cepat Instansi</span>
-                                <!-- Info (i) icon -->
-                                <svg class="h-3.5 w-3.5 shrink-0 text-[#6B7280]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="10"/>
-                                    <path d="M12 16v-4"/>
-                                    <path d="M12 8h.01"/>
-                                </svg>
-                            </button>
-
-                            <!-- Interactive Quick Demo Popover -->
-                            <div
-                                x-show="demoMenuOpen"
-                                x-cloak
-                                x-transition.opacity.duration.150ms
-                                @click.outside="demoMenuOpen = false"
-                                class="absolute right-0 z-30 mt-2 w-72 rounded-2xl border border-[#0B5338]/15 bg-white p-3.5 shadow-[0_18px_40px_-14px_rgba(11,83,56,0.22)]"
-                            >
-                                <div class="flex items-start justify-between gap-2 border-b border-gray-100 pb-2.5">
-                                    <div>
-                                        <p class="text-[0.78rem] font-bold text-[#0F172A]">Akses Demo Cepat Instansi</p>
-                                        <p class="mt-0.5 text-[0.68rem] text-[#6B7280]">Pilih peran untuk pengujian langsung tanpa kata sandi.</p>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        @click="demoMenuOpen = false"
-                                        aria-label="Tutup panel demo"
-                                        class="inline-flex h-6 w-6 items-center justify-center rounded-md text-[#6B7280] hover:bg-gray-100 hover:text-[#111827]"
-                                    >
-                                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-                                        </svg>
-                                    </button>
-                                </div>
-
-                                <div class="mt-3">
-                                    <form action="{{ route('login.demo') }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="role" value="citizen">
-                                        <button type="submit" class="w-full rounded-xl bg-[#0B5338] px-3 py-2 text-[0.76rem] font-semibold text-white transition-colors hover:bg-[#0E6245]">
-                                            Masuk Demo Warga
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
+                    @if ($demoStaffAllowed)
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5E1] bg-[#F2F7F4] px-3 py-1 text-[0.72rem] font-bold text-[#0F4C3A]">
+                            <span class="h-1.5 w-1.5 rounded-full bg-[#18755A]"></span>
+                            <span>Mode Demo Penjurian</span>
+                        </span>
                     @endif
                 </div>
 
@@ -460,6 +410,55 @@
                             Daftar Sekarang
                         </a>
                     </p>
+
+                    @if ($demoAllowed)
+                        <!-- Akses Cepat Demo Juri -->
+                        <div class="mt-4 rounded-2xl border border-[#DCE5E1] bg-[#FAFAF7] p-3.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-[0.75rem] font-extrabold tracking-wide text-[#0F4C3A] uppercase">
+                                    {{ $demoStaffAllowed ? 'Akses Cepat Demo Juri' : 'Akses Cepat Demo Warga' }}
+                                </p>
+                                <span class="rounded-full bg-[#EDF7F2] px-2 py-0.5 text-[0.7rem] font-bold text-[#0F4C3A]">
+                                    Simulasi
+                                </span>
+                            </div>
+
+                            @php
+                                $juryRoles = $demoStaffAllowed
+                                    ? [
+                                        ['key' => 'citizen', 'label' => 'Warga'],
+                                        ['key' => 'cs', 'label' => 'CS / Moderator'],
+                                        ['key' => 'polisi', 'label' => 'Polisi (Propam)'],
+                                        ['key' => 'pemda', 'label' => 'Admin Pemda'],
+                                        ['key' => 'super_admin', 'label' => 'Super Admin'],
+                                    ]
+                                    : [
+                                        ['key' => 'citizen', 'label' => 'Masuk Demo Warga'],
+                                    ];
+                            @endphp
+
+                            <div class="mt-2.5 grid {{ $demoStaffAllowed ? 'grid-cols-2' : 'grid-cols-1' }} gap-2">
+                                @foreach ($juryRoles as $idx => $jr)
+                                    <form action="{{ route('login.demo') }}" method="POST" class="{{ $demoStaffAllowed && $idx === 4 ? 'col-span-2' : '' }}">
+                                        @csrf
+                                        <input type="hidden" name="role" value="{{ $jr['key'] }}">
+                                        <button
+                                            type="submit"
+                                            class="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#DCE5E1] bg-white px-3 py-2 text-[0.78rem] font-bold text-[#0F4C3A] transition-colors hover:border-[#0F4C3A]/40 hover:bg-[#EDF7F2] active:scale-[0.99]"
+                                        >
+                                            {{ $jr['label'] }}
+                                        </button>
+                                    </form>
+                                @endforeach
+                            </div>
+
+                            @if ($demoStaffAllowed)
+                                <p class="mt-2.5 text-[0.72rem] leading-relaxed text-[#59635E]">
+                                    Mode Demo Penjurian — Seluruh data adalah simulasi. Login cepat staff diaktifkan khusus untuk evaluasi dan dapat dimatikan via <code class="rounded bg-[#EDF7F2] px-1 py-0.5 font-mono text-[0.68rem] text-[#0F4C3A]">SAK_DEMO_STAFF_LOGIN=false</code> saat produksi instansi.
+                                </p>
+                            @endif
+                        </div>
+                    @endif
                 </div>
 
                 <!-- Bottom Divider & Back to Home Link (Always Visible Inside Viewport) -->

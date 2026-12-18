@@ -3,6 +3,7 @@ import { registerSakaAssistant } from './ai-guide/sakaController';
 import { registerEducationCenter } from './edukasi';
 import {
     createIcons,
+    Activity,
     AlertCircle,
     AlertTriangle,
     ArrowLeft,
@@ -19,6 +20,7 @@ import {
     Calendar,
     Car,
     Check,
+    CheckCircle,
     CheckCircle2,
     ChevronDown,
     ChevronLeft,
@@ -28,21 +30,27 @@ import {
     Clock,
     Compass,
     Copy,
+    Cpu,
     Crop,
     Crosshair,
+    Database,
     Download,
     ExternalLink,
     Eye,
     FileCheck,
     FileSearch,
+    FileSliders,
+    FileSpreadsheet,
     FileText,
     FileWarning,
+    Filter,
     Footprints,
     GitBranch,
     Globe,
     GraduationCap,
     Grid,
     Grid2x2,
+    HardDrive,
     Headphones,
     HeartHandshake,
     HeartPulse,
@@ -50,17 +58,21 @@ import {
     Home,
     IdCard,
     Image,
+    Inbox,
     Info,
     Keyboard,
     Landmark,
     Layers,
     LayoutDashboard,
+    LayoutGrid,
     ListChecks,
+    ListFilter,
     Lock,
     LogIn,
     LogOut,
     Map,
     MapPin,
+    MapPinned,
     Maximize2,
     Menu,
     MessageCircle,
@@ -72,18 +84,21 @@ import {
     PanelLeftClose,
     PanelLeftOpen,
     Pause,
+    Pencil,
     Phone,
     Play,
     Plus,
     Printer,
     Receipt,
     RotateCcw,
+    RotateCw,
     Route,
     Scale,
     ScanEye,
     ScanLine,
     Search,
     Send,
+    Settings,
     Shield,
     ShieldAlert,
     ShieldCheck,
@@ -91,19 +106,24 @@ import {
     Sparkles,
     Star,
     Store,
+    Table2,
     Ticket,
+    Trash2,
     UploadCloud,
     User,
+    UserPlus,
     Users,
     Volume2,
     Wallet,
     WifiOff,
     X,
+    XCircle,
 } from 'lucide';
 
 window.Alpine = Alpine;
 
 const iconSet = {
+    Activity,
     AlertCircle,
     AlertTriangle,
     ArrowLeft,
@@ -120,6 +140,7 @@ const iconSet = {
     Calendar,
     Car,
     Check,
+    CheckCircle,
     CheckCircle2,
     ChevronDown,
     ChevronLeft,
@@ -129,21 +150,27 @@ const iconSet = {
     Clock,
     Compass,
     Copy,
+    Cpu,
     Crop,
     Crosshair,
+    Database,
     Download,
     ExternalLink,
     Eye,
     FileCheck,
     FileSearch,
+    FileSliders,
+    FileSpreadsheet,
     FileText,
     FileWarning,
+    Filter,
     Footprints,
     GitBranch,
     Globe,
     GraduationCap,
     Grid,
     Grid2x2,
+    HardDrive,
     Headphones,
     HeartHandshake,
     HeartPulse,
@@ -151,17 +178,21 @@ const iconSet = {
     Home,
     IdCard,
     Image,
+    Inbox,
     Info,
     Keyboard,
     Landmark,
     Layers,
     LayoutDashboard,
+    LayoutGrid,
     ListChecks,
+    ListFilter,
     Lock,
     LogIn,
     LogOut,
     Map,
     MapPin,
+    MapPinned,
     Maximize2,
     Menu,
     MessageCircle,
@@ -173,18 +204,21 @@ const iconSet = {
     PanelLeftClose,
     PanelLeftOpen,
     Pause,
+    Pencil,
     Phone,
     Play,
     Plus,
     Printer,
     Receipt,
     RotateCcw,
+    RotateCw,
     Route,
     Scale,
     ScanEye,
     ScanLine,
     Search,
     Send,
+    Settings,
     Shield,
     ShieldAlert,
     ShieldCheck,
@@ -192,17 +226,46 @@ const iconSet = {
     Sparkles,
     Star,
     Store,
+    Table2,
     Ticket,
+    Trash2,
     UploadCloud,
     User,
+    UserPlus,
     Users,
     Volume2,
     Wallet,
     WifiOff,
     X,
+    XCircle,
 };
 
-window.refreshLucideIcons = () => createIcons({ icons: iconSet });
+let lucideRaf = null;
+window.refreshLucideIcons = () => {
+    if (lucideRaf) cancelAnimationFrame(lucideRaf);
+    lucideRaf = requestAnimationFrame(() => {
+        createIcons({ icons: iconSet });
+        lucideRaf = null;
+    });
+};
+
+if (typeof window !== 'undefined' && typeof MutationObserver !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+        const observer = new MutationObserver((mutations) => {
+            for (const m of mutations) {
+                if (m.addedNodes && m.addedNodes.length > 0) {
+                    for (const node of m.addedNodes) {
+                        if (node.nodeType === 1 && (node.hasAttribute?.('data-lucide') || node.querySelector?.('[data-lucide]'))) {
+                            window.refreshLucideIcons();
+                            return;
+                        }
+                    }
+                }
+            }
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+    });
+}
 
 window.sakpintuGo = (url) => {
     if (!url) return;

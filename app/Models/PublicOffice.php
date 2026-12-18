@@ -32,6 +32,8 @@ class PublicOffice extends Model
         'clean_rate',
         'reports_count',
         'pungli_note',
+        'is_active',
+        'manual_score_reason',
     ];
 
     protected function casts(): array
@@ -42,6 +44,7 @@ class PublicOffice extends Model
             'longitude' => 'float',
             'clean_rate' => 'integer',
             'reports_count' => 'integer',
+            'is_active' => 'boolean',
             'verified_at' => 'datetime',
         ];
     }

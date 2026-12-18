@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CitizenPortalController extends Controller
@@ -101,6 +102,10 @@ class CitizenPortalController extends Controller
      */
     public function storePublicTicket(Request $request): RedirectResponse
     {
+        if (\App\Models\SystemSetting::getValue('allow_public_reports', '1') !== '1') {
+            return back()->withErrors(['report' => 'Penerimaan laporan anonim publik sedang dinonaktifkan sementara oleh Administrator.']);
+        }
+
         $ticket = $this->createTicket($request);
 
         return redirect()
@@ -165,7 +170,7 @@ class CitizenPortalController extends Controller
     /**
      * Serve private ticket evidence only to the ticket owner, CS/Super Admin, or the assigned agency.
      */
-    public function showEvidence(PungliTicket $ticket): StreamedResponse
+    public function showEvidence(PungliTicket $ticket): StreamedResponse|BinaryFileResponse
     {
         $user = auth()->user();
         abort_unless($user, 403, 'Masuk terlebih dahulu untuk melihat lampiran bukti.');
@@ -179,6 +184,13 @@ class CitizenPortalController extends Controller
 
         abort_unless($canView, 403, 'Anda tidak berwenang mengakses lampiran tiket ini.');
         abort_unless($ticket->evidence_path, 404);
+
+        if (str_starts_with($ticket->evidence_path, 'demo-assets/') && ! str_contains($ticket->evidence_path, '..')) {
+            $demoFile = public_path($ticket->evidence_path);
+            if (is_file($demoFile)) {
+                return response()->file($demoFile);
+            }
+        }
 
         if (Storage::disk('local')->exists($ticket->evidence_path)) {
             return Storage::disk('local')->response($ticket->evidence_path);

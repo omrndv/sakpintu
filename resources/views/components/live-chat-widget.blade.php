@@ -1,7 +1,9 @@
 @php
     $isMapsPage = request()->routeIs('maps', 'portal.warga.maps') || request()->is('peta*');
+    $chatWidgetEnabled = \App\Models\SystemSetting::getValue('enable_live_chat_widget', '1') === '1';
 @endphp
 
+@if ($chatWidgetEnabled)
 <!-- Unified Bottom-Right Widget: Saka (Asisten AI & Suara) + Live Chat Agen CS -->
 <div
     x-data="sakaLiveAssistant({
@@ -489,3 +491,4 @@
         </form>
     </div>
 </div>
+@endif

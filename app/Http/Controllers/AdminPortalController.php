@@ -3,11 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Enums\UserRole;
+use App\Models\AdminAuditLog;
 use App\Models\ChatMessage;
 use App\Models\ChatSession;
 use App\Models\PublicOffice;
 use App\Models\PungliTicket;
+use App\Models\RuleSuggestion;
+use App\Models\TransparencyReport;
 use App\Models\User;
+use App\Services\DemoDataResetService;
 use App\Services\LoketTelemetryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -42,14 +46,74 @@ class AdminPortalController extends Controller
         })->values();
     }
 
+    public function buildSharedContext(User $user): array
+    {
+        return $this->sharedAdminContext($user);
+    }
+
     private function sharedAdminContext(User $user): array
     {
+        $waitingChats = ($user->isCs() || $user->isSuperAdmin())
+            ? ChatSession::where('status', 'waiting_cs')->latest('updated_at')->take(4)->get()
+            : collect();
+
+        $actionableTicketsQuery = $this->ticketQueryForUser($user);
+        if ($user->isAgency()) {
+            $actionableTicketsQuery->whereIn('status', ['verified_cs', 'assigned_agency', 'in_progress']);
+        } else {
+            $actionableTicketsQuery->where('status', 'submitted');
+        }
+        $actionableTickets = $actionableTicketsQuery->take(5)->get();
+
+        $notifications = [];
+
+        foreach ($waitingChats as $session) {
+            $notifications[] = [
+                'id' => 'chat-' . $session->id,
+                'type' => 'chat',
+                'title' => 'Antrean Live Chat: ' . ($session->visitor_name ?: 'Warga'),
+                'body' => 'Menunggu agen CS untuk mengambil alih percakapan.',
+                'time' => $session->updated_at?->diffForHumans() ?? 'Baru saja',
+                'href' => route('admin.chat'),
+                'badge' => 'Live Chat',
+            ];
+        }
+
+        foreach ($actionableTickets as $tk) {
+            $deltaText = $tk->pungli_delta > 0
+                ? '+Rp ' . number_format((int) $tk->pungli_delta, 0, ',', '.')
+                : 'Tarif sesuai';
+
+            $notifications[] = [
+                'id' => 'ticket-' . $tk->id,
+                'type' => $user->isAgency() ? 'agency' : 'ticket',
+                'title' => '#' . $tk->ticket_code . ' · ' . $tk->office_name,
+                'body' => ($user->isAgency() ? 'Perlu tindak lanjut instansi' : 'Perlu verifikasi CS') . ' · ' . $deltaText,
+                'time' => $tk->created_at?->diffForHumans() ?? 'Baru saja',
+                'href' => route('admin.tickets', ['kode' => $tk->ticket_code]),
+                'badge' => $user->isAgency() ? 'Instansi' : 'Verifikasi',
+            ];
+        }
+
         return [
             'user' => $user,
-            'waitingChatCount' => ChatSession::where('status', 'waiting_cs')->count(),
+            'waitingChatCount' => ($user->isCs() || $user->isSuperAdmin())
+                ? ChatSession::where('status', 'waiting_cs')->count()
+                : 0,
             'ticketsCount' => $this->ticketQueryForUser($user)->count(),
+            'pendingTicketsCount' => $user->isAgency()
+                ? $this->ticketQueryForUser($user)->whereIn('status', ['verified_cs', 'assigned_agency', 'in_progress'])->count()
+                : $this->ticketQueryForUser($user)->where('status', 'submitted')->count(),
             'officesCount' => $user->isSuperAdmin() ? PublicOffice::count() : 0,
             'usersCount' => $user->isSuperAdmin() ? User::count() : 0,
+            'pendingModerationCount' => $user->isSuperAdmin()
+                ? (RuleSuggestion::where('status', 'pending')->count() + TransparencyReport::where('status', 'pending')->count())
+                : 0,
+            'auditLogsCount' => $user->isSuperAdmin() ? AdminAuditLog::count() : 0,
+            'slaHours' => (int) \App\Models\SystemSetting::getValue('sla_verification_hours', 24),
+            'maskReporterIdentity' => \App\Models\SystemSetting::getValue('mask_reporter_identity', '1') === '1',
+            'adminNotifications' => $notifications,
+            'actionableTicketsCount' => $actionableTickets->count(),
         ];
     }
 
@@ -73,7 +137,7 @@ class AdminPortalController extends Controller
             'stats' => [
                 'total_tickets' => $tickets->count(),
                 'pending_cs' => $tickets->where('status', 'submitted')->count(),
-                'in_agency' => $tickets->whereIn('status', ['assigned_agency', 'in_progress'])->count(),
+                'in_agency' => $tickets->whereIn('status', ['verified_cs', 'assigned_agency', 'in_progress'])->count(),
                 'resolved' => $tickets->where('status', 'resolved')->count(),
             ],
         ]));
@@ -90,7 +154,7 @@ class AdminPortalController extends Controller
             'stats' => [
                 'total_tickets' => $tickets->count(),
                 'pending_cs' => $tickets->where('status', 'submitted')->count(),
-                'in_agency' => $tickets->whereIn('status', ['assigned_agency', 'in_progress'])->count(),
+                'in_agency' => $tickets->whereIn('status', ['verified_cs', 'assigned_agency', 'in_progress'])->count(),
                 'resolved' => $tickets->where('status', 'resolved')->count(),
             ],
         ]));
@@ -141,6 +205,10 @@ class AdminPortalController extends Controller
             'action' => ['required', 'in:assign,reject'],
             'target_agency_type' => ['nullable', 'in:polisi,pemda,imigrasi,ombudsman'],
             'cs_note' => ['required', 'string', 'min:5', 'max:800'],
+        ], [
+            'cs_note.required' => 'Catatan verifikasi CS wajib diisi.',
+            'cs_note.min' => 'Catatan verifikasi CS minimal 5 karakter.',
+            'cs_note.max' => 'Catatan verifikasi CS maksimal 800 karakter.',
         ]);
 
         if ($validated['action'] === 'reject') {
@@ -149,6 +217,18 @@ class AdminPortalController extends Controller
                 'handled_by_cs_id' => $user->id,
                 'cs_note' => $validated['cs_note'],
             ]);
+
+            AdminAuditLog::record(
+                $user,
+                'ticket.verify',
+                '#' . $ticket->ticket_code,
+                "Menolak tiket #{$ticket->ticket_code} ({$ticket->office_name}).",
+                'PungliTicket',
+                $ticket->id,
+                null,
+                ['status' => 'rejected'],
+                $validated['cs_note'],
+            );
 
             return back()->with('admin_success', "Tiket {$ticket->ticket_code} ditandai sebagai ditolak / data kurang.");
         }
@@ -176,6 +256,18 @@ class AdminPortalController extends Controller
             }
         }
 
+        AdminAuditLog::record(
+            $user,
+            'ticket.verify',
+            '#' . $ticket->ticket_code,
+            "Memverifikasi & meneruskan tiket #{$ticket->ticket_code} ke {$ticket->fresh()->agency_label}.",
+            'PungliTicket',
+            $ticket->id,
+            null,
+            ['status' => 'assigned_agency', 'target_agency_type' => $ticket->target_agency_type],
+            $validated['cs_note'],
+        );
+
         return back()->with('admin_success', "Tiket {$ticket->ticket_code} terverifikasi dan diteruskan ke {$ticket->fresh()->agency_label}.");
     }
 
@@ -191,6 +283,10 @@ class AdminPortalController extends Controller
         $validated = $request->validate([
             'status' => ['required', 'in:in_progress,resolved'],
             'agency_response' => ['required', 'string', 'min:5', 'max:1000'],
+        ], [
+            'agency_response.required' => 'Tanggapan resmi instansi wajib diisi.',
+            'agency_response.min' => 'Tanggapan resmi instansi minimal 5 karakter.',
+            'agency_response.max' => 'Tanggapan resmi instansi maksimal 1.000 karakter.',
         ]);
 
         $ticket->update([
@@ -198,6 +294,18 @@ class AdminPortalController extends Controller
             'handled_by_agency_id' => $user->id,
             'agency_response' => $validated['agency_response'],
         ]);
+
+        AdminAuditLog::record(
+            $user,
+            'ticket.respond',
+            '#' . $ticket->ticket_code,
+            "Memperbarui tindak lanjut instansi tiket #{$ticket->ticket_code} menjadi {$validated['status']}.",
+            'PungliTicket',
+            $ticket->id,
+            null,
+            ['status' => $validated['status']],
+            $validated['agency_response'],
+        );
 
         return back()->with('admin_success', "Tindak lanjut tiket {$ticket->ticket_code} berhasil disimpan dan tampil di Portal Warga.");
     }
@@ -210,11 +318,46 @@ class AdminPortalController extends Controller
         $validated = $request->validate([
             'clean_rate' => ['required', 'integer', 'min:0', 'max:100'],
             'pungli_note' => ['nullable', 'string', 'max:400'],
+            'override_reason' => ['nullable', 'string', 'max:300'],
         ]);
 
-        $office->update($validated);
+        $oldRate = (int) $office->clean_rate;
+        $newRate = (int) $validated['clean_rate'];
+        $rateChanged = $oldRate !== $newRate;
 
-        return back()->with('admin_success', "Skor Radar Pungli {$office->name} diperbarui ke {$office->clean_rate}% ({$office->radar_label}).");
+        $requireReason = \App\Models\SystemSetting::getValue('require_radar_override_reason', '1') === '1';
+        if ($rateChanged && $requireReason && mb_strlen(trim((string) ($validated['override_reason'] ?? ''))) < 5) {
+            return back()->withErrors([
+                'override_reason' => "Alasan penyesuaian manual skor untuk {$office->name} wajib diisi minimal 5 karakter agar tercatat di Log Audit.",
+            ]);
+        }
+
+        $oldValues = [
+            'clean_rate' => $oldRate,
+            'pungli_note' => $office->pungli_note,
+        ];
+
+        $office->update([
+            'clean_rate' => $newRate,
+            'pungli_note' => $validated['pungli_note'] ?? $office->pungli_note,
+            'manual_score_reason' => $rateChanged ? trim((string) $validated['override_reason']) : $office->manual_score_reason,
+        ]);
+
+        AdminAuditLog::record(
+            $user,
+            $rateChanged ? 'radar.override' : 'office.update',
+            $office->name,
+            $rateChanged
+                ? "Penyesuaian manual skor Radar {$office->name}: {$oldRate}% → {$newRate}%."
+                : "Memperbarui catatan peta untuk {$office->name}.",
+            'PublicOffice',
+            $office->id,
+            $oldValues,
+            ['clean_rate' => $newRate, 'pungli_note' => $office->pungli_note],
+            $rateChanged ? trim((string) $validated['override_reason']) : null,
+        );
+
+        return back()->with('admin_success', "Skor Radar Pungli {$office->name} diperbarui ke {$office->clean_rate}% ({$office->radar_label}) dan tercatat di Log Audit.");
     }
 
     /**
@@ -227,6 +370,10 @@ class AdminPortalController extends Controller
 
         if ($targetUser->is($user)) {
             return back()->withErrors(['role' => 'Anda tidak dapat mengubah role akun Anda sendiri.']);
+        }
+
+        if (DemoDataResetService::isProtectedDemoUser($targetUser)) {
+            return back()->withErrors(['role' => "Akun demo resmi ({$targetUser->email}) dikunci selama Mode Demo Penjurian agar akses juri tetap utuh."]);
         }
 
         $validated = $request->validate([
@@ -249,13 +396,28 @@ class AdminPortalController extends Controller
             default => null,
         };
 
+        $oldRole = $targetUser->role_label;
+
         $targetUser->forceFill([
             'role' => $validated['role'],
             'agency_type' => $agencyType,
             'agency_name' => $agencyName,
         ])->save();
 
-        return back()->with('admin_success', "Role untuk {$targetUser->name} diperbarui menjadi {$targetUser->fresh()->role_label}.");
+        $newRole = $targetUser->fresh()->role_label;
+
+        AdminAuditLog::record(
+            $user,
+            'role.update',
+            $targetUser->name,
+            "Mengubah role akun {$targetUser->email}: {$oldRole} → {$newRole}.",
+            'User',
+            $targetUser->id,
+            ['role' => $oldRole],
+            ['role' => $newRole],
+        );
+
+        return back()->with('admin_success', "Role untuk {$targetUser->name} diperbarui menjadi {$newRole}.");
     }
 
     // ==================== CS LIVE CHAT CONSOLE API ====================

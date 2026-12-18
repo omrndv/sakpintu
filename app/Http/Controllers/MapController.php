@@ -59,6 +59,7 @@ class MapController extends Controller
         $ref = self::CITY_CENTERS[$defaultCity];
 
         $offices = PublicOffice::where('city', $defaultCity)
+            ->where('is_active', true)
             ->get()
             ->map(fn (PublicOffice $o) => [
                 'model' => $o,
@@ -85,7 +86,8 @@ class MapController extends Controller
             return $payload;
         })->values();
 
-        $allOfficesCatalog = PublicOffice::orderBy('city')
+        $allOfficesCatalog = PublicOffice::where('is_active', true)
+            ->orderBy('city')
             ->orderBy('name')
             ->get()
             ->map(function (PublicOffice $o) {
@@ -131,7 +133,7 @@ class MapController extends Controller
         $detectedCity = $this->serviceSearch->detectCityFromQuery($rawQ);
         $effectiveCity = $detectedCity ?? $requestedCity;
 
-        $query = PublicOffice::query();
+        $query = PublicOffice::query()->where('is_active', true);
         if ($effectiveCity !== '' && $effectiveCity !== 'Semua') {
             $query->where('city', $effectiveCity);
         }

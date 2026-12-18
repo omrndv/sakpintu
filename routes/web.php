@@ -11,6 +11,7 @@ use App\Http\Controllers\LoketPulseController;
 use App\Http\Controllers\MapController;
 use App\Http\Controllers\SakaAssistantController;
 use App\Http\Controllers\SakpintuController;
+use App\Http\Controllers\SuperAdminGovernanceController;
 use Illuminate\Support\Facades\Route;
 
 // Public Citizen Tools
@@ -79,7 +80,8 @@ Route::middleware('guest')->group(function () {
 Route::get('/auth/google/redirect', [AuthController::class, 'redirectToGoogle'])->name('auth.google.redirect');
 Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 Route::post('/auth/google/demo', [AuthController::class, 'googleDemoLogin'])->middleware('throttle:10,1')->name('auth.google.demo');
-Route::post('/masuk-demo', [AuthController::class, 'demoLogin'])->middleware('throttle:10,1')->name('login.demo');
+Route::post('/masuk-demo', [AuthController::class, 'demoLogin'])->middleware('throttle:20,1')->name('login.demo');
+Route::post('/demo/reset', [AuthController::class, 'resetDemo'])->middleware('throttle:5,10')->name('demo.reset');
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 // Public Anonymous Pungli Report Submission (no login required, throttled)
@@ -131,16 +133,40 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:super_admin,cs
     Route::get('/tiket', [AdminPortalController::class, 'tickets'])->name('tickets');
     Route::get('/chat', [AdminPortalController::class, 'chat'])->middleware('role:super_admin,cs')->name('chat');
     Route::get('/radar', [AdminPortalController::class, 'radar'])->middleware('role:super_admin')->name('radar');
+    Route::get('/moderasi', [SuperAdminGovernanceController::class, 'moderation'])->middleware('role:super_admin')->name('moderation');
+    Route::get('/konten', [SuperAdminGovernanceController::class, 'content'])->middleware('role:super_admin')->name('content');
     Route::get('/users', [AdminPortalController::class, 'users'])->middleware('role:super_admin')->name('users');
+    Route::get('/audit', [SuperAdminGovernanceController::class, 'auditLogs'])->middleware('role:super_admin')->name('audit');
+    Route::get('/pengaturan', [SuperAdminGovernanceController::class, 'settings'])->middleware('role:super_admin')->name('settings');
+    Route::get('/laporan-eksekutif', [SuperAdminGovernanceController::class, 'executiveReport'])->middleware('role:super_admin')->name('executive_report');
+    Route::get('/ekspor/{type}', [SuperAdminGovernanceController::class, 'exportCsv'])->middleware('role:super_admin')->name('export');
+
     Route::post('/tiket/{ticket}/verifikasi', [AdminPortalController::class, 'verifyAndAssignTicket'])->name('ticket.verify');
     Route::post('/tiket/{ticket}/tindaklanjut', [AdminPortalController::class, 'respondTicket'])->name('ticket.respond');
+    Route::post('/instansi', [SuperAdminGovernanceController::class, 'storeOffice'])->middleware('role:super_admin')->name('office.store');
+    Route::post('/instansi/{office}/profil', [SuperAdminGovernanceController::class, 'updateOfficeProfile'])->middleware('role:super_admin')->name('office.profile');
+    Route::delete('/instansi/{office}', [SuperAdminGovernanceController::class, 'destroyOffice'])->middleware('role:super_admin')->name('office.destroy');
     Route::post('/instansi/{office}/radar', [AdminPortalController::class, 'updateOfficeRadar'])->middleware('role:super_admin')->name('office.radar');
+    Route::post('/moderasi/laporan/{report}', [SuperAdminGovernanceController::class, 'moderateReport'])->middleware('role:super_admin')->name('moderation.report');
+    Route::post('/moderasi/usulan/{suggestion}', [SuperAdminGovernanceController::class, 'moderateSuggestion'])->middleware('role:super_admin')->name('moderation.suggestion');
+    Route::post('/moderasi/pulse/{pulse}/selesai', [SuperAdminGovernanceController::class, 'expirePulse'])->middleware('role:super_admin')->name('moderation.pulse.expire');
+    Route::delete('/moderasi/pulse/{pulse}', [SuperAdminGovernanceController::class, 'destroyPulse'])->middleware('role:super_admin')->name('moderation.pulse.destroy');
+    Route::post('/konten/layanan', [SuperAdminGovernanceController::class, 'storeService'])->middleware('role:super_admin')->name('content.service.store');
+    Route::post('/konten/layanan/{service}', [SuperAdminGovernanceController::class, 'updateService'])->middleware('role:super_admin')->name('content.service.update');
+    Route::delete('/konten/layanan/{service}', [SuperAdminGovernanceController::class, 'destroyService'])->middleware('role:super_admin')->name('content.service.destroy');
+    Route::post('/konten/kompresi', [SuperAdminGovernanceController::class, 'updateCompressionLimits'])->middleware('role:super_admin')->name('content.compression.update');
+    Route::post('/pengaturan', [SuperAdminGovernanceController::class, 'updateSettings'])->middleware('role:super_admin')->name('settings.update');
+    Route::post('/users', [SuperAdminGovernanceController::class, 'storeStaffUser'])->middleware('role:super_admin')->name('user.store');
     Route::post('/users/{targetUser}/role', [AdminPortalController::class, 'updateUserRole'])->middleware('role:super_admin')->name('user.role');
+    Route::post('/users/{targetUser}/reset-password', [SuperAdminGovernanceController::class, 'resetUserPassword'])->middleware('role:super_admin')->name('user.reset_password');
+    Route::delete('/users/{targetUser}', [SuperAdminGovernanceController::class, 'destroyUser'])->middleware('role:super_admin')->name('user.destroy');
 
-    // CS Live Chat Console AJAX API
-    Route::get('/api/chat/sessions', [AdminPortalController::class, 'listChatSessions'])->name('chat.sessions');
-    Route::get('/api/chat/sessions/{session}', [AdminPortalController::class, 'showChatSession'])->name('chat.show');
-    Route::post('/api/chat/sessions/{session}/claim', [AdminPortalController::class, 'claimChatSession'])->name('chat.claim');
-    Route::post('/api/chat/sessions/{session}/reply', [AdminPortalController::class, 'replyChatSession'])->name('chat.reply');
-    Route::post('/api/chat/sessions/{session}/close', [AdminPortalController::class, 'closeChatSession'])->name('chat.close');
+    // CS Live Chat Console AJAX API (strictly super_admin & cs)
+    Route::middleware('role:super_admin,cs')->group(function () {
+        Route::get('/api/chat/sessions', [AdminPortalController::class, 'listChatSessions'])->name('chat.sessions');
+        Route::get('/api/chat/sessions/{session}', [AdminPortalController::class, 'showChatSession'])->name('chat.show');
+        Route::post('/api/chat/sessions/{session}/claim', [AdminPortalController::class, 'claimChatSession'])->name('chat.claim');
+        Route::post('/api/chat/sessions/{session}/reply', [AdminPortalController::class, 'replyChatSession'])->name('chat.reply');
+        Route::post('/api/chat/sessions/{session}/close', [AdminPortalController::class, 'closeChatSession'])->name('chat.close');
+    });
 });

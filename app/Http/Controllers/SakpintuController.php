@@ -209,6 +209,10 @@ class SakpintuController extends Controller
 
     public function storeReport(Request $request): RedirectResponse
     {
+        if (\App\Models\SystemSetting::getValue('allow_public_reports', '1') !== '1') {
+            return back()->withErrors(['report' => 'Penerimaan laporan anonim publik sedang dinonaktifkan sementara oleh Administrator.']);
+        }
+
         $validated = $request->validate([
             'civic_service_id' => ['required', 'exists:civic_services,id'],
             'city' => ['required', 'string', 'max:80'],
@@ -248,6 +252,10 @@ class SakpintuController extends Controller
 
     public function storeSuggestion(Request $request): RedirectResponse
     {
+        if (\App\Models\SystemSetting::getValue('allow_rule_suggestions', '1') !== '1') {
+            return back()->withErrors(['suggestion' => 'Formulir usulan pembaruan aturan sedang dinonaktifkan sementara oleh Administrator.']);
+        }
+
         $validated = $request->validate([
             'civic_service_id' => ['nullable', 'exists:civic_services,id'],
             'city' => ['nullable', 'string', 'max:80'],

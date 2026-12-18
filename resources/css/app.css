@@ -128,6 +128,23 @@ select.appearance-none {
     background-image: none !important;
 }
 
+/* Crisp standardized select dropdown for Admin Panel (eliminates native arrow bugs) */
+select.admin-select {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding-right: 2.25rem !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.7rem center !important;
+    background-size: 0.95rem 0.95rem !important;
+}
+
+select.admin-select::-ms-expand,
+select.admin-select::picker-icon {
+    display: none !important;
+}
+
 /* Prevent Alpine.js FOUC on hidden panels/modals/drawers */
 [x-cloak] {
     display: none !important;

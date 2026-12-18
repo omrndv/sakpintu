@@ -159,6 +159,10 @@ PROMPT;
      */
     public function tts(Request $request): Response
     {
+        if (\App\Models\SystemSetting::getValue('enable_saka_voice_tts', '1') !== '1') {
+            return response()->noContent();
+        }
+
         $validated = $request->validate([
             'text' => ['required', 'string', 'max:480'],
         ]);

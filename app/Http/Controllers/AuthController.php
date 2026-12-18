@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserRole;
 use App\Models\User;
+use App\Services\DemoDataResetService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -263,17 +265,27 @@ class AuthController extends Controller
     }
 
     /**
-     * 1-Click Demo Login - strictly gated by config('sakpintu.demo_login').
-     * Staff accounts are NEVER allowed to sign in through the demo endpoint.
+     * 1-Click Demo Login - strictly gated by config('sakpintu.demo_login') and config('sakpintu.demo_staff_login').
+     * Matches ONLY allowlisted demo account emails from config/sakpintu.php.
      */
     public function demoLogin(Request $request): RedirectResponse
     {
         abort_unless((bool) config('sakpintu.demo_login', false), 403, 'Login demo dinonaktifkan pada lingkungan produksi.');
 
-        $roleKey = (string) $request->input('role', UserRole::Citizen->value);
-        if ($roleKey !== UserRole::Citizen->value) {
-            abort(403, 'Akun staff tidak diperbolehkan masuk melalui jalur demo.');
+        $roleKey = strtolower(trim((string) $request->input('role', UserRole::Citizen->value)));
+        $allowlist = (array) config('sakpintu.demo_accounts', []);
+        abort_unless(array_key_exists($roleKey, $allowlist), 403, 'Role demo tidak valid.');
+
+        $isCitizenDemo = $roleKey === UserRole::Citizen->value;
+        if (! $isCitizenDemo) {
+            abort_unless(
+                DemoDataResetService::isDemoStaffMode(),
+                403,
+                'Akun staff tidak diperbolehkan masuk melalui jalur demo.'
+            );
         }
+
+        $demoEmail = strtolower(trim((string) $allowlist[$roleKey]));
 
         if (Auth::check()) {
             Auth::logout();
@@ -281,28 +293,58 @@ class AuthController extends Controller
             $request->session()->regenerateToken();
         }
 
-        $user = User::where('email', 'warga@sakpintu.id')->first();
-        if (! $user) {
+        $user = User::where('email', $demoEmail)->first();
+        if (! $user && $isCitizenDemo) {
             $user = new User([
                 'name' => 'Budi Santoso',
-                'email' => 'warga@sakpintu.id',
+                'email' => $demoEmail,
                 'password' => Hash::make(Str::random(32)),
             ]);
             $user->forceFill([
                 'role' => UserRole::Citizen->value,
                 'agency_type' => null,
                 'agency_name' => null,
+                'email_verified_at' => now(),
             ])->save();
         }
+
+        abort_unless($user !== null, 404, 'Akun demo belum diinisialisasi.');
 
         Auth::login($user, false);
         $request->session()->forget('sakpintu_chat_token');
         $request->session()->regenerate();
 
-        $target = $this->sanitizeLocalRedirect($request->input('redirect'), route('portal.warga'));
+        $defaultRoute = $user->isStaff() ? route('admin.portal') : route('portal.warga');
+        $target = $this->sanitizeLocalRedirect($request->input('redirect'), $defaultRoute);
 
         return redirect()->to($target)
             ->with('auth_success', "Masuk sebagai {$user->name} ({$user->role_label}).");
+    }
+
+    /**
+     * Optional token-protected backup endpoint to trigger demo reset on shared hosting.
+     * No public UI button should point here.
+     */
+    public function resetDemo(Request $request, DemoDataResetService $service): JsonResponse
+    {
+        abort_unless(DemoDataResetService::isDemoStaffMode(), 403, 'Mode demo penjurian tidak aktif.');
+
+        $configuredToken = (string) config('sakpintu.demo_reset_token', '');
+        $providedToken = (string) ($request->header('X-Demo-Reset-Token') ?: $request->input('token', ''));
+
+        abort_unless(
+            $configuredToken !== '' && $providedToken !== '' && hash_equals($configuredToken, $providedToken),
+            403,
+            'Token reset demo tidak valid.'
+        );
+
+        $result = $service->reset(true);
+
+        return response()->json([
+            'ok' => true,
+            'message' => 'Data demo SAKPINTU berhasil direset.',
+            'result' => $result,
+        ]);
     }
 
     /**

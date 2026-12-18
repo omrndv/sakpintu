@@ -20,6 +20,10 @@ class ChatController extends Controller
      */
     public function initSession(Request $request): JsonResponse
     {
+        if (\App\Models\SystemSetting::getValue('enable_live_chat_widget', '1') !== '1') {
+            return response()->json(['message' => 'Live Chat sedang dinonaktifkan sementara.'], 503);
+        }
+
         $session = $this->resolveSession($request, true);
 
         return response()->json($this->formatSession($session));
@@ -67,22 +71,32 @@ class ChatController extends Controller
         ]);
 
         if ($session->status === 'bot') {
-            $history = $session->messages()
-                ->latest('id')
-                ->limit(6)
-                ->get(['sender_type', 'body'])
-                ->reverse()
-                ->values()
-                ->map(fn (ChatMessage $m) => ['sender_type' => $m->sender_type, 'body' => $m->body])
-                ->all();
+            if (\App\Models\SystemSetting::getValue('enable_saka_ai_auto_reply', '1') !== '1') {
+                $session->update(['status' => 'waiting_cs']);
+                ChatMessage::create([
+                    'chat_session_id' => $session->id,
+                    'sender_type' => 'system',
+                    'sender_name' => 'Sistem',
+                    'body' => 'Pesan Anda langsung diteruskan ke antrean Agen CS SAKPINTU.',
+                ]);
+            } else {
+                $history = $session->messages()
+                    ->latest('id')
+                    ->limit(6)
+                    ->get(['sender_type', 'body'])
+                    ->reverse()
+                    ->values()
+                    ->map(fn (ChatMessage $m) => ['sender_type' => $m->sender_type, 'body' => $m->body])
+                    ->all();
 
-            $reply = $this->bot->reply($validated['body'], $history);
-            ChatMessage::create([
-                'chat_session_id' => $session->id,
-                'sender_type' => 'bot',
-                'sender_name' => 'Asisten AI SAKPINTU',
-                'body' => $reply,
-            ]);
+                $reply = $this->bot->reply($validated['body'], $history);
+                ChatMessage::create([
+                    'chat_session_id' => $session->id,
+                    'sender_type' => 'bot',
+                    'sender_name' => 'Asisten AI SAKPINTU',
+                    'body' => $reply,
+                ]);
+            }
         }
 
         $session->update(['last_message_at' => now()]);

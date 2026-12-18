@@ -33,6 +33,12 @@ class LoketPulseController extends Controller
      */
     public function store(Request $request): JsonResponse
     {
+        if (\App\Models\SystemSetting::getValue('enable_loket_pulse', '1') !== '1') {
+            return response()->json([
+                'message' => 'Fitur Denyut Loket Live sedang dinonaktifkan sementara oleh Administrator.',
+            ], 503);
+        }
+
         $validated = $request->validate([
             'public_office_id' => ['required', 'integer', 'exists:public_offices,id'],
             'pulse_type' => ['required', 'string', 'in:'.implode(',', LoketPulse::ALLOWED_TYPES)],
