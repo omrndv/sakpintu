@@ -107,6 +107,15 @@ export class SakpintuReal3DMap {
 
         this.container.innerHTML = '';
 
+        const loadingBadge = document.createElement('div');
+        loadingBadge.setAttribute('aria-live', 'polite');
+        loadingBadge.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;pointer-events:none;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:9999px;background:rgba(255,255,255,0.95);border:1px solid rgba(23,25,26,0.1);box-shadow:0 4px 14px rgba(23,25,26,0.08);font-size:12px;font-weight:500;color:#17191A;';
+        loadingBadge.innerHTML = '<span style="width:12px;height:12px;border:1.5px solid rgba(0,112,60,0.25);border-top-color:#00703C;border-radius:9999px;animation:spin 0.8s linear infinite;"></span><span>Memuat peta 3D...</span>';
+        this.container.appendChild(loadingBadge);
+        const removeLoadingBadge = () => {
+            if (loadingBadge.parentNode) loadingBadge.remove();
+        };
+
         let styleToUse = OPENFREEMAP_LIBERTY;
         try {
             const ctrl = new AbortController();
@@ -139,6 +148,7 @@ export class SakpintuReal3DMap {
             const finalizeLoad = () => {
                 if (this.loaded) return;
                 this.loaded = true;
+                removeLoadingBadge();
                 this.add3DBuildingsLayer();
                 this.addRouteLayers();
                 if (!this.map.getLayer(this.threeLayer.id)) {

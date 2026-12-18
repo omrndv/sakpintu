@@ -8,6 +8,27 @@ if (typeof maplibregl.setWorkerUrl === 'function') {
 
 const OPENFREEMAP_LIBERTY = 'https://tiles.openfreemap.org/styles/liberty';
 
+const RASTER_FALLBACK_STYLE = {
+    version: 8,
+    sources: {
+        osm: {
+            type: 'raster',
+            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            attribution: '&copy; OpenStreetMap contributors',
+        },
+    },
+    layers: [
+        {
+            id: 'osm-tiles',
+            type: 'raster',
+            source: 'osm',
+            minzoom: 0,
+            maxzoom: 19,
+        },
+    ],
+};
+
 function getLngLat(office) {
     const lng = Number(office?.lng ?? office?.longitude);
     const lat = Number(office?.lat ?? office?.latitude);
@@ -31,10 +52,30 @@ export class Map3DController {
     async init(home) {
         if (this.map) return;
 
+        const loadingBadge = document.createElement('div');
+        loadingBadge.setAttribute('aria-live', 'polite');
+        loadingBadge.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;pointer-events:none;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:9999px;background:rgba(255,255,255,0.95);border:1px solid rgba(23,25,26,0.1);box-shadow:0 4px 14px rgba(23,25,26,0.08);font-size:12px;font-weight:500;color:#17191A;';
+        loadingBadge.innerHTML = '<span style="width:12px;height:12px;border:1.5px solid rgba(0,112,60,0.25);border-top-color:#00703C;border-radius:9999px;animation:spin 0.8s linear infinite;"></span><span>Memuat peta 3D...</span>';
+        this.container.appendChild(loadingBadge);
+        const removeLoadingBadge = () => {
+            if (loadingBadge.parentNode) loadingBadge.remove();
+        };
+
+        let styleToUse = OPENFREEMAP_LIBERTY;
+        try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 3200);
+            const probe = await fetch(OPENFREEMAP_LIBERTY, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!probe.ok) styleToUse = RASTER_FALLBACK_STYLE;
+        } catch {
+            styleToUse = RASTER_FALLBACK_STYLE;
+        }
+
         return new Promise((resolve) => {
             this.map = new maplibregl.Map({
                 container: this.container,
-                style: OPENFREEMAP_LIBERTY,
+                style: styleToUse,
                 center: [home.lng, home.lat],
                 zoom: 13.8,
                 pitch: 52,
@@ -47,6 +88,7 @@ export class Map3DController {
 
             this.map.on('load', () => {
                 this.loaded = true;
+                removeLoadingBadge();
                 this.add3DBuildingsLayer();
                 this.addRouteLayers();
                 resolve();
@@ -55,6 +97,7 @@ export class Map3DController {
             setTimeout(() => {
                 if (!this.loaded) {
                     this.loaded = true;
+                    removeLoadingBadge();
                     resolve();
                 }
             }, 3500);
