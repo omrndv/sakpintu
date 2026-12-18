@@ -28,6 +28,7 @@
         }"
         @resize.window="isMobile = window.innerWidth < 1024"
         @keydown.escape.window="googleModalOpen = false; demoMenuOpen = false"
+        x-effect="document.documentElement.classList.toggle('overflow-hidden', demoMenuOpen || googleModalOpen); document.body.classList.toggle('overflow-hidden', demoMenuOpen || googleModalOpen)"
         class="relative flex min-h-dvh w-full flex-col justify-between lg:flex-row lg:items-center lg:justify-center lg:p-6 xl:p-10"
         style="background: radial-gradient(circle at 12% 14%, #F6FCF9 0%, #EDF7F2 50%, #E1F2EA 100%);"
     >
@@ -123,36 +124,32 @@
 
                 <!-- Foreground Content -->
                 <div class="relative z-10 max-w-[420px]">
-                    <!-- Logo SAKPINTU (Green Arched Door + Subtext) -->
+                    <!-- Logo SAKPINTU Resmi -->
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 lg:gap-3 group">
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-transparent text-[#0E6245] lg:h-10 lg:w-10">
-                            <svg class="h-8 w-8 lg:h-9 lg:w-9" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                                <!-- Outer Emerald Door Arch -->
-                                <path d="M6 31V15C6 8.37258 11.3726 3 18 3C24.6274 3 30 8.37258 30 15V31" stroke="#0E6245" stroke-width="3.6" stroke-linecap="round"/>
-                                <!-- Inner Door Arch -->
-                                <path d="M12.5 31V16.5C12.5 13.4624 14.9624 11 18 11C21.0376 11 23.5 13.4624 23.5 16.5V31" stroke="#15805B" stroke-width="3.2" stroke-linecap="round"/>
-                                <!-- Center Door Pillar -->
-                                <path d="M18 17.5V31" stroke="#0B5338" stroke-width="3" stroke-linecap="round"/>
-                            </svg>
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/90 p-1 shadow-xs ring-1 ring-[#0E6245]/10 lg:h-11 lg:w-11 lg:p-1.5">
+                            <img
+                                src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
+                                alt="Logo SAKPINTU"
+                                class="h-full w-full object-contain transition-transform duration-150 group-hover:scale-105"
+                            >
                         </span>
                         <span class="flex flex-col leading-none">
                             <span class="text-[1.125rem] font-extrabold tracking-[0.03em] text-[#0F172A] lg:text-[1.25rem]">SAKPINTU</span>
-                            <span class="mt-0.5 text-[0.55rem] font-bold tracking-[0.1em] text-[#374151] uppercase lg:mt-1 lg:text-[0.6rem] lg:tracking-[0.11em]">SATU PINTU LAYANAN PUBLIK</span>
+                            <span class="mt-0.5 text-[0.58rem] font-bold tracking-[0.08em] text-[#374151] uppercase lg:mt-1 lg:text-[0.62rem] lg:tracking-[0.09em]">SATU PINTU KESIAPAN LAYANAN PUBLIK</span>
                         </span>
                     </a>
 
-                    <!-- Mobile Compact Tagline (Single Viewport) -->
-                    <p class="mt-3 max-w-[260px] text-[0.9rem] leading-[1.35] font-bold tracking-[-0.01em] text-[#0B5338] sm:max-w-[320px] sm:text-[0.95rem] lg:hidden">
-                        Layanan publik lebih mudah diakses &amp; dipahami.
+                    <!-- Mobile Compact Tagline -->
+                    <p class="mt-3 max-w-[270px] text-[0.9rem] leading-[1.35] font-bold tracking-[-0.01em] text-[#0B5338] sm:max-w-[320px] sm:text-[0.95rem] lg:hidden">
+                        Urus Layanan Publik, Lebih Mudah, Lebih Pasti!
                     </p>
 
-                    <!-- Desktop Main Layered Headline -->
+                    <!-- Desktop Main Layered Headline (Tagline Resmi SAKPINTU) -->
                     <h1 class="mt-10 hidden text-[2.35rem] leading-[1.16] font-extrabold tracking-[-0.025em] text-[#0F172A] lg:block">
-                        Layanan publik,<br>
-                        lebih mudah diakses.
+                        Urus Layanan Publik,<br>
+                        Lebih Mudah,
                         <span class="mt-1 block text-[#0E6245]">
-                            Informasi, lebih mudah<br>
-                            dipahami.
+                            Lebih Pasti!
                         </span>
                     </h1>
 
@@ -160,8 +157,8 @@
                     <div class="mt-5 hidden h-[3px] w-11 rounded-full bg-[#0E6245]/75 lg:block"></div>
 
                     <!-- Sub-description (Desktop) -->
-                    <p class="mt-4 hidden max-w-[360px] text-[0.9375rem] leading-[1.6] text-[#374151] lg:block">
-                        Satu ruang digital untuk mengakses panduan, memahami prosedur, dan memperoleh informasi resmi mengenai layanan publik.
+                    <p class="mt-4 hidden max-w-[370px] text-[0.9375rem] leading-[1.6] text-[#374151] lg:block">
+                        Satu pintu kesiapan layanan publik Indonesia — cek urutan syarat antar-instansi, tarif resmi negara, indeks bebas pungli per loket, dan laporan resmi.
                     </p>
 
                     <!-- 3 Horizontal Feature Highlights (Desktop) -->
@@ -228,13 +225,21 @@
                 class="relative z-20 -mt-5 flex min-h-0 flex-1 flex-col justify-between rounded-t-[28px] bg-white px-5 pt-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_-10px_rgba(11,83,56,0.12)] sm:px-8 sm:pt-5 sm:pb-5 lg:mt-0 lg:flex-none lg:rounded-none lg:px-10 lg:py-8 lg:shadow-none xl:px-12"
             >
 
-                <!-- Top-Right Mode Badge (if Demo Jury Mode is active) -->
+                <!-- Top-Right Pill Trigger: Akses Cepat Demo Juri / Warga (opens Modal Pop-up) -->
                 <div class="relative mx-auto flex w-full max-w-[360px] justify-end">
-                    @if ($demoStaffAllowed)
-                        <span class="inline-flex items-center gap-1.5 rounded-full border border-[#DCE5E1] bg-[#F2F7F4] px-3 py-1 text-[0.72rem] font-bold text-[#0F4C3A]">
+                    @if ($demoAllowed)
+                        <button
+                            type="button"
+                            @click="demoMenuOpen = true"
+                            :aria-expanded="demoMenuOpen.toString()"
+                            class="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#DCE5E1] bg-[#F2F7F4] px-3 py-1.5 text-[0.74rem] font-bold text-[#0F4C3A] shadow-2xs transition-colors hover:border-[#0F4C3A]/35 hover:bg-[#E6F0EA] active:scale-[0.98]"
+                        >
                             <span class="h-1.5 w-1.5 rounded-full bg-[#18755A]"></span>
-                            <span>Mode Demo Penjurian</span>
-                        </span>
+                            <span>{{ $demoStaffAllowed ? 'Akses Cepat Demo Juri' : 'Akses Demo Warga' }}</span>
+                            <svg class="h-3.5 w-3.5 text-[#0F4C3A]/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </button>
                     @endif
                 </div>
 
@@ -410,55 +415,6 @@
                             Daftar Sekarang
                         </a>
                     </p>
-
-                    @if ($demoAllowed)
-                        <!-- Akses Cepat Demo Juri -->
-                        <div class="mt-4 rounded-2xl border border-[#DCE5E1] bg-[#FAFAF7] p-3.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <p class="text-[0.75rem] font-extrabold tracking-wide text-[#0F4C3A] uppercase">
-                                    {{ $demoStaffAllowed ? 'Akses Cepat Demo Juri' : 'Akses Cepat Demo Warga' }}
-                                </p>
-                                <span class="rounded-full bg-[#EDF7F2] px-2 py-0.5 text-[0.7rem] font-bold text-[#0F4C3A]">
-                                    Simulasi
-                                </span>
-                            </div>
-
-                            @php
-                                $juryRoles = $demoStaffAllowed
-                                    ? [
-                                        ['key' => 'citizen', 'label' => 'Warga'],
-                                        ['key' => 'cs', 'label' => 'CS / Moderator'],
-                                        ['key' => 'polisi', 'label' => 'Polisi (Propam)'],
-                                        ['key' => 'pemda', 'label' => 'Admin Pemda'],
-                                        ['key' => 'super_admin', 'label' => 'Super Admin'],
-                                    ]
-                                    : [
-                                        ['key' => 'citizen', 'label' => 'Masuk Demo Warga'],
-                                    ];
-                            @endphp
-
-                            <div class="mt-2.5 grid {{ $demoStaffAllowed ? 'grid-cols-2' : 'grid-cols-1' }} gap-2">
-                                @foreach ($juryRoles as $idx => $jr)
-                                    <form action="{{ route('login.demo') }}" method="POST" class="{{ $demoStaffAllowed && $idx === 4 ? 'col-span-2' : '' }}">
-                                        @csrf
-                                        <input type="hidden" name="role" value="{{ $jr['key'] }}">
-                                        <button
-                                            type="submit"
-                                            class="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#DCE5E1] bg-white px-3 py-2 text-[0.78rem] font-bold text-[#0F4C3A] transition-colors hover:border-[#0F4C3A]/40 hover:bg-[#EDF7F2] active:scale-[0.99]"
-                                        >
-                                            {{ $jr['label'] }}
-                                        </button>
-                                    </form>
-                                @endforeach
-                            </div>
-
-                            @if ($demoStaffAllowed)
-                                <p class="mt-2.5 text-[0.72rem] leading-relaxed text-[#59635E]">
-                                    Mode Demo Penjurian — Seluruh data adalah simulasi. Login cepat staff diaktifkan khusus untuk evaluasi dan dapat dimatikan via <code class="rounded bg-[#EDF7F2] px-1 py-0.5 font-mono text-[0.68rem] text-[#0F4C3A]">SAK_DEMO_STAFF_LOGIN=false</code> saat produksi instansi.
-                                </p>
-                            @endif
-                        </div>
-                    @endif
                 </div>
 
                 <!-- Bottom Divider & Back to Home Link (Always Visible Inside Viewport) -->
@@ -476,6 +432,79 @@
                 </div>
             </main>
         </div>
+
+        @if ($demoAllowed)
+            <!-- Modal Pop-Up: Akses Cepat Demo Juri / Warga -->
+            <div
+                x-show="demoMenuOpen"
+                x-cloak
+                x-transition.opacity.duration.180ms
+                role="dialog"
+                aria-modal="true"
+                aria-label="{{ $demoStaffAllowed ? 'Akses Cepat Demo Juri' : 'Akses Demo Warga' }}"
+                @click.self="demoMenuOpen = false"
+                class="fixed inset-0 z-50 flex items-end justify-center bg-[#111827]/45 p-3 backdrop-blur-[2px] sm:items-center sm:p-4"
+            >
+                <div
+                    x-show="demoMenuOpen"
+                    x-transition:enter="transition ease-out duration-180"
+                    x-transition:enter-start="opacity-0 translate-y-3 sm:translate-y-0 sm:scale-95"
+                    x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                    class="w-full max-w-md overflow-hidden rounded-[24px] border border-[#DCE5E1] bg-white shadow-[0_24px_60px_-16px_rgba(15,76,58,0.28)]"
+                >
+                    <div class="flex items-center justify-between gap-3 border-b border-black/[0.06] bg-[#FAFAF7] px-5 py-4">
+                        <div>
+                            <p class="text-[0.92rem] font-extrabold text-[#0F4C3A]">
+                                {{ $demoStaffAllowed ? 'Akses Cepat Demo Juri' : 'Akses Demo Warga' }}
+                            </p>
+                            <p class="mt-0.5 text-[0.74rem] text-[#6B7280]">
+                                Pilih peran untuk masuk langsung tanpa kata sandi.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            @click="demoMenuOpen = false"
+                            aria-label="Tutup modal demo"
+                            class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#4B5563] ring-1 ring-black/[0.08] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"
+                        >
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    @php
+                        $juryRoles = $demoStaffAllowed
+                            ? [
+                                ['key' => 'citizen', 'label' => 'Warga', 'desc' => 'Portal Warga & Buat Laporan'],
+                                ['key' => 'cs', 'label' => 'CS / Moderator', 'desc' => 'Verifikasi Tiket & Live Chat'],
+                                ['key' => 'polisi', 'label' => 'Polisi (Propam)', 'desc' => 'Tindak Lanjut Kepolisian'],
+                                ['key' => 'pemda', 'label' => 'Admin Pemda', 'desc' => 'Inspektorat / Disdukcapil'],
+                                ['key' => 'super_admin', 'label' => 'Super Admin', 'desc' => 'Kelola Radar, Akun & Audit'],
+                            ]
+                            : [
+                                ['key' => 'citizen', 'label' => 'Masuk Demo Warga', 'desc' => 'Portal Warga & Buat Laporan'],
+                            ];
+                    @endphp
+
+                    <div class="grid {{ $demoStaffAllowed ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1' }} gap-2.5 p-5">
+                        @foreach ($juryRoles as $idx => $jr)
+                            <form action="{{ route('login.demo') }}" method="POST" class="{{ $demoStaffAllowed && $idx === 4 ? 'sm:col-span-2' : '' }}">
+                                @csrf
+                                <input type="hidden" name="role" value="{{ $jr['key'] }}">
+                                <button
+                                    type="submit"
+                                    class="flex min-h-[48px] w-full flex-col items-start justify-center rounded-2xl border border-[#DCE5E1] bg-[#FAFAF7] px-3.5 py-2.5 text-left transition-colors hover:border-[#0F4C3A]/45 hover:bg-[#EDF7F2] active:scale-[0.99]"
+                                >
+                                    <span class="text-[0.82rem] font-extrabold text-[#0F4C3A]">{{ $jr['label'] }}</span>
+                                    <span class="text-[0.7rem] font-medium text-[#6B7280]">{{ $jr['desc'] }}</span>
+                                </button>
+                            </form>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        @endif
 
         <!-- Local Google OAuth Simulation Modal -->
         @include('pages.partials.auth-google-modal')

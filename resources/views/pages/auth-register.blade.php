@@ -114,21 +114,21 @@
                 <!-- Foreground Content -->
                 <div class="relative z-10 max-w-[420px]">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 lg:gap-3 group">
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-transparent text-[#0E6245] lg:h-10 lg:w-10">
-                            <svg class="h-8 w-8 lg:h-9 lg:w-9" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                                <path d="M6 31V15C6 8.37258 11.3726 3 18 3C24.6274 3 30 8.37258 30 15V31" stroke="#0E6245" stroke-width="3.6" stroke-linecap="round"/>
-                                <path d="M12.5 31V16.5C12.5 13.4624 14.9624 11 18 11C21.0376 11 23.5 13.4624 23.5 16.5V31" stroke="#15805B" stroke-width="3.2" stroke-linecap="round"/>
-                                <path d="M18 17.5V31" stroke="#0B5338" stroke-width="3" stroke-linecap="round"/>
-                            </svg>
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/90 p-1 shadow-xs ring-1 ring-[#0E6245]/10 lg:h-11 lg:w-11 lg:p-1.5">
+                            <img
+                                src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
+                                alt="Logo SAKPINTU"
+                                class="h-full w-full object-contain transition-transform duration-150 group-hover:scale-105"
+                            >
                         </span>
                         <span class="flex flex-col leading-none">
                             <span class="text-[1.125rem] font-extrabold tracking-[0.03em] text-[#0F172A] lg:text-[1.25rem]">SAKPINTU</span>
-                            <span class="mt-0.5 text-[0.55rem] font-bold tracking-[0.1em] text-[#374151] uppercase lg:mt-1 lg:text-[0.6rem] lg:tracking-[0.11em]">SATU PINTU LAYANAN PUBLIK</span>
+                            <span class="mt-0.5 text-[0.58rem] font-bold tracking-[0.08em] text-[#374151] uppercase lg:mt-1 lg:text-[0.62rem] lg:tracking-[0.09em]">SATU PINTU KESIAPAN LAYANAN PUBLIK</span>
                         </span>
                     </a>
 
-                    <p class="mt-3 max-w-[260px] text-[0.9rem] leading-[1.35] font-bold tracking-[-0.01em] text-[#0B5338] sm:max-w-[320px] sm:text-[0.95rem] lg:hidden">
-                        Layanan publik lebih mudah diakses &amp; dipahami.
+                    <p class="mt-3 max-w-[270px] text-[0.9rem] leading-[1.35] font-bold tracking-[-0.01em] text-[#0B5338] sm:max-w-[320px] sm:text-[0.95rem] lg:hidden">
+                        Urus Layanan Publik, Lebih Mudah, Lebih Pasti!
                     </p>
 
                     <h1 class="mt-10 hidden text-[2.35rem] leading-[1.16] font-extrabold tracking-[-0.025em] text-[#0F172A] lg:block">
