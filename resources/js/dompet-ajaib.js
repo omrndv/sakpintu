@@ -14,8 +14,8 @@ window.dompetAjaibApp = function (config) {
     const hasWebGL = supportsWebGL();
 
     return {
-        // Core state
-        stage: 'wallet', // 'wallet' | 'map' | 'one_thumb' | 'complete'
+
+        stage: 'wallet',
         simpleMode2D: reducedMotion || !hasWebGL,
         webglSupported: hasWebGL,
         city: config.defaultCity || 'Semarang',
@@ -24,7 +24,6 @@ window.dompetAjaibApp = function (config) {
         plan: config.initialPlan,
         loadingPlan: false,
 
-        // Progress & mission state
         activeStepIndex: 0,
         completedStepIds: [],
         recoveredCards: [],
@@ -32,16 +31,13 @@ window.dompetAjaibApp = function (config) {
         replanNotice: '',
         flyingCardNotice: '',
 
-        // Putar Masa Depan (20s flythrough)
         isPlayingFuture: false,
         futureCaption: null,
 
-        // Bantu Saya & Checklist modals
         helpModalOpen: false,
         checklistModalOpen: false,
         cardPositions: {},
 
-        // Controllers
         wallet3d: null,
         map3d: null,
         planTimer: null,
@@ -298,7 +294,6 @@ window.dompetAjaibApp = function (config) {
                 this.completedStepIds = [...this.completedStepIds, step.id];
             }
 
-            // If this step corresponds to a physical card, fly it back into the wallet!
             if (['ktp', 'sim', 'stnk', 'atm'].includes(step.card_key)) {
                 if (!this.recoveredCards.includes(step.card_key)) {
                     this.recoveredCards = [...this.recoveredCards, step.card_key];
@@ -314,7 +309,6 @@ window.dompetAjaibApp = function (config) {
                 this.flyingCardNotice = '';
             }, 3200);
 
-            // Check if all steps are complete
             const nextIdx = this.plan.steps.findIndex((s) => !this.completedStepIds.includes(s.id));
             if (nextIdx === -1) {
                 this.transitionStage('complete', () => {
@@ -322,7 +316,7 @@ window.dompetAjaibApp = function (config) {
                         this.wallet3d?.destroy();
                         this.wallet3d = null;
                         this.mountWallet3D();
-                        // Animate all cards cleanly seated inside the full wallet
+
                         setTimeout(() => {
                             this.wallet3d?.setSelectedCards([], true);
                         }, 180);
@@ -353,7 +347,6 @@ window.dompetAjaibApp = function (config) {
                 ? [Number(prevOffice.lng ?? prevOffice.longitude), Number(prevOffice.lat ?? prevOffice.latitude)]
                 : [this.plan.home.lng, this.plan.home.lat];
 
-            // Swap office in plan state
             this.plan.steps[this.activeStepIndex].office = altOffice;
             if (!this.replannedStepIds.includes(step.id)) {
                 this.replannedStepIds = [...this.replannedStepIds, step.id];

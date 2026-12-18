@@ -84,9 +84,6 @@ const ATMOSPHERE_THEMES = {
     },
 };
 
-/**
- * Generates a vibrant sunlit Sky Dome texture with glowing sun disc and warm horizon scatter.
- */
 function createSkyTexture(theme) {
     const canvas = document.createElement('canvas');
     canvas.width = 1024;
@@ -101,7 +98,6 @@ function createSkyTexture(theme) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 1024, 512);
 
-    // Radiant golden sun glow on upper-right horizon
     const sunGlow = ctx.createRadialGradient(690, 238, 6, 690, 238, 220);
     sunGlow.addColorStop(0, theme.sunColor);
     sunGlow.addColorStop(0.14, theme.sunHalo);
@@ -115,10 +111,6 @@ function createSkyTexture(theme) {
     return tex;
 }
 
-/**
- * Generates a lightweight procedural Studio/Sky PMREM reflection environment so clearcoat car paint,
- * glossy scooter fairings, chrome trim, glass curtain walls, and fountain water gleam realistically!
- */
 function createProceduralEnvironment(renderer, theme) {
     const pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
@@ -130,7 +122,6 @@ function createProceduralEnvironment(renderer, theme) {
     );
     envScene.add(skyDome);
 
-    // Bright overhead softbox light strips for sleek glossy vehicle clearcoat reflections
     const stripMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const strip1 = new THREE.Mesh(new THREE.PlaneGeometry(24, 6), stripMat);
     strip1.position.set(14, 22, -10);
@@ -151,9 +142,6 @@ function createProceduralEnvironment(renderer, theme) {
     return renderTarget;
 }
 
-/**
- * Clean modern asphalt texture with crisp white markings, curb edges, and subtle mineral grain.
- */
 function createRoadTexture() {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
@@ -170,23 +158,19 @@ function createRoadTexture() {
         ctx.fillRect(x, y, 2, 2);
     }
 
-    // Crisp stone curb shoulders
     ctx.fillStyle = '#E2E8F0';
     ctx.fillRect(0, 0, 18, 512);
     ctx.fillRect(494, 0, 18, 512);
 
-    // Outer solid lane borders
     ctx.fillStyle = 'rgba(255,255,255,0.82)';
     ctx.fillRect(28, 0, 6, 512);
     ctx.fillRect(478, 0, 6, 512);
 
-    // Crisp dashed center divider
     ctx.fillStyle = 'rgba(255,255,255,0.92)';
     for (let y = 16; y < 512; y += 96) {
         ctx.fillRect(251, y, 10, 52);
     }
 
-    // Secondary lane markers
     ctx.fillStyle = 'rgba(255,255,255,0.48)';
     for (let y = 16; y < 512; y += 96) {
         ctx.fillRect(140, y, 5, 40);
@@ -201,9 +185,6 @@ function createRoadTexture() {
     return tex;
 }
 
-/**
- * Radiant architectural building facade texture with sky-reflecting blue glass windows & crisp mullions.
- */
 function createBuildingFacadeTexture({
     wallColor = '#FAF7F0',
     accentColor = '#D5EDE1',
@@ -246,7 +227,6 @@ function createBuildingFacadeTexture({
             ctx.fillStyle = g;
             ctx.fillRect(wx, wy, ww, wh);
 
-            // Diagonal glossy sky sheen across window glass
             ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
             ctx.beginPath();
             ctx.moveTo(wx, wy);
@@ -273,9 +253,6 @@ function createBuildingFacadeTexture({
     return tex;
 }
 
-/**
- * Luminous glowing emerald-cyan route ribbon with crisp flowing white forward chevrons.
- */
 function createRouteChevronTexture() {
     const canvas = document.createElement('canvas');
     canvas.width = 256;
@@ -326,9 +303,6 @@ function createRouteChevronTexture() {
     return tex;
 }
 
-/**
- * Builds a flat ribbon mesh along a THREE.Curve at a given elevation & width with smooth UV flow.
- */
 function buildCurveRibbonGeometry(curve, width, segments = 140, yOffset = 0.04, uvRepeatPerMeter = 0.14) {
     const points = curve.getSpacedPoints(segments);
     const totalLen = curve.getLength();
@@ -368,9 +342,6 @@ function buildCurveRibbonGeometry(curve, width, segments = 140, yOffset = 0.04, 
     return geo;
 }
 
-/**
- * Reusable realistic 5-spoke alloy wheel with rounded torus tire, metallic rim, and brake disc!
- */
 function createSpokedAlloyWheel(radius = 0.4, tireWidth = 0.24, rimColor = 0xe2e8f0) {
     const group = new THREE.Group();
     const tube = Math.min(tireWidth * 0.45, radius * 0.34);
@@ -379,23 +350,19 @@ function createSpokedAlloyWheel(radius = 0.4, tireWidth = 0.24, rimColor = 0xe2e
     const rotorMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.38, metalness: 0.72 });
     const caliperMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.25, metalness: 0.45 });
 
-    // Rounded realistic rubber tire
     const tire = new THREE.Mesh(new THREE.TorusGeometry(radius - tube * 0.75, tube, 14, 24), tireMat);
     tire.rotation.y = Math.PI / 2;
     tire.castShadow = true;
     group.add(tire);
 
-    // Metallic rim barrel
     const barrel = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.64, radius * 0.64, tireWidth * 0.78, 18), rimMat);
     barrel.rotation.z = Math.PI / 2;
     group.add(barrel);
 
-    // Recessed dark brake rotor
     const rotor = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.48, radius * 0.48, tireWidth * 0.82, 14), rotorMat);
     rotor.rotation.z = Math.PI / 2;
     group.add(rotor);
 
-    // 5 crisp star spokes on outer face
     const spokeGeo = new THREE.BoxGeometry(tireWidth * 0.9, radius * 0.14, radius * 1.12);
     for (let i = 0; i < 5; i += 1) {
         const spoke = new THREE.Mesh(spokeGeo, rimMat);
@@ -403,7 +370,6 @@ function createSpokedAlloyWheel(radius = 0.4, tireWidth = 0.24, rimColor = 0xe2e
         group.add(spoke);
     }
 
-    // Center hub cap with emerald badge
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.17, radius * 0.17, tireWidth * 0.96, 12), caliperMat);
     cap.rotation.z = Math.PI / 2;
     group.add(cap);
@@ -411,9 +377,6 @@ function createSpokedAlloyWheel(radius = 0.4, tireWidth = 0.24, rimColor = 0xe2e
     return group;
 }
 
-/**
- * Vibrant Tropical Canopy Tree with layered sunlit emerald-lime foliage & blooming flowerbed base!
- */
 function buildLushTree(scale = 1, seed = 0) {
     const group = new THREE.Group();
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x7c5338, roughness: 0.86 });
@@ -448,7 +411,6 @@ function buildLushTree(scale = 1, seed = 0) {
         group.add(crown);
     });
 
-    // Colorful tropical flowerbed planter at tree base (bougainvillea pink, coral, sunny marigold!)
     const flowerPalette = [0xec4899, 0xf97316, 0xfacc15, 0xa855f7];
     const planter = new THREE.Mesh(
         new THREE.CylinderGeometry(1.15 * scale, 1.25 * scale, 0.34 * scale, 12),
@@ -471,9 +433,6 @@ function buildLushTree(scale = 1, seed = 0) {
     return group;
 }
 
-/**
- * Iconic Tropical Royal Palm Tree with gently arched trunk & swaying glossy emerald fronds!
- */
 function buildPalmTree(scale = 1, seed = 0) {
     const group = new THREE.Group();
     const trunkCurve = new THREE.CatmullRomCurve3([
@@ -502,7 +461,7 @@ function buildPalmTree(scale = 1, seed = 0) {
     frondShape.quadraticCurveTo(0.42, 1.4, 0, 3.2);
     frondShape.quadraticCurveTo(-0.42, 1.4, 0, 0);
     const frondGeo = new THREE.ShapeGeometry(frondShape, 8);
-    // Curve the frond gracefully downward
+
     const pos = frondGeo.attributes.position;
     for (let i = 0; i < pos.count; i += 1) {
         const y = pos.getY(i);
@@ -525,9 +484,6 @@ function buildPalmTree(scale = 1, seed = 0) {
     return group;
 }
 
-/**
- * Sleek modern curved boulevard streetlamp (with glowing warm bulb in Sunset/Night).
- */
 function buildStreetLamp(facingSign = 1) {
     const group = new THREE.Group();
     const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.3, metalness: 0.78 });
@@ -566,9 +522,6 @@ function buildStreetLamp(facingSign = 1) {
     return group;
 }
 
-/**
- * Glowing modern Indonesian Transit Shelter / SAKPINTU Smart Kiosk along the sidewalk!
- */
 function buildSmartBusShelter() {
     const group = new THREE.Group();
     const frameMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.25, metalness: 0.72 });
@@ -602,7 +555,6 @@ function buildSmartBusShelter() {
     bench.position.set(-0.35, 0.65, -0.2);
     group.add(bench);
 
-    // Digital glowing transit board
     const totem = new THREE.Mesh(new THREE.BoxGeometry(0.75, 2.1, 0.18), frameMat);
     totem.position.set(1.6, 1.15, 0);
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 1.3), screenMat);
@@ -612,9 +564,6 @@ function buildSmartBusShelter() {
     return group;
 }
 
-/**
- * Animated Waving Indonesian Flag (Merah-Putih) on a gleaming chrome flagpole!
- */
 function buildIndonesianFlag() {
     const group = new THREE.Group();
     const poleMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.18, metalness: 0.92 });
@@ -629,7 +578,6 @@ function buildIndonesianFlag() {
     finial.position.y = 13.85;
     group.add(pedestal, pole, finial);
 
-    // Dual-stripe Merah-Putih canvas texture
     const canvas = document.createElement('canvas');
     canvas.width = 256;
     canvas.height = 160;
@@ -655,9 +603,6 @@ function buildIndonesianFlag() {
     return group;
 }
 
-/**
- * Animated Sparkling Civic Plaza Water Fountain with shimmering turquoise pool & arching water jets!
- */
 function buildPlazaFountain() {
     const group = new THREE.Group();
     const stoneMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 });
@@ -685,7 +630,6 @@ function buildPlazaFountain() {
     spire.position.y = 1.05;
     group.add(spire);
 
-    // 18 animated sparkling water droplets arcing outward from the center jet!
     const droplets = [];
     const dropGeo = new THREE.SphereGeometry(0.15, 8, 8);
     const dropMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.88 });
@@ -705,9 +649,6 @@ function buildPlazaFountain() {
     return group;
 }
 
-/**
- * Grand Neoclassical-Modern Indonesian Civic Hero Building (Radiant sunlit ivory, reflective glass atrium, lush plaza!).
- */
 function buildHeroCivicBuilding(accent = CATEGORY_ACCENTS.mpp) {
     const group = new THREE.Group();
 
@@ -795,7 +736,6 @@ function buildHeroCivicBuilding(accent = CATEGORY_ACCENTS.mpp) {
     canopyTrim.position.set(0, 5.06, 9.6);
     group.add(canopyTrim);
 
-    // Bright landscaped civic front plaza
     const plaza = new THREE.Mesh(
         new THREE.CylinderGeometry(11.6, 12.4, 0.4, 48),
         new THREE.MeshStandardMaterial({ color: 0xf1f5f2, roughness: 0.55 })
@@ -808,9 +748,6 @@ function buildHeroCivicBuilding(accent = CATEGORY_ACCENTS.mpp) {
     return group;
 }
 
-/**
- * Luminous Frosted Emerald Arrival Portal with rising celebration orbs!
- */
 function buildArrivalPortal() {
     const group = new THREE.Group();
 
@@ -869,9 +806,6 @@ function buildArrivalPortal() {
     return group;
 }
 
-/**
- * SCULPTED AERODYNAMIC 3D SMART SCOOTER (Vespa Elettrica / PCX-inspired) + STYLIZED RIDER (ZERO BOXES! Faces -Z).
- */
 export function buildDetailedScooter() {
     const root = new THREE.Group();
     const tiltGroup = new THREE.Group();
@@ -906,14 +840,12 @@ export function buildDetailedScooter() {
     const tailMat = new THREE.MeshBasicMaterial({ color: 0xff2e44 });
     const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.68 });
 
-    // 1. Spoked Alloy Front & Rear Wheels
     const frontWheel = createSpokedAlloyWheel(0.42, 0.24);
     frontWheel.position.set(0, 0.42, -1.08);
     const rearWheel = createSpokedAlloyWheel(0.42, 0.26);
     rearWheel.position.set(0, 0.42, 0.96);
     tiltGroup.add(frontWheel, rearWheel);
 
-    // 2. Sculpted Curved Front Mudguard Fender + Twin Chrome Fork Tubes
     const fenderGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.3, 16, 1, true, -Math.PI * 0.42, Math.PI * 0.72);
     fenderGeo.rotateZ(Math.PI / 2);
     const frontFender = new THREE.Mesh(fenderGeo, emeraldGloss);
@@ -928,18 +860,17 @@ export function buildDetailedScooter() {
         tiltGroup.add(fork);
     });
 
-    // 3. Sculpted Aerodynamic Scooter Side Silhouette (Curved Apron + Step-Through Deck + Tapered Rear Cowl!)
     const bodyShape = new THREE.Shape();
-    // 2D shape in (x = Z forward/back, y = Y height), then rotated so +x -> +Z
-    bodyShape.moveTo(-1.12, 0.78); // front nose tip
-    bodyShape.quadraticCurveTo(-1.05, 1.38, -0.78, 1.44); // sweeping front apron top
-    bodyShape.quadraticCurveTo(-0.62, 1.42, -0.58, 0.66); // inner leg shield curve
-    bodyShape.lineTo(0.02, 0.56); // floorboard top
-    bodyShape.quadraticCurveTo(0.18, 0.96, 0.42, 1.06); // seat base rise
-    bodyShape.quadraticCurveTo(0.95, 1.12, 1.32, 0.96); // sporty tail top
-    bodyShape.quadraticCurveTo(1.38, 0.74, 1.16, 0.64); // sleek rounded tail tip
-    bodyShape.quadraticCurveTo(0.84, 0.54, 0.56, 0.46); // rear wheel arch clearance
-    bodyShape.lineTo(-0.56, 0.4); // under-deck keel
+
+    bodyShape.moveTo(-1.12, 0.78);
+    bodyShape.quadraticCurveTo(-1.05, 1.38, -0.78, 1.44);
+    bodyShape.quadraticCurveTo(-0.62, 1.42, -0.58, 0.66);
+    bodyShape.lineTo(0.02, 0.56);
+    bodyShape.quadraticCurveTo(0.18, 0.96, 0.42, 1.06);
+    bodyShape.quadraticCurveTo(0.95, 1.12, 1.32, 0.96);
+    bodyShape.quadraticCurveTo(1.38, 0.74, 1.16, 0.64);
+    bodyShape.quadraticCurveTo(0.84, 0.54, 0.56, 0.46);
+    bodyShape.lineTo(-0.56, 0.4);
     bodyShape.quadraticCurveTo(-0.98, 0.48, -1.12, 0.78);
 
     const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
@@ -951,14 +882,13 @@ export function buildDetailedScooter() {
         curveSegments: 16,
     });
     bodyGeo.center();
-    bodyGeo.rotateY(-Math.PI / 2); // align X->Z so front nose points toward -Z!
+    bodyGeo.rotateY(-Math.PI / 2);
     const bodyMesh = new THREE.Mesh(bodyGeo, emeraldGloss);
     bodyMesh.position.set(0, 0.88, 0.08);
     bodyMesh.castShadow = true;
     bodyMesh.receiveShadow = true;
     tiltGroup.add(bodyMesh);
 
-    // Sculpted Pearl-White Side Accent Cowls (gives Vespa/PCX two-tone luxury look!)
     const trimShape = new THREE.Shape();
     trimShape.moveTo(0.15, 0.65);
     trimShape.quadraticCurveTo(0.7, 0.95, 1.24, 0.84);
@@ -977,7 +907,6 @@ export function buildDetailedScooter() {
     sideCowls.position.set(0, 0.78, 0.64);
     tiltGroup.add(sideCowls);
 
-    // Pearl-White Front Shield Tie + Mini Tinted Windscreen
     const tie = new THREE.Mesh(new THREE.CapsuleGeometry(0.16, 0.56, 8, 12), pearlWhite);
     tie.position.set(0, 1.06, -0.96);
     tie.rotation.x = 0.24;
@@ -990,7 +919,6 @@ export function buildDetailedScooter() {
     windscreen.position.set(0, 1.66, -0.82);
     tiltGroup.add(windscreen);
 
-    // 4. Sculpted Contoured Two-Tier Leather Seat + Chrome Rear Grab Rail + Exhaust Pipe
     const seatShape = new THREE.Shape();
     seatShape.moveTo(-0.46, 0.0);
     seatShape.quadraticCurveTo(-0.34, 0.22, -0.02, 0.2);
@@ -1021,13 +949,11 @@ export function buildDetailedScooter() {
     const grabRail = new THREE.Mesh(new THREE.TubeGeometry(grabCurve, 16, 0.036, 8, false), chromeMat);
     tiltGroup.add(grabRail);
 
-    // Chrome Muffler Exhaust on right side
     const exhaust = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.58, 8, 12), chromeMat);
     exhaust.rotation.x = Math.PI / 2 - 0.15;
     exhaust.position.set(0.38, 0.5, 0.9);
     tiltGroup.add(exhaust);
 
-    // 5. Curved Chrome Handlebars, Grips, Round Mirrors, LED Halo Headlamp & Signature Tailbar
     const handleCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(-0.56, 1.48, -0.76),
         new THREE.Vector3(-0.26, 1.52, -0.88),
@@ -1045,7 +971,6 @@ export function buildDetailedScooter() {
         grip.position.set(side, 1.49, -0.79);
         tiltGroup.add(grip);
 
-        // Mirror stalk & oval chrome-backed mirror
         const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.28, 6), chromeMat);
         stalk.position.set(side * 0.72, 1.64, -0.84);
         stalk.rotation.z = side > 0 ? -0.25 : 0.25;
@@ -1062,7 +987,6 @@ export function buildDetailedScooter() {
     headlight.position.set(0, 1.42, -1.04);
     tiltGroup.add(headRing, headlight);
 
-    // Signature curved red LED tail light + crisp white license plate
     const taillight = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.34, 8, 12), tailMat);
     taillight.rotation.z = Math.PI / 2;
     taillight.position.set(0, 0.98, 1.32);
@@ -1085,7 +1009,6 @@ export function buildDetailedScooter() {
     beam.position.set(0, 1.38, -1.1);
     tiltGroup.add(beam);
 
-    // 6. Stylized Rounded Rider with Glossy Aerodynamic Helmet, Visor, Emerald Jacket & Capsule Limbs
     const rider = new THREE.Group();
     const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.52, 10, 16), jacketMat);
     torso.scale.set(1.12, 1, 0.88);
@@ -1094,14 +1017,12 @@ export function buildDetailedScooter() {
     torso.castShadow = true;
     rider.add(torso);
 
-    // Sleek rounded Sakpintu backpack
     const pack = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.24, 8, 14), emeraldGloss);
     pack.scale.set(1.15, 1, 0.6);
     pack.position.set(0, 1.68, 0.54);
     pack.rotation.x = -0.18;
     rider.add(pack);
 
-    // Natural seated thighs & calves
     [-0.22, 0.22].forEach((lx) => {
         const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.34, 8, 10), pantsMat);
         thigh.position.set(lx, 1.18, -0.02);
@@ -1115,7 +1036,6 @@ export function buildDetailedScooter() {
         rider.add(thigh, shin, shoe);
     });
 
-    // Glossy pearl-emerald aerodynamic helmet + curved reflective visor
     const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.31, 20, 16), emeraldGloss);
     helmet.scale.set(0.98, 1.02, 1.1);
     helmet.position.set(0, 2.28, 0.1);
@@ -1129,7 +1049,6 @@ export function buildDetailedScooter() {
     visor.position.set(0, 2.28, 0.08);
     rider.add(visor);
 
-    // Arms reaching smoothly from shoulders to handlebar grips
     [-1, 1].forEach((side) => {
         const armCurve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(side * 0.32, 1.88, 0.18),
@@ -1150,9 +1069,6 @@ export function buildDetailedScooter() {
     return root;
 }
 
-/**
- * SCULPTED AERODYNAMIC 3D ELECTRIC FASTBACK CAR (Smooth curves, clearcoat gloss, LED lightbars, 5-spoke alloys! Faces -Z).
- */
 export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, scaleFactor = 1.38) {
     const root = new THREE.Group();
     const tiltGroup = new THREE.Group();
@@ -1183,14 +1099,13 @@ export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, sc
     const headLampMat = new THREE.MeshBasicMaterial({ color: 0xfffbeb });
     const tailBarMat = new THREE.MeshBasicMaterial({ color: 0xff2442 });
 
-    // 1. Sleek Fastback Aerodynamic Lower Chassis Profile (ExtrudeGeometry with smooth Bezier curves!)
     const lowerShape = new THREE.Shape();
-    lowerShape.moveTo(-2.12, 0.36); // front splitter nose
-    lowerShape.quadraticCurveTo(-2.16, 0.72, -1.94, 0.86); // sculpted front bumper
-    lowerShape.quadraticCurveTo(-1.46, 0.96, -0.96, 0.98); // sleek sloping hood
-    lowerShape.lineTo(1.26, 1.02); // crisp beltline
-    lowerShape.quadraticCurveTo(1.88, 1.02, 2.08, 0.88); // rear decklid lip
-    lowerShape.quadraticCurveTo(2.16, 0.62, 2.04, 0.36); // rear diffuser bumper
+    lowerShape.moveTo(-2.12, 0.36);
+    lowerShape.quadraticCurveTo(-2.16, 0.72, -1.94, 0.86);
+    lowerShape.quadraticCurveTo(-1.46, 0.96, -0.96, 0.98);
+    lowerShape.lineTo(1.26, 1.02);
+    lowerShape.quadraticCurveTo(1.88, 1.02, 2.08, 0.88);
+    lowerShape.quadraticCurveTo(2.16, 0.62, 2.04, 0.36);
     lowerShape.lineTo(-2.12, 0.36);
 
     const lowerGeo = new THREE.ExtrudeGeometry(lowerShape, {
@@ -1202,19 +1117,18 @@ export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, sc
         curveSegments: 18,
     });
     lowerGeo.center();
-    lowerGeo.rotateY(-Math.PI / 2); // -Z forward!
+    lowerGeo.rotateY(-Math.PI / 2);
     const lowerBody = new THREE.Mesh(lowerGeo, bodyPaint);
     lowerBody.position.set(0, 0.68, 0);
     lowerBody.castShadow = true;
     lowerBody.receiveShadow = true;
     tiltGroup.add(lowerBody);
 
-    // 2. Sculpted Sleek Panoramic Fastback Cabin Greenhouse (raked windshield + arched fastback rear!)
     const cabinShape = new THREE.Shape();
-    cabinShape.moveTo(-1.02, 0.0); // windshield base
-    cabinShape.quadraticCurveTo(-0.56, 0.54, -0.18, 0.62); // smooth raked windshield
-    cabinShape.quadraticCurveTo(0.32, 0.66, 0.78, 0.56); // aerodynamic roof arch
-    cabinShape.quadraticCurveTo(1.26, 0.42, 1.62, 0.02); // sleek fastback rear glass
+    cabinShape.moveTo(-1.02, 0.0);
+    cabinShape.quadraticCurveTo(-0.56, 0.54, -0.18, 0.62);
+    cabinShape.quadraticCurveTo(0.32, 0.66, 0.78, 0.56);
+    cabinShape.quadraticCurveTo(1.26, 0.42, 1.62, 0.02);
     cabinShape.closePath();
 
     const cabinGeo = new THREE.ExtrudeGeometry(cabinShape, {
@@ -1232,7 +1146,6 @@ export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, sc
     cabinMesh.castShadow = true;
     tiltGroup.add(cabinMesh);
 
-    // Body-colored sculptural roof canopy & side pillars arch over the panoramic glass
     const roofCapShape = new THREE.Shape();
     roofCapShape.moveTo(-0.34, 0.0);
     roofCapShape.quadraticCurveTo(0.24, 0.12, 0.84, 0.0);
@@ -1252,7 +1165,6 @@ export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, sc
     roofCap.position.set(0, 1.56, 0.22);
     tiltGroup.add(roofCap);
 
-    // Sporty Emerald Side Rocker Skirts + Front & Rear Diffuser
     const skirt = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.14, 3.85), accentTrim);
     skirt.position.set(0, 0.36, 0);
     tiltGroup.add(skirt);
@@ -1262,7 +1174,6 @@ export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, sc
     grille.position.set(0, 0.56, -2.14);
     tiltGroup.add(grille);
 
-    // Sculpted Side Wing Mirrors
     [-0.98, 0.98].forEach((mx) => {
         const mirror = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.14, 6, 8), bodyPaint);
         mirror.rotation.z = Math.PI / 2;
@@ -1270,7 +1181,6 @@ export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, sc
         tiltGroup.add(mirror);
     });
 
-    // 3. Four Spoked 5-Star Alloy Wheels tucked cleanly under the fenders!
     const wheels = [
         [-0.96, 0.4, -1.3],
         [0.96, 0.4, -1.3],
@@ -1283,7 +1193,6 @@ export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, sc
         return w;
     });
 
-    // 4. Full-Width Glowing LED DRL Front Lightbar + Volumetric Headlights + Crimson Rear Lightbar!
     const frontDrl = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 1.48, 6, 10), drlMat);
     frontDrl.rotation.z = Math.PI / 2;
     frontDrl.position.set(0, 0.82, -2.14);
@@ -1325,9 +1234,6 @@ export function buildDetailedCar(primaryHex = 0xf8fafc, accentHex = 0x059669, sc
     return root;
 }
 
-/**
- * Lightweight Sculpted Ambient Traffic Car (Aerodynamic Fastback Profile - ZERO boxes, 10x lighter for 60fps Mobile!).
- */
 let _sharedTrafficBodyGeo = null;
 let _sharedTrafficCabinGeo = null;
 let _sharedTrafficWheelGeo = null;
@@ -1420,9 +1326,6 @@ function buildCompactTrafficCar(colorHex) {
     return root;
 }
 
-/**
- * Expressive Stylized 3D Walking Citizen with smooth capsule proportions, backpack, and Sakpintu folder (faces -Z).
- */
 export function buildDetailedWalker(shirtHex = 0x059669, scaleFactor = 1.72) {
     const root = new THREE.Group();
     const tiltGroup = new THREE.Group();
@@ -1489,9 +1392,6 @@ export function buildDetailedWalker(shirtHex = 0x059669, scaleFactor = 1.72) {
     return root;
 }
 
-/**
- * Fluffy multi-puff 3D Cloud for living sunlit sky!
- */
 function buildCloud(scale = 1) {
     const group = new THREE.Group();
     const mat = new THREE.MeshStandardMaterial({
@@ -1516,9 +1416,6 @@ function buildCloud(scale = 1) {
     return group;
 }
 
-/**
- * Soaring Stylized White Bird with flapping V-wings!
- */
 function buildBird() {
     const group = new THREE.Group();
     const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
@@ -1555,15 +1452,6 @@ function playArrivalChime() {
     } catch {}
 }
 
-/**
- * SAKPINTU Live Interactive 3D Living City Preview Engine (Three.js PBR WebGL).
- * Features:
- *  - Procedural PMREM Studio-Sky Reflection Environment so glossy car clearcoat, scooter fairings & glass gleam!
- *  - Sculpted Aerodynamic 3D Smart Scooter, Modern EV Fastback Car, Expressive Citizen & Realistic Ambient Traffic (ZERO boxy vehicles!)
- *  - Living Radiant City: Animated Turquoise Plaza Fountain, Waving Merah-Putih Flag, Swaying Royal Palms, Blooming Flowerbeds,
- *    Colorful Shopfront Awnings, Smart Bus Shelters, Drifting Fluffy Clouds, Soaring Birds & Strolling Pedestrians!
- *  - Relaxed Luxury Cruise Pacing + Full Interactive Chase-Cam / Drone / Orbit 360° + Drag & Zoom.
- */
 export class Sakpintu3DDiorama {
     constructor(container, { onRideProgress, onRideArrive, onRotate } = {}) {
         this.container = container;
@@ -1656,7 +1544,6 @@ export class Sakpintu3DDiorama {
         this.container.innerHTML = '';
         this.container.appendChild(this.renderer.domElement);
 
-        // Apple-Maps-crisp frosted dark-glass floating label (GPU translate3d = ZERO jitter, silky gentle float!)
         this.labelEl = document.createElement('div');
         this.labelEl.style.cssText = `
             position:absolute;
@@ -1730,14 +1617,13 @@ export class Sakpintu3DDiorama {
         this.sunLight.shadow.bias = -0.0005;
         this.scene.add(this.sunLight);
 
-        // Luminous Sky-Blue Rim Fill Light so shadows stay bright & vibrant instead of dark/muddy!
         this.fillLight = new THREE.DirectionalLight(theme.fillColor, theme.fillInt);
         this.fillLight.position.set(-48, 28, 62);
         this.scene.add(this.fillLight);
     }
 
     buildCityWorld() {
-        // 1. Bright Sunlit Parkland Ground + Lush Vibrant Emerald Lawns
+
         const ground = new THREE.Mesh(
             new THREE.PlaneGeometry(460, 460),
             new THREE.MeshStandardMaterial({ color: 0xdbece0, roughness: 0.88 })
@@ -1761,7 +1647,6 @@ export class Sakpintu3DDiorama {
             this.scene.add(lawn);
         });
 
-        // 2. Sweeping S-Curve Asphalt Boulevard
         this.routeCurve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(-10, 0, 58),
             new THREE.Vector3(3, 0, 36),
@@ -1783,7 +1668,6 @@ export class Sakpintu3DDiorama {
         roadMesh.receiveShadow = true;
         this.scene.add(roadMesh);
 
-        // Cross-intersection avenue + crisp zebra crosswalks
         const crossRoadTex = createRoadTexture();
         crossRoadTex.repeat.set(1, 10);
         const crossRoad = new THREE.Mesh(
@@ -1804,7 +1688,6 @@ export class Sakpintu3DDiorama {
             this.scene.add(stripe);
         }
 
-        // Elevated curved overpass on far-left with sculpted traffic cruising across it!
         this.overpassCurve = new THREE.CatmullRomCurve3([
             new THREE.Vector3(-86, 7.6, -4),
             new THREE.Vector3(-56, 7.4, -32),
@@ -1828,7 +1711,6 @@ export class Sakpintu3DDiorama {
             this.scene.add(p);
         });
 
-        // 3. Luminous Teal-Emerald Route Ribbon with Flowing Chevrons + Floating Energy Sparkles!
         this.chevronTexture = createRouteChevronTexture();
         const ribbonMesh = new THREE.Mesh(
             buildCurveRibbonGeometry(this.routeCurve, 3.65, 160, 0.2, 0.16),
@@ -1841,7 +1723,6 @@ export class Sakpintu3DDiorama {
         );
         this.scene.add(ribbonMesh);
 
-        // Rising emerald-gold energy motes hovering gently above the route
         const moteGeo = new THREE.SphereGeometry(0.18, 8, 8);
         for (let i = 0; i < 16; i += 1) {
             const t = 0.08 + (i / 16) * 0.86;
@@ -1870,7 +1751,6 @@ export class Sakpintu3DDiorama {
         arrowMesh.position.set(0, 0.25, -31.8);
         this.scene.add(arrowMesh);
 
-        // 4. Hero Destination Civic Building + Arrival Portal + Animated Turquoise Fountain + Waving Merah-Putih Flag!
         this.heroBuilding = buildHeroCivicBuilding(CATEGORY_ACCENTS.mpp);
         this.heroBuilding.position.set(0, 0, -49);
         this.scene.add(this.heroBuilding);
@@ -1888,7 +1768,6 @@ export class Sakpintu3DDiorama {
         this.flagObj.position.set(-14.2, 0, -35.2);
         this.scene.add(this.flagObj);
 
-        // 5. Vibrant Architectural Neighboring City Blocks (Sunny Pastel Facades + Colorful Shopfront Awnings!)
         const mintFacade = new THREE.MeshStandardMaterial({
             map: createBuildingFacadeTexture({ wallColor: '#ECFDF5', accentColor: '#A7F3D0', glassTop: '#7DD3FC', glassMid: '#0284C7', glassBot: '#0F4C5C', cols: 5, rows: 3 }),
             roughness: 0.34,
@@ -1946,7 +1825,6 @@ export class Sakpintu3DDiorama {
                 parapet.position.set(b.x, b.h + 0.35, b.z);
                 this.scene.add(parapet);
 
-                // Lush rooftop garden patch!
                 const roofGarden = new THREE.Mesh(
                     new THREE.BoxGeometry(b.w * 0.68, 0.45, b.d * 0.68),
                     new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.78 })
@@ -1955,7 +1833,6 @@ export class Sakpintu3DDiorama {
                 this.scene.add(roofGarden);
             }
 
-            // Colorful streetfront café / kiosk awning facing the boulevard
             if (b.awning >= 0) {
                 const faceSign = b.x < 0 ? 1 : -1;
                 const awning = new THREE.Mesh(
@@ -1969,7 +1846,6 @@ export class Sakpintu3DDiorama {
             }
         });
 
-        // 6. Sunlit Glass Skyline Towers (Textured reflective towers - NO flat dull gray slabs!)
         const skylineCoords = [
             [-78, -94, 16, 46, 16], [-48, -110, 18, 58, 18], [-16, -122, 16, 42, 16],
             [18, -118, 17, 52, 17], [52, -106, 18, 64, 18], [82, -90, 16, 44, 16],
@@ -1985,7 +1861,6 @@ export class Sakpintu3DDiorama {
             this.scene.add(spire);
         });
 
-        // 7. Vibrant Tropical Trees + Swaying Royal Palms lining the Plaza & Boulevard!
         const treeSpots = [
             [-14, 42, 1.15], [-9, 26, 1.05], [-13, 10, 1.2], [-15, -4, 1.1], [-18, -28, 1.15],
             [14, 46, 1.1], [19, 30, 1.2], [18, 14, 1.15], [14, -4, 1.05], [15, -28, 1.15],
@@ -1997,7 +1872,6 @@ export class Sakpintu3DDiorama {
             this.scene.add(tree);
         });
 
-        // Iconic Royal Palms framing the Hero Building Plaza & Boulevard curve!
         [
             [-13.5, -39, 1.05], [13.5, -39, 1.08],
             [-18.5, -46, 1.12], [18.5, -46, 1.1],
@@ -2009,7 +1883,6 @@ export class Sakpintu3DDiorama {
             this.palms.push(palm);
         });
 
-        // 8. Sleek Curved Streetlamps + Smart SAKPINTU Transit Shelters
         [0.14, 0.34, 0.56, 0.76].forEach((t, idx) => {
             const pt = this.routeCurve.getPointAt(t);
             const tan = this.routeCurve.getTangentAt(t).normalize();
@@ -2032,7 +1905,6 @@ export class Sakpintu3DDiorama {
         shelter2.rotation.y = Math.PI / 2;
         this.scene.add(shelter2);
 
-        // 9. Sculpted Living Ambient Traffic (Adaptive count for silky 60fps on Mobile & rich Desktop!)
         const ambPalette = this.isMobile ? [0xffffff, 0x38bdf8] : [0xffffff, 0x38bdf8, 0xf97316, 0x10b981];
         ambPalette.forEach((col, i) => {
             const car = buildCompactTrafficCar(col);
@@ -2050,7 +1922,6 @@ export class Sakpintu3DDiorama {
             this.overpassCars.push({ mesh: car, t: (i * 0.34) % 1, speed: 0.055 + i * 0.01 });
         });
 
-        // 10. Animated Strolling Sidewalk Pedestrians (adds human scale & warmth!)
         const pedShirts = [0x0ea5e9, 0xf97316, 0x8b5cf6, 0xec4899];
         const pedSpecs = [
             { x: -10.8, z: 18, zMin: 6, zMax: 30, dir: -1, speed: 2.1 },
@@ -2065,7 +1936,6 @@ export class Sakpintu3DDiorama {
             this.pedestrians.push({ ...p, mesh: walker, phase: idx * 1.4 });
         });
 
-        // 11. Drifting Fluffy 3D Clouds & Soaring White Birds in the Sunlit Sky!
         [
             [-68, 54, -95, 1.5], [-12, 62, -112, 1.8], [46, 56, -104, 1.4],
             [92, 50, -78, 1.3], [-95, 48, -42, 1.2],
@@ -2178,7 +2048,6 @@ export class Sakpintu3DDiorama {
         const t = ATMOSPHERE_THEMES[themeName] || ATMOSPHERE_THEMES.day;
         if (!this.scene || !this.renderer) return;
 
-        // Refresh procedural PMREM reflection environment for crisp clearcoat & glass reflections!
         if (this.envTarget) {
             this.envTarget.dispose();
             this.envTarget = null;
@@ -2268,7 +2137,7 @@ export class Sakpintu3DDiorama {
                 this.startLoop();
             }
         } else if (this.frameId) {
-            // Stop WebGL loop completely in 2D mode so mobile scrolling uses 0% GPU!
+
             cancelAnimationFrame(this.frameId);
             this.frameId = null;
         }
@@ -2351,7 +2220,6 @@ export class Sakpintu3DDiorama {
             : (this.vehicleMode === 'mobil' ? Math.max(-0.07, Math.min(0.07, turnRate * 2.8)) : 0);
         this.vehicleBank += (targetBank - this.vehicleBank) * 0.12;
 
-        // Subtle lifelike road suspension bob while cruising
         const bob = (this.rideActive && !this.ridePaused)
             ? Math.sin(this.vehicleSpin * 1.4) * (this.vehicleMode === 'jalan' ? 0.08 : 0.025)
             : 0;
@@ -2423,7 +2291,7 @@ export class Sakpintu3DDiorama {
                 const portraitTarget = new THREE.Vector3(0, 3.2, -36);
                 desiredLook.lerpVectors(aheadPt, portraitTarget, 0.24 + t * 0.44);
             } else {
-                // Keep the ENTIRE sculpted 3D Car/Scooter (wheels + lightbar + body) framed cleanly above bottom edge!
+
                 const aheadPt = vPos.clone().add(vTan.clone().multiplyScalar(14));
                 aheadPt.y = 2.4;
                 const desktopTarget = new THREE.Vector3(0, 4.8, -39);
@@ -2447,7 +2315,7 @@ export class Sakpintu3DDiorama {
                 const rawX = (roofPt.x * 0.5 + 0.5) * cw;
                 const rawY = (-roofPt.y * 0.5 + 0.5) * ch;
                 const safePad = Math.min(132, cw * 0.36);
-                // Safe top clearance so pill NEVER touches Mobile slim vehicle bar (y=90px) or Desktop top pill!
+
                 const minTopY = cw < 1024 ? 152 : 116;
                 const targetX = Math.max(safePad, Math.min(cw - safePad, rawX));
                 const targetY = Math.max(minTopY, Math.min(ch - 150, rawY));
@@ -2461,7 +2329,6 @@ export class Sakpintu3DDiorama {
                     this.labelPos.y += (targetY - this.labelPos.y) * labelSmooth;
                 }
 
-                // Gentle, silky GPU-composited hover float (zero subpixel layout jitter!)
                 const gentleFloat = Math.sin(elapsed * 1.45) * 3.5;
                 const gx = this.labelPos.x.toFixed(2);
                 const gy = (this.labelPos.y + gentleFloat).toFixed(2);
@@ -2487,19 +2354,16 @@ export class Sakpintu3DDiorama {
             this.lastTs = ts;
             const elapsed = (ts - this.clockStart) / 1000;
 
-            // 1. Flow glowing white chevron arrows gently forward along the teal route ribbon
             if (this.chevronTexture) {
                 this.chevronTexture.offset.y -= dt * 0.72;
             }
 
-            // 2. Float shimmering energy sparkles gently along route
             this.routeSparkles.forEach((m) => {
                 const { phase } = m.userData;
                 m.position.y = 0.45 + ((elapsed * 0.65 + phase) % 1.4);
                 m.material.opacity = Math.sin((((elapsed * 0.65 + phase) % 1.4) / 1.4) * Math.PI) * 0.75;
             });
 
-            // 3. Advance vehicle smoothly at calm, scenic pace (~34s motor, ~40s car, ~48s walk)
             if (this.rideActive && !this.ridePaused) {
                 const baseDurationSec = this.vehicleMode === 'jalan' ? 48 : (this.vehicleMode === 'mobil' ? 40 : 34);
                 const step = (dt / baseDurationSec) * this.rideSpeedMultiplier;
@@ -2525,7 +2389,6 @@ export class Sakpintu3DDiorama {
                 this.positionVehicleOnCurve(this.rideProgress, 0);
             }
 
-            // 4. Animate Emerald Arrival Portal rings & celebration orbs
             if (this.arrivalPortal) {
                 const { rings, cylinder, particles, celebratory } = this.arrivalPortal.userData;
                 rings.forEach((r, idx) => {
@@ -2546,7 +2409,6 @@ export class Sakpintu3DDiorama {
                 }
             }
 
-            // 5. Animate Turquoise Plaza Fountain droplets
             if (this.fountain?.userData?.droplets) {
                 this.fountain.userData.droplets.forEach((d) => {
                     const { angle, phase, maxR, maxH } = d.userData;
@@ -2557,7 +2419,6 @@ export class Sakpintu3DDiorama {
                 });
             }
 
-            // 6. Real-time Waving Indonesian Flag (Merah-Putih)
             if (this.flagObj?.userData?.flagGeo) {
                 const geo = this.flagObj.userData.flagGeo;
                 const pos = geo.attributes.position;
@@ -2572,7 +2433,6 @@ export class Sakpintu3DDiorama {
                 pos.needsUpdate = true;
             }
 
-            // 7. Gentle Tropical Breeze swaying Royal Palms
             this.palms.forEach((palm) => {
                 const { crownGroup, phase } = palm.userData;
                 if (crownGroup) {
@@ -2581,7 +2441,6 @@ export class Sakpintu3DDiorama {
                 }
             });
 
-            // 8. Living Sculpted Ambient Traffic (Cross-Avenue + Elevated Overpass!)
             this.ambientCars.forEach((ac) => {
                 ac.mesh.position.x += ac.dir * ac.speed * dt;
                 if (ac.mesh.position.x > 88) ac.mesh.position.x = -88;
@@ -2600,7 +2459,6 @@ export class Sakpintu3DDiorama {
                 });
             }
 
-            // 9. Animated Strolling Pedestrians along sidewalks
             this.pedestrians.forEach((p) => {
                 p.mesh.position.z += p.dir * p.speed * dt;
                 if (p.mesh.position.z > p.zMax) p.dir = -1;
@@ -2616,7 +2474,6 @@ export class Sakpintu3DDiorama {
                 }
             });
 
-            // 10. Drifting Fluffy Clouds & Soaring White Birds
             this.clouds.forEach((c) => {
                 c.mesh.position.x += c.speed * dt;
                 if (c.mesh.position.x > 135) c.mesh.position.x = -135;

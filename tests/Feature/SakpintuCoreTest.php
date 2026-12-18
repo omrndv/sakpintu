@@ -41,7 +41,6 @@ class SakpintuCoreTest extends TestCase
         $inspectorOk->assertOk()
             ->assertSee('Kembali ke Lembar Siap ke Loket');
 
-        // External return_to must be sanitized out
         $inspectorBlocked = $this->get('/inspektor-berkas?return_to=https://evil.example/phish');
         $inspectorBlocked->assertOk()
             ->assertDontSee('https://evil.example/phish');
@@ -85,12 +84,10 @@ class SakpintuCoreTest extends TestCase
         Storage::disk('local')->assertExists($ticket->evidence_path);
         Storage::disk('public')->assertMissing($ticket->evidence_path);
 
-        // Unauthenticated lookup redirects to login; other citizen lookup hides raw chronology
         auth()->logout();
         $this->get('/portal-warga/tiket?kode='.$ticket->ticket_code)
             ->assertRedirect(route('login'));
 
-        // Legacy query string redirects cleanly to /portal-warga/tiket
         $this->actingAs($otherCitizen)->get('/portal-warga?kode='.$ticket->ticket_code)
             ->assertRedirect(route('portal.warga.tickets', ['kode' => $ticket->ticket_code]));
 
@@ -98,16 +95,13 @@ class SakpintuCoreTest extends TestCase
             ->assertOk()
             ->assertDontSee('Diminta biaya tambahan tidak resmi di loket.');
 
-        // Guest redirects to login & other citizen cannot view evidence
         auth()->logout();
         $this->get(route('ticket.evidence', $ticket))->assertRedirect(route('login'));
         $this->actingAs($otherCitizen)->get(route('ticket.evidence', $ticket))->assertForbidden();
 
-        // Owner & CS can view evidence
         $this->actingAs($owner)->get(route('ticket.evidence', $ticket))->assertOk();
         $this->actingAs($cs)->get(route('ticket.evidence', $ticket))->assertOk();
 
-        // Assign to polisi -> polisi can view, pemda cannot
         $ticket->update(['status' => 'assigned_agency', 'target_agency_type' => 'polisi']);
         $this->actingAs($polisi)->get(route('ticket.evidence', $ticket))->assertOk();
         $this->actingAs($pemda)->get(route('ticket.evidence', $ticket))->assertForbidden();
@@ -154,13 +148,11 @@ class SakpintuCoreTest extends TestCase
                 ->push(['error' => ['message' => 'Simulated outage']], 500),
         ]);
 
-        // 1. Gemini succeeds for diagnosis & strips hallucinated slug
         $diag = $this->get('/diagnosa?q=mau+ke+luar+negeri+perlu+dokumen+perjalanan');
         $diag->assertOk()
             ->assertSee('Triase Semantik Gemini AI')
             ->assertSee('Paspor');
 
-        // 2. Gemini fails (500) -> ChatController seamlessly falls back to LocalChatBotService
         $chat = $this->postJson('/api/chat/send', [
             'body' => 'Berapa tarif resmi KTP hilang?',
         ]);
@@ -186,7 +178,6 @@ class SakpintuCoreTest extends TestCase
         $this->get('/studio-surat')->assertOk();
         $this->get('/radar-transparansi')->assertOk();
 
-        // Citizen cannot access admin portal; CS & Super Admin can
         $citizen = User::where('email', 'warga@sakpintu.id')->firstOrFail();
         $cs = User::where('email', 'cs@sakpintu.id')->firstOrFail();
         $this->actingAs($citizen)->get('/admin')->assertForbidden();

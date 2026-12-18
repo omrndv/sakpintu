@@ -20,20 +20,12 @@ class DemoDataResetService
 {
     public const SAMPLE_EVIDENCE_PATH = 'demo-assets/bukti-nota-simulasi-sim.png';
 
-    /**
-     * Check whether the live jury demo staff mode is currently enabled.
-     */
     public static function isDemoStaffMode(): bool
     {
         return (bool) config('sakpintu.demo_login', false)
             && (bool) config('sakpintu.demo_staff_login', false);
     }
 
-    /**
-     * Return lowercase allowlisted demo account emails.
-     *
-     * @return list<string>
-     */
     public static function demoAccountEmails(): array
     {
         return array_values(array_unique(array_map(
@@ -51,11 +43,6 @@ class DemoDataResetService
         return in_array(strtolower(trim((string) $user->email)), self::demoAccountEmails(), true);
     }
 
-    /**
-     * Reset demo accounts, tickets, and live chat sessions cleanly without migrate:fresh.
-     *
-     * @return array{tickets: int, chat_sessions: int, cleaned_uploads: int}
-     */
     public function reset(bool $enforceGuard = true): array
     {
         if ($enforceGuard && ! self::isDemoStaffMode()) {
@@ -75,7 +62,6 @@ class DemoDataResetService
                 $ticketCount = $this->resetDemoTickets($accounts);
                 $chatCount = $this->resetDemoChats($accounts['citizen'], $accounts['cs']);
 
-                // Never leave maintenance mode enabled after a demo reset
                 SystemSetting::setValue('maintenance_mode', '0');
 
                 return [
@@ -94,9 +80,6 @@ class DemoDataResetService
         }
     }
 
-    /**
-     * @return array{citizen: User, cs: User, polisi: User, pemda: User, super_admin: User}
-     */
     public function syncDemoAccounts(): array
     {
         $allowlist = (array) config('sakpintu.demo_accounts', []);
@@ -156,9 +139,6 @@ class DemoDataResetService
         return compact('citizen', 'cs', 'polisi', 'pemda', 'superAdmin');
     }
 
-    /**
-     * @param  array{citizen: User, cs: User, polisi: User, pemda: User, super_admin: User}  $accounts
-     */
     private function resetDemoTickets(array $accounts): int
     {
         $citizen = $accounts['citizen'];
@@ -300,7 +280,6 @@ class DemoDataResetService
         $officialTokens = ['demo-queue-session-01', 'demo-closed-session-02'];
         ChatSession::whereNotIn('session_token', $officialTokens)->delete();
 
-        // 1. Active waiting_cs session ready for live CS handover testing
         $waiting = ChatSession::updateOrCreate(
             ['session_token' => 'demo-queue-session-01'],
             [
@@ -332,7 +311,6 @@ class DemoDataResetService
             'body' => 'Warga meminta terhubung dengan Agen CS manusia. Menunggu CS mengambil percakapan...',
         ]);
 
-        // 2. Completed session for Selesai tab reference
         $closed = ChatSession::updateOrCreate(
             ['session_token' => 'demo-closed-session-02'],
             [
@@ -373,10 +351,6 @@ class DemoDataResetService
         return 2;
     }
 
-    /**
-     * Remove ad-hoc uploaded ticket evidence files older than 30 minutes or from non-official tickets
-     * while preserving public/demo-assets/* sample files.
-     */
     private function cleanupTemporaryUploads(): int
     {
         $removed = 0;
@@ -391,7 +365,7 @@ class DemoDataResetService
                     $removed++;
                 }
             } catch (\Throwable) {
-                // Ignore disk errors on restricted shared-hosting environments
+
             }
         }
 

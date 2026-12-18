@@ -5,21 +5,9 @@ namespace App\Services;
 use App\Models\PublicOffice;
 use Illuminate\Support\Collection;
 
-/**
- * Resolves natural-language Indonesian citizen queries (e.g. "buat KTP di Purwokerto",
- * "KTP hilang", "perpanjang SIM", "buat SKCK", "buat NIB UMKM") into:
- * - Detected city/regency
- * - Structured service intent & optional 1-click clarification chips
- * - Strictly validated matching public offices (only offices supporting the service!)
- * - Step-by-step verified civic procedure with official legal bases & checklists
- */
 class PublicServiceSearchService
 {
-    /**
-     * City aliases mapped to canonical `public_offices.city` values.
-     *
-     * @var array<string, string>
-     */
+
     private const CITY_ALIASES = [
         'purwokerto' => 'Purwokerto',
         'banyumas' => 'Purwokerto',
@@ -68,10 +56,6 @@ class PublicServiceSearchService
         return null;
     }
 
-    /**
-     * Strip city names and filler prepositions ("di", "terdekat", "kota", "kabupaten")
-     * to isolate the core civic service intent.
-     */
     public function stripLocationTerms(string $query): string
     {
         $clean = mb_strtolower(trim($query));
@@ -83,20 +67,6 @@ class PublicServiceSearchService
         return trim((string) preg_replace('/\s+/', ' ', $clean));
     }
 
-    /**
-     * Detect primary service intent & sub-intent from query or explicit `service` filter.
-     *
-     * @return array{
-     *   key: string,
-     *   sub_key: string,
-     *   label: string,
-     *   required_office_types: array<int, string>,
-     *   required_service_tags: array<int, string>,
-     *   needs_clarification: bool,
-     *   clarification_prompt: ?string,
-     *   clarifications: array<int, array{key: string, label: string, query: string}>
-     * }|null
-     */
     public function detectIntent(string $query, string $explicitService = ''): ?array
     {
         $serviceParam = mb_strtolower(trim($explicitService));
@@ -107,7 +77,6 @@ class PublicServiceSearchService
             return null;
         }
 
-        // 1. Dompet hilang (multi-document chain)
         if (str_contains($combined, 'dompet') || str_contains($combined, 'kecopetan')) {
             return [
                 'key' => 'dompet-hilang',
@@ -121,7 +90,6 @@ class PublicServiceSearchService
             ];
         }
 
-        // 2. KTP / e-KTP (supports 5 clear sub-intents + 1-click clarification)
         if (
             str_contains($combined, 'ktp')
             || str_contains($combined, 'ektp')
@@ -142,7 +110,7 @@ class PublicServiceSearchService
                 $subKey = 'ktp-pindah';
             } elseif (str_contains($combined, 'baru') || str_contains($combined, 'pertama') || str_contains($combined, 'rekam')) {
                 $subKey = 'ktp-baru';
-                // Still show quick switcher if user only said "buat KTP" without clarifying baru/hilang/rusak
+
                 $needsClarification = ! str_contains($combined, 'rekam') && ! str_contains($combined, 'pertama');
             } else {
                 $needsClarification = true;
@@ -180,7 +148,6 @@ class PublicServiceSearchService
             ];
         }
 
-        // 3. SIM (baru vs perpanjang)
         if (str_contains($combined, 'sim')) {
             $isRenew = str_contains($combined, 'perpanjang') && ! str_contains($combined, 'mati') && ! str_contains($combined, 'hilang');
             $subKey = $isRenew ? 'sim-perpanjang' : 'sim-baru';
@@ -201,7 +168,6 @@ class PublicServiceSearchService
             ];
         }
 
-        // 4. Paspor
         if (str_contains($combined, 'paspor') || str_contains($combined, 'imigrasi')) {
             return [
                 'key' => 'paspor',
@@ -215,7 +181,6 @@ class PublicServiceSearchService
             ];
         }
 
-        // 5. SKCK
         if (str_contains($combined, 'skck')) {
             return [
                 'key' => 'skck',
@@ -229,7 +194,6 @@ class PublicServiceSearchService
             ];
         }
 
-        // 6. NIB UMKM / OSS
         if (str_contains($combined, 'nib') || str_contains($combined, 'umkm') || str_contains($combined, 'oss')) {
             return [
                 'key' => 'nib',
@@ -246,11 +210,6 @@ class PublicServiceSearchService
         return null;
     }
 
-    /**
-     * Check whether an office genuinely supports the detected intent.
-     *
-     * @param  array<string, mixed>  $intent
-     */
     public function officeSupportsIntent(PublicOffice $office, array $intent): bool
     {
         $officeServices = array_map('mb_strtolower', (array) ($office->services ?? []));
@@ -262,7 +221,6 @@ class PublicServiceSearchService
             }
         }
 
-        // Strict check for KTP / Paspor / SKCK / NIB: never match unrelated offices
         if (in_array($intent['key'], ['ktp', 'paspor', 'skck', 'nib'], true)) {
             return false;
         }
@@ -270,14 +228,6 @@ class PublicServiceSearchService
         return in_array($office->type, $intent['required_office_types'] ?? [], true);
     }
 
-    /**
-     * Build a complete step-by-step civic journey & preparation checklist matched
-     * to real offices in the selected city.
-     *
-     * @param  array<string, mixed>|null  $intent
-     * @param  Collection<int, array{model: PublicOffice, distance_km: float}>  $sortedOffices
-     * @return array<string, mixed>|null
-     */
     public function buildJourney(?array $intent, Collection $sortedOffices, string $city, string $distanceBasis = 'city_center'): ?array
     {
         if ($intent === null) {
@@ -286,7 +236,7 @@ class PublicServiceSearchService
 
         $findNearest = function (array $types, ?string $serviceTag = null) use ($sortedOffices): ?array {
             foreach ($sortedOffices as $item) {
-                /** @var PublicOffice $office */
+
                 $office = $item['model'];
                 if (in_array($office->type, $types, true)) {
                     if ($serviceTag === null || in_array($serviceTag, $office->services ?? [], true)) {
@@ -301,7 +251,6 @@ class PublicServiceSearchService
         $subKey = $intent['sub_key'];
         $verifiedDate = '17 Des 2026';
 
-        // === KTP FLOWS (Baru, Hilang, Rusak, Perubahan Data, Pindah Datang) ===
         if ($intent['key'] === 'ktp') {
             $dukcapil = $findNearest(['dukcapil'], 'ktp') ?? $findNearest(['mpp'], 'ktp');
             $polsek = $findNearest(['polsek'], 'surat-kehilangan') ?? $findNearest(['polsek']);
@@ -418,7 +367,7 @@ class PublicServiceSearchService
                     'office' => $dukcapil ? $dukcapil['model']->toMapPayload($dukcapil['distance_km'], $distanceBasis) : null,
                 ];
             } else {
-                // ktp-baru (perekaman pertama kali)
+
                 $steps[] = [
                     'step' => 1,
                     'id' => 'ktp-baru-1',
@@ -474,7 +423,6 @@ class PublicServiceSearchService
             ];
         }
 
-        // === SIM FLOWS (Baru & Perpanjang) ===
         if ($intent['key'] === 'sim') {
             $step1 = $findNearest(['klinik_sim']);
             $step2 = $findNearest(['satpas'], 'sim-ujian') ?? $findNearest(['satpas']);
@@ -564,7 +512,6 @@ class PublicServiceSearchService
             }
         }
 
-        // === DOMPET HILANG ===
         if ($intent['key'] === 'dompet-hilang') {
             $step1 = $findNearest(['polsek']);
             $step2 = $findNearest(['dukcapil', 'mpp'], 'ktp') ?? $findNearest(['dukcapil', 'mpp']);
@@ -633,7 +580,6 @@ class PublicServiceSearchService
             }
         }
 
-        // === PASPOR ===
         if ($intent['key'] === 'paspor') {
             $step1 = $findNearest(['imigrasi', 'mpp'], 'paspor') ?? $findNearest(['imigrasi']);
             if ($step1) {
@@ -664,7 +610,6 @@ class PublicServiceSearchService
             }
         }
 
-        // === SKCK ===
         if ($intent['key'] === 'skck') {
             $step1 = $findNearest(['polsek'], 'skck') ?? $findNearest(['polsek']);
             if ($step1) {
@@ -695,7 +640,6 @@ class PublicServiceSearchService
             }
         }
 
-        // === NIB UMKM (OSS) ===
         if ($intent['key'] === 'nib') {
             $step1 = $findNearest(['mpp'], 'nib-oss') ?? $findNearest(['mpp']);
             if ($step1) {

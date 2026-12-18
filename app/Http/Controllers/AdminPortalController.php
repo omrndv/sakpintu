@@ -192,10 +192,6 @@ class AdminPortalController extends Controller
         ]));
     }
 
-    /**
-     * CS / Super Admin verifies a ticket and assigns it to the relevant agency.
-     * ONLY after verification here does a pungli report impact the linked office's Radar Pungli score.
-     */
     public function verifyAndAssignTicket(Request $request, PungliTicket $ticket): RedirectResponse
     {
         $user = auth()->user();
@@ -242,7 +238,6 @@ class AdminPortalController extends Controller
             'cs_note' => $validated['cs_note'],
         ]);
 
-        // Update linked PublicOffice Radar score ONLY upon first CS verification
         if ($wasUnverified && $ticket->public_office_id && $ticket->pungli_delta > 0) {
             $office = PublicOffice::find($ticket->public_office_id);
             if ($office) {
@@ -360,9 +355,6 @@ class AdminPortalController extends Controller
         return back()->with('admin_success', "Skor Radar Pungli {$office->name} diperbarui ke {$office->clean_rate}% ({$office->radar_label}) dan tercatat di Log Audit.");
     }
 
-    /**
-     * Super Admin updates a user's role and agency assignment.
-     */
     public function updateUserRole(Request $request, User $targetUser): RedirectResponse
     {
         $user = auth()->user();
@@ -419,8 +411,6 @@ class AdminPortalController extends Controller
 
         return back()->with('admin_success', "Role untuk {$targetUser->name} diperbarui menjadi {$newRole}.");
     }
-
-    // ==================== CS LIVE CHAT CONSOLE API ====================
 
     public function listChatSessions(): JsonResponse
     {

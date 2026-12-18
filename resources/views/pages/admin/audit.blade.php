@@ -4,7 +4,7 @@
 
 @section('content')
     <section class="space-y-5">
-        <!-- 1. Consistent KPI Strip -->
+
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div class="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-2xs">
                 <div class="flex items-center justify-between">
@@ -40,7 +40,6 @@
             </div>
         </div>
 
-        <!-- 2. Consistent Search, Filter & CSV Export Bar -->
         <form method="GET" action="{{ route('admin.audit') }}" class="flex flex-col gap-2.5 rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
             <div class="flex flex-1 flex-col gap-2 sm:flex-row">
                 <div class="flex flex-1 items-center gap-2 rounded-xl border border-black/12 bg-[#FAFAF7] px-3 py-2 focus-within:border-[#0B5338] focus-within:bg-white">
@@ -77,7 +76,6 @@
             </div>
         </form>
 
-        <!-- 3. Rich Audit Timeline with Visual Diff Pills -->
         <div class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs">
             <div class="divide-y divide-black/[0.05]">
                 @forelse ($logs as $log)
@@ -118,7 +116,6 @@
 
                             <p class="mt-1.5 text-[0.84rem] font-semibold text-[#111827]">{{ $log->summary }}</p>
 
-                            <!-- Visual Old -> New Diff Pills -->
                             @if (is_array($log->old_values) && is_array($log->new_values))
                                 <div class="mt-2 flex flex-wrap gap-1.5">
                                     @foreach ($log->new_values as $k => $newVal)

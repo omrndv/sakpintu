@@ -1,7 +1,4 @@
-/**
- * Persistent Cross-Page Controller for Unified Saka AI (Voice + Text + Spotlight Guide)
- * and Live CS Handover Widget (Bottom-Right Single Widget).
- */
+
 
 import { buildRegistryPayload, findTargetMeta } from './registry';
 import { SakaSpotlightEngine } from './spotlightEngine';
@@ -47,10 +44,9 @@ export function registerSakaAssistant(Alpine) {
             csrfToken: config.csrfToken || '',
             currentUserId: String(config.currentUserId ?? 'guest'),
 
-            // Unified Widget State
             panelOpen: false,
-            mode: 'ai', // 'ai' | 'cs'
-            state: 'idle', // 'idle' | 'listening' | 'thinking' | 'speaking' | 'guiding'
+            mode: 'ai',
+            state: 'idle',
             handsFree: false,
             draft: '',
             interimText: '',
@@ -60,21 +56,18 @@ export function registerSakaAssistant(Alpine) {
             voiceSupported: true,
             bars: [0.22, 0.34, 0.48, 0.62, 0.44, 0.3, 0.2],
 
-            // Saka AI Conversation + Guided Workflow State
             history: [],
             aiMessages: [defaultWelcomeMessage()],
             activeWorkflow: null,
             activeStep: null,
             guidingActive: false,
 
-            // Live CS Handover State
             csToken: '',
             csSession: null,
             csMessages: [],
             csPollTimer: null,
             csBusy: false,
 
-            // Proactive Launcher Teaser Bubble State
             teaserDismissed: false,
             teaserVisible: false,
             teaserIndex: 0,
@@ -86,7 +79,7 @@ export function registerSakaAssistant(Alpine) {
             ],
 
             init() {
-                // Prevent inheriting a stale chat session when user logs in / registers as a different account
+
                 try {
                     const lastUser = localStorage.getItem(CHAT_USER_KEY);
                     if (lastUser !== null && lastUser !== this.currentUserId) {
@@ -447,9 +440,6 @@ export function registerSakaAssistant(Alpine) {
                 }
             },
 
-            // =================================================================
-            // LIVE CS HANDOVER METHODS (Preserves AI History Above!)
-            // =================================================================
             buildAiContextSummary() {
                 const userTurns = this.aiMessages
                     .filter((m) => m.id !== 'saka-welcome')
@@ -529,7 +519,7 @@ export function registerSakaAssistant(Alpine) {
                 try {
                     localStorage.setItem(CHAT_TOKEN_KEY, this.csToken);
                 } catch {}
-                // Filter out initial bot greeting from CS feed because Saka AI history is already shown above
+
                 this.csMessages = (data.messages || []).filter((m) => m.sender_type !== 'bot');
                 if (this.csMessages.length !== prevLen) {
                     this.$nextTick(() => {
@@ -649,9 +639,6 @@ export function registerSakaAssistant(Alpine) {
                     .replace(/(^|[^*])\*([^\s*\n][^*\n]*?)\*(?!\*)/g, '$1<em>$2</em>');
             },
 
-            // =================================================================
-            // AGENTIC SPOTLIGHT & WORKFLOW EXECUTION
-            // =================================================================
             async executeToolCalls(toolCalls, spokenReply) {
                 if (!toolCalls.length) return false;
 

@@ -313,7 +313,6 @@ class DompetAjaibController extends Controller
             ];
         }
 
-        // Compute realistic schedule based on startHour + break time
         $scheduledSteps = $this->computeSchedule($steps, $startHour);
         $totalFee = array_sum(array_column($steps, 'fee_amount'));
         $maxDay = empty($scheduledSteps) ? 1 : max(array_column($scheduledSteps, 'day'));
@@ -337,17 +336,15 @@ class DompetAjaibController extends Controller
         $result = [];
 
         foreach ($steps as $idx => $step) {
-            // Travel buffer between stops (~15 minutes)
+
             if ($idx > 0) {
                 $cursorMin += 15;
             }
 
-            // Respect lunch break 12:00-13:00 if office has one
             if ($step['break_start'] !== null && $cursorMin >= ($step['break_start'] * 60) && $cursorMin < ($step['break_end'] * 60)) {
                 $cursorMin = $step['break_end'] * 60;
             }
 
-            // If past closing hour, roll over to Day 2 at 08:00
             if ($step['close_hour'] < 24 && ($cursorMin + $step['duration_min']) > ($step['close_hour'] * 60)) {
                 $day++;
                 $cursorMin = max(8, $step['open_hour']) * 60;

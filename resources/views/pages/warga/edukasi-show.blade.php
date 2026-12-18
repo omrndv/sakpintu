@@ -64,7 +64,7 @@
     @endphp
 
     <div class="mx-auto w-full max-w-[1280px] space-y-5 px-4 pt-6 pb-24 sm:px-6 lg:px-8">
-        <!-- Breadcrumb -->
+
         <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[0.82rem] text-[#6B7280]">
             <a href="{{ route('portal.warga.edukasi') }}" class="inline-flex items-center gap-1.5 font-semibold text-[#0B5338] hover:underline">
                 <i data-lucide="chevron-left" class="h-4 w-4"></i>
@@ -74,9 +74,8 @@
             <span class="truncate font-semibold text-[#111827]">{{ $module['title'] }}</span>
         </nav>
 
-        <!-- 2-Column Editorial Layout: 65% Article Left + 35% Fakta Cepat Right -->
         <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            <!-- Left Column (8 cols): Main Article -->
+
             <article class="overflow-hidden rounded-2xl border border-black/8 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] lg:col-span-8">
                 <div class="relative aspect-[16/8] w-full overflow-hidden border-b border-black/[0.06] sm:aspect-[16/7] {{ $wargaIsContain ? 'bg-gradient-to-br from-[#ECF6F0] via-[#F6FBF8] to-[#E3F0E8] p-5' : 'bg-[#F2F1EC]' }}">
                     <img
@@ -152,7 +151,6 @@
                 </div>
             </article>
 
-            <!-- Right Column (4 cols): Sticky Fakta Cepat Card -->
             <aside class="space-y-4 lg:sticky lg:top-20 lg:col-span-4">
                 <div class="rounded-2xl border border-black/8 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-6">
                     <div class="flex items-center justify-between gap-2 border-b border-black/6 pb-3.5">
@@ -192,7 +190,6 @@
             </aside>
         </div>
 
-        <!-- Related Modules -->
         @if (! empty($relatedModules))
             <div class="pt-2">
                 <h2 class="text-[0.95rem] font-bold text-[#111827]">Panduan Terkait</h2>

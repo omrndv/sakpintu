@@ -151,7 +151,6 @@ class SakpintuController extends Controller
             ->latest()
             ->get();
 
-        // Hitung indeks transparansi per layanan
         $serviceStats = $services->map(function (CivicService $service) use ($reports) {
             $serviceReports = $reports->where('civic_service_id', $service->id);
             $count = $serviceReports->count();
@@ -212,7 +211,7 @@ class SakpintuController extends Controller
             'rating' => (int) $validated['rating'],
             'notes' => $validated['notes'] ?? null,
             'is_sample' => false,
-            // Anti-spam: queue public anonymous reports as pending until verified
+
             'status' => 'pending',
         ]);
 

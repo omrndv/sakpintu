@@ -43,7 +43,7 @@ class SyncWikimediaPhotosCommand extends Command
             $batchResults = $wikimedia->findPhotosInBatch($targetOffices);
 
             foreach ($batchResults as $row) {
-                /** @var PublicOffice $office */
+
                 $office = $row['office'];
                 $found = $row['match'];
 

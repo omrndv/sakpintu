@@ -320,7 +320,6 @@ class SakpintuSeeder extends Seeder
             $serviceMap[$data['slug']] = $service;
         }
 
-        // Seed realistic curated transparency reports (clearly tagged is_sample = true)
         if (TransparencyReport::count() === 0) {
             $samples = [
                 ['slug' => 'ktp-hilang', 'city' => 'Semarang', 'office_name' => 'MPP Kota Semarang (Dukcapil)', 'amount_asked' => 0, 'wait_minutes' => 25, 'rating' => 5, 'notes' => 'Gratis sesuai aturan, bawa STPLK & KK langsung cetak dalam 25 menit dan dibantu aktivasi IKD.'],

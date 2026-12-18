@@ -6,14 +6,6 @@ use App\Contracts\PlaceProviderInterface;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
-/**
- * Legal server-side adapter for Google Maps Platform Places API (New).
- *
- * - Uses strict X-Goog-FieldMask headers (never wildcard `*`) to control billing & payload size.
- * - Never scrapes Google Maps pages or hotlinks unauthorized images.
- * - Preserves authorAttributions and Google Maps URI per Google Maps Platform Terms.
- * - Falls back cleanly when API key / billing is not configured.
- */
 class GooglePlacesService implements PlaceProviderInterface
 {
     public function providerName(): string
@@ -173,7 +165,6 @@ class GooglePlacesService implements PlaceProviderInterface
             return null;
         }
 
-        // Strict validation: Google Places (New) photo resource format `places/{place_id}/photos/{photo_ref}`
         if (! preg_match('#^places/[A-Za-z0-9_\-]+/photos/[A-Za-z0-9_\-]+$#', $photoName)) {
             return null;
         }
@@ -208,10 +199,6 @@ class GooglePlacesService implements PlaceProviderInterface
         }
     }
 
-    /**
-     * @param  array<string, mixed>  $place
-     * @return array<string, mixed>|null
-     */
     private function normalizePlace(array $place): ?array
     {
         $id = (string) ($place['id'] ?? '');

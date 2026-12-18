@@ -36,7 +36,7 @@ class SakpintuUpdatesTest extends TestCase
 
     public function test_register_logout_and_login_back_with_same_email_and_password(): void
     {
-        // 1. Register new citizen account
+
         $registerRes = $this->post('/daftar', [
             'auth_mode' => 'register',
             'name' => 'Afief Amar',
@@ -59,11 +59,9 @@ class SakpintuUpdatesTest extends TestCase
             ->assertDontSee('Budi Santoso')
             ->assertDontSee('Siti Rahmawati');
 
-        // 2. Logout
         $this->post('/keluar')->assertRedirect(route('home'));
         $this->assertGuest();
 
-        // 3. Login back with the exact same email & password
         $loginRes = $this->post('/masuk', [
             'auth_mode' => 'login',
             'email' => 'afiefamar@gmail.com',
@@ -203,7 +201,6 @@ class SakpintuUpdatesTest extends TestCase
             ->assertSee('data-ai-guide="peta-gps-button"', false)
             ->assertSee('data-ai-guide="peta-layer-button"', false);
 
-        // Verify multi-city Indonesian public office coverage (e.g. Medan, Makassar, Denpasar, Balikpapan, Jayapura)
         foreach (['Medan', 'Makassar', 'Denpasar', 'Balikpapan', 'Jayapura'] as $city) {
             $res = $this->getJson('/api/peta/search?city='.urlencode($city).'&q=ingin+buat+sim');
             $res->assertOk()
@@ -212,7 +209,6 @@ class SakpintuUpdatesTest extends TestCase
             $this->assertNotEmpty($res->json('journey.steps'), "Expected SIM journey steps in {$city}");
         }
 
-        // Verify local office photo assets exist
         foreach (['mpp.jpg', 'satpas.jpg', 'dukcapil.jpg', 'polsek.jpg', 'imigrasi.jpg', 'klinik.jpg'] as $img) {
             $this->assertFileExists(public_path('images/offices/'.$img));
         }

@@ -42,7 +42,7 @@
             })->values()->all()
             : [];
     @endphp
-    <!-- Editorial Top Search Header -->
+
     <section class="no-print border-b border-[#17191A]/[0.08] bg-[#F2F1EC]">
         <div class="mx-auto max-w-7xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
             @unless ($isWargaPortal)
@@ -75,7 +75,6 @@
                 </div>
             </form>
 
-            <!-- Instant Quick Diagnosis Chips -->
             <div data-ai-guide="diagnose-quick-chips" class="mt-4 flex flex-wrap items-center gap-2">
                 @foreach ([
                     'Dompet hilang' => 'dompet hilang',
@@ -118,7 +117,6 @@
                 ];
             @endphp
 
-            <!-- City & Document Correction Bar (Preserves shared checklist progress!) -->
             <div class="no-print mb-6 rounded-2xl border border-[#17191A]/[0.08] bg-white p-5 sm:p-6">
                 <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                     <div class="flex flex-col gap-2">
@@ -193,7 +191,6 @@
                 @endif
             </div>
 
-            <!-- Denyut Loket Live: relevant field alerts for the diagnosed chain -->
             @php
                 $chainCategories = $chain->pluck('category')->map(fn ($c) => mb_strtolower((string) $c))->all();
                 $relevantOfficeTypes = [];
@@ -231,7 +228,6 @@
                 </div>
             @endforeach
 
-            <!-- Titip Urus: shareable no-login packet for parents / family -->
             <div
                 x-data="familyPacketForm({ storeUrl: @js(route('family.store')), serviceSlug: @js($firstService->slug), city: @js($city) })"
                 class="no-print mb-6 rounded-2xl border border-[#17191A]/[0.08] bg-white p-5 sm:p-6"
@@ -287,7 +283,6 @@
                 </div>
             </div>
 
-            <!-- Compact Context Alert (Collapsible on Mobile) -->
             @if (! empty($result['alerts']))
                 <div class="no-print mb-4 space-y-2 animate-fade-up">
                     @foreach ($result['alerts'] as $alertIdx => $alert)
@@ -318,11 +313,9 @@
                 </div>
             @endif
 
-            <!-- 2-COLUMN MEJA PERSIAPAN WARGA (Left 8: Checklist Stages | Right 4: Sticky Lembar Siap ke Loket) -->
             <div class="no-print grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
                 <div class="space-y-6 lg:col-span-8">
 
-            <!-- Quick Tools Bar (Action shortcuts for active checklist) -->
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#17191A]/[0.08] bg-white px-5 py-3.5">
                 <p class="text-[0.8125rem] font-medium text-[#4F5659]">
                     Alat bantu dokumen &amp; lokasi
@@ -355,7 +348,6 @@
                 </div>
             </div>
 
-            <!-- MUTUAL-EXCLUSIVE STAGE BUTTONS (Clean flex-wrap so all stages show without scrollbar!) -->
             @if ($chain->count() > 1)
                 <div class="mb-4">
                     <p class="mb-2 text-[0.72rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">Pilih Tahap Urutan:</p>
@@ -380,14 +372,13 @@
                 </div>
             @endif
 
-            <!-- ACTIVE STAGE CARD (Only the selected stage is visible!) -->
             @foreach ($chain as $index => $service)
                 <article
                     x-show="activeStage === {{ $index }}"
                     x-transition.opacity.duration.150ms
                     class="overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-2xs"
                 >
-                    <!-- Stage Header -->
+
                     <div class="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.06] bg-[#F3F2F1] px-4 py-4 sm:px-6">
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-1.5 text-[0.72rem] font-medium text-[#6B7280]">
@@ -406,7 +397,6 @@
                         </span>
                     </div>
 
-                    <!-- MUTUAL-EXCLUSIVE INFO BUTTONS (Click one -> replaces previous info!) -->
                     <div class="border-b border-black/[0.06] bg-white px-4 py-3 sm:px-6">
                         <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                             <button
@@ -452,7 +442,6 @@
                         </div>
                     </div>
 
-                    <!-- PANEL 1: SYARAT BERKAS (Compact Checklist + Dropdown Detail + "Lihat Contoh" Photo Preview) -->
                     <div x-show="activePanel === 'syarat'" x-transition.opacity.duration.150ms class="p-4 sm:p-6">
                         <div class="flex items-center justify-between gap-3">
                             <p class="text-[0.8rem] font-semibold text-[#111827]">Centang berkas yang sudah Anda siapkan:</p>
@@ -492,7 +481,6 @@
                                                 </template>
                                             </div>
 
-                                            <!-- Action Pills Row: Unified Ink/Lime styling -->
                                             <div class="mt-2 flex flex-wrap items-center gap-1.5">
                                                 <button
                                                     type="button"
@@ -535,7 +523,6 @@
                                                 @endif
                                             </div>
 
-                                            <!-- Collapsible Description Detail -->
                                             @if (! empty($req['detail']))
                                                 <p
                                                     x-show="showDetail"
@@ -553,7 +540,6 @@
                         </ul>
                     </div>
 
-                    <!-- PANEL 2: LANGKAH LOKET (Collapsible Accordion Steps on Mobile) -->
                     <div x-show="activePanel === 'langkah'" x-cloak x-transition.opacity.duration.150ms class="p-4 sm:p-6">
                         <p class="mb-3 text-[0.8rem] font-semibold text-[#6B7280]">Ketuk tiap langkah untuk melihat detailnya:</p>
                         <ol class="space-y-2.5">
@@ -599,7 +585,6 @@
                         </div>
                     </div>
 
-                    <!-- PANEL 3: TARIF & DASAR HUKUM -->
                     <div x-show="activePanel === 'tarif'" x-cloak x-transition.opacity.duration.150ms class="p-4 sm:p-6 space-y-4">
                         <div class="rounded-xl border border-black/[0.08] bg-[#F3F2F1] p-4">
                             <p class="text-[0.7rem] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">Tarif Resmi Negara</p>
@@ -622,7 +607,6 @@
                         </a>
                     </div>
 
-                    <!-- PANEL 4: PERLINDUNGAN ANTI-PUNGLI -->
                     <div x-show="activePanel === 'pungli'" x-cloak x-transition.opacity.duration.150ms class="p-4 sm:p-6 space-y-4">
                         <div class="rounded-xl border border-red-200 bg-red-50/70 p-4">
                             <div class="flex items-center gap-2 text-[0.78rem] font-bold text-red-800 uppercase">
@@ -643,7 +627,6 @@
                         </a>
                     </div>
 
-                    <!-- Stage Navigation Footer (Compact, zero wrapping on 390px!) -->
                     @if ($chain->count() > 1)
                         <div class="flex items-center justify-between gap-2 border-t border-black/[0.06] bg-[#F3F2F1] px-4 py-3 sm:px-6">
                             <button
@@ -668,7 +651,6 @@
                 </article>
             @endforeach
 
-                    <!-- Quick Service Picker (Placed inside Left 8 cols to balance alongside Alur Lokasi!) -->
                     <div data-ai-guide="diagnose-verified-list" class="no-print border-t border-black/[0.06] pt-6">
                         <h2 class="text-[0.95rem] font-bold text-[#111827]">Pilih langsung layanan terverifikasi:</h2>
                         <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -685,9 +667,8 @@
                             @endforeach
                         </div>
                     </div>
-                </div><!-- /Left 8 cols -->
+                </div>
 
-                <!-- RIGHT 4 COLS: LEMBAR SIAP KE LOKET + ALUR LOKASI -->
                 <aside class="lg:col-span-4 lg:pb-8">
                     <div class="rounded-2xl border-t-4 border-[#00703C] border-x border-b border-x-black/[0.08] border-b-black/[0.08] bg-[#F3F2F1] p-4 shadow-2xs sm:p-5">
                         <div class="flex items-start justify-between gap-2">
@@ -697,7 +678,6 @@
                             <span class="rounded-md bg-white px-2 py-0.5 text-[0.7rem] font-bold text-[#111827] border border-black/10" x-text="city"></span>
                         </div>
 
-                        <!-- Unified Urutan Tahap & Total Tarif Resmi -->
                         <div class="mt-3.5 grid grid-cols-2 gap-2.5">
                             <div class="rounded-xl border border-black/[0.06] bg-white px-3 py-2.5">
                                 <p class="text-[0.6875rem] text-[#6B7280]">Urutan</p>
@@ -718,7 +698,6 @@
 
                         <p class="mt-3 min-h-[2.2rem] text-[0.8rem] leading-relaxed text-[#505A5F]" x-text="nextHint()"></p>
 
-                        <!-- Unified Route Order (Tempat Dikunjungi) & Verified Fee Breakdown -->
                         <div class="mt-3.5 rounded-xl border border-black/[0.08] bg-white p-3.5 space-y-2.5">
                             <p class="text-[0.68rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Rute Tempat &amp; Rincian Tarif</p>
                             <ol class="relative space-y-2.5">
@@ -782,7 +761,7 @@
                     </div>
 
                     @if (! empty($locationJourney) && ! empty($locationJourney['steps']))
-                        <!-- Alur Lokasi Urus Dokumen (Tampil langsung di bawah Ringkasan Persiapan) -->
+
                         <div class="mt-5 overflow-hidden rounded-2xl border border-[#0E6245]/20 bg-[#F7FCFA] shadow-2xs">
                             <div class="border-b border-[#0E6245]/12 bg-[#E8F5EF] p-4">
                                 <span class="inline-flex items-center rounded-md bg-[#0B5338] px-2.5 py-0.5 text-[0.68rem] font-bold text-white">
@@ -832,9 +811,8 @@
                         </div>
                     @endif
                 </aside>
-            </div><!-- /2-Column Meja Persiapan -->
+            </div>
 
-            <!-- A4 PRINT-ONLY LEMBAR SIAP KE LOKET (Exact live state from screen!) -->
             <section id="loket-print-sheet" class="hidden print:block print-sheet space-y-4 text-black">
                 <div class="border-b-2 border-black pb-3">
                     <div class="flex items-baseline justify-between">
@@ -892,7 +870,6 @@
                 </a>
             </div>
 
-            <!-- Quick Service Picker (Empty state only) -->
             <div data-ai-guide="diagnose-verified-list" class="no-print mt-2">
                 <h2 class="text-[0.95rem] font-bold text-[#111827]">Pilih langsung layanan terverifikasi:</h2>
                 <div class="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -911,7 +888,6 @@
             </div>
         @endif
 
-        <!-- DOCUMENT EXAMPLE PREVIEW MODAL / BOTTOM-SHEET (For Everyday Citizens) -->
         <div
             x-show="previewOpen"
             x-cloak
@@ -929,7 +905,7 @@
                 class="max-h-[90dvh] w-full max-w-md overscroll-contain overflow-y-auto rounded-t-3xl bg-white p-5 pb-7 shadow-2xl sm:rounded-2xl sm:p-6"
             >
                 <div data-sheet-handle class="mx-auto mb-3 h-1.5 w-10 cursor-grab rounded-full bg-black/15 sm:hidden"></div>
-                <!-- Header -->
+
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <h3 class="text-[1.05rem] font-bold text-[#111827]" x-text="previewDoc.title"></h3>
@@ -944,9 +920,8 @@
                     </button>
                 </div>
 
-                <!-- Realistic Visual Document Illustration Card -->
                 <div class="mt-4 overflow-hidden rounded-2xl border border-black/10 bg-[#F3F2F1] p-4">
-                    <!-- ID Card style (KTP / SIM / NPWP) -->
+
                     <template x-if="previewDoc.visual === 'card'">
                         <div class="mx-auto max-w-[18rem] rounded-xl border border-sky-300 bg-gradient-to-br from-sky-100 via-sky-50 to-white p-3.5 shadow-sm">
                             <div class="border-b border-sky-200 pb-1.5 text-center">
@@ -968,7 +943,6 @@
                         </div>
                     </template>
 
-                    <!-- Pasfoto style -->
                     <template x-if="previewDoc.visual === 'photo'">
                         <div class="mx-auto flex max-w-[14rem] items-center justify-center gap-4 py-2">
                             <div class="flex h-28 w-22 flex-col items-center justify-end overflow-hidden rounded-lg border-2 border-white bg-red-600 shadow-md">
@@ -984,7 +958,6 @@
                         </div>
                     </template>
 
-                    <!-- Official Letter / A4 Document style (KK, Surat Kehilangan, SKCK, Surat Pernyataan) -->
                     <template x-if="previewDoc.visual === 'document'">
                         <div class="mx-auto max-w-[16rem] rounded-lg border border-black/15 bg-white p-4 shadow-sm">
                             <div class="flex items-center justify-between border-b-2 border-[#111827] pb-2">
@@ -1011,7 +984,6 @@
                     </template>
                 </div>
 
-                <!-- Practical Citizen Tips -->
                 <div class="mt-4 space-y-2">
                     <p class="text-[0.75rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Yang Perlu Diperhatikan:</p>
                     <ul class="space-y-1.5 text-[0.82rem] text-[#111827]">
@@ -1145,7 +1117,7 @@
                     }
                     if (parsed?.inspectorResults && typeof parsed.inspectorResults === 'object') {
                         this.inspectorResults = parsed.inspectorResults;
-                        // Auto-sync passing inspector checks into checkedIds without overwriting manual checks
+
                         Object.entries(this.inspectorResults).forEach(([itemId, res]) => {
                             if (res?.ready && !this.checkedIds.includes(itemId)) {
                                 this.checkedIds.push(itemId);

@@ -559,7 +559,6 @@ class SuperAdminGovernanceController extends Controller
 
         $settings = SystemSetting::allWithDefaults();
 
-        // System health diagnostics
         $dbStart = microtime(true);
         $dbOk = true;
         try {
@@ -576,7 +575,6 @@ class SuperAdminGovernanceController extends Controller
             'storage' => ['ok' => is_writable(storage_path('app')), 'detail' => is_writable(storage_path('app')) ? 'Writable (enkripsi bukti siap)' : 'Tidak dapat menulis'],
         ];
 
-        // Saka AI & Chat Analytics
         $totalChats = ChatSession::count();
         $escalatedChats = ChatSession::whereIn('status', ['waiting_cs', 'assigned_cs', 'closed'])->count();
         $escalationRate = $totalChats > 0 ? (int) round(($escalatedChats / $totalChats) * 100) : 0;
@@ -850,7 +848,7 @@ class SuperAdminGovernanceController extends Controller
             if ($out === false) {
                 return;
             }
-            // UTF-8 BOM for clean Excel opening
+
             fwrite($out, "\xEF\xBB\xBF");
 
             if ($type === 'tickets') {

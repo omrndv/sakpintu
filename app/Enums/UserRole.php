@@ -9,17 +9,11 @@ enum UserRole: string
     case Agency = 'agency';
     case SuperAdmin = 'super_admin';
 
-    /**
-     * @return list<string>
-     */
     public static function values(): array
     {
         return array_map(static fn (self $role): string => $role->value, self::cases());
     }
 
-    /**
-     * @return list<string>
-     */
     public static function staffValues(): array
     {
         return [

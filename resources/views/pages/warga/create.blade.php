@@ -74,7 +74,7 @@
         }"
         class="mx-auto w-full max-w-[1280px] space-y-5 px-4 py-6 sm:px-6 lg:px-8"
     >
-        <!-- Breadcrumb Navigation -->
+
         <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[0.82rem] text-[#6B7280]">
             <a href="{{ route('portal.warga.tickets') }}" class="inline-flex items-center gap-1.5 font-semibold text-[#0B5338] hover:underline">
                 <i data-lucide="chevron-left" class="h-4 w-4"></i>
@@ -93,7 +93,7 @@
         @endif
 
         <section class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            <!-- Left 7 Cols: Clean Form -->
+
             <div class="rounded-2xl border border-black/[0.06] bg-white p-6 shadow-2xs sm:p-7 lg:col-span-7">
                 <header>
                     <h1 class="text-[1.25rem] font-bold tracking-[-0.02em] text-[#111827]">Buat Tiket Laporan Pungli Resmi</h1>
@@ -105,7 +105,6 @@
                 <form action="{{ route('portal.warga.ticket') }}" method="POST" enctype="multipart/form-data" class="mt-6 space-y-5">
                     @csrf
 
-                    <!-- Row 1: Reporter Name + WhatsApp -->
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <div class="flex items-center justify-between gap-2">
@@ -146,7 +145,6 @@
                         </div>
                     </div>
 
-                    <!-- Row 2: Service + Amount Asked -->
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="ticket-service" class="block text-[0.82rem] font-semibold text-[#111827]">Jenis Layanan Publik</label>
@@ -194,7 +192,6 @@
                         </div>
                     </div>
 
-                    <!-- Row 3: Office Autocomplete Input with Recommendations -->
                     <div class="relative" @click.outside="officeDropdownOpen = false">
                         <label for="ticket-office-input" class="block text-[0.82rem] font-semibold text-[#111827]">Lokasi Kantor / Instansi</label>
                         <div class="relative mt-1.5">
@@ -240,7 +237,6 @@
                         @error('city') <p class="mt-1 text-[0.74rem] text-red-600">{{ $message }}</p> @enderror
                     </div>
 
-                    <!-- Row 4: Chronology -->
                     <div>
                         <label for="ticket-chronology" class="block text-[0.82rem] font-semibold text-[#111827]">Kronologi Kejadian</label>
                         <textarea
@@ -255,7 +251,6 @@
                         @error('chronology') <p class="mt-1 text-[0.74rem] text-red-600">{{ $message }}</p> @enderror
                     </div>
 
-                    <!-- Row 5: Upload Dropzone -->
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <label for="ticket-evidence" class="block text-[0.82rem] font-semibold text-[#111827]">
@@ -295,7 +290,6 @@
                 </form>
             </div>
 
-            <!-- Right 5 Cols: Trust & SLA Cards -->
             <aside class="space-y-4 lg:col-span-5">
                 <div class="space-y-4 rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs sm:p-6">
                     <h2 class="text-[0.98rem] font-bold text-[#111827]">Alur Penanganan</h2>

@@ -15,9 +15,6 @@ class ChatController extends Controller
         private readonly LocalChatBotService $bot
     ) {}
 
-    /**
-     * Initialize or resume the citizen's live chat session.
-     */
     public function initSession(Request $request): JsonResponse
     {
         if (\App\Models\SystemSetting::getValue('enable_live_chat_widget', '1') !== '1') {
@@ -29,9 +26,6 @@ class ChatController extends Controller
         return response()->json($this->formatSession($session));
     }
 
-    /**
-     * AJAX polling endpoint for citizen chat widget (every ~2.5s when open).
-     */
     public function pollMessages(Request $request): JsonResponse
     {
         $session = $this->resolveSession($request, false);
@@ -42,11 +36,6 @@ class ChatController extends Controller
         return response()->json($this->formatSession($session));
     }
 
-    /**
-     * Send a message from the citizen.
-     * If session is in 'bot' mode -> local AI replies immediately.
-     * If session is 'waiting_cs' or 'assigned_cs' -> AI stays silent so human CS replies!
-     */
     public function sendMessage(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -56,7 +45,6 @@ class ChatController extends Controller
 
         $session = $this->resolveSession($request, true);
 
-        // If previously closed, reopen in bot mode
         if ($session->status === 'closed') {
             $session->update(['status' => 'bot', 'assigned_cs_id' => null]);
         }
@@ -104,9 +92,6 @@ class ChatController extends Controller
         return response()->json($this->formatSession($session->fresh()));
     }
 
-    /**
-     * Escalate from AI Bot -> Human CS queue (ala Shopee "Chat dengan Agen").
-     */
     public function requestAgent(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -144,9 +129,6 @@ class ChatController extends Controller
         return response()->json($this->formatSession($session->fresh()));
     }
 
-    /**
-     * Reset / start a new conversation back in AI mode.
-     */
     public function resetSession(Request $request): JsonResponse
     {
         $session = $this->resolveSession($request, false);

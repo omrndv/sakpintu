@@ -18,11 +18,6 @@ class GeminiService
         return (string) config('services.gemini.model', 'gemini-3.5-flash-lite');
     }
 
-    /**
-     * Ordered candidate Gemini models (primary + automatic Flash Lite failover on 429/503).
-     *
-     * @return array<int, string>
-     */
     private function candidateModels(): array
     {
         $configured = trim($this->modelName());
@@ -31,10 +26,6 @@ class GeminiService
         return array_values(array_unique(array_filter(array_merge([$configured], $fallbacks))));
     }
 
-    /**
-     * Send a prompt to Google Gemini generateContent API.
-     * Automatically fails over across configured Flash models on 429/503 and returns null gracefully on failure.
-     */
     public function generateText(string $systemInstruction, string $userPrompt, array $generationConfig = []): ?string
     {
         if (! $this->isConfigured()) {
@@ -99,13 +90,6 @@ class GeminiService
         return null;
     }
 
-    /**
-     * Extract verified service slugs and rule flags from natural-language Indonesian citizen queries.
-     * Output is strictly constrained to known catalog slugs to prevent tariff/procedure hallucination.
-     *
-     * @param  array<int, array{slug: string, name: string, short_name: string}>  $serviceCatalog
-     * @return array{slugs: array<int, string>, is_pungli_concern: bool, is_sim_expired: bool, summary_note: string}|null
-     */
     public function extractDiagnosisIntent(string $userQuery, array $serviceCatalog): ?array
     {
         if (! $this->isConfigured() || trim($userQuery) === '') {
@@ -139,7 +123,6 @@ PROMPT;
             return null;
         }
 
-        // Strip markdown fences if model wraps JSON
         $clean = preg_replace('/^```(?:json)?\s*|\s*```$/m', '', trim($raw)) ?? trim($raw);
         $decoded = json_decode($clean, true);
         if (! is_array($decoded)) {
@@ -160,12 +143,6 @@ PROMPT;
         ];
     }
 
-    /**
-     * Grounded conversational reply for the citizen Live Chat widget.
-     * Strictly uses verified database facts and never fabricates PNBP fees or official integrations.
-     *
-     * @param  array<int, array{sender_type: string, body: string}>  $history
-     */
     public function chatWithContext(string $userMessage, string $catalogContext, array $history = []): ?string
     {
         if (! $this->isConfigured()) {
@@ -200,13 +177,6 @@ PROMPT;
         ]);
     }
 
-    /**
-     * Multi-turn Saka Live Co-Pilot call with native Gemini Function/Tool Calling.
-     *
-     * @param  array<int, array<string, mixed>>  $contents
-     * @param  array<int, array<string, mixed>>  $functionDeclarations
-     * @return array{text: string, tool_calls: array<int, array{name: string, args: array<string, mixed>}>}|null
-     */
     public function sakaAgentTurn(string $systemInstruction, array $contents, array $functionDeclarations): ?array
     {
         if (! $this->isConfigured()) {
@@ -300,12 +270,6 @@ PROMPT;
         return null;
     }
 
-    /**
-     * Synthesize natural Indonesian speech via ElevenLabs Multilingual v2 (priority 1)
-     * or opt-in Gemini 2.5 Flash Preview TTS (priority 2). Returns null for instant browser Web Speech fallback.
-     *
-     * @return array{binary: string, mime: string, provider: string}|null
-     */
     public function synthesizeIndonesianSpeech(string $text): ?array
     {
         $cleanText = trim(preg_replace('/\s+/', ' ', strip_tags($text)) ?? '');
@@ -313,7 +277,6 @@ PROMPT;
             return null;
         }
 
-        // Priority 1: ElevenLabs Multilingual v2 (studio-grade Indonesian voice, low latency)
         $elevenKey = trim((string) config('services.elevenlabs.api_key', ''));
         if ($elevenKey !== '') {
             $voiceId = (string) config('services.elevenlabs.voice_id', 'EXAVITQu4vr4xnSDxMaL');
@@ -350,7 +313,6 @@ PROMPT;
             }
         }
 
-        // Priority 2: Opt-in Gemini 2.5 Flash Preview TTS (wraps 24kHz PCM L16 -> WAV)
         if ($this->isConfigured() && (bool) config('services.gemini.tts_enabled', false)) {
             $apiKey = (string) config('services.gemini.api_key');
             $baseUrl = rtrim((string) config('services.gemini.base_url', 'https://generativelanguage.googleapis.com/v1beta'), '/');

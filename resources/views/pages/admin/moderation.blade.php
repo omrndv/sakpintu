@@ -11,7 +11,7 @@
     @endphp
 
     <section x-data="{ tab: 'reports', statusFilter: 'all', q: '' }" class="space-y-5">
-        <!-- 1. KPI Summary Strip -->
+
         <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <div class="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-2xs">
                 <div class="flex items-center justify-between">
@@ -58,7 +58,6 @@
             </div>
         </div>
 
-        <!-- 2. Toolbar: Tabs + Search + Status Filter -->
         <div class="flex flex-col gap-3 rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
             <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
                 <div class="scrollbar-none inline-flex max-w-full overflow-x-auto rounded-xl bg-[#F4F5F7] p-1">
@@ -110,7 +109,6 @@
             </div>
         </div>
 
-        <!-- TAB 1: LAPORAN ANONIM RADAR TRANSPARANSI -->
         <div x-show="tab === 'reports'" class="space-y-3">
             @forelse ($reports as $rep)
                 @php
@@ -141,7 +139,6 @@
 
                             <h3 class="text-[1rem] font-extrabold text-[#111827]">{{ $rep->office_name }}</h3>
 
-                            <!-- Clean Tariff Breakdown Pills -->
                             <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[0.75rem]">
                                 <span class="font-mono-num rounded-lg border border-black/[0.06] bg-[#FAFAF7] px-2.5 py-1 text-[#4B5563]">
                                     Resmi: <strong class="text-[#111827]">Rp {{ number_format((int) $rep->official_fee_snapshot, 0, ',', '.') }}</strong>
@@ -161,7 +158,6 @@
                             @endif
                         </div>
 
-                        <!-- Always-Functional Moderation Actions -->
                         <div class="flex shrink-0 flex-wrap items-center gap-2 border-t border-black/[0.05] pt-3 lg:border-t-0 lg:pt-0">
                             @if ($rep->status !== 'verified')
                                 <form action="{{ route('admin.moderation.report', $rep) }}" method="POST">
@@ -198,7 +194,6 @@
                         </div>
                     </div>
 
-                    <!-- Optional Reject Reason Form -->
                     <form
                         x-show="showRejectNote"
                         x-cloak
@@ -230,7 +225,6 @@
             @endforelse
         </div>
 
-        <!-- TAB 2: USULAN PEMBARUAN ATURAN -->
         <div x-show="tab === 'suggestions'" x-cloak class="space-y-3">
             @forelse ($suggestions as $sug)
                 @php
@@ -297,7 +291,6 @@
             @endforelse
         </div>
 
-        <!-- TAB 3: DENYUT LOKET LIVE (TELEMETRI REAL-TIME WARGA) -->
         <div x-show="tab === 'pulses'" x-cloak class="space-y-3">
             @forelse ($pulses as $pulse)
                 @php
@@ -384,7 +377,6 @@
             @endforelse
         </div>
 
-        <!-- TAB 4: PANTAUAN PAKET KELUARGA LANSIA -->
         <div x-show="tab === 'family'" x-cloak class="space-y-3">
             @forelse ($familyPackets as $pkt)
                 @php

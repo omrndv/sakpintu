@@ -101,33 +101,30 @@ function drawBlurredPortrait(ctx, x, y, w, h, bgColor) {
     roundRectPath(ctx, x, y, w, h, 14);
     ctx.clip();
 
-    // Official red/blue photo background
     ctx.fillStyle = bgColor;
     ctx.fillRect(x, y, w, h);
 
-    // Realistic portrait silhouette blurred for privacy
     ctx.filter = 'blur(9px)';
-    // Shoulders / formal batik/shirt collar
+
     ctx.fillStyle = '#1E293B';
     ctx.beginPath();
     ctx.ellipse(x + w / 2, y + h + 12, w * 0.48, h * 0.38, 0, Math.PI, 0);
     ctx.fill();
-    // Neck
+
     ctx.fillStyle = '#D9A78B';
     ctx.fillRect(x + w * 0.39, y + h * 0.56, w * 0.22, h * 0.16);
-    // Head / Face
+
     ctx.fillStyle = '#E6B89C';
     ctx.beginPath();
     ctx.ellipse(x + w / 2, y + h * 0.42, w * 0.24, h * 0.23, 0, 0, Math.PI * 2);
     ctx.fill();
-    // Hair
+
     ctx.fillStyle = '#17191A';
     ctx.beginPath();
     ctx.ellipse(x + w / 2, y + h * 0.27, w * 0.25, h * 0.14, 0, Math.PI, 0);
     ctx.fill();
     ctx.restore();
 
-    // Subtle frosted privacy badge over photo bottom
     ctx.save();
     roundRectPath(ctx, x + 8, y + h - 28, w - 16, 20, 6);
     ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
@@ -138,7 +135,6 @@ function drawBlurredPortrait(ctx, x, y, w, h, bgColor) {
     ctx.fillText('PRIVASI BLUR', x + w / 2, y + h - 14);
     ctx.restore();
 
-    // Crisp border
     ctx.strokeStyle = 'rgba(255,255,255,0.75)';
     ctx.lineWidth = 3;
     roundRectPath(ctx, x, y, w, h, 14);
@@ -175,7 +171,7 @@ function createCardTexture(spec) {
     ctx.clip();
 
     if (spec.key === 'ktp') {
-        // Authentic Indonesian e-KTP Cyan-Sky Blue Security Background
+
         const bg = ctx.createLinearGradient(0, 0, W, H);
         bg.addColorStop(0, '#7DD3FC');
         bg.addColorStop(0.45, '#BAE6FD');
@@ -185,7 +181,6 @@ function createCardTexture(spec) {
 
         drawGuillocheWaves(ctx, W, H, 'rgba(2, 132, 199, 0.16)');
 
-        // Top official header
         ctx.fillStyle = '#0C4A6E';
         ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
@@ -193,7 +188,6 @@ function createCardTexture(spec) {
         ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
         ctx.fillText('KOTA SEMARANG', W / 2, 92);
 
-        // Divider line
         ctx.strokeStyle = 'rgba(12, 74, 110, 0.35)';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -201,7 +195,6 @@ function createCardTexture(spec) {
         ctx.lineTo(W - 44, 112);
         ctx.stroke();
 
-        // Field labels (left) + blurred sensitive values
         ctx.textAlign = 'left';
         ctx.fillStyle = '#0F172A';
         ctx.font = '800 25px "Plus Jakarta Sans", sans-serif';
@@ -235,10 +228,8 @@ function createCardTexture(spec) {
             }
         });
 
-        // Red-background official pasfoto (blurred face)
         drawBlurredPortrait(ctx, 738, 150, 232, 290, '#DC2626');
 
-        // City date + blurred signature under portrait
         ctx.fillStyle = '#0F172A';
         ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
@@ -247,12 +238,11 @@ function createCardTexture(spec) {
         ctx.fillText('08-12-2026', 854, 498);
         drawBlurredText(ctx, 'Ttd. Pemilik', 804, 548, 'italic 700 26px serif', '#0F172A', 6);
     } else if (spec.key === 'sim') {
-        // Authentic Indonesian Smart SIM (Korlantas Polri) Red-White Design
+
         ctx.fillStyle = '#F8FAFC';
         ctx.fillRect(0, 0, W, H);
         drawGuillocheWaves(ctx, W, H, 'rgba(185, 28, 28, 0.08)');
 
-        // Top Red Header Band
         const headerGrad = ctx.createLinearGradient(0, 0, W, 0);
         headerGrad.addColorStop(0, '#991B1B');
         headerGrad.addColorStop(0.65, '#DC2626');
@@ -260,7 +250,6 @@ function createCardTexture(spec) {
         ctx.fillStyle = headerGrad;
         ctx.fillRect(0, 0, W, 146);
 
-        // White-gold crest circle on top-left
         ctx.fillStyle = 'rgba(255,255,255,0.2)';
         ctx.beginPath();
         ctx.arc(88, 73, 42, 0, Math.PI * 2);
@@ -270,7 +259,6 @@ function createCardTexture(spec) {
         ctx.textAlign = 'center';
         ctx.fillText('RI', 88, 82);
 
-        // Header Titles
         ctx.textAlign = 'left';
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
@@ -281,7 +269,6 @@ function createCardTexture(spec) {
         ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
         ctx.fillText('INDONESIA', 152, 122);
 
-        // Big "C" Badge on top-right
         roundRectPath(ctx, W - 148, 28, 104, 90, 18);
         ctx.fillStyle = '#FFFFFF';
         ctx.fill();
@@ -290,10 +277,8 @@ function createCardTexture(spec) {
         ctx.textAlign = 'center';
         ctx.fillText('C', W - 96, 94);
 
-        // Blue-background SIM portrait on left (blurred face)
         drawBlurredPortrait(ctx, 48, 182, 224, 282, '#1D4ED8');
 
-        // SIM Number + Blurred Holder Details on right
         ctx.textAlign = 'left';
         ctx.fillStyle = '#991B1B';
         ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
@@ -316,11 +301,10 @@ function createCardTexture(spec) {
             drawBlurredText(ctx, val, 470, y, '700 20px "Plus Jakarta Sans", sans-serif', '#0F172A', 7);
         });
 
-        // Bottom security stripe
         ctx.fillStyle = '#DC2626';
         ctx.fillRect(0, H - 28, W, 28);
     } else if (spec.key === 'stnk') {
-        // Authentic Indonesian STNK Security Cream-Teal Document Style
+
         const bg = ctx.createLinearGradient(0, 0, W, H);
         bg.addColorStop(0, '#F0FDFA');
         bg.addColorStop(0.5, '#CCFBF1');
@@ -330,7 +314,6 @@ function createCardTexture(spec) {
 
         drawGuillocheWaves(ctx, W, H, 'rgba(15, 118, 110, 0.16)');
 
-        // Header Band
         ctx.fillStyle = '#115E59';
         ctx.fillRect(0, 0, W, 128);
         ctx.fillStyle = '#FFFFFF';
@@ -341,7 +324,6 @@ function createCardTexture(spec) {
         ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
         ctx.fillText('KEPOLISIAN NEGARA REPUBLIK INDONESIA · SAMSAT', W / 2, 94);
 
-        // License Plate Highlight Box (blurred)
         roundRectPath(ctx, 48, 160, 420, 82, 16);
         ctx.fillStyle = '#FFFFFF';
         ctx.fill();
@@ -355,7 +337,6 @@ function createCardTexture(spec) {
         ctx.fillText('NOMOR REGISTRASI', 70, 188);
         drawBlurredText(ctx, 'H 4281 BGA', 70, 228, '800 34px "JetBrains Mono", monospace', '#0F172A', 8);
 
-        // Vehicle & Owner Blurred Info
         const stnkRows = [
             ['NAMA PEMILIK', 'CONTOH PEMILIK KENDARAAN'],
             ['ALAMAT', 'JL. SETIABUDI BANYUMANIK'],
@@ -373,7 +354,6 @@ function createCardTexture(spec) {
             drawBlurredText(ctx, val, 262, y, '700 20px "JetBrains Mono", monospace', '#0F172A', 7);
         });
 
-        // Official Samsat Validation Stamp on right
         ctx.save();
         ctx.strokeStyle = 'rgba(15, 118, 110, 0.45)';
         ctx.lineWidth = 5;
@@ -388,7 +368,7 @@ function createCardTexture(spec) {
         ctx.fillText('TERVALIDASI', 856, 380);
         ctx.restore();
     } else {
-        // Authentic Indonesian Bank ATM / JKN-KIS Dual-Tone Chip Card
+
         const bg = ctx.createLinearGradient(0, 0, W, H);
         bg.addColorStop(0, '#062D23');
         bg.addColorStop(0.55, '#0F3D2E');
@@ -398,7 +378,6 @@ function createCardTexture(spec) {
 
         drawGuillocheWaves(ctx, W, H, 'rgba(16, 185, 129, 0.14)');
 
-        // Top Brand Strip
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'left';
@@ -407,7 +386,6 @@ function createCardTexture(spec) {
         ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
         ctx.fillText('BANK NASIONAL & BPJS KESEHATAN', 56, 120);
 
-        // EMV Gold Chip
         roundRectPath(ctx, 56, 182, 122, 92, 16);
         const chipGrad = ctx.createLinearGradient(56, 182, 178, 274);
         chipGrad.addColorStop(0, '#FDE68A');
@@ -423,13 +401,11 @@ function createCardTexture(spec) {
         ctx.lineTo(178, 228);
         ctx.stroke();
 
-        // Blurred Card Number (last 4 digits visible)
         drawBlurredText(ctx, '5289  4102  8834', 56, 378, '700 42px "JetBrains Mono", monospace', '#FFFFFF', 10);
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '700 42px "JetBrains Mono", monospace';
         ctx.fillText('4821', 540, 378);
 
-        // Blurred Cardholder Name + Valid Thru
         ctx.fillStyle = 'rgba(255,255,255,0.68)';
         ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
         ctx.fillText('PEMEGANG KARTU', 56, 466);
@@ -442,7 +418,6 @@ function createCardTexture(spec) {
         ctx.font = '700 26px "JetBrains Mono", monospace';
         ctx.fillText('12/29', 690, 512);
 
-        // Contactless / GPN emblem badge
         roundRectPath(ctx, W - 166, 48, 114, 58, 12);
         ctx.fillStyle = 'rgba(255,255,255,0.14)';
         ctx.fill();
@@ -452,7 +427,6 @@ function createCardTexture(spec) {
         ctx.fillText('GPN', W - 109, 85);
     }
 
-    // Subtle card edge rim
     ctx.strokeStyle = 'rgba(23, 25, 26, 0.16)';
     ctx.lineWidth = 6;
     roundRectPath(ctx, 3, 3, W - 6, H - 6, 34);
@@ -468,7 +442,6 @@ function createCardTexture(spec) {
 function createPebbledLeatherTextures() {
     const size = 512;
 
-    // Color map (#282726 charcoal/espresso base with subtle grain variation)
     const colorCanvas = document.createElement('canvas');
     colorCanvas.width = size;
     colorCanvas.height = size;
@@ -476,7 +449,6 @@ function createPebbledLeatherTextures() {
     cCtx.fillStyle = '#282726';
     cCtx.fillRect(0, 0, size, size);
 
-    // Bump & roughness map
     const bumpCanvas = document.createElement('canvas');
     bumpCanvas.width = size;
     bumpCanvas.height = size;
@@ -622,7 +594,6 @@ export class Wallet3DController {
 
         this.scene = new THREE.Scene();
 
-        // 3/4 slightly from upper-left camera angle with generous framing
         this.camera = new THREE.PerspectiveCamera(30, w / h, 0.1, 100);
         this.camera.position.set(-1.15, 2.25, w < 440 ? 12.2 : 10.2);
         this.camera.lookAt(0, 0.05, 0);
@@ -643,7 +614,6 @@ export class Wallet3DController {
         this.container.innerHTML = '';
         this.container.appendChild(this.renderer.domElement);
 
-        // Warm studio lighting
         const ambient = new THREE.AmbientLight(0xfffaf0, 0.55);
         this.scene.add(ambient);
 
@@ -665,7 +635,6 @@ export class Wallet3DController {
         fillLight.position.set(-5, 3, -3);
         this.scene.add(fillLight);
 
-        // Thin studio disc pedestal (#DDD3C2)
         const pedestalGroup = new THREE.Group();
         const pedestalHeight = 0.12;
         const pedestalY = -1.05;
@@ -693,7 +662,6 @@ export class Wallet3DController {
 
         this.pedestalTopY = pedestalY + pedestalHeight / 2 + bevelHeight;
 
-        // Soft contact shadow catcher right on top of pedestal
         const contactShadow = new THREE.Mesh(
             new THREE.CircleGeometry(2.28, 48),
             new THREE.ShadowMaterial({ opacity: 0.24 })
@@ -703,7 +671,6 @@ export class Wallet3DController {
         contactShadow.receiveShadow = true;
         this.scene.add(contactShadow);
 
-        // Soft shadow catcher floor below pedestal
         const floor = new THREE.Mesh(
             new THREE.PlaneGeometry(16, 16),
             new THREE.ShadowMaterial({ opacity: 0.10 })
@@ -742,8 +709,6 @@ export class Wallet3DController {
             metalness: 0.06,
         });
 
-        // Larger bifold wings (2.30 x 1.78) so outer leather border & bottom stitching are clearly visible
-        // Pockets occupy only ~55% of wallet height, tucked inside the leather frame
         this.leftWing = new THREE.Group();
         this.leftWing.position.set(-1.14, 0, 0.06);
         this.leftWing.rotation.y = 0.22;
@@ -752,7 +717,6 @@ export class Wallet3DController {
         this.leftWing.add(leftBack);
         this.leftWing.add(createDashedStitchLoop(2.16, 1.64, 0.10, 0.082));
 
-        // 3 slim stepped pockets on left (~55% height, leaving clear bottom & top leather frame)
         const leftPocket1 = createRoundedPanel(1.94, 0.96, 0.035, 0.07, innerLeatherMat, 0.015);
         leftPocket1.position.set(0.02, -0.22, 0.155);
         this.leftWing.add(leftPocket1);
@@ -770,7 +734,6 @@ export class Wallet3DController {
 
         this.root.add(this.leftWing);
 
-        // Right bifold wing (2 slim pockets + clear leather frame)
         this.rightWing = new THREE.Group();
         this.rightWing.position.set(1.14, 0, 0.06);
         this.rightWing.rotation.y = -0.22;
@@ -791,14 +754,12 @@ export class Wallet3DController {
 
         this.root.add(this.rightWing);
 
-        // Smooth curved center bifold spine
         const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 1.76, 28), leatherMat);
         spine.position.set(0, 0, -0.18);
         spine.castShadow = true;
         spine.receiveShadow = true;
         this.root.add(spine);
 
-        // Ground wallet bottom flush on top of pedestal (no sinking!)
         this.root.updateMatrixWorld(true);
         const walletBox = new THREE.Box3().setFromObject(this.root);
         this.baseRootY = this.pedestalTopY - walletBox.min.y + 0.005;
@@ -806,7 +767,7 @@ export class Wallet3DController {
     }
 
     buildCards() {
-        // Scaled ~1.18x (1.42 x 0.895, standard 1.586:1 ratio) to fit pocket width cleanly
+
         const cardGeo = new THREE.BoxGeometry(1.42, 0.895, 0.035);
         const sideMat = new THREE.MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.5 });
 
@@ -934,7 +895,6 @@ export class Wallet3DController {
                 return;
             }
 
-            // Gentle parallax tilt of the whole wallet
             gsap.to(this.root.rotation, {
                 y: this.baseYaw + this.pointer.x * 0.18,
                 x: -this.pointer.y * 0.08,
@@ -1006,7 +966,7 @@ export class Wallet3DController {
         const vec = new THREE.Vector3();
 
         this.cardMeshes.forEach((mesh, key) => {
-            // Project top-right corner of each scaled card (1.42 x 0.895)
+
             vec.set(0.54, 0.34, 0.03);
             mesh.localToWorld(vec);
             vec.project(this.camera);
@@ -1022,7 +982,7 @@ export class Wallet3DController {
     animate() {
         if (this.destroyed) return;
         this.rafId = requestAnimationFrame(() => this.animate());
-        // Keep wallet firmly grounded on top of pedestal (no sinking)
+
         this.root.position.y = this.baseRootY;
         this.renderer.render(this.scene, this.camera);
         this.emitCardPositions();

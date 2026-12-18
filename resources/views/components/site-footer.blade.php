@@ -2,9 +2,8 @@
     'compact' => false,
 ])
 
-<!-- Editorial Green Gradient Footer (Consistent Across All Pages) -->
 <footer class="no-print relative overflow-hidden bg-gradient-to-br from-[#0B5338] via-[#006B3B] to-[#005A30] text-white {{ $compact ? 'pb-24 md:pb-12' : 'pb-28 md:pb-14' }}">
-    {{-- Subtle Nusantara Archipelago Silhouette Watermark --}}
+
     <img
         src="{{ asset('images/sakpintu/nusantara-map.png') }}"
         alt=""
@@ -18,7 +17,7 @@
 
     <div class="relative z-10 mx-auto max-w-7xl px-6 pb-12 sm:px-10 lg:px-12 {{ $compact ? 'pt-10 md:pt-12' : 'pt-16 md:pt-20' }}">
         @unless ($compact)
-            <!-- Integrated Closing CTA -->
+
             <div class="flex flex-col items-start justify-between gap-8 border-b border-white/15 pb-12 lg:flex-row lg:items-end lg:pb-14">
                 <div class="max-w-xl">
                     <p class="text-[0.8125rem] font-medium text-[#B7E4C7]">Sebelum berangkat ke loket</p>
@@ -42,7 +41,6 @@
             </div>
         @endunless
 
-        <!-- Clean Navigation Links -->
         <div class="{{ $compact ? 'mt-0' : 'mt-12' }} grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-14">
             <div class="space-y-4 md:col-span-4">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">

@@ -56,12 +56,8 @@
     >
         @unless ($isWargaPortal)
 
-            <!-- ===================================================================== -->
-            <!-- ===================================================================== -->
-            <!-- MOBILE HEADER: COMPACT EXPLORE BAR OR GOOGLE-MAPS NAV BANNER          -->
-            <!-- ===================================================================== -->
             <header x-show="mapMode !== '3d'" class="no-print sticky top-0 z-[600] shrink-0 lg:hidden">
-                <!-- A. ACTIVE NAVIGATION TURN-BY-TURN BANNER (Replaces search/icons cleanly!) -->
+
                 <div
                     x-show="navPanelOpen"
                     x-cloak
@@ -87,9 +83,8 @@
                     </div>
                 </div>
 
-                <!-- B. NORMAL EXPLORE HEADER (Compact Search + 5 Popular Services) -->
                 <div x-show="!navPanelOpen" class="border-b border-[#DCE7E1] bg-white px-2.5 pt-2 pb-2 sm:px-3">
-                <!-- Row 1: Hamburger, SAKPINTU Logo, City/GPS + Bell -->
+
                 <div class="flex min-w-0 items-center justify-between gap-1.5">
                     <div class="flex min-w-0 items-center gap-1.5 sm:gap-2">
                         <button
@@ -138,7 +133,6 @@
                                 </span>
                             </button>
 
-                            <!-- Mobile Notifications Dropdown (Never jumps straight into an office modal) -->
                             <div
                                 x-show="notifOpen"
                                 x-cloak
@@ -199,7 +193,6 @@
                     </div>
                 </div>
 
-                <!-- Row 2: Compact Full-Width Mobile Search Bar -->
                 <div class="relative mt-2">
                     <form @submit.prevent="submitSearch()">
                         <div class="flex items-center overflow-hidden rounded-xl border border-[#C7D9D0] bg-[#F8FBF9] p-0.5 focus-within:border-[#0B5338] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#0B5338]/15">
@@ -235,7 +228,6 @@
                         </div>
                     </form>
 
-                    <!-- Mobile Autocomplete Dropdown -->
                     <div
                         x-show="searchFocused && autocompleteItems().length > 0"
                         x-cloak
@@ -263,18 +255,11 @@
             </header>
         @endunless
 
-        <!-- ===================================================================== -->
-        <!-- MAIN WORKSPACE: DESKTOP LEFT PANEL (380px) + INTERACTIVE MAP CANVAS   -->
-        <!-- ===================================================================== -->
         <div class="relative flex min-h-0 flex-1 flex-col lg:flex-row">
 
-            <!-- ================================================================= -->
-            <!-- DESKTOP LEFT SIDEBAR (Hidden in 3D for Full-Bleed Cinema Stage!)  -->
-            <!-- ================================================================= -->
             <aside x-show="mapMode !== '3d'" class="hidden shrink-0 flex-col border-r border-[#DCE7E1] bg-white lg:flex lg:w-[372px] xl:w-[392px]">
                 <div x-ref="desktopPanelBody" class="flex-1 space-y-4 overflow-y-auto p-4">
 
-                    <!-- 1. Search Input (Natural Intent + Autocomplete) -->
                     <div class="relative">
                         <label for="peta-desktop-search" class="sr-only">Cari instansi, layanan, atau lokasi</label>
                         <form @submit.prevent="submitSearch()">
@@ -318,7 +303,6 @@
                             </div>
                         </form>
 
-                        <!-- Desktop Autocomplete Dropdown -->
                         <div
                             x-show="searchFocused && autocompleteItems().length > 0"
                             x-cloak
@@ -342,7 +326,6 @@
                         </div>
                     </div>
 
-                    <!-- 2. Layanan Populer (5 Colorful Category Squircles matching Reference) -->
                     <div>
                         <div class="mb-2.5 flex items-center justify-between">
                             <h2 class="text-[0.9375rem] font-bold text-[#0F172A]">Layanan Populer</h2>
@@ -366,7 +349,6 @@
                         </div>
                     </div>
 
-                    <!-- 3. Peringatan Lapangan Live Card (matching Reference) -->
                     <div class="rounded-2xl border border-red-200/80 bg-[#FFF5F5] p-3.5" data-ai-guide="peta-live-alerts">
                         <div class="flex items-center justify-between gap-2">
                             <span class="inline-flex items-center gap-2 text-[0.78rem] font-bold text-red-700">
@@ -389,7 +371,6 @@
                         </button>
                     </div>
 
-                    <!-- 4A. SERVICE CLARIFICATION + STEP-BY-STEP PREPARATION GUIDE -->
                     <template x-if="journey">
                         <div class="overflow-hidden rounded-2xl border border-[#0E6245]/25 bg-[#F7FCFA]">
                             <div class="flex items-start justify-between gap-2 border-b border-[#0E6245]/12 bg-[#E8F5EF] p-3.5">
@@ -403,7 +384,6 @@
                                 </button>
                             </div>
 
-                            <!-- 1-Tap Clarification Chips (e.g. KTP Baru / Hilang / Rusak / Perubahan Data / Pindah) -->
                             <template x-if="intent?.clarifications?.length > 0">
                                 <div class="border-b border-[#DCE7E1] bg-white px-3.5 py-2.5">
                                     <p class="text-[0.74rem] font-semibold text-[#374151]" x-text="intent.clarification_prompt"></p>
@@ -421,13 +401,11 @@
                                 </div>
                             </template>
 
-                            <!-- Quick Summary Facts (Biaya Resmi & Estimasi) -->
                             <div class="space-y-1.5 border-b border-[#DCE7E1] bg-white/80 px-3.5 py-2.5 text-[0.76rem] text-[#374151]">
                                 <p x-show="journey.official_fee_summary"><strong class="text-[#0B5338]">Biaya resmi:</strong> <span x-text="journey.official_fee_summary"></span></p>
                                 <p x-show="journey.estimated_process"><strong class="text-[#111827]">Estimasi proses:</strong> <span x-text="journey.estimated_process"></span></p>
                             </div>
 
-                            <!-- Numbered Steps with Checkable Checklist & Office Actions -->
                             <div class="divide-y divide-[#E2ECE7] bg-white">
                                 <template x-for="st in journey.steps" :key="'d-step-' + st.step">
                                     <div class="p-3.5">
@@ -491,7 +469,6 @@
                         </div>
                     </template>
 
-                    <!-- 4B. INSTANSI TERDEKAT HEADER + STRUCTURED FILTER -->
                     <div>
                         <div class="mb-2.5 flex items-center justify-between gap-2">
                             <div>
@@ -509,7 +486,6 @@
                             </button>
                         </div>
 
-                        <!-- Structured Filter Panel (Kota, Layanan, Jarak, Status, Urutkan + Hapus Filter) -->
                         <div x-show="sidebarFilterOpen" x-cloak class="mb-3 space-y-3 rounded-2xl border border-[#DCE7E1] bg-[#F8FBF9] p-3">
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
@@ -550,18 +526,15 @@
                             </div>
                         </div>
 
-                        <!-- GPS Notice (Honest reason: Permission Denied vs Desktop/OS Location Off) -->
                         <div x-show="gpsDenied" x-cloak class="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[0.78rem] text-amber-950">
                             <p class="font-bold" x-text="gpsNoticeTitle || 'Izin lokasi tidak aktif'"></p>
                             <p class="mt-0.5 leading-snug" x-text="gpsNoticeDetail || 'Anda tetap bisa mencari instansi dengan memilih kota secara manual di atas peta.'"></p>
                         </div>
 
-                        <!-- Loading Skeleton State -->
                         <div x-show="loading" x-cloak>
                             <x-peta.place-skeleton :count="3" />
                         </div>
 
-                        <!-- Network Error State with Retry -->
                         <div x-show="!loading && searchError" x-cloak class="rounded-2xl border border-red-200 bg-red-50 p-4 text-center">
                             <i data-lucide="wifi-off" class="mx-auto h-6 w-6 text-red-600"></i>
                             <p class="mt-2 text-[0.875rem] font-bold text-red-900" x-text="searchError"></p>
@@ -570,7 +543,6 @@
                             </button>
                         </div>
 
-                        <!-- Helpful Empty State -->
                         <div x-show="!loading && !searchError && offices.length === 0" x-cloak class="rounded-2xl border border-dashed border-[#C7D9D0] bg-[#F8FBF9] p-5 text-center">
                             <p class="text-[0.875rem] font-bold text-[#111827]">Tidak ada instansi yang sesuai</p>
                             <p class="mt-1 text-[0.78rem] text-[#4B5563]">Coba hapus filter, perluas radius jarak, atau pilih kota lain seperti Purwokerto atau Semarang.</p>
@@ -584,7 +556,6 @@
                             </div>
                         </div>
 
-                        <!-- Institution Photo Cards (matching Reference Screenshot!) -->
                         <div x-show="!loading && !searchError && offices.length > 0" class="space-y-2.5">
                             <template x-for="office in visibleOffices()" :key="'desk-' + office.id">
                                 <button
@@ -593,7 +564,7 @@
                                     :class="selectedOffice?.id === office.id ? 'border-[#0E6245] bg-[#F2FAF6] ring-1 ring-[#0E6245]/30 shadow-xs' : 'border-[#E2ECE7] bg-white hover:border-[#0E6245]/40 hover:bg-[#FAFDFB]'"
                                     class="flex min-h-[82px] w-full items-center gap-3 rounded-2xl border p-2.5 text-left transition-all"
                                 >
-                                    <!-- Thumbnail Foto Lokasi (with honest fallback) -->
+
                                     <div class="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-[#EDF5F0]">
                                         <template x-if="officePhotoUrl(office) && !brokenPhotoIds[office.id]">
                                             <img
@@ -611,7 +582,6 @@
                                         </template>
                                     </div>
 
-                                    <!-- Office Details -->
                                     <div class="min-w-0 flex-1">
                                         <p class="truncate text-[0.875rem] font-bold text-[#0F172A]" x-text="office.name"></p>
                                         <div class="mt-1 flex flex-wrap items-center gap-1.5">
@@ -647,7 +617,6 @@
                     </div>
                 </div>
 
-                <!-- 5. Sticky Bottom Help Card (matching Reference Screenshot!) -->
                 <div class="shrink-0 border-t border-[#DCE7E1] bg-[#F2FAF6] px-4 py-3">
                     <div class="flex items-center justify-between gap-3">
                         <div class="flex min-w-0 items-center gap-2.5">
@@ -668,24 +637,19 @@
                 </div>
             </aside>
 
-            <!-- ================================================================= -->
-            <!-- RIGHT AREA: INTERACTIVE MAP CANVAS + CONTROLS + DUAL DETAIL CARD  -->
-            <!-- ================================================================= -->
             <div :class="(navPanelOpen || mapMode === '3d') ? 'flex-1 min-h-0' : 'shrink-0'" class="relative flex min-w-0 flex-col lg:h-full lg:flex-1">
 
-                <!-- Interactive Map Canvas Area (Expands full-bleed in 3D or Mobile Navigation!) -->
                 <div
                     :class="(navPanelOpen || mapMode === '3d') ? 'flex-1 min-h-[260px]' : (mobileSheetSnap === 'collapsed' ? 'flex-none h-[54dvh] min-h-[240px]' : (mobileSheetSnap === 'expanded' ? 'flex-none h-[16dvh] min-h-[112px]' : 'flex-none h-[35dvh] min-h-[196px]'))"
                     class="relative w-full overflow-hidden bg-[#EEF3F0] transition-[height] duration-250 ease-out lg:h-full lg:min-h-0 lg:flex-1"
                 >
-                    <!-- Leaflet 2D Map -->
+
                     <div
                         id="sakpintu-map"
                         x-show="mapMode !== '3d'"
                         class="absolute inset-0 z-0 h-full w-full"
                     ></div>
 
-                    <!-- MapLibre 3D Map -->
                     <div
                         x-ref="map3dContainer"
                         x-show="mapMode === '3d'"
@@ -693,7 +657,6 @@
                         class="absolute inset-0 z-0 h-full w-full bg-[#E6F1EC]"
                     ></div>
 
-                    <!-- Live Feedback Toast -->
                     @if (session('auth_success'))
                         <div class="pointer-events-none absolute inset-x-4 top-16 z-[475] flex justify-center">
                             <div class="pointer-events-auto rounded-xl border border-emerald-200 bg-emerald-50/95 px-4 py-2 text-[0.8125rem] font-semibold text-emerald-900 shadow-lg backdrop-blur-md">
@@ -717,13 +680,10 @@
                         ></div>
                     </div>
 
-                    <!-- ========================================================= -->
-                    <!-- FLOATING TOP MAP CONTROLS BAR (2D Mode Only!)             -->
-                    <!-- ========================================================= -->
                     <div x-show="mapMode !== '3d'" class="pointer-events-none absolute inset-x-3 top-3 z-[440] flex flex-col gap-2 lg:inset-x-4 lg:top-4">
-                        <!-- Desktop Top Controls Row -->
+
                         <div class="hidden flex-wrap items-center justify-between gap-2 lg:flex">
-                            <!-- Top-Left: GPS Saya, Kota Dropdown, Lapor Pungli -->
+
                             <div class="pointer-events-auto flex items-center gap-2">
                                 <button
                                     type="button"
@@ -737,7 +697,6 @@
                                     <span x-text="gpsLoading ? 'Mencari GPS...' : 'GPS Saya'"></span>
                                 </button>
 
-                                <!-- City Selector -->
                                 <div x-data="{ mapCityOpen: false }" class="relative">
                                     <button
                                         type="button"
@@ -771,16 +730,14 @@
                                 </a>
                             </div>
 
-                            <!-- Top-Right: Peta | Satelit | 3D Switch + Legenda + Fullscreen (Matching Reference!) -->
                             <div class="pointer-events-auto flex items-center gap-2">
-                                <!-- Segmented Layer Switch -->
+
                                 <div data-ai-guide="peta-layer-button" class="inline-flex items-center rounded-full border border-[#DCE7E1] bg-white/95 p-1 shadow-sm backdrop-blur-md">
                                     <button type="button" @click="setMapMode('default')" :class="mapMode === 'default' ? 'bg-[#0B5338] text-white shadow-xs' : 'text-[#374151] hover:text-[#111827]'" class="min-h-[32px] rounded-full px-3.5 py-1 text-[0.78rem] font-bold transition-colors">Peta</button>
                                     <button type="button" @click="setMapMode('satellite')" :class="mapMode === 'satellite' ? 'bg-[#0B5338] text-white shadow-xs' : 'text-[#374151] hover:text-[#111827]'" class="min-h-[32px] rounded-full px-3.5 py-1 text-[0.78rem] font-bold transition-colors">Satelit</button>
                                     <button type="button" @click="open3DModePicker()" :class="mapMode === '3d' ? 'bg-[#0B5338] text-white shadow-xs' : 'text-[#374151] hover:text-[#111827]'" class="min-h-[32px] rounded-full px-3 py-1 text-[0.78rem] font-bold transition-colors">3D</button>
                                 </div>
 
-                                <!-- Legend Toggle -->
                                 <div class="relative">
                                     <button
                                         type="button"
@@ -796,7 +753,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Fullscreen Button -->
                                 <button
                                     type="button"
                                     @click="toggleFullscreen()"
@@ -808,7 +764,6 @@
                             </div>
                         </div>
 
-                        <!-- Desktop Floating Active Route Chip (Top-Right under Peta|Satelit, matching Reference!) -->
                         <div x-show="selectedOffice && routeOptions.length > 0" x-cloak class="hidden justify-end lg:flex">
                             <div class="pointer-events-auto flex w-72 items-start justify-between gap-2.5 rounded-2xl border border-[#DCE7E1] bg-white/98 p-3 shadow-lg backdrop-blur-md">
                                 <div class="min-w-0 space-y-1.5 text-[0.78rem]">
@@ -828,7 +783,6 @@
                             </div>
                         </div>
 
-                        <!-- Mobile Compact Filter Segmented Pill Bar over Map (Fits Cleanly on 360px-390px Without Clipping) -->
                         <div x-show="!navPanelOpen" class="pointer-events-auto mr-12 flex items-center gap-1 lg:hidden">
                             <div class="scrollbar-none inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-[#DCE7E1]/95 bg-white/95 p-0.5 shadow-[0_4px_14px_rgba(15,23,42,0.08)] backdrop-blur-md">
                                 <button type="button" @click="radarFilter = 'all'; runSearch()" :class="radarFilter === 'all' ? 'bg-[#111827] text-white shadow-2xs' : 'text-[#374151] hover:bg-[#F3F4F6]'" class="shrink-0 rounded-full px-2 py-1 text-[0.68rem] font-semibold transition-colors">Semua</button>
@@ -842,22 +796,18 @@
                         </div>
                     </div>
 
-                    <!-- Mobile Legend Popover (2D Mode Only) -->
                     <div x-show="legendOpen && mapMode !== '3d'" x-cloak @click.outside="legendOpen = false" class="absolute inset-x-3 top-14 z-[460] lg:hidden">
                         <x-peta.status-legend />
                     </div>
 
-                    <!-- ========================================================= -->
-                    <!-- LUXURY MINIMAL 3D STAGE UI (Matches Screenshot 2 Exactly!)-->
-                    <!-- ========================================================= -->
                     <div
                         x-show="mapMode === '3d'"
                         x-cloak
                         class="pointer-events-none absolute inset-0 z-[455]"
                     >
-                        <!-- 1. TOP BAR: Minimal Back/Office Left + SINGLE Centered Liquid-Glass Pill + Minimal 2D/3D Right -->
+
                         <div class="absolute inset-x-3 top-3 flex items-center justify-between gap-2 lg:inset-x-5 lg:top-4">
-                            <!-- Top-Left: Back to 2D List + Compact Destination Switcher -->
+
                             <div class="pointer-events-auto flex items-center gap-1.5">
                                 <button
                                     type="button"
@@ -868,7 +818,6 @@
                                     <span>Daftar</span>
                                 </button>
 
-                                <!-- Compact 3D Global Destination Picker (Desktop Top-Left, All 95 Indonesia Locations) -->
                                 <div x-data="{ destOpen: false, destFilter: '' }" class="relative hidden lg:block">
                                     <button
                                         type="button"
@@ -914,9 +863,8 @@
                                 </div>
                             </div>
 
-                            <!-- TOP-CENTER: SINGLE ULTRA-CLEAN SCREENSHOT-2 LIQUID-GLASS PILL! -->
                             <div class="sakpintu-dock-glass pointer-events-auto hidden items-center gap-1.5 rounded-full border border-white/80 px-2 py-1.5 text-[0.78rem] font-bold shadow-[0_14px_34px_-10px_rgba(11,83,56,0.24)] lg:flex">
-                                <!-- Group 1: Vehicle Mode (Motor | Mobil | Jalan) with Crisp True Icons -->
+
                                 <div class="flex items-center gap-0.5">
                                     <button
                                         type="button"
@@ -949,7 +897,6 @@
 
                                 <span class="h-5 w-px bg-[#DCE7E1]"></span>
 
-                                <!-- Group 2: Camera Mode (Chase-Cam | Drone | Orbit) -->
                                 <div class="flex items-center gap-0.5">
                                     <button
                                         type="button"
@@ -973,7 +920,6 @@
 
                                 <span class="h-5 w-px bg-[#DCE7E1]"></span>
 
-                                <!-- Group 3: Clean ETA Badge + Compact Play/Pause -->
                                 <div class="flex items-center gap-1.5 pr-1 pl-1">
                                     <span class="font-mono-num text-[0.78rem] font-extrabold text-[#0B5338]" x-text="compact3DEtaText()"></span>
                                     <button
@@ -989,7 +935,6 @@
                                 </div>
                             </div>
 
-                            <!-- MOBILE TOP-CENTER ETA PILL (Matches Screenshot 2 iPhone!) -->
                             <div class="sakpintu-dock-glass pointer-events-auto flex items-center gap-1.5 rounded-full border border-white/80 px-3 py-1.5 text-[0.75rem] font-extrabold text-[#0B5338] shadow-md lg:hidden">
                                 <span class="font-mono-num" x-text="compact3DEtaText()"></span>
                                 <button
@@ -1003,7 +948,6 @@
                                 </button>
                             </div>
 
-                            <!-- Top-Right: Minimal Layer Switch (Desktop) + Dual 3D Engine Switch + Discreet Atmosphere Toggle -->
                             <div class="pointer-events-auto flex items-center gap-1.5">
                                 <div class="sakpintu-dock-glass hidden items-center rounded-full border border-[#DCE7E1]/90 p-1 sm:inline-flex" title="Pilih Mode Tampilan 3D">
                                     <button
@@ -1040,7 +984,6 @@
                             </div>
                         </div>
 
-                        <!-- MOBILE 3D COMPACT VEHICLE, CAMERA & DUAL-MODE BAR -->
                         <div class="pointer-events-none absolute inset-x-3 top-14 z-[458] flex justify-center lg:hidden">
                             <div class="sakpintu-dock-glass pointer-events-auto inline-flex items-center gap-1 rounded-full border border-white/80 p-1 text-[0.68rem] font-bold shadow-sm">
                                 <button type="button" @click="set3DVehicleAndRide('motor')" :class="travelMode === 'motor' ? 'bg-[#0B5338] text-white' : 'text-[#374151]'" class="rounded-full px-2 py-1 transition-colors">Motor</button>
@@ -1063,13 +1006,12 @@
                             </div>
                         </div>
 
-                        <!-- 2. FLOATING DESTINATION / ARRIVAL CARD (Matches Screenshot 2 Right-Center Card, with Clean Close/Restore!) -->
                         <div
                             x-show="selectedOffice"
                             x-cloak
                             class="pointer-events-none absolute right-5 top-20 z-[460] hidden lg:block"
                         >
-                            <!-- Compact Restore Pill when User Closed the Card -->
+
                             <div x-show="destCardCollapsed && !arrivalCardOpen" x-cloak class="flex justify-end">
                                 <button
                                     type="button"
@@ -1134,7 +1076,6 @@
                             </template>
                         </div>
 
-                        <!-- Mobile Arrival Card (Replaces Turn Card Cleanly at Bottom so Hero Building Never Gets Covered!) -->
                         <div
                             x-show="arrivalCardOpen && arrivedOffice"
                             x-cloak
@@ -1157,7 +1098,6 @@
                             </template>
                         </div>
 
-                        <!-- 3. BOTTOM-LEFT COMPACT TURN-BY-TURN CARD (Hidden on Mobile when Arrival Card Replaces It!) -->
                         <div
                             x-show="selectedOffice"
                             x-cloak
@@ -1194,7 +1134,7 @@
                                             >Ganti</button>
                                         </div>
                                     </div>
-                                    <!-- Hairline live progress bar along bottom edge -->
+
                                     <div class="mt-2 h-1 w-full overflow-hidden rounded-full bg-[#DCE7E1]/70">
                                         <div class="h-full rounded-full bg-gradient-to-r from-[#0E6245] to-[#10B981] transition-[width] duration-150" :style="'width: ' + Math.round(ride3DProgress * 100) + '%'"></div>
                                     </div>
@@ -1207,11 +1147,8 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================= -->
-                    <!-- RIGHT-SIDE MAP CONTROLS (Hidden on mobile 3D for calm UI) -->
-                    <!-- ========================================================= -->
                     <div :class="mapMode === '3d' ? 'hidden lg:flex' : 'flex'" class="pointer-events-auto absolute top-2.5 right-2.5 z-[440] flex-col items-end gap-1.5 lg:top-auto lg:right-4 lg:bottom-6 lg:gap-2">
-                        <!-- Mobile 3D Quick Pill Toggle (Opens 2-Option 3D Picker) -->
+
                         <button
                             type="button"
                             @click="mapMode === '3d' ? setMapMode('default') : open3DModePicker()"
@@ -1222,7 +1159,6 @@
                             3D
                         </button>
 
-                        <!-- Mobile Layer Toggle (Peta / Satelit) -->
                         <button
                             type="button"
                             @click="setMapMode(mapMode === 'satellite' ? 'default' : 'satellite')"
@@ -1233,7 +1169,6 @@
                             <i data-lucide="layers" class="h-4 w-4"></i>
                         </button>
 
-                        <!-- Reset Utara (Hidden on mobile expanded/short map so stack never overflows) -->
                         <button
                             type="button"
                             @click="resetNorth()"
@@ -1245,7 +1180,6 @@
                             <i data-lucide="compass" class="h-4 w-4 lg:h-4.5 lg:w-4.5"></i>
                         </button>
 
-                        <!-- Recenter GPS -->
                         <button
                             type="button"
                             @click="locateUser()"
@@ -1257,7 +1191,6 @@
                             <i data-lucide="crosshair" class="h-4 w-4 lg:h-4.5 lg:w-4.5" :class="gpsLoading ? 'animate-spin' : ''"></i>
                         </button>
 
-                        <!-- Zoom + / - (Shown on desktop and on mobile collapsed/full map) -->
                         <div
                             :class="mobileSheetSnap === 'collapsed' ? 'flex' : 'hidden lg:flex'"
                             class="flex-col overflow-hidden rounded-xl border border-[#DCE7E1] bg-white/95 shadow-sm backdrop-blur-md"
@@ -1281,9 +1214,6 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================= -->
-                    <!-- DESKTOP TURN-BY-TURN NAVIGATION BOARD (2D Mode Only!)     -->
-                    <!-- ========================================================= -->
                     <div
                         x-show="navPanelOpen && mapMode !== '3d'"
                         x-cloak
@@ -1305,7 +1235,7 @@
                             </div>
 
                             <div class="space-y-3 overflow-y-auto p-3.5">
-                                <!-- Travel Modes with Glossy 3D Colored Icons -->
+
                                 <div class="grid grid-cols-3 gap-1.5">
                                     <button type="button" @click="setTravelMode('motor')" :class="travelMode === 'motor' ? 'border-[#0B5338] bg-[#E8F5EF] text-[#0B5338] ring-1 ring-[#0B5338]/30' : 'border-transparent bg-[#F3F4F6] text-[#111827] hover:bg-[#EAF2EE]'" class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border px-2 py-1.5 text-[0.76rem] font-bold transition-colors">
                                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="7.5" cy="19.5" r="4" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="7.5" cy="19.5" r="1.5" fill="#94A3B8"/><circle cx="20.5" cy="19.5" r="4" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="20.5" cy="19.5" r="1.5" fill="#94A3B8"/><path d="M7.5 19.5H13.5L17 11.5H20.5L22.5 19.5" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 14C10.5 11.8 14 11.5 16.8 12.2L14 18H8.2C7.4 16.8 7.5 15.1 8.5 14Z" fill="#10B981"/><path d="M16.2 8.5H19.5L21 12" stroke="#047857" stroke-width="2.1" stroke-linecap="round"/><circle cx="21.5" cy="11.5" r="1.7" fill="#FDE047"/></svg>
@@ -1321,7 +1251,6 @@
                                     </button>
                                 </div>
 
-                                <!-- Route Provider Error Fallback (Address + Copy + Google Maps) -->
                                 <div x-show="routeFallbackActive" x-cloak class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[0.78rem] text-amber-950">
                                     <p class="font-bold">Rute jalan otomatis sedang tidak terjangkau</p>
                                     <p class="mt-1" x-text="liveNav.targetOffice?.address"></p>
@@ -1331,7 +1260,6 @@
                                     </button>
                                 </div>
 
-                                <!-- Route Options -->
                                 <div x-show="routeOptions.length > 0" class="space-y-1.5">
                                     <template x-for="(opt, rIdx) in routeOptions" :key="rIdx">
                                         <button
@@ -1353,7 +1281,6 @@
                                     <p class="text-[0.68rem] text-[#6B7280]">Estimasi waktu berasal dari layanan rute jalan OSRM (eksternal).</p>
                                 </div>
 
-                                <!-- Turn-by-turn Box (only real OSRM steps) -->
                                 <div class="rounded-xl border border-[#0E6245]/20 bg-[#F4FAF7] p-3">
                                     <p class="text-[0.82rem] font-bold text-[#0F172A]" x-text="liveNav.currentInstruction || 'Menyiapkan rute perjalanan...'"></p>
                                     <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -1384,9 +1311,6 @@
                         </div>
                     </div>
 
-                    <!-- ========================================================= -->
-                    <!-- DESKTOP DUAL-PANE FLOATING DETAIL + PANDUAN CARD (2D Only)-->
-                    <!-- ========================================================= -->
                     <div
                         x-show="selectedOffice && !navPanelOpen && mapMode !== '3d'"
                         x-cloak
@@ -1394,9 +1318,9 @@
                     >
                         <template x-if="selectedOffice">
                             <div class="pointer-events-auto flex w-full max-w-[820px] overflow-hidden rounded-3xl border border-[#DCE7E1] bg-white shadow-[0_24px_56px_-16px_rgba(11,83,56,0.28)]">
-                                <!-- Left Pane: Photo + Core Info + 5 Tabs + Primary Actions -->
+
                                 <div class="flex min-w-0 flex-1 flex-col sm:flex-row">
-                                    <!-- Building Photo -->
+
                                     <div class="relative w-full shrink-0 bg-[#EDF5F0] sm:w-48">
                                         <template x-if="officePhotoUrl(selectedOffice) && !brokenPhotoIds[selectedOffice.id]">
                                             <img
@@ -1429,7 +1353,6 @@
                                         ></span>
                                     </div>
 
-                                    <!-- Card Body -->
                                     <div class="flex min-w-0 flex-1 flex-col justify-between p-4">
                                         <div>
                                             <div class="flex items-start justify-between gap-2">
@@ -1457,7 +1380,6 @@
                                                 </button>
                                             </div>
 
-                                            <!-- Verified Hours & Distance Pills -->
                                             <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[0.76rem]">
                                                 <span class="inline-flex items-center gap-1 rounded-lg bg-[#E8F5EF] px-2.5 py-1 font-semibold text-[#0B5338]">
                                                     <i data-lucide="clock" class="h-3.5 w-3.5"></i>
@@ -1469,7 +1391,6 @@
                                                 </span>
                                             </div>
 
-                                            <!-- Simple 4-Tab Bar (Detail / Layanan / Foto / Info Warga) -->
                                             <div class="mt-3 flex items-center gap-4 border-b border-gray-100 text-[0.78rem] font-semibold" role="tablist">
                                                 <button type="button" role="tab" :aria-selected="(detailTab === 'detail').toString()" @click="detailTab = 'detail'" :class="detailTab === 'detail' ? 'border-b-2 border-[#0B5338] text-[#0B5338]' : 'text-[#6B7280] hover:text-[#111827]'" class="pb-1.5">Detail</button>
                                                 <button type="button" role="tab" :aria-selected="(detailTab === 'layanan').toString()" @click="detailTab = 'layanan'" :class="detailTab === 'layanan' ? 'border-b-2 border-[#0B5338] text-[#0B5338]' : 'text-[#6B7280] hover:text-[#111827]'" class="pb-1.5">Layanan</button>
@@ -1477,7 +1398,6 @@
                                                 <button type="button" role="tab" :aria-selected="(detailTab === 'warga').toString()" @click="detailTab = 'warga'" :class="detailTab === 'warga' ? 'border-b-2 border-[#0B5338] text-[#0B5338]' : 'text-[#6B7280] hover:text-[#111827]'" class="pb-1.5">Info Warga</button>
                                             </div>
 
-                                            <!-- Tab Contents -->
                                             <div class="mt-2.5 min-h-[54px] text-[0.78rem] text-[#374151]">
                                                 <div x-show="detailTab === 'detail'" class="space-y-1">
                                                     <p class="line-clamp-2" x-text="selectedOffice.pungli_note || 'Gunakan loket resmi dan minta kuitansi pembayaran PNBP.'"></p>
@@ -1518,7 +1438,6 @@
                                             </div>
                                         </div>
 
-                                        <!-- Primary Actions (Mulai Navigasi + Simpan + Perluas) -->
                                         <div class="mt-3 flex items-center gap-2">
                                             <button
                                                 type="button"
@@ -1549,7 +1468,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Right Pane: Panduan ke Lokasi (Matches Screenshot Right Column!) -->
                                 <div x-show="guidePaneOpen" class="hidden w-[250px] shrink-0 flex-col justify-between border-l border-[#E6EFEA] bg-[#FAFDFB] p-4 xl:flex">
                                     <div>
                                         <div class="flex items-center justify-between gap-2">
@@ -1580,10 +1498,6 @@
                 </div>
             </div>
 
-            <!-- ================================================================= -->
-            <!-- ================================================================= -->
-            <!-- MOBILE ACTIVE NAVIGATION BOTTOM TRAY (2D Mode Only!)              -->
-            <!-- ================================================================= -->
             <section
                 x-show="navPanelOpen && mapMode !== '3d'"
                 x-cloak
@@ -1593,7 +1507,6 @@
             >
                 <div class="mx-auto mb-2.5 h-1 w-10 rounded-full bg-gray-200"></div>
 
-                <!-- Travel Mode Segmented Pills with 3D Colored Icons -->
                 <div class="grid grid-cols-3 gap-1.5 rounded-xl bg-[#F2F7F4] p-1">
                     <button type="button" @click="setTravelMode('motor')" :class="travelMode === 'motor' ? 'bg-white text-[#0B5338] shadow-xs ring-1 ring-[#0B5338]/20' : 'text-[#374151]'" class="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-[0.76rem] font-bold transition-colors">
                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="7.5" cy="19.5" r="4" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="7.5" cy="19.5" r="1.5" fill="#94A3B8"/><circle cx="20.5" cy="19.5" r="4" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.2"/><circle cx="20.5" cy="19.5" r="1.5" fill="#94A3B8"/><path d="M7.5 19.5H13.5L17 11.5H20.5L22.5 19.5" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 14C10.5 11.8 14 11.5 16.8 12.2L14 18H8.2C7.4 16.8 7.5 15.1 8.5 14Z" fill="#10B981"/><path d="M16.2 8.5H19.5L21 12" stroke="#047857" stroke-width="2.1" stroke-linecap="round"/><circle cx="21.5" cy="11.5" r="1.7" fill="#FDE047"/></svg>
@@ -1609,7 +1522,6 @@
                     </button>
                 </div>
 
-                <!-- Active Route ETA Summary or Fallback Address -->
                 <div x-show="routeFallbackActive" x-cloak class="mt-2.5 rounded-xl border border-amber-200 bg-amber-50 p-2.5 text-[0.76rem] text-amber-950">
                     <p class="font-bold">Rute otomatis sedang tidak terjangkau</p>
                     <p class="mt-0.5 line-clamp-1" x-text="liveNav.targetOffice?.address"></p>
@@ -1636,7 +1548,6 @@
                     ></button>
                 </div>
 
-                <!-- 3 Clean Thumb-Friendly Actions (Simulasi 3D, Google Maps, Stop) -->
                 <div class="mt-2.5 flex items-center gap-2">
                     <button
                         type="button"
@@ -1666,9 +1577,6 @@
                 </div>
             </section>
 
-            <!-- ================================================================= -->
-            <!-- MOBILE SNAP-POINT BOTTOM SHEET (Hidden in 3D & Active Navigation!)-->
-            <!-- ================================================================= -->
             <section
                 x-show="!navPanelOpen && mapMode !== '3d'"
                 x-ref="mobileSheetScroll"
@@ -1678,7 +1586,7 @@
                 :class="mobileNavMinimized ? 'pb-16' : 'pb-28'"
                 class="sakpintu-mobile-sheet-scroll relative z-20 -mt-3 min-h-0 flex-1 overflow-y-auto rounded-t-3xl border-t border-[#DCE7E1] bg-white px-3.5 pt-1 shadow-[0_-10px_28px_-10px_rgba(11,83,56,0.16)] transition-[padding] duration-200 lg:hidden"
             >
-                <!-- Interactive Touch-Swipe Handle Bar (Drag up/down or Tap to Snap!) -->
+
                 <div
                     @touchstart.passive="onSheetTouchStart($event)"
                     @touchend.passive="onSheetTouchEnd($event)"
@@ -1694,7 +1602,6 @@
                     </button>
                 </div>
 
-                <!-- Mobile Active Selected Office Banner (Matches Phone Screenshot Bottom ETA Bar!) -->
                 <template x-if="selectedOffice">
                     <div class="mb-3.5 rounded-2xl border border-[#0E6245]/25 bg-[#F2FAF6] p-3">
                         <div class="flex items-start justify-between gap-2">
@@ -1719,7 +1626,6 @@
                     </div>
                 </template>
 
-                <!-- Mobile GPS Denied Notice -->
                 <div x-show="gpsDenied" x-cloak class="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[0.78rem] text-amber-950">
                     <p class="font-bold">Izin lokasi ditolak - pilih kota manual:</p>
                     <select x-model="selectedCity" @change="onCityChange()" aria-label="Pilih kota manual" class="mt-1.5 w-full rounded-lg border border-amber-300 bg-white px-2.5 py-2 text-[0.82rem] font-semibold text-[#111827]">
@@ -1730,7 +1636,6 @@
                     </select>
                 </div>
 
-                <!-- Mobile Active Journey & Clarification -->
                 <template x-if="journey">
                     <div class="mb-4 overflow-hidden rounded-2xl border border-[#0E6245]/25 bg-[#F7FCFA]">
                         <div class="flex items-start justify-between gap-2 bg-[#E8F5EF] p-3">
@@ -1777,7 +1682,6 @@
                     </div>
                 </template>
 
-                <!-- Mobile Instansi Terdekat Header + Compact Map/List Snap Toggle -->
                 <div
                     @touchstart.passive="onSheetTouchStart($event)"
                     @touchend.passive="onSheetTouchEnd($event)"
@@ -1803,14 +1707,12 @@
                     </div>
                 </div>
 
-                <!-- Mobile Loading / Error / Empty -->
                 <div x-show="loading" x-cloak><x-peta.place-skeleton :count="2" /></div>
                 <div x-show="!loading && offices.length === 0" x-cloak class="rounded-2xl border border-dashed border-[#C7D9D0] bg-[#F8FBF9] p-4 text-center">
                     <p class="text-[0.84rem] font-bold text-[#111827]">Tidak ada instansi ditemukan</p>
                     <button type="button" @click="resetFilters()" class="mt-2.5 min-h-[40px] rounded-xl bg-[#0B5338] px-4 py-2 text-[0.8rem] font-semibold text-white">Hapus filter</button>
                 </div>
 
-                <!-- Mobile Instansi Photo Cards -->
                 <div x-show="!loading && offices.length > 0" class="space-y-2.5">
                     <template x-for="office in visibleOffices()" :key="'mob-o-' + office.id">
                         <button
@@ -1850,7 +1752,6 @@
                     x-text="showAllOffices ? 'Tampilkan lebih ringkas' : 'Lihat semua instansi (' + offices.length + ')'"
                 ></button>
 
-                <!-- Mobile PERINGATAN LAPANGAN LIVE Card -->
                 <div class="mt-4 rounded-2xl border border-red-200 bg-[#FFF5F5] p-3.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[0.72rem] font-extrabold tracking-[0.04em] text-red-700 uppercase">Peringatan Lapangan Live</span>
@@ -1869,9 +1770,6 @@
             </section>
         </div>
 
-        <!-- ===================================================================== -->
-        <!-- POP-UP PILIH MODE 3D (Real GPS Tracking vs Kota 3D Ilustrasi Hidup)  -->
-        <!-- ===================================================================== -->
         <div
             x-show="choose3DModalOpen"
             x-cloak
@@ -1904,7 +1802,7 @@
                 </div>
 
                 <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <!-- Option 1: Real GPS Tracking 3D -->
+
                     <button
                         type="button"
                         @click="selectAndEnter3D('real')"
@@ -1929,7 +1827,6 @@
                         </span>
                     </button>
 
-                    <!-- Option 2: Kota 3D Ilustrasi Hidup -->
                     <button
                         type="button"
                         @click="selectAndEnter3D('diorama')"
@@ -1957,7 +1854,6 @@
             </div>
         </div>
 
-        <!-- MOBILE 95-LOKASI 3D DESTINATION PICKER SHEET -->
         <div
             x-show="mobileDestModalOpen"
             x-cloak
@@ -1998,9 +1894,6 @@
             </div>
         </div>
 
-        <!-- ===================================================================== -->
-        <!-- FULL DETAIL & DENYUT LOKET LIVE MODAL (Full-screen friendly on mobile)-->
-        <!-- ===================================================================== -->
         <div
             x-show="detailModalOpen && selectedOffice"
             x-cloak
@@ -2014,7 +1907,7 @@
         </div>
 
         @unless ($isWargaPortal)
-            <!-- MOBILE SLIDE-OVER MENU -->
+
             <div
                 x-show="mobileMenuOpen"
                 x-cloak
@@ -2050,7 +1943,6 @@
                 </div>
             </div>
 
-            <!-- UNIFIED 3D BENTO COLLAPSIBLE LIQUID-GLASS MOBILE DOCK (Same across ALL pages!) -->
             <x-mobile-bottom-dock context="maps" />
         @endunless
     </div>
@@ -2433,12 +2325,10 @@
                     const scrollingDown = st > this.lastMobileScrollTop + 6;
                     const scrollingUp = st < this.lastMobileScrollTop - 8;
 
-                    // Prevent getting trapped scrolling inside the narrow "collapsed" slit
                     if (this.mobileSheetSnap === 'collapsed' && st > 12) {
                         this.setMobileSheetSnap('half');
                     }
 
-                    // Auto-minimize bottom dock while reading down the list, restore at top unless user explicitly minimized
                     if (scrollingDown && st > 28 && !this.mobileNavMinimized) {
                         this.mobileNavMinimized = true;
                         this.$nextTick(() => window.refreshLucideIcons?.());
@@ -2489,7 +2379,7 @@
                         this.arrivalCardOpen = false;
                         this.launch3DRideSimulation(true);
                     }
-                    // Refresh real OSRM ETA quietly in background without resetting smooth 3D ride
+
                     this.loadRoutePreview(target, false);
                 },
 
@@ -2500,7 +2390,6 @@
                         ? pool
                         : pool.filter((o) => (`${o.name} ${o.city} ${o.category_label || ''} ${o.address || ''}`).toLowerCase().includes(q));
 
-                    // Show current city offices first when no filter typed so local spots sit right at top, followed by all Indonesia
                     if (!q) {
                         const local = list.filter((o) => o.city === this.selectedCity);
                         const rest = list.filter((o) => o.city !== this.selectedCity);
@@ -2912,7 +2801,7 @@
                     this.mapMode = mode;
 
                     if (mode === '3d') {
-                        // Cleanly close any open 2D popups/drawers so 3D entry is 100% spotless
+
                         this.legendOpen = false;
                         this.searchFocused = false;
                         this.sidebarFilterOpen = false;
@@ -2983,7 +2872,6 @@
                                     }
                                     this.sync3DOverlays();
 
-                                    // Start our instant Three.js 3D Architectural Preview Cruise on Frame 1 + fetch real OSRM ETA in parallel!
                                     if (targetOffice) {
                                         this.liveNav.active = true;
                                         this.liveNav.targetOffice = targetOffice;
@@ -3159,7 +3047,6 @@
                         }
                     };
 
-                    // Attempt 1: Accurate GPS; if OS desktop/indoor returns POSITION_UNAVAILABLE or TIMEOUT, auto-retry via network/Wi-Fi!
                     navigator.geolocation.getCurrentPosition(
                         applyPosition,
                         (err) => {
@@ -3225,7 +3112,6 @@
                         const data = await res.json();
                         if (seq !== searchSeq) return;
 
-                        // If user typed a city inside the query (e.g. "buat KTP di Purwokerto"), sync selectedCity & map center!
                         if (data.detected_city && data.detected_city !== this.selectedCity && this.cityCenters[data.detected_city]) {
                             this.selectedCity = data.detected_city;
                             if (!this.gpsActive) {
@@ -3600,7 +3486,7 @@
                     } catch {}
 
                     if (options.length === 0) {
-                        // Never fabricate turn-by-turn steps if OSRM fails: show clear fallback & address copy!
+
                         this.routeFallbackActive = true;
                         this.routeOptions = [];
                         this.liveNav.steps = [];
@@ -3686,7 +3572,6 @@
                     const target = this.liveNav.targetOffice || this.selectedOffice;
                     if (!target) return;
 
-                    // If already simulating in 3D and not force-restarting, toggle pause/stop
                     if (!forceRestart && this.liveNav.simulating && this.mapMode === '3d') {
                         this.liveNav.simulating = false;
                         this.liveNav.moving = false;
@@ -3694,7 +3579,6 @@
                         return;
                     }
 
-                    // If paused mid-ride in 3D, resume smoothly!
                     if (!forceRestart && this.mapMode === '3d' && map3d?.rideActive && map3d?.ridePaused) {
                         this.liveNav.simulating = true;
                         this.liveNav.moving = true;
@@ -3709,7 +3593,6 @@
                         await this.setMapMode('3d');
                     }
 
-                    // Build coordinates from active OSRM route (or smooth 8-point line fallback if OSRM unreachable)
                     const activeOpt = this.routeOptions[this.selectedRouteIdx];
                     let coordsLngLat = activeOpt?.geometry?.coordinates;
                     if (!Array.isArray(coordsLngLat) || coordsLngLat.length < 2) {

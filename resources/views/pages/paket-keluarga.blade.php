@@ -31,7 +31,7 @@
         })"
         class="min-h-dvh w-full"
     >
-        <!-- Clean Official Top Navbar (Consistent with SAKPINTU Branding) -->
+
         <header class="sticky top-0 z-40 border-b border-black/[0.07] bg-white/95 backdrop-blur-md">
             <div class="mx-auto flex h-16 max-w-2xl items-center justify-between gap-3 px-4 sm:px-6">
                 <a href="{{ auth()->check() ? route('portal.warga') : route('home') }}" class="flex min-w-0 items-center gap-2.5" aria-label="Kembali ke SAKPINTU">
@@ -61,7 +61,7 @@
         </header>
 
         <main class="mx-auto w-full max-w-2xl flex-1 space-y-5 px-4 pt-6 pb-14 sm:px-6">
-            <!-- Hero Summary Card -->
+
             <section aria-labelledby="family-title" class="rounded-3xl border border-black/[0.07] bg-white p-5 shadow-[0_4px_20px_rgba(15,76,58,0.05)] sm:p-7">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-[#EDF7F2] px-3 py-1 text-[0.82rem] font-bold text-[#006636]">
@@ -84,7 +84,6 @@
                 </div>
             </section>
 
-            <!-- Saka Voice Card (Elevated Editorial Emerald Design) -->
             <section class="overflow-hidden rounded-3xl border border-[#00703C]/25 bg-white shadow-[0_10px_28px_-12px_rgba(11,83,56,0.18)]" aria-labelledby="voice-title" data-ai-guide="family-voice-card">
                 <div class="warga-hero-banner-bg flex items-center justify-between gap-3 px-5 py-4 text-white sm:px-6">
                     <div class="flex items-center gap-3">
@@ -122,7 +121,6 @@
                 </div>
             </section>
 
-            <!-- Checklist -->
             @if (! empty($packet->checklist_items))
                 <section aria-labelledby="bawa-title" class="rounded-3xl border border-black/[0.07] bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] sm:p-6">
                     <h2 id="bawa-title" class="text-[1.125rem] font-bold text-[#111827]">Berkas yang Perlu Dibawa</h2>
@@ -146,7 +144,6 @@
                 </section>
             @endif
 
-            <!-- Three giant actions -->
             <section class="grid gap-3" aria-label="Tindakan utama">
                 <button
                     type="button"
@@ -209,7 +206,6 @@
             Panduan ini membantu persiapan. Persyaratan dan tarif dapat berbeda antar daerah, jadi ikuti petunjuk resmi di loket.
         </footer>
 
-        <!-- Full-screen card for the officer -->
         <div
             x-show="cardOpen"
             x-cloak
@@ -321,7 +317,7 @@
                             return;
                         }
                     } catch (e) {
-                        // fall through to browser speech
+
                     }
                     if (this.speaking) this.speakWithBrowser(text);
                 },

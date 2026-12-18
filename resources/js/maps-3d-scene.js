@@ -58,10 +58,6 @@ function disposeObject3D(root) {
     });
 }
 
-/**
- * Procedural low-poly 3D Emerald-White Scooter + Helmeted Rider (faces -Z / North).
- * Built purely in Three.js (~900 tris, 0 MB download) for instant 60fps performance.
- */
 function buildMotorMesh() {
     const root = new THREE.Group();
     const tiltGroup = new THREE.Group();
@@ -76,7 +72,6 @@ function buildMotorMesh() {
     const tailMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
     const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.65 });
 
-    // Wheels (spinning references stored on userData)
     const wheelGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.24, 16);
     wheelGeo.rotateZ(Math.PI / 2);
     const hubGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.26, 12);
@@ -93,7 +88,6 @@ function buildMotorMesh() {
     const rearWheel = makeWheel(0.95);
     tiltGroup.add(frontWheel, rearWheel);
 
-    // Lower deck & rear fairing body
     const deck = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.22, 1.55), darkMat);
     deck.position.set(0, 0.44, 0.05);
     tiltGroup.add(deck);
@@ -106,12 +100,10 @@ function buildMotorMesh() {
     sideStripe.position.set(0, 0.84, 0.48);
     tiltGroup.add(sideStripe);
 
-    // Seat
     const seat = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.2, 0.96), darkMat);
     seat.position.set(0, 1.12, 0.35);
     tiltGroup.add(seat);
 
-    // Front apron shield & steering stem
     const frontShield = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.92, 0.34), whiteMat);
     frontShield.position.set(0, 0.92, -0.82);
     frontShield.rotation.x = 0.2;
@@ -122,7 +114,6 @@ function buildMotorMesh() {
     frontAccent.rotation.x = 0.2;
     tiltGroup.add(frontAccent);
 
-    // Handlebar & headlamp cowling
     const cowl = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.26, 0.32), emeraldMat);
     cowl.position.set(0, 1.44, -0.86);
     tiltGroup.add(cowl);
@@ -140,7 +131,6 @@ function buildMotorMesh() {
     taillight.position.set(0, 0.95, 1.12);
     tiltGroup.add(taillight);
 
-    // Volumetric glowing headlight cone beam (shines ahead on road!)
     const beamGeo = new THREE.ConeGeometry(1.35, 5.4, 18, 1, true);
     beamGeo.translate(0, -2.7, 0);
     beamGeo.rotateX(-Math.PI / 2 - 0.14);
@@ -156,7 +146,6 @@ function buildMotorMesh() {
     beamMesh.position.set(0, 1.32, -1.08);
     tiltGroup.add(beamMesh);
 
-    // Stylized Rider (Emerald SAKPINTU jacket + Glossy White/Emerald Helmet)
     const rider = new THREE.Group();
     const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.85, 12), mintMat);
     torso.position.set(0, 1.56, 0.22);
@@ -175,7 +164,6 @@ function buildMotorMesh() {
     neck.position.set(0, 1.94, 0.14);
     rider.add(neck);
 
-    // Arms reaching handlebars
     const armGeo = new THREE.CylinderGeometry(0.08, 0.075, 0.82, 8);
     armGeo.rotateX(Math.PI / 2 - 0.35);
     const leftArm = new THREE.Mesh(armGeo, emeraldMat);
@@ -186,7 +174,6 @@ function buildMotorMesh() {
 
     tiltGroup.add(rider);
 
-    // Realistic soft dark contact shadow + crisp emerald ring under Scooter
     const contactShadow = new THREE.Mesh(
         new THREE.CircleGeometry(1.35, 24),
         new THREE.MeshBasicMaterial({
@@ -220,14 +207,11 @@ function buildMotorMesh() {
         wheels: [frontWheel, rearWheel],
         headlightBeams: [beamMat],
         auraRing: shadowRing,
-        scaleFactor: 4.8, // Crisp hero scale visible at zoom 16.2!
+        scaleFactor: 4.8,
     };
     return root;
 }
 
-/**
- * Procedural low-poly 3D Modern City Car (faces -Z / North).
- */
 function buildCarMesh() {
     const root = new THREE.Group();
     const tiltGroup = new THREE.Group();
@@ -241,17 +225,14 @@ function buildCarMesh() {
     const lampMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
     const tailMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
 
-    // Lower chassis
     const lower = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.62, 3.9), bodyMat);
     lower.position.set(0, 0.66, 0);
     tiltGroup.add(lower);
 
-    // Emerald side trim
     const trim = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.18, 3.6), trimMat);
     trim.position.set(0, 0.45, 0);
     tiltGroup.add(trim);
 
-    // Upper cabin
     const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.62, 2.05), glassMat);
     cabin.position.set(0, 1.24, 0.15);
     tiltGroup.add(cabin);
@@ -260,7 +241,6 @@ function buildCarMesh() {
     roof.position.set(0, 1.56, 0.18);
     tiltGroup.add(roof);
 
-    // 4 wheels
     const wheelGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.24, 16);
     wheelGeo.rotateZ(Math.PI / 2);
     const hubGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.26, 12);
@@ -281,7 +261,6 @@ function buildCarMesh() {
         return w;
     });
 
-    // Dual headlights + dual glowing cones
     const beamMat = new THREE.MeshBasicMaterial({
         color: 0xe0f2fe,
         transparent: true,
@@ -346,9 +325,6 @@ function buildCarMesh() {
     return root;
 }
 
-/**
- * Procedural 3D Walking Citizen Avatar with animated stride & document folder (faces -Z).
- */
 function buildWalkerMesh() {
     const root = new THREE.Group();
     const tiltGroup = new THREE.Group();
@@ -382,7 +358,6 @@ function buildWalkerMesh() {
     const rightArm = new THREE.Mesh(armGeo, jacketMat);
     rightArm.position.set(0.42, 1.68, 0);
 
-    // Carrying orange document folder (berkas KTP/SIM!)
     const folder = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.34), folderMat);
     folder.position.set(0.08, -0.52, -0.1);
     rightArm.add(folder);
@@ -413,13 +388,9 @@ function buildWalkerMesh() {
     return root;
 }
 
-/**
- * 3D Holographic Arrival Celebration Portal (triple rotating emerald rings + rising particles).
- */
 function buildArrivalPortal() {
     const group = new THREE.Group();
 
-    // Rich NormalBlending emerald materials so the portal is 100% vivid in bright DAYLIGHT, SUNSET & NIGHT!
     const ringMat1 = new THREE.MeshBasicMaterial({
         color: 0x059669,
         transparent: true,
@@ -445,7 +416,6 @@ function buildArrivalPortal() {
         depthWrite: false,
     });
 
-    // Sleek glowing ground halo disc + crisp emerald glass cylinder portal matching Screenshot 2!
     const floorDisc = new THREE.Mesh(new THREE.CircleGeometry(28, 48), floorMat);
     floorDisc.rotation.x = -Math.PI / 2;
     floorDisc.position.y = 0.3;
@@ -465,7 +435,6 @@ function buildArrivalPortal() {
     const cylinder = new THREE.Mesh(new THREE.CylinderGeometry(27, 28, 25, 40, 1, true), cylMat);
     cylinder.position.y = 12.8;
 
-    // Refined modern architectural GovTech Civic Pavilion inside the portal (guarantees landmark presence even in sparse OSM suburbs!)
     const pavilion = new THREE.Group();
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xf8faf9, roughness: 0.35, metalness: 0.1 });
     const facadeMat = new THREE.MeshStandardMaterial({ color: 0x0e6245, roughness: 0.28, metalness: 0.35 });
@@ -481,7 +450,6 @@ function buildArrivalPortal() {
     entranceCanopy.position.set(0, 4.8, 9.2);
     pavilion.add(baseBlock, roofTrim, glassFront, entranceCanopy);
 
-    // 18 vivid rising light orbs (NormalBlending so clearly visible in daylight!)
     const particles = [];
     const orbGeo = new THREE.SphereGeometry(1.15, 10, 10);
     for (let i = 0; i < 18; i += 1) {
@@ -505,14 +473,6 @@ function buildArrivalPortal() {
     return group;
 }
 
-/**
- * Shared-Context MapLibre Custom 3D WebGL Layer powered by Three.js.
- * Renders:
- *  - Procedural 3D Motor / Mobil / Pejalan Kaki with banking, spinning wheels & headlight beams
- *  - Spawn Pulse Ring + 3D Arrival Celebration Portal with rising light orbs
- *  - 3D Multi-Step Journey Sky-Bridge Arcs + Holographic Checkpoint Gates (Step 1 -> 2 -> 3)
- *  - 3D Radar Pungli Integrity Force-Field Domes + Live Crowd Queue Spires
- */
 export class Sakpintu3DSceneLayer {
     constructor({ id = 'sakpintu-three-scene', originLng, originLat } = {}) {
         this.id = id;
@@ -533,14 +493,12 @@ export class Sakpintu3DSceneLayer {
         this.sunLight = null;
         this.theme = 'day';
 
-        // Scene sub-groups
         this.radarGroup = null;
         this.journeyGroup = null;
         this.vehicleGroup = null;
         this.arrivalPortal = null;
         this.spawnRing = null;
 
-        // Vehicle state
         this.vehicleMode = 'motor';
         this.vehicleMeshes = {};
         this.activeVehicle = null;
@@ -551,7 +509,6 @@ export class Sakpintu3DSceneLayer {
         this.vehicleSpin = 0;
         this.spawnPulseT = 0;
 
-        // Feature toggles & data queues
         this.showRadarDomes = false;
         this.pendingOffices = null;
         this.pendingJourneySteps = null;
@@ -599,7 +556,6 @@ export class Sakpintu3DSceneLayer {
         this.vehicleGroup = new THREE.Group();
         this.scene.add(this.radarGroup, this.journeyGroup, this.vehicleGroup);
 
-        // Pre-build sleek sculpted 3D vehicles (zero boxy rectangles!)
         const attachAura = (mesh, ringRadius, ringColor, scaleFactor) => {
             const contactShadow = new THREE.Mesh(
                 new THREE.CircleGeometry(ringRadius * 0.85, 24),
@@ -632,7 +588,6 @@ export class Sakpintu3DSceneLayer {
         });
         this.activeVehicle = this.vehicleMeshes.motor;
 
-        // Spawn burst ring (NormalBlending so vivid in daylight!)
         this.spawnRing = new THREE.Mesh(
             new THREE.RingGeometry(5, 8.2, 32),
             new THREE.MeshBasicMaterial({
@@ -648,7 +603,6 @@ export class Sakpintu3DSceneLayer {
         this.spawnRing.visible = false;
         this.scene.add(this.spawnRing);
 
-        // Arrival Celebration Portal
         this.arrivalPortal = buildArrivalPortal();
         this.scene.add(this.arrivalPortal);
 
@@ -703,7 +657,6 @@ export class Sakpintu3DSceneLayer {
             return;
         }
 
-        // Re-anchor origin if city changed significantly (> 15km away)
         if (offices.length > 0 && this.originMercator) {
             const first = offices[0];
             const distCheck = this.lngLatToLocal(first.lng, first.lat, 0);
@@ -728,7 +681,6 @@ export class Sakpintu3DSceneLayer {
             const colorHex = STATUS_COLORS[office.radar_level] ?? STATUS_COLORS.green;
             const radius = isSelected ? 34 : 24;
 
-            // 1. Translucent 3D Radar Pungli Integrity Shield Dome
             const domeMat = new THREE.MeshBasicMaterial({
                 color: colorHex,
                 transparent: true,
@@ -744,7 +696,6 @@ export class Sakpintu3DSceneLayer {
             this.radarGroup.add(dome);
             this.radarDomes.push(dome);
 
-            // Ground perimeter glowing ring
             const ring = new THREE.Mesh(
                 new THREE.RingGeometry(radius - 1.5, radius + 0.8, 32),
                 new THREE.MeshBasicMaterial({
@@ -759,7 +710,6 @@ export class Sakpintu3DSceneLayer {
             ring.position.set(pos.x, 0.35, pos.z);
             this.radarGroup.add(ring);
 
-            // 2. Live Crowd Queue Telemetry Spire (height proportional to estimated_wait_minutes)
             const waitMins = Math.max(8, Math.min(60, Number(office.telemetry?.estimated_wait_minutes ?? 15)));
             const spireHeight = 14 + (waitMins / 60) * 38;
             const spireColor = waitMins >= 35 ? 0xef4444 : (waitMins >= 22 ? 0xf59e0b : 0x10b981);
@@ -782,9 +732,6 @@ export class Sakpintu3DSceneLayer {
         this.map?.triggerRepaint();
     }
 
-    /**
-     * Renders glowing 3D elevated Sky-Bridge Arcs + Holographic Checkpoint Gates for multi-step journeys!
-     */
     setJourneySteps(steps = null) {
         if (!this.journeyGroup) {
             this.pendingJourneySteps = steps;
@@ -802,7 +749,6 @@ export class Sakpintu3DSceneLayer {
 
         const gateColors = [0x10b981, 0xf59e0b, 0x38bdf8, 0x0e7a50];
 
-        // 1. Holographic 3D Checkpoint Archway Gate at each step building (bold daylight-visible scale!)
         const points = officeSteps.map((st, idx) => {
             const p = this.lngLatToLocal(st.office.lng, st.office.lat, 0);
             const color = gateColors[idx % gateColors.length];
@@ -819,7 +765,6 @@ export class Sakpintu3DSceneLayer {
             arch.position.set(p.x, 4, p.z);
             this.journeyGroup.add(arch);
 
-            // Second perpendicular arch for 360-degree 3D visibility from every angle
             const archCross = arch.clone();
             archCross.rotation.y = Math.PI / 2;
             this.journeyGroup.add(archCross);
@@ -841,7 +786,6 @@ export class Sakpintu3DSceneLayer {
             return new THREE.Vector3(p.x, 26, p.z);
         });
 
-        // 2. Sweeping Elevated Glowing Sky-Bridge Arcs between consecutive steps (1 -> 2 -> 3)
         for (let i = 0; i < points.length - 1; i += 1) {
             const start = points[i];
             const end = points[i + 1];
@@ -856,7 +800,6 @@ export class Sakpintu3DSceneLayer {
             const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
             const coreRadius = Math.max(10, Math.min(26, dist * 0.0085));
 
-            // Vibrant crisp inner core arc (visible even in bright daylight & city overview!)
             const coreGeo = new THREE.TubeGeometry(curve, 48, coreRadius, 10, false);
             const coreMat = new THREE.MeshBasicMaterial({
                 color: i === 0 ? 0x059669 : 0x0284c7,
@@ -865,7 +808,6 @@ export class Sakpintu3DSceneLayer {
             });
             this.journeyGroup.add(new THREE.Mesh(coreGeo, coreMat));
 
-            // Soft luminous outer aura sheath
             const auraGeo = new THREE.TubeGeometry(curve, 48, coreRadius * 1.9, 10, false);
             const auraMat = new THREE.MeshBasicMaterial({
                 color: i === 0 ? 0x34d399 : 0x38bdf8,
@@ -875,7 +817,6 @@ export class Sakpintu3DSceneLayer {
             });
             this.journeyGroup.add(new THREE.Mesh(auraGeo, auraMat));
 
-            // Glowing golden energy orbs gliding continuously along the Sky-Bridge!
             for (let k = 0; k < 3; k += 1) {
                 const orb = new THREE.Mesh(
                     new THREE.SphereGeometry(coreRadius * 2.1, 12, 12),
@@ -927,7 +868,6 @@ export class Sakpintu3DSceneLayer {
         this.vehiclePos = this.lngLatToLocal(lng, lat, 0);
         this.vehicleBearingRad = (bearingDeg * Math.PI) / 180;
 
-        // Smooth banking lean into turns (motor leans noticeably, car leans subtly)
         const bankMultiplier = this.vehicleMode === 'motor' ? 0.016 : (this.vehicleMode === 'mobil' ? 0.005 : 0);
         const targetBank = Math.max(-0.42, Math.min(0.42, -turnDeltaDeg * bankMultiplier));
         this.vehicleBankRad += (targetBank - this.vehicleBankRad) * 0.22;
@@ -949,7 +889,6 @@ export class Sakpintu3DSceneLayer {
             tiltGroup.rotation.z = this.vehicleBankRad;
         }
 
-        // Spin wheels or swing walker limbs
         (this.activeVehicle.userData?.wheels || []).forEach((w) => {
             w.rotation.x = -this.vehicleSpin;
         });
@@ -1004,7 +943,7 @@ export class Sakpintu3DSceneLayer {
         let needsContinuousRepaint = false;
 
         if (!this.paused) {
-            // Animate Radar Pungli domes breathing
+
             if (this.showRadarDomes && this.radarDomes.length > 0) {
                 this.radarDomes.forEach((dome) => {
                     const pulse = 1 + Math.sin(nowSec * 1.8 + dome.userData.phase) * 0.04;
@@ -1014,7 +953,6 @@ export class Sakpintu3DSceneLayer {
                 needsContinuousRepaint = true;
             }
 
-            // Animate Sky-Bridge glowing orbs
             if (this.journeyOrbs.length > 0) {
                 this.journeyOrbs.forEach((item) => {
                     const t = (nowSec * item.speed + item.offset) % 1;
@@ -1024,7 +962,6 @@ export class Sakpintu3DSceneLayer {
                 needsContinuousRepaint = true;
             }
 
-            // Animate Spawn Pulse Ring
             if (this.spawnPulseT > 0 && this.spawnRing) {
                 this.spawnPulseT = Math.max(0, this.spawnPulseT - 0.028);
                 const expand = 1 + (1 - this.spawnPulseT) * 4.5;
@@ -1034,7 +971,6 @@ export class Sakpintu3DSceneLayer {
                 needsContinuousRepaint = true;
             }
 
-            // Animate 3D Glowing Destination / Arrival Portal!
             if (this.arrivalActive && this.arrivalPortal?.visible) {
                 const { rings, particles, celebratory } = this.arrivalPortal.userData;
                 rings[0].rotation.z = nowSec * 0.7;
@@ -1060,7 +996,6 @@ export class Sakpintu3DSceneLayer {
             }
         }
 
-        // Exact MapLibre Mercator -> Three.js Y-up local meters matrix!
         const rotationX = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(1, 0, 0), Math.PI / 2);
         const l = new THREE.Matrix4()
             .makeTranslation(this.originMercator.x, this.originMercator.y, this.originMercator.z)

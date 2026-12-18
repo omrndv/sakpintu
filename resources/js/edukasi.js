@@ -1,7 +1,4 @@
-/**
- * SAKPINTU Pusat Edukasi Warga - Alpine Components & Scoped Motion
- * Namespace storage: sakpintu:education:v1 (synthetic learning progress only; zero PII).
- */
+
 
 const STORAGE_KEY = 'sakpintu:education:v1';
 
@@ -34,7 +31,7 @@ function writeEduStorage(payload) {
             completedScenarios: payload.completedScenarios || [],
         }));
     } catch (_) {
-        // Graceful no-op when storage is disabled or quota exceeded
+
     }
 }
 
@@ -56,7 +53,6 @@ function initEducationHeroStage() {
 
     dropZone?.addEventListener('click', bounceBook);
 
-    // Smooth requestAnimationFrame 3D Spring Parallax
     if (parallaxEl) {
         let targetRX = 0;
         let targetRY = 0;
@@ -1085,7 +1081,6 @@ export function registerEducationCenter(Alpine) {
             return this.checkedItems.length > index;
         },
 
-        // Section 3: Jalur Belajar Utama (4 Scenarios × 5 Steps)
         get currentLpScenario() {
             return this.lpScenarios[this.activeLpScenarioIdx] || this.lpScenarios[0];
         },
@@ -1132,7 +1127,6 @@ export function registerEducationCenter(Alpine) {
             }
         },
 
-        // Section 4: Civic Quest Stage & Theater Modal
         get cqCurrentScenario() {
             if (this.cqActiveScenarioIdx === null) return null;
             return this.cqScenarios[this.cqActiveScenarioIdx] || null;

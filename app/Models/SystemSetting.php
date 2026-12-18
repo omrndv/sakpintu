@@ -32,9 +32,6 @@ class SystemSetting extends Model
         Cache::forget(self::CACHE_KEY);
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     public static function allMap(): array
     {
         if (app()->bound(self::CACHE_KEY)) {
@@ -71,9 +68,6 @@ class SystemSetting extends Model
         static::clearCache();
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     public static function allWithDefaults(): array
     {
         return [

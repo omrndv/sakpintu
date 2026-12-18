@@ -9,7 +9,7 @@
     x-data="sakpintuEducationDetail({ slug: @js($module['slug']) })"
 >
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        {{-- Breadcrumb & Back to Catalog --}}
+
         <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E1DC] pb-4 text-xs font-medium text-[#4F5659]">
             <ol class="flex flex-wrap items-center gap-1.5">
                 <li><a href="{{ route('home') }}" class="transition-colors hover:text-[#17191A]">Beranda</a></li>
@@ -24,7 +24,6 @@
             </a>
         </nav>
 
-        {{-- Editorial Split Header Block (Copy + Visual Illustration Card) --}}
         @php
             $detailImg = $module['image'] ?? 'images/sakpintu/hero-edukasi.webp';
             $detailIsContain = ($module['image_fit'] ?? 'cover') === 'contain';
@@ -49,7 +48,6 @@
                     {{ $module['summary'] }}
                 </p>
 
-                {{-- Primary Actions + Save / Studied Controls --}}
                 <div class="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7">
                 @foreach ($module['actions'] as $action)
                     @if (! empty($action['action']) && $action['action'] === 'open-chat')
@@ -115,7 +113,6 @@
                 </div>
             </div>
 
-            {{-- Visual Illustration Stage (Top on Mobile, Right Column on Desktop) --}}
             <div class="order-1 lg:order-2 lg:col-span-5">
                 <div class="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E2E1DC] shadow-[0_14px_34px_-14px_rgba(7,61,48,0.16)] sm:aspect-[4/3] {{ $detailIsContain ? 'bg-gradient-to-br from-[#ECF6F0] via-[#F7FBF9] to-[#E2EFE8] p-5' : 'bg-[#F2F1EC]' }}">
                     <img
@@ -128,7 +125,6 @@
             </div>
         </header>
 
-        {{-- Mobile Quick Table of Contents (Collapsible, right above content) --}}
         <div class="mt-8 lg:hidden">
             <div class="overflow-hidden rounded-2xl border border-[#E2E1DC] bg-white">
                 <button
@@ -156,10 +152,9 @@
             </div>
         </div>
 
-        {{-- Two-column Editorial Layout: Reading Content (8 cols) + Sticky TOC (4 cols) --}}
         <div class="mt-8 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
             <article class="space-y-10 lg:col-span-8">
-                {{-- 1. Kapan Diperlukan --}}
+
                 <section id="kapan-diperlukan" class="scroll-mt-24 rounded-2xl border border-[#E2E1DC] bg-[#F2F1EC] p-6 sm:p-7">
                     <h2 class="text-lg font-semibold tracking-[-0.015em] text-[#17191A] sm:text-xl">
                         Kapan layanan ini diperlukan?
@@ -169,7 +164,6 @@
                     </p>
                 </section>
 
-                {{-- 2. Langkah Praktis (Unified Numbered Editorial Card) --}}
                 <section id="langkah-praktis" class="scroll-mt-24">
                     <h2 class="text-xl font-semibold tracking-[-0.02em] text-[#17191A] sm:text-[1.375rem]">
                         Langkah praktis sebelum &amp; saat ke loket
@@ -186,7 +180,6 @@
                     </ol>
                 </section>
 
-                {{-- 3. Checklist Persiapan (Unified Editorial Card) --}}
                 <section id="checklist-berkas" class="scroll-mt-24">
                     <h2 class="text-xl font-semibold tracking-[-0.02em] text-[#17191A] sm:text-[1.375rem]">
                         Checklist persiapan berkas
@@ -201,7 +194,6 @@
                     </ul>
                 </section>
 
-                {{-- 4. Kesalahan Umum (Unified Warm Amber Callout Card) --}}
                 <section id="kesalahan-umum" class="scroll-mt-24">
                     <h2 class="text-xl font-semibold tracking-[-0.02em] text-[#17191A] sm:text-[1.375rem]">
                         Kesalahan umum yang sering membuat bolak-balik
@@ -216,7 +208,6 @@
                     </ul>
                 </section>
 
-                {{-- 5. Tips Keamanan & Anti-Pungli (Unified Mint Callout Card) --}}
                 <section id="tips-keamanan" class="scroll-mt-24">
                     <h2 class="text-xl font-semibold tracking-[-0.02em] text-[#17191A] sm:text-[1.375rem]">
                         Tips keamanan, privasi &amp; hak warga
@@ -231,7 +222,6 @@
                     </ul>
                 </section>
 
-                {{-- 6. Sumber Resmi & Catatan Verifikasi --}}
                 <section id="sumber-resmi" class="scroll-mt-24 rounded-2xl border border-[#E2E1DC] bg-[#F2F1EC] p-6 sm:p-7">
                     <h2 class="text-lg font-semibold tracking-[-0.015em] text-[#17191A] sm:text-xl">
                         Sumber rujukan &amp; cakupan verifikasi
@@ -258,7 +248,6 @@
                 </section>
             </article>
 
-            {{-- Desktop Sticky Table of Contents & Quick Help --}}
             <aside class="hidden lg:col-span-4 lg:block">
                 <div class="sticky top-24 space-y-5">
                     <nav aria-label="Daftar isi modul" class="rounded-2xl border border-[#E2E1DC] bg-white p-5 shadow-[0_10px_30px_-14px_rgba(7,61,48,0.08)]">
@@ -310,7 +299,6 @@
         </div>
     </div>
 
-    {{-- Related Modules Band (#F2F1EC) --}}
     @if (! empty($relatedModules))
         <section aria-labelledby="heading-related" class="mt-16 border-t border-[#E2E1DC] bg-[#F2F1EC] py-14 sm:mt-20 sm:py-16">
             <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">

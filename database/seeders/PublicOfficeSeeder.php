@@ -11,7 +11,7 @@ class PublicOfficeSeeder extends Seeder
 {
     public function run(): void
     {
-        // Demo citizen user for 1-click Live Navigation testing
+
         User::firstOrCreate(
             ['email' => 'warga@sakpintu.id'],
             [
@@ -21,7 +21,7 @@ class PublicOfficeSeeder extends Seeder
         );
 
         $offices = [
-            // ================= SEMARANG =================
+
             [
                 'name' => 'Klinik Dokkes & Psikologi SIM Bhayangkara Semarang',
                 'slug' => 'klinik-sim-bhayangkara-semarang',
@@ -128,7 +128,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'ZONA KRITIS: Banyak laporan praktik calo agresif & biaya gesek rangka tidak resmi.',
             ],
 
-            // ================= JAKARTA =================
             [
                 'name' => 'Klinik Kesehatan & Psikologi SIM Daan Mogot',
                 'slug' => 'klinik-sim-daan-mogot-jakarta',
@@ -220,7 +219,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'ZONA KRITIS: Laporan berulang terkait pungutan percepatan blangko e-KTP.',
             ],
 
-            // ================= BANDUNG =================
             [
                 'name' => 'Klinik Kesehatan & Psikologi SIM Polrestabes Bandung',
                 'slug' => 'klinik-sim-bandung',
@@ -282,7 +280,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Ada laporan permintaan biaya sukarela saat pengurusan surat kehilangan.',
             ],
 
-            // ================= SURABAYA =================
             [
                 'name' => 'Klinik Kesehatan & Psikologi SIM Colombo Surabaya',
                 'slug' => 'klinik-sim-colombo-surabaya',
@@ -344,7 +341,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'ZONA KRITIS: Laporan warga menunjukkan pungutan di luar ketentuan untuk surat keterangan.',
             ],
 
-            // ================= YOGYAKARTA =================
             [
                 'name' => 'Klinik Kesehatan & Psikologi SIM Polresta Yogyakarta',
                 'slug' => 'klinik-sim-yogyakarta',
@@ -421,7 +417,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Pelayanan surat kehilangan gratis Rp 0 dan SKCK sesuai PNBP resmi.',
             ],
 
-            // ================= BANDUNG (TAMBAHAN IMIGRASI) =================
             [
                 'name' => 'Kantor Imigrasi Kelas I TPI Bandung',
                 'slug' => 'imigrasi-kelas-1-bandung',
@@ -438,7 +433,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Layanan paspor terhubung penuh dengan M-Paspor dan pembayaran billing resmi.',
             ],
 
-            // ================= SURABAYA (TAMBAHAN IMIGRASI) =================
             [
                 'name' => 'Kantor Imigrasi Kelas I Khusus TPI Surabaya',
                 'slug' => 'imigrasi-kelas-1-surabaya',
@@ -455,7 +449,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Loket biometrik cepat dan seluruh pembayaran non-tunai via kode billing.',
             ],
 
-            // ================= MEDAN (SUMATERA UTARA) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Medan',
                 'slug' => 'mpp-kota-medan',
@@ -547,7 +540,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'STPLK gratis Rp 0, SKCK sesuai tarif PNBP Rp 30.000.',
             ],
 
-            // ================= MAKASSAR (SULAWESI SELATAN) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Makassar',
                 'slug' => 'mpp-kota-makassar',
@@ -639,7 +631,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Pengurusan STPLK gratis dan loket SKCK menerapkan tarif PNBP resmi.',
             ],
 
-            // ================= DENPASAR (BALI) =================
             [
                 'name' => 'Mal Pelayanan Publik Sewaka Dharma Kota Denpasar',
                 'slug' => 'mpp-sewaka-dharma-denpasar',
@@ -716,7 +707,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Pelayanan surat kehilangan gratis dan SKCK sesuai PNBP resmi.',
             ],
 
-            // ================= BALIKPAPAN (KALIMANTAN TIMUR) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Balikpapan',
                 'slug' => 'mpp-kota-balikpapan',
@@ -808,7 +798,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Pelayanan surat kehilangan gratis dan SKCK sesuai tarif resmi.',
             ],
 
-            // ================= JAYAPURA (PAPUA) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Jayapura',
                 'slug' => 'mpp-kota-jayapura',
@@ -900,7 +889,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Layanan surat keterangan kehilangan gratis Rp 0.',
             ],
 
-            // ================= PURWOKERTO (KAB. BANYUMAS) =================
             [
                 'name' => 'Dinas Kependudukan dan Pencatatan Sipil (Dindukcapil) Kabupaten Banyumas',
                 'slug' => 'dindukcapil-kabupaten-banyumas-purwokerto',
@@ -1017,7 +1005,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Pendaftaran wajib melalui aplikasi M-Paspor; pembayaran langsung lewat kode billing negara.',
             ],
 
-            // ================= BANDA ACEH (ACEH / GERBANG SABANG) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Banda Aceh',
                 'slug' => 'mpp-kota-banda-aceh',
@@ -1079,7 +1066,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Pembayaran PNBP SIM & SKCK melalui loket bank resmi; STPLK gratis Rp 0.',
             ],
 
-            // ================= PALEMBANG (SUMATERA SELATAN) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Palembang',
                 'slug' => 'mpp-kota-palembang',
@@ -1141,7 +1127,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Gunakan loket BRI resmi untuk PNBP SIM & SKCK.',
             ],
 
-            // ================= SOLO / SURAKARTA (JAWA TENGAH) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Jenderal Sudirman Surakarta',
                 'slug' => 'mpp-kota-surakarta',
@@ -1203,7 +1188,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'PNBP SIM & SKCK resmi via bank; surat kehilangan gratis Rp 0.',
             ],
 
-            // ================= PONTIANAK (KALIMANTAN BARAT) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Pontianak',
                 'slug' => 'mpp-kota-pontianak',
@@ -1265,7 +1249,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Gunakan loket bank resmi di dalam gedung untuk PNBP SIM & SKCK.',
             ],
 
-            // ================= MANADO (SULAWESI UTARA / GERBANG MIANGAS) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Manado',
                 'slug' => 'mpp-kota-manado',
@@ -1327,7 +1310,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Tarif resmi PNBP terpampang jelas di loket pelayanan.',
             ],
 
-            // ================= KUPANG (NTT / GERBANG PULAU ROTE) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Kupang',
                 'slug' => 'mpp-kota-kupang',
@@ -1389,7 +1371,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'Pembayaran PNBP SIM & SKCK resmi melalui loket bank.',
             ],
 
-            // ================= AMBON (MALUKU) =================
             [
                 'name' => 'Mal Pelayanan Publik (MPP) Kota Ambon',
                 'slug' => 'mpp-kota-ambon',
@@ -1451,7 +1432,6 @@ class PublicOfficeSeeder extends Seeder
                 'pungli_note' => 'STPLK gratis Rp 0 dan pembayaran PNBP SIM/SKCK langsung via bank.',
             ],
 
-            // ================= MERAUKE (PAPUA SELATAN / UJUNG TIMUR) =================
             [
                 'name' => 'DPMPTSP & Mal Pelayanan Publik Kabupaten Merauke',
                 'slug' => 'mpp-kabupaten-merauke',

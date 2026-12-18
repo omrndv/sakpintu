@@ -1,11 +1,4 @@
-/**
- * Interactive SVG Cutout Spotlight Overlay Engine for Saka Co-Pilot.
- * - Waits for `[data-ai-guide="<targetId>"]` via MutationObserver + polling
- * - Smooth-scrolls target into view
- * - Draws full-screen SVG backdrop dimming with dynamic rounded cutout hole (100% click-through!)
- * - Renders pulsing glowing ring + animated pointer arrow + floating interactive guide card
- * - Auto-advances when the user clicks the real highlighted DOM element
- */
+
 
 export class SakaSpotlightEngine {
     constructor(callbacks = {}) {
@@ -138,7 +131,6 @@ export class SakaSpotlightEngine {
 
         target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
 
-        // Populate Floating Guide Card
         root.querySelector('#saka-card-badge').textContent = options.badgeText || 'Panduan Saka';
         root.querySelector('#saka-card-title').textContent = options.title || 'Langkah Panduan';
         root.querySelector('#saka-card-desc').textContent = options.instruction || '';
@@ -155,7 +147,6 @@ export class SakaSpotlightEngine {
 
         root.style.display = 'block';
 
-        // Track scroll, resize & layout shifts
         window.addEventListener('scroll', this.boundReposition, { passive: true, capture: true });
         window.addEventListener('resize', this.boundReposition, { passive: true });
         if ('ResizeObserver' in window) {
@@ -163,7 +154,6 @@ export class SakaSpotlightEngine {
             this.resizeObserver.observe(target);
         }
 
-        // Auto-Advance when the user clicks the real target element!
         this.clickHandler = () => {
             if (typeof options.onUserClickTarget === 'function') {
                 options.onUserClickTarget();
@@ -171,7 +161,6 @@ export class SakaSpotlightEngine {
         };
         target.addEventListener('click', this.clickHandler, { capture: true, once: true });
 
-        // Reposition immediately and after smooth scroll settles
         this.updateGeometry();
         setTimeout(() => this.updateGeometry(), 260);
         setTimeout(() => this.updateGeometry(), 560);
@@ -225,15 +214,15 @@ export class SakaSpotlightEngine {
         let arrowRotation = 0;
 
         if (spaceBelow >= cardH + 22 || spaceBelow >= spaceAbove) {
-            // Place card cleanly BELOW target
+
             cardTop = Math.min(vh - cardH - 76, y + h + 22);
             arrowTop = y + h - 4;
-            arrowRotation = 180; // points UP toward target
+            arrowRotation = 180;
         } else {
-            // Place card cleanly ABOVE target
+
             cardTop = Math.max(margin, y - cardH - 22);
             arrowTop = y - 22;
-            arrowRotation = 0; // points DOWN toward target
+            arrowRotation = 0;
         }
 
         card.style.left = `${Math.round(cardLeft)}px`;

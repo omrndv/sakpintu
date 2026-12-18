@@ -14,9 +14,6 @@ class LoketPulseController extends Controller
         private readonly LoketTelemetryService $telemetry
     ) {}
 
-    /**
-     * List active city-level reroute alerts & live telemetry snapshots.
-     */
     public function index(Request $request): JsonResponse
     {
         $city = trim((string) $request->query('city', 'Semarang'));
@@ -27,10 +24,6 @@ class LoketPulseController extends Controller
         ]);
     }
 
-    /**
-     * Store a 1-tap citizen field pulse ("Lancar", "Blanko Habis", "Antre Padat", "Server Eror", "Ada Calo")
-     * with automatic Haversine GPS geofence verification (<= 500m) and 3-hour auto-decay TTL.
-     */
     public function store(Request $request): JsonResponse
     {
         if (\App\Models\SystemSetting::getValue('enable_loket_pulse', '1') !== '1') {

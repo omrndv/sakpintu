@@ -6,11 +6,11 @@
     @vite(['resources/js/home-gsap.js'])
 
     <div data-home-gsap-root class="overflow-x-clip">
-    <!-- 1. WARM EDITORIAL SPLIT HERO (Full-Viewport Balanced 12-Col Grid) -->
+
     <section class="home-hero-grain flex min-h-[calc(100svh-4.5rem)] items-center bg-[#FAFAF7] py-12 sm:py-16 lg:py-20">
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-                <!-- Left Column: Plain Civic Copy + Focused Search + Quiet Secondary Action -->
+
                 <div class="lg:col-span-6">
                     <h1 data-gsap-hero-item class="text-[2.25rem] leading-[1.06] font-semibold tracking-[-0.03em] text-[#17191A] sm:text-[3rem] lg:text-[3.375rem]">
                         Urus layanan publik lebih cepat dan bebas pungli
@@ -20,7 +20,6 @@
                         Cek syarat berkas, tarif resmi, dan urutan loket sebelum berangkat agar tidak bolak-balik.
                     </p>
 
-                    <!-- Primary Action: Instant Command Search (Preserves Saka AI data-ai-guide hooks) -->
                     <form data-gsap-hero-item action="{{ route('diagnose') }}" method="GET" class="mt-8 max-w-xl">
                         <div class="flex flex-col gap-2 rounded-xl border border-[#17191A]/15 bg-white p-2 shadow-[0_2px_12px_rgba(23,25,26,0.04)] sm:flex-row sm:items-center">
                             <div class="flex flex-1 items-center gap-3 px-3" data-ai-guide="home-search-input">
@@ -40,7 +39,6 @@
                         </div>
                     </form>
 
-                    <!-- Quiet Secondary Actions -->
                     <div data-gsap-hero-item class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                             href="{{ route('dompet.ajaib') }}"
@@ -61,7 +59,6 @@
                         </a>
                     </div>
 
-                    <!-- Quiet Key Facts Strip -->
                     <dl data-gsap-hero-item class="mt-10 grid grid-cols-3 gap-6 border-t border-[#17191A]/[0.08] pt-6">
                         <div>
                             <dt class="text-[0.75rem] text-[#6E767A]">Skor bebas pungli</dt>
@@ -78,16 +75,15 @@
                     </dl>
                 </div>
 
-                <!-- Right Column: Batik Officer Portrait with Smooth Multi-Layer Depth Parallax & Organic Entrance -->
                 <div class="flex items-end justify-center lg:col-span-6 lg:justify-end">
                     <div
                         x-data="heroOfficerParallax()"
                         class="relative flex w-full max-w-[360px] items-end justify-center pt-6 sm:max-w-[440px] lg:max-w-[480px]"
                         style="perspective: 1100px; mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000000 78%, transparent 100%);"
                     >
-                        {{-- Doorway Arches Wrapper (Back & Mid Parallax Layers) --}}
+
                         <div aria-hidden="true" class="home-hero-arch-enter pointer-events-none absolute inset-0">
-                            {{-- Outer Double Arch Line (Back Layer) --}}
+
                             <div class="absolute bottom-0 left-1/2 h-[88%] w-[82%] -translate-x-[47%]">
                                 <div
                                     class="h-full w-full rounded-t-full border border-[#D6E2DC] will-change-transform"
@@ -95,7 +91,6 @@
                                 ></div>
                             </div>
 
-                            {{-- Inner Sage Doorway Arch with Subtle Kawung Motif (Mid Layer) --}}
                             <div class="absolute bottom-0 left-1/2 h-[85%] w-[82%] -translate-x-1/2">
                                 <div
                                     class="home-arch-kawung h-full w-full rounded-t-full bg-[#E3EFE8] will-change-transform"
@@ -104,7 +99,6 @@
                             </div>
                         </div>
 
-                        {{-- Foreground Officer Portrait (Counter-Parallax + Organic Rise + Gentle Float) --}}
                         <div class="home-hero-officer-enter relative z-10 w-full">
                             <div class="home-hero-officer-float">
                                 <div class="will-change-transform" :style="officerStyle">
@@ -126,7 +120,6 @@
         </div>
     </section>
 
-    <!-- 2. QUIET INSTITUTIONS REFERENCE STRIP -->
     <section data-gsap-section="institutions" class="border-y border-[#17191A]/[0.08] bg-white pt-12 pb-14 sm:pt-14 sm:pb-16">
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             @php
@@ -172,7 +165,6 @@
         </div>
     </section>
 
-    <!-- 3. INTERACTIVE 4-TAB CORE FEATURES SHOWCASE -->
     <section
         data-gsap-section="features"
         x-data="{
@@ -240,7 +232,6 @@
                 </p>
             </div>
 
-            <!-- 4 Clean Tabs (Wraps cleanly on 390px mobile - zero clipping!) -->
             <div class="mt-10 grid grid-cols-2 gap-2 border-b border-[#17191A]/10 pb-3 sm:flex sm:flex-wrap sm:items-center sm:gap-8 sm:pb-0">
                 <button
                     type="button"
@@ -280,7 +271,6 @@
                 </button>
             </div>
 
-            <!-- Active Tab Content Panel -->
             <div data-gsap-feature-panel class="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
                 <div data-gsap-feature-card class="lg:col-span-5">
                     <h3 class="text-[1.5rem] leading-[1.18] font-semibold tracking-[-0.02em] text-[#17191A] sm:text-[1.875rem]" x-text="tabs[activeTab].title"></h3>
@@ -294,7 +284,6 @@
                     </div>
                 </div>
 
-                <!-- Right Clean Split: Structured Checklist Card + Clean Photo (Zero Text Over Photo, Zero Duplicate Stat) -->
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-12 lg:col-span-7">
                     <div data-gsap-feature-card class="flex flex-col justify-between rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:col-span-7 sm:p-8">
                         <div>
@@ -316,7 +305,7 @@
                     </div>
 
                     <div data-gsap-feature-card class="flex flex-col justify-between rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:col-span-5 sm:p-7">
-                        {{-- Mini UI Preview: Tab 1 (Simulasi Alur) --}}
+
                         <div x-show="activeTab === 'dompet'" class="flex h-full flex-col justify-between gap-5">
                             <div>
                                 <div class="flex items-center justify-between border-b border-[#17191A]/[0.08] pb-3.5">
@@ -337,7 +326,6 @@
                             </div>
                         </div>
 
-                        {{-- Mini UI Preview: Tab 2 (Peta Radar 4 Warna) --}}
                         <div x-show="activeTab === 'peta'" x-cloak class="flex h-full flex-col justify-between gap-4">
                             <div class="flex items-center justify-between border-b border-[#17191A]/[0.08] pb-3.5">
                                 <span class="text-[0.75rem] font-medium text-[#6E767A]">Indikator warna loket</span>
@@ -363,7 +351,6 @@
                             </div>
                         </div>
 
-                        {{-- Mini UI Preview: Tab 3 (Cek Berkas & Surat A4) --}}
                         <div x-show="activeTab === 'berkas'" x-cloak class="flex h-full flex-col justify-between gap-4">
                             <div class="flex items-center justify-between border-b border-[#17191A]/[0.08] pb-3.5">
                                 <span class="text-[0.75rem] font-medium text-[#6E767A]">Contoh hasil cek</span>
@@ -384,7 +371,6 @@
                             </div>
                         </div>
 
-                        {{-- Mini UI Preview: Tab 4 (Saka AI & Edukasi) --}}
                         <div x-show="activeTab === 'saka'" x-cloak class="flex h-full flex-col justify-between gap-4">
                             <div class="flex items-center justify-between border-b border-[#17191A]/[0.08] pb-3.5">
                                 <span class="text-[0.75rem] font-medium text-[#6E767A]">Contoh tanya Saka</span>
@@ -405,7 +391,6 @@
         </div>
     </section>
 
-    <!-- 4. REAL LIVE OPENSTREETMAP RADAR + CLEAN PINS + SEARCH FORM -->
     <section
         data-gsap-section="radar"
         x-data="homeRadarMap({
@@ -417,7 +402,7 @@
     >
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-                <!-- Left: Modern Clean Map (CartoDB Voyager) -->
+
                 <div data-gsap-radar-map class="lg:col-span-6">
                     <div class="relative isolate z-0 overflow-hidden rounded-2xl border border-[#17191A]/10 bg-[#EAE9E4] shadow-[0_12px_32px_-16px_rgba(23,25,26,0.14)]">
                         <div x-ref="homeMapCanvas" class="h-[380px] w-full sm:h-[420px]"></div>
@@ -455,7 +440,6 @@
                     </div>
                 </div>
 
-                <!-- Right: Headline + Structured Search Form -->
                 <div data-gsap-radar-copy class="lg:col-span-6">
                     <h2 class="text-[1.75rem] leading-[1.14] font-semibold tracking-[-0.025em] text-[#17191A] sm:text-[2.25rem]">
                         Cek zona aman dan rute loket sebelum berangkat
@@ -521,7 +505,6 @@
         </div>
     </section>
 
-    <!-- 5. 4 REAL-WORLD USE CASE EDITORIAL CARDS (Clean Photo Top + Spacious Body, Zero Overlay Clutter) -->
     <section data-gsap-section="usecases" class="bg-[#FAFAF7] py-20 sm:py-24 lg:py-32">
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
             <div class="max-w-2xl">
@@ -577,7 +560,6 @@
         </div>
     </section>
 
-    <!-- 6. SPLIT HELP + FAQ ACCORDION -->
     <section
         data-gsap-section="faq"
         x-data="{ openFaq: 0 }"

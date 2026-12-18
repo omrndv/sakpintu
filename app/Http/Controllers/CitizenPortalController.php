@@ -157,9 +157,6 @@ class CitizenPortalController extends Controller
             ->with('ticket_success', "Tiket {$ticket->ticket_code} berhasil dikirim! Skor Radar Peta akan diperbarui otomatis setelah diverifikasi CS.");
     }
 
-    /**
-     * Public anonymous ticket submission endpoint (POST /lapor, throttled).
-     */
     public function storePublicTicket(Request $request): RedirectResponse
     {
         if (\App\Models\SystemSetting::getValue('allow_public_reports', '1') !== '1') {
@@ -199,7 +196,7 @@ class CitizenPortalController extends Controller
 
         $evidencePath = null;
         if ($request->hasFile('evidence')) {
-            // Store ticket evidence on private local disk - never expose citizen documents publicly
+
             $evidencePath = $request->file('evidence')->store('ticket-evidence', 'local');
         }
 
@@ -208,7 +205,6 @@ class CitizenPortalController extends Controller
             $code = 'SKP-'.now()->format('Y').'-'.strtoupper(Str::random(4));
         }
 
-        // Security / Anti-Spam: DO NOT lower PublicOffice clean_rate before CS verifies the ticket!
         return PungliTicket::create([
             'ticket_code' => $code,
             'user_id' => auth()->id(),
@@ -227,9 +223,6 @@ class CitizenPortalController extends Controller
         ]);
     }
 
-    /**
-     * Serve private ticket evidence only to the ticket owner, CS/Super Admin, or the assigned agency.
-     */
     public function showEvidence(PungliTicket $ticket): StreamedResponse|BinaryFileResponse
     {
         $user = auth()->user();

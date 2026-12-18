@@ -54,11 +54,6 @@ function shortestAngleDiff(fromDeg, toDeg) {
     return ((toDeg - fromDeg + 540) % 360) - 180;
 }
 
-/**
- * Real-World GPS 3D Map Engine (MapLibre GL JS + 3D Extruded Buildings + Three.js Sakpintu3DSceneLayer).
- * Tracks real OSRM street routes at close-up street-level 3D zoom (17.1 / pitch 68°),
- * renders real city buildings + Radar Pungli domes, and cruises at a calm, realistic pace.
- */
 export class SakpintuReal3DMap {
     constructor(container, opts = {}) {
         this.container = container;
@@ -178,7 +173,6 @@ export class SakpintuReal3DMap {
             const style = this.map?.getStyle();
             if (!style?.layers || !style.sources?.openmaptiles) return;
 
-            // Hide OpenFreeMap's default flat/faint building fill-extrusion if present so ours is vibrant
             for (const layer of style.layers) {
                 if (layer.id === 'building-3d' || (layer['source-layer'] === 'building' && layer.type === 'fill-extrusion' && layer.id !== 'sakpintu-3d-buildings')) {
                     try { this.map.setLayoutProperty(layer.id, 'visibility', 'none'); } catch {}
@@ -470,7 +464,6 @@ export class SakpintuReal3DMap {
             const dt = this.rideLastTs ? Math.min(0.05, (ts - this.rideLastTs) / 1000) : 0.016;
             this.rideLastTs = ts;
 
-            // Calm, realistic cruising speed scaled gently to route distance (38s - 72s)
             const km = this.rideTotalDist / 1000;
             const paceFactor = this.vehicleMode === 'jalan' ? 14 : (this.vehicleMode === 'mobil' ? 4.8 : 4.2);
             const baseSec = Math.min(72, Math.max(38, km * paceFactor));

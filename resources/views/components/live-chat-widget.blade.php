@@ -4,7 +4,7 @@
 @endphp
 
 @if ($chatWidgetEnabled)
-<!-- Unified Bottom-Right Widget: Saka (Asisten AI & Suara) + Live Chat Agen CS -->
+
 <div
     x-data="sakaLiveAssistant({
         chatUrl: '{{ route('saka.chat') }}',
@@ -24,7 +24,7 @@
     class="no-print fixed right-4 bottom-[5.5rem] max-w-[95vw] sm:right-6 lg:right-6 lg:bottom-6"
 >
     @unless ($isMapsPage)
-        <!-- 1. CLEAN SINGLE FLOATING LAUNCHER (Compact 48px FAB on Mobile to avoid overlap, Full Pill on sm+) -->
+
         <div
             x-show="!panelOpen && !guidingActive"
             class="flex items-center justify-end"
@@ -36,7 +36,7 @@
                 title="Tanya Saka AI & Live Chat CS"
                 class="btn-gov group h-12 w-12 !rounded-full !shadow-lg !shadow-[#006636]/25 ring-2 ring-white/90 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-2.5 sm:ring-0"
             >
-                <!-- Left: Bright Green Saka Robot Avatar + Online Indicator Dot -->
+
                 <span class="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#10B981] p-1 shadow-xs">
                     <svg class="h-full w-full" viewBox="0 0 36 36" fill="none" aria-hidden="true">
                         <path d="M18 3.5V7" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
@@ -49,12 +49,10 @@
                     <span class="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#006636] bg-[#34D399]"></span>
                 </span>
 
-                <!-- Center: Crisp Single-Line Label (sm+ only so mobile CTA/metrics stay unobstructed) -->
                 <span class="hidden whitespace-nowrap text-[0.8125rem] font-semibold tracking-[-0.01em] text-white sm:inline sm:text-sm">
                     Tanya Saka AI
                 </span>
 
-                <!-- Right: Thin Translucent White Soundwave Icon (sm+ only) -->
                 <svg class="hidden h-4 w-4 shrink-0 text-white/75 transition-colors group-hover:text-white sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M2 10v3"/>
                     <path d="M6 6v11"/>
@@ -67,7 +65,6 @@
         </div>
     @endunless
 
-    <!-- 2. FLOATING MINI VOICE PILL (Active while Spotlight Guide is running) -->
     <div
         x-show="guidingActive && !panelOpen"
         x-cloak
@@ -120,7 +117,6 @@
         </button>
     </div>
 
-    <!-- 3. UNIFIED ASSISTANT & LIVE CS WINDOW -->
     <div
         x-show="panelOpen"
         x-cloak
@@ -129,7 +125,7 @@
         x-transition:enter-end="opacity-100 translate-y-0 scale-100"
         class="flex h-[62dvh] max-h-[440px] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-2xl sm:h-[580px] sm:max-h-[85dvh] sm:w-[480px]"
     >
-        <!-- 1. HEADER UTAMA (Hijau Emerald Tua #0B5338) -->
+
         <div
             class="shrink-0 px-4 py-3.5 text-white transition-colors duration-200"
             :class="mode === 'cs' ? 'bg-[#0F172A]' : 'bg-[#0B5338]'"
@@ -137,7 +133,7 @@
             <div data-sheet-handle class="mx-auto mb-2 h-1 w-9 cursor-grab rounded-full bg-white/30 lg:hidden"></div>
 
             <div class="flex items-center justify-between gap-2 sm:gap-3">
-                <!-- Sisi Kiri: Avatar Bulat + Judul Truncate Aman + Subjudul -->
+
                 <div class="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                     <template x-if="mode === 'ai'">
                         <div
@@ -153,7 +149,7 @@
                                 <circle class="saka-eye" cx="21.7" cy="18" :r="state === 'listening' ? 2.1 : 1.75" :fill="state === 'thinking' ? '#93C5FD' : '#6EE7B7'"/>
                                 <rect x-show="state === 'speaking'" class="saka-mouth-speaking" x="14.8" y="20.4" width="6.4" height="2.4" rx="1.2" fill="#34D399"/>
                             </svg>
-                            <!-- Online Active Dot -->
+
                             <span class="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full bg-[#22C55E] ring-2 ring-[#0B5338] sm:h-3 sm:w-3"></span>
                         </div>
                     </template>
@@ -176,7 +172,6 @@
                     </div>
                 </div>
 
-                <!-- Sisi Kanan: Pill Suara + Bulat Reset + Bulat Tutup (X) -->
                 <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
                     <button
                         x-show="mode === 'ai'"
@@ -214,7 +209,6 @@
                 </div>
             </div>
 
-            <!-- Live Audio Visualizer Bar (Shown when Voice is active in AI mode) -->
             <div
                 x-show="mode === 'ai' && (handsFree || state === 'listening' || state === 'speaking')"
                 x-cloak
@@ -241,7 +235,6 @@
             </div>
         </div>
 
-        <!-- 2. BAR BANTUAN LANGSUNG / HANDOFF CS (Hijau Mint Lembut #E8F5EF) -->
         <div class="shrink-0 border-b border-emerald-200/80 bg-[#E8F5EF] px-4 py-2.5">
             <template x-if="mode === 'ai'">
                 <div class="flex items-center justify-between gap-2">
@@ -278,12 +271,11 @@
             </template>
         </div>
 
-        <!-- 3. AREA PERCAKAPAN & BUBBLE CHAT (#F7F9F8) -->
         <div x-ref="chatFeed" data-sheet-scroll class="flex-1 space-y-3 overflow-y-auto bg-[#F7F9F8] p-4">
-            <!-- Saka AI Conversation History -->
+
             <template x-for="msg in aiMessages" :key="msg.id">
                 <div>
-                    <!-- Bubble Pesan Pengguna (User) -->
+
                     <template x-if="msg.role === 'user'">
                         <div class="flex justify-end">
                             <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-[#0B5338] px-4 py-3 text-[15px] leading-relaxed text-white shadow-xs">
@@ -293,11 +285,10 @@
                         </div>
                     </template>
 
-                    <!-- Bubble Pesan Asisten (Saka AI) -->
                     <template x-if="msg.role === 'bot'">
                         <div class="flex flex-col items-start gap-2">
                             <div class="max-w-[85%] rounded-2xl rounded-bl-sm border border-slate-200/75 bg-white p-4 shadow-sm">
-                                <!-- Baris Label Atas: Mini Robot + SAKA · ASISTEN AI -->
+
                                 <div class="flex items-center gap-1.5">
                                     <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#10B981] p-[2px]">
                                         <svg class="h-full w-full" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -310,13 +301,11 @@
                                     <p class="text-xs font-bold tracking-wide text-[#0B5338] uppercase">SAKA · ASISTEN AI</p>
                                 </div>
 
-                                <!-- Isi Teks Pesan (Nyaman Dibaca Semua Usia) -->
                                 <div
                                     class="mt-2 whitespace-pre-line break-words text-[15px] leading-[1.6] text-slate-800 [&_strong]:font-bold [&_em]:italic"
                                     x-html="formatBody(msg.text)"
                                 ></div>
 
-                                <!-- Stempel Waktu + Feedback -->
                                 <div class="mt-2 flex items-center justify-between gap-2">
                                     <button
                                         x-show="mode === 'ai' && msg.id !== 'saka-welcome' && !msg.unsatisfied"
@@ -330,7 +319,6 @@
                                 </div>
                             </div>
 
-                            <!-- Automatic or Feedback-Triggered Escalation CTA -->
                             <div
                                 x-show="mode === 'ai' && msg.suggestEscalation"
                                 x-cloak
@@ -352,7 +340,6 @@
                 </div>
             </template>
 
-            <!-- Live Interim Speech Caption -->
             <div
                 x-show="interimText"
                 x-cloak
@@ -361,7 +348,6 @@
                 <span class="font-bold">Mendengarkan:</span> <span x-text="interimText"></span>
             </div>
 
-            <!-- Handover Divider + Live CS Messages (Shown when escalated to CS!) -->
             <template x-if="mode === 'cs'">
                 <div class="space-y-3 pt-1">
                     <div class="flex items-center gap-2 py-1">
@@ -401,7 +387,6 @@
                 </div>
             </template>
 
-            <!-- Error Notice -->
             <div
                 x-show="errorText"
                 x-cloak
@@ -410,7 +395,6 @@
             ></div>
         </div>
 
-        <!-- 4. BARIS TOMBOL PINTASAN CEPAT (1 Baris Horizontal Sejajar) -->
         <div x-show="mode === 'ai'" class="shrink-0 border-t border-slate-100 bg-white px-3 pt-2.5 pb-1.5">
             <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
                 <button
@@ -448,9 +432,8 @@
             </div>
         </div>
 
-        <!-- 5. INPUT BAR BAWAH -->
         <form @submit.prevent="handleSubmit()" class="flex shrink-0 items-center gap-2.5 bg-white px-3 pt-1.5 pb-3">
-            <!-- Kiri: Tombol Mikrofon Bulat Hijau Mint -->
+
             <button
                 x-show="mode === 'ai'"
                 type="button"
@@ -467,7 +450,6 @@
                 </svg>
             </button>
 
-            <!-- Tengah: Kolom Input Kapsul -->
             <input
                 type="text"
                 x-model="draft"
@@ -476,7 +458,6 @@
                 class="min-w-0 flex-1 appearance-none rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 transition-colors focus:border-[#0B5338] focus:outline-none"
             >
 
-            <!-- Kanan: Tombol Kirim Bulat Solid Hijau Emerald Tua -->
             <button
                 type="submit"
                 :disabled="busy || csBusy || !draft.trim() || (mode === 'cs' && csSession?.status === 'closed')"

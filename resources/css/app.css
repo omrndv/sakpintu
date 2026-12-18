@@ -27,7 +27,6 @@
     --color-gov-focus: #FFDD00;
     --color-gov-red: #D4351C;
 
-    /* Semantic Public-Service Category & Integrity Tokens */
     --color-peta-emerald: #0B5338;
     --color-peta-emerald-soft: #E8F5EF;
     --color-peta-surface: #FFFFFF;
@@ -98,7 +97,6 @@
     }
 }
 
-/* Unlayered hard override: never draw browser/Chromium black focus ring on text/search/select/textarea */
 input:not([type="checkbox"]):not([type="radio"]),
 input:not([type="checkbox"]):not([type="radio"]):focus,
 input:not([type="checkbox"]):not([type="radio"]):focus-visible,
@@ -128,7 +126,6 @@ select.appearance-none {
     background-image: none !important;
 }
 
-/* Crisp standardized select dropdown for Admin Panel (eliminates native arrow bugs) */
 select.admin-select {
     -webkit-appearance: none !important;
     -moz-appearance: none !important;
@@ -145,13 +142,12 @@ select.admin-select::picker-icon {
     display: none !important;
 }
 
-/* Prevent Alpine.js FOUC on hidden panels/modals/drawers */
 [x-cloak] {
     display: none !important;
 }
 
 @layer components {
-    /* Warm archival paper canvas & stone band */
+
     .bg-paper {
         background-color: #FAFAF7;
     }
@@ -160,7 +156,6 @@ select.admin-select::picker-icon {
         background-color: #F2F1EC;
     }
 
-    /* Primary institutional green CTA button (subtle professional gradient) */
     .btn-lime,
     .btn-gov {
         display: inline-flex;
@@ -193,7 +188,6 @@ select.admin-select::picker-icon {
         transform: scale(0.98);
     }
 
-    /* Quiet card hover lift (2px, neutral shadow) */
     .card-spring {
         transition:
             transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -211,7 +205,6 @@ select.admin-select::picker-icon {
     }
 }
 
-/* ACRU Bento Dashboard Clean Surface & Left-Bar Active Nav */
 .acru-card {
     background-color: #FFFFFF;
     border: 1px solid rgba(11, 12, 12, 0.06);
@@ -237,7 +230,6 @@ select.admin-select::picker-icon {
     background-color: #00703C;
 }
 
-/* Soft floating elevation card */
 .card-float {
     background: #FFFFFF;
     border-radius: 0.875rem;
@@ -264,7 +256,6 @@ select.admin-select::picker-icon {
     display: none;
 }
 
-/* Leaflet + Tailwind v4 anti-drift guard: prevent max-width:100% from shrinking 256px tiles or shifting pins */
 .leaflet-container img,
 .leaflet-container .leaflet-tile {
     max-width: none !important;
@@ -317,9 +308,6 @@ select.admin-select::picker-icon {
     flex-wrap: balance;
 }
 
-/* ==================== MODERN MICRO-ANIMATIONS ==================== */
-
-/* 1. Blur-to-sharp entrance */
 @keyframes fadeUp {
     from {
         opacity: 0;
@@ -341,7 +329,6 @@ select.admin-select::picker-icon {
 .delay-150 { animation-delay: 160ms; }
 .delay-225 { animation-delay: 240ms; }
 
-/* 2. Scroll-triggered reveal (activated by IntersectionObserver in app.js) */
 [data-reveal] {
     opacity: 0;
     transform: translateY(22px) scale(0.98);
@@ -359,7 +346,6 @@ select.admin-select::picker-icon {
     filter: blur(0);
 }
 
-/* 3. Ambient gentle float for hero KPI cards & doodles */
 @keyframes floatGentle {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-7px); }
@@ -373,7 +359,6 @@ select.admin-select::picker-icon {
     animation: floatGentle 5.8s ease-in-out 1.2s infinite;
 }
 
-/* 4. Hand-drawn SVG brush & squiggle draw-in */
 @keyframes drawStroke {
     from { stroke-dashoffset: 360; }
     to { stroke-dashoffset: 0; }
@@ -385,7 +370,6 @@ select.admin-select::picker-icon {
     animation: drawStroke 900ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
 }
 
-/* 5. Top scroll progress bar */
 .scroll-progress-bar {
     position: fixed;
     top: 0;
@@ -400,7 +384,6 @@ select.admin-select::picker-icon {
     transition: transform 80ms linear;
 }
 
-/* ==================== BENTO 3D LIQUID GLASS ICONS ==================== */
 .bento-squircle {
     border: 1px solid rgba(255, 255, 255, 0.85);
     box-shadow:
@@ -483,7 +466,6 @@ select.admin-select::picker-icon {
     animation: bentoGlow 3.6s ease-in-out infinite;
 }
 
-/* ==================== SAKA LIVE VOICE CO-PILOT & SPOTLIGHT ==================== */
 @keyframes sakaRingPulse {
     0%, 100% {
         box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px rgba(0, 112, 60, 0.92), 0 0 24px 6px rgba(52, 211, 153, 0.55);
@@ -531,7 +513,6 @@ select.admin-select::picker-icon {
     animation: sakaSpeakMouth 260ms ease-in-out infinite;
 }
 
-/* ==================== SAKA FLOATING LAUNCHER (MELAYANG + STROKE SHADOW + HIDUP) ==================== */
 @keyframes sakaLauncherFloat {
     0%, 100% {
         transform: translate3d(0, 0, 0);
@@ -681,7 +662,6 @@ select.admin-select::picker-icon {
     animation: sakaTeaserBob 4.2s ease-in-out infinite;
 }
 
-/* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
     .animate-fade-up,
     .animate-float-slow,
@@ -729,9 +709,6 @@ select.admin-select::picker-icon {
     }
 }
 
-/* =========================================================
- * SAKPINTU PUSAT EDUKASI (/edukasi) - SCOPED SYSTEM
- * ========================================================= */
 .edu-page {
     --edu-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
     --edu-ease-std: cubic-bezier(0.2, 0, 0, 1);
@@ -743,7 +720,6 @@ select.admin-select::picker-icon {
     box-shadow: 0 0 0 5px #FFDD00 !important;
 }
 
-/* Card micro-interaction (show.blade.php) */
 .edu-page .edu-card {
     transition: border-color 180ms ease-out, transform 180ms var(--edu-ease-std), box-shadow 180ms ease-out;
 }
@@ -753,9 +729,6 @@ select.admin-select::picker-icon {
     box-shadow: 0 10px 24px -16px rgba(11, 12, 12, 0.16);
 }
 
-/* =========================================================
- * SAKPINTU /edukasi - HERO SECTION & FLOATING HANDBOOK STAGE
- * ========================================================= */
 .edu-page .edu-hero {
     --edu-canvas: #FAFAF7;
     --edu-surface: #FFFFFF;
@@ -977,7 +950,6 @@ select.admin-select::picker-icon {
     color: var(--civic-ink-700);
 }
 
-/* Right Column: Live Architectural Stage & Floating Book */
 .edu-page .book-stage {
     position: relative;
     width: 100%;
@@ -1138,7 +1110,6 @@ select.admin-select::picker-icon {
     88%, 100% { transform: translateX(260px); opacity: 0; }
 }
 
-/* Mode Nyaman & Animation Pause States for Edukasi Hero */
 html.mode-nyaman .edu-hero .edu-hero-btn-primary,
 html.mode-nyaman .edu-hero .edu-hero-btn-secondary {
     min-height: 54px;
@@ -1176,9 +1147,6 @@ html.mode-nyaman .edu-hero .hero-highlight::after {
     }
 }
 
-/* =========================================================
- * SAKPINTU /edukasi - SECTION 2: KATALOG MATERI & DRAWER
- * ========================================================= */
 .edu-page .catalog-section {
     padding-block: clamp(4.5rem, 7vw, 6.5rem);
     background-color: #FAFAF7;
@@ -1280,9 +1248,6 @@ html.mode-nyaman .edu-page .drawer-backdrop * {
     transition: none !important;
 }
 
-/* =========================================================
- * SAKPINTU /edukasi - SECTION 3: JALUR BELAJAR UTAMA
- * ========================================================= */
 .edu-page #jalur-belajar {
     padding-block: clamp(4.5rem, 7vw, 6.5rem);
     background-color: #F2F1EC;
@@ -1418,9 +1383,6 @@ html.mode-nyaman .edu-page #jalur-belajar * {
     transition: none !important;
 }
 
-/* =========================================================
- * SAKPINTU /edukasi - SECTION 4: CIVIC QUEST STAGE & THEATER
- * ========================================================= */
 .edu-page #civic-quest {
     padding-block: clamp(4.5rem, 7vw, 6.5rem);
     background-color: #FAFAF7;
@@ -1478,7 +1440,6 @@ html.mode-nyaman .edu-page #jalur-belajar * {
     color: #00703C;
 }
 
-/* Layer 2: Focused Simulation Theater Modal */
 .edu-page .theater-backdrop {
     background: rgba(4, 37, 29, 0.58);
     backdrop-filter: blur(6px);
@@ -1558,9 +1519,6 @@ html.mode-nyaman .edu-page .theater-backdrop * {
     transition: none !important;
 }
 
-/* =========================================================
- * SAKPINTU /edukasi - SECTION 5 & 6: CHECKLIST, FAQ & CTA
- * ========================================================= */
 .edu-page .edu-checklist-section {
     padding-block: clamp(4.5rem, 7vw, 6.25rem);
     background-color: #F2F1EC;
@@ -1763,7 +1721,6 @@ html.mode-nyaman .edu-page .theater-backdrop * {
     overflow: hidden;
 }
 
-/* Section 6: Bottom CTA Banner */
 .edu-page .cta-banner {
     position: relative;
     overflow: hidden;
@@ -1863,9 +1820,6 @@ html.mode-nyaman .edu-page .edu-faq-section * {
     animation: none !important;
 }
 
-/* =========================================================
- * SAKPINTU / (HOME) - HERO PAPER GRAIN & KAWUNG ARCH
- * ========================================================= */
 .home-hero-grain {
     position: relative;
     isolation: isolate;
@@ -1967,9 +1921,6 @@ html.mode-nyaman .home-hero-greet-enter {
     filter: none !important;
 }
 
-/* =========================================================
- * SAKPINTU PORTAL WARGA (/portal-warga)
- * ========================================================= */
 .warga-hero-banner-bg {
     background:
         radial-gradient(620px 320px at 78% 20%, rgba(163, 230, 53, 0.14), transparent 65%),
@@ -2013,7 +1964,6 @@ body.mode-lansia .lansia-btn {
     font-size: 0.95rem !important;
 }
 
-/* Denyut Loket Live: pin pulse (transform + opacity only, finite-friendly) */
 @keyframes loketPulseRing {
     0% { transform: scale(0.9); opacity: 0.55; }
     80%, 100% { transform: scale(2.4); opacity: 0; }
@@ -2035,9 +1985,6 @@ body.mode-lansia .lansia-btn {
     }
 }
 
-/* ===================================================================== */
-/* SAKPINTU 3D CITY MAP BEACONS & INTERACTIVE MOBILE LIQUID-GLASS DOCK   */
-/* ===================================================================== */
 @keyframes sakpintu3dBeaconPulse {
     0% {
         transform: translate(-50%, -50%) scale(0.75);
@@ -2165,7 +2112,6 @@ body.mode-lansia .lansia-btn {
     }
 }
 
-/* Official A4 Paper Print Styling for Studio Surat */
 @media print {
     @page {
         size: A4 portrait;

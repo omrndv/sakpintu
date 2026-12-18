@@ -1,11 +1,7 @@
 <?php
 
-// 18 Verified, visually inspected real Indonesian public-office building & service counter photographs
-// stored locally under public/images/offices/real/ for instant, offline-safe loading across Nusantara.
-// Sources: official Indonesian government portals (*.go.id), official public agency publications,
-// LKBN ANTARA, and open-licensed Wikimedia Commons (CC BY-SA).
 return [
-    // ================= SEMARANG =================
+
     'mpp-kota-semarang' => [
         'photo_url' => '/images/offices/real/mpp-kota-semarang.jpg',
         'photo_source' => 'official_gov',
@@ -35,7 +31,6 @@ return [
         'photo_source_url' => 'https://rsbhayangkara-semarang.com/',
     ],
 
-    // ================= PURWOKERTO (KAB. BANYUMAS) =================
     'mpp-kabupaten-banyumas-purwokerto' => [
         'photo_url' => '/images/offices/real/mpp-kabupaten-banyumas-purwokerto.jpg',
         'photo_source' => 'official_gov',
@@ -79,7 +74,6 @@ return [
         'photo_source_url' => 'https://polri.go.id/',
     ],
 
-    // ================= PALEMBANG =================
     'mpp-kota-palembang' => [
         'photo_url' => '/images/offices/real/mpp-kota-palembang.jpg',
         'photo_source' => 'official_gov',
@@ -88,7 +82,6 @@ return [
         'photo_source_url' => 'https://mpp.palembang.go.id/',
     ],
 
-    // ================= JAKARTA =================
     'klinik-sim-daan-mogot-jakarta' => [
         'photo_url' => '/images/offices/real/klinik-sim-daan-mogot-jakarta.jpg',
         'photo_source' => 'wikimedia_commons',
@@ -97,7 +90,6 @@ return [
         'photo_source_url' => 'https://commons.wikimedia.org/wiki/File:Rumah_Sakit_Bhayangkara_Tingkat_I_Raden_Said_Sukanto_(2026).jpg',
     ],
 
-    // ================= BANDUNG =================
     'satpas-polrestabes-bandung' => [
         'photo_url' => '/images/offices/real/satpas-polrestabes-bandung.jpg',
         'photo_source' => 'wikimedia_commons',
@@ -106,7 +98,6 @@ return [
         'photo_source_url' => 'https://commons.wikimedia.org/wiki/File:Gedung_Polrestabes_Bandung.jpg',
     ],
 
-    // ================= YOGYAKARTA =================
     'mpp-kota-yogyakarta' => [
         'photo_url' => '/images/offices/real/mpp-kota-yogyakarta.jpg',
         'photo_source' => 'official_gov',
@@ -115,7 +106,6 @@ return [
         'photo_source_url' => 'https://jogjakota.go.id/',
     ],
 
-    // ================= SURABAYA =================
     'mpp-siola-surabaya' => [
         'photo_url' => '/images/offices/real/mpp-siola-surabaya.jpg',
         'photo_source' => 'wikimedia_commons',
@@ -131,7 +121,6 @@ return [
         'photo_source_url' => 'https://commons.wikimedia.org/wiki/File:Depan_Museum_Hidup_Polrestabes_Surabaya.jpg',
     ],
 
-    // ================= DENPASAR (BALI) =================
     'mpp-sewaka-dharma-denpasar' => [
         'photo_url' => '/images/offices/real/mpp-sewaka-dharma-denpasar.jpg',
         'photo_source' => 'wikimedia_commons',
@@ -140,7 +129,6 @@ return [
         'photo_source_url' => 'https://commons.wikimedia.org/wiki/File:Graha_Sewaka_Dharma_-_panoramio.jpg',
     ],
 
-    // ================= MEDAN & MAKASSAR (KLINIK DOKKES / BHAYANGKARA) =================
     'klinik-sim-medan' => [
         'photo_url' => '/images/offices/real/klinik-sim-medan.jpg',
         'photo_source' => 'wikimedia_commons',
@@ -156,7 +144,6 @@ return [
         'photo_source_url' => 'https://commons.wikimedia.org/wiki/File:Rawat_Jalan_RS_Sukanto_-_panoramio.jpg',
     ],
 
-    // ================= MAKASSAR =================
     'mpp-kota-makassar' => [
         'photo_url' => '/images/offices/real/mpp-kota-makassar.jpg',
         'photo_source' => 'official_gov',
@@ -165,7 +152,6 @@ return [
         'photo_source_url' => 'https://makassarkota.go.id/',
     ],
 
-    // ================= MANADO =================
     'mpp-kota-manado' => [
         'photo_url' => '/images/offices/real/mpp-kota-manado.jpg',
         'photo_source' => 'official_gov',

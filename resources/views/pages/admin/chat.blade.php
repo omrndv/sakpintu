@@ -12,7 +12,7 @@
         })"
         class="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:gap-4 lg:grid-cols-12"
     >
-        <!-- Left Column (4 cols): Queue List with Status Filter Tabs -->
+
         <div
             :class="mobileChatOpen ? 'hidden lg:flex' : 'flex'"
             class="min-h-0 flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs lg:col-span-4"
@@ -24,7 +24,6 @@
                 </div>
                 <p class="mt-0.5 text-[0.7rem] text-[#6B7280]">Menampilkan pesan terakhir dari warga</p>
 
-                <!-- Queue Filter Tabs: Menunggu · Aktif · Selesai (44px touch target on mobile) -->
                 <div class="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-[#F4F5F7] p-1">
                     <button
                         type="button"
@@ -78,7 +77,6 @@
             </ul>
         </div>
 
-        <!-- Right Column (8 cols): Clean White-Header Chat Room -->
         <div
             :class="mobileChatOpen ? 'flex' : 'hidden lg:flex'"
             class="min-h-0 flex-col overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs lg:col-span-8"
@@ -95,7 +93,7 @@
 
             <template x-if="activeSession">
                 <div class="flex min-h-0 h-full flex-col">
-                    <!-- Clean White Header with Green Active Dot + Clear "Akhiri Sesi" Confirmation -->
+
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-white px-3 py-2.5 sm:px-5 sm:py-3">
                         <div class="flex min-w-0 flex-1 items-center gap-2">
                             <button
@@ -137,7 +135,6 @@
                                 Akhiri Sesi
                             </button>
 
-                            <!-- Confirmation Popover before Closing Session -->
                             <div
                                 x-show="closeConfirmOpen"
                                 x-cloak
@@ -170,11 +167,10 @@
                         </div>
                     </div>
 
-                    <!-- Message Feed: Citizen Left (White), Saka AI Left (Soft Sage), CS Right (Deep Green #0F4C3A), CS POV System Pill -->
                     <div x-ref="adminFeed" class="flex-1 space-y-3 overflow-y-auto bg-[#F6F7F5] p-3.5 sm:p-5">
                         <template x-for="m in activeMessages" :key="m.id">
                             <div>
-                                <!-- System Notification (CS POV) -->
+
                                 <template x-if="m.sender_type === 'system'">
                                     <div class="flex justify-center py-1">
                                         <span
@@ -184,7 +180,6 @@
                                     </div>
                                 </template>
 
-                                <!-- Citizen Bubble (Left, White + Thin Border) -->
                                 <template x-if="m.sender_type === 'user'">
                                     <div class="flex justify-start">
                                         <div class="max-w-[85%] rounded-2xl rounded-bl-sm border border-black/[0.08] bg-white px-3.5 py-2.5 text-[0.82rem] text-[#111827] shadow-2xs sm:max-w-[75%] lg:max-w-[70%]">
@@ -195,7 +190,6 @@
                                     </div>
                                 </template>
 
-                                <!-- Saka AI Bubble (Left, Distinct Soft Sage + Bot Icon) -->
                                 <template x-if="m.sender_type === 'bot'">
                                     <div class="flex justify-start">
                                         <div class="max-w-[85%] rounded-2xl rounded-bl-sm border border-[#007E44]/20 bg-[#EDF7F2] px-3.5 py-2.5 text-[0.82rem] text-[#0F4C3A] sm:max-w-[75%] lg:max-w-[70%]">
@@ -209,7 +203,6 @@
                                     </div>
                                 </template>
 
-                                <!-- CS Reply Bubble (Right, Deep Green #0F4C3A) -->
                                 <template x-if="m.sender_type === 'cs'">
                                     <div class="flex justify-end">
                                         <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-[#0F4C3A] px-3.5 py-2.5 text-[0.82rem] text-white shadow-xs sm:max-w-[75%] lg:max-w-[70%]">
@@ -223,7 +216,6 @@
                         </template>
                     </div>
 
-                    <!-- Quick Replies Bar + Reply Input -->
                     <div class="shrink-0 border-t border-black/[0.06] bg-white px-3 pt-2 pb-2.5 sm:pt-2.5 sm:pb-3">
                         <div x-show="activeSession.status !== 'closed'" class="scrollbar-none mb-2 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
                             <span class="mr-0.5 shrink-0 text-[0.7rem] font-bold tracking-wider text-[#9CA3AF] uppercase">Cepat:</span>

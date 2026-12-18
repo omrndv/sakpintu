@@ -102,13 +102,13 @@
         }"
         class="flex min-h-dvh w-full bg-[#F4F6F5] print:block print:bg-white"
     >
-        <!-- DESKTOP-ONLY COLLAPSIBLE CITIZEN SIDEBAR (Editorial & Clean, Zero FOUC) -->
+
         <aside
             :class="[sidebarCollapsed ? 'w-[4.5rem]' : 'w-64', sidebarAnimating ? 'transition-[width] duration-200 ease-out' : '']"
             class="sakpintu-sidebar-aside no-print sticky top-0 z-20 hidden h-dvh w-64 shrink-0 flex-col justify-between border-r border-black/[0.06] bg-white text-[#111827] lg:flex"
         >
             <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
-                <!-- Sidebar Brand Header + Collapse Toggle -->
+
                 <div class="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-black/[0.06] px-3.5">
                     <a
                         href="{{ route('home') }}"
@@ -129,7 +129,6 @@
                     </a>
                 </div>
 
-                <!-- Navigation Menu -->
                 <nav aria-label="Menu Dashboard Warga" class="flex-1 space-y-0.5 overflow-y-auto px-3 py-3">
                     <p x-show="!sidebarCollapsed" class="px-3 pb-1 text-[0.68rem] font-semibold tracking-wider text-[#9CA3AF] uppercase">Utama</p>
 
@@ -241,7 +240,6 @@
                 </nav>
             </div>
 
-            <!-- Floating Middle-Edge Toggle (Always centered on right sidebar seam) -->
             <button
                 type="button"
                 @click="toggleSidebar()"
@@ -254,7 +252,6 @@
                 </span>
             </button>
 
-            <!-- Compact 1-Row User Footer -->
             <div class="shrink-0 border-t border-black/[0.06] p-3">
                 @auth
                     <div class="flex items-center justify-between gap-2 rounded-xl px-1.5 py-1" :class="sidebarCollapsed ? 'flex-col gap-2 px-0' : ''">
@@ -289,12 +286,11 @@
             </div>
         </aside>
 
-        <!-- MAIN WORKSPACE -->
         <div class="flex min-w-0 flex-1 flex-col">
-            <!-- Clean Topbar (Always visible so Search, Saka AI & Buat Laporan stay accessible) -->
+
             <header class="no-print sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-black/[0.06] bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:h-16">
                 <div class="flex items-center gap-3 min-w-0 flex-1">
-                    <!-- Mobile Brand Logo (Android App Header) -->
+
                     <a
                         href="{{ route('home') }}"
                         @click.prevent="window.sakpintuGo('{{ route('home') }}')"
@@ -311,7 +307,6 @@
 
                     <span class="hidden text-[0.75rem] font-medium text-[#6B7280] sm:inline lg:hidden">· {{ $pageHeading }}</span>
 
-                    <!-- ACRU Desktop Quick Search -->
                     <form action="{{ route('portal.warga.diagnose') }}" method="GET" class="hidden w-full max-w-sm lg:block">
                         <div class="flex items-center gap-2 rounded-xl border border-black/[0.08] bg-[#F4F5F7] px-3 py-1.5 transition-colors focus-within:border-[#00703C] focus-within:bg-white">
                             <i data-lucide="search" class="h-4 w-4 shrink-0 text-[#6F777B]"></i>
@@ -377,16 +372,13 @@
                 </div>
             </header>
 
-            <!-- Content Slot (with bottom padding on mobile for Unified Floating Dock) -->
             <main class="flex-1 {{ $isMaps ? 'pb-0' : 'pb-6 lg:pb-6' }}">
                 @yield('content')
             </main>
         </div>
 
-        <!-- UNIFIED MOBILE BOTTOM DOCK (Consistent with Landing Page: Peta Center Highlighted + Auto-Hide on Scroll) -->
         <x-mobile-bottom-dock context="warga" />
 
-        <!-- MODE LANSIA & PENGATURAN UKURAN TEKS POP-UP -->
         <div
             x-show="lansiaModalOpen"
             x-cloak
@@ -423,7 +415,6 @@
                     </button>
                 </div>
 
-                {{-- Font Size Stepper (- / 100% / +) --}}
                 <div class="mt-4 rounded-2xl border border-[#E5EAE7] bg-[#F7FAF8] p-4">
                     <div class="flex items-center justify-between">
                         <span class="text-[13px] font-semibold text-[#161B18]">Ukuran Huruf</span>
@@ -463,7 +454,6 @@
                     </div>
                 </div>
 
-                {{-- High Contrast Toggle --}}
                 <div class="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-[#E5EAE7] bg-white px-4 py-3">
                     <div>
                         <p class="text-[13px] font-bold text-[#111827]">Kontras &amp; Garis Tegas</p>
@@ -503,7 +493,6 @@
             </div>
         </div>
 
-        <!-- MOBILE "LAYANAN & AKUN WARGA" BOTTOM SHEET (Clean Editorial Style, Consistent with SAKPINTU) -->
         <div
             x-show="moreSheetOpen"
             x-cloak

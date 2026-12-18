@@ -23,9 +23,6 @@ class CivicService extends Model
         Cache::forget('sakpintu:home:stats');
     }
 
-    /**
-     * @return Collection<int, self>
-     */
     public static function cachedOrdered(): Collection
     {
         $rows = Cache::remember(

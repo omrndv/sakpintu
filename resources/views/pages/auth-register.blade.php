@@ -26,17 +26,14 @@
         class="relative flex h-dvh max-h-dvh w-full flex-col justify-between overflow-hidden lg:h-auto lg:max-h-none lg:min-h-dvh lg:flex-row lg:items-center lg:justify-center lg:overflow-visible lg:p-6 xl:p-10"
         style="background: radial-gradient(circle at 12% 14%, #F6FCF9 0%, #EDF7F2 50%, #E1F2EA 100%);"
     >
-        <!-- Main Split-Screen Card (Desktop: Info Left, Form Right) / Mobile: Header Top, Sheet Bottom -->
+
         <div class="relative flex h-full max-h-full w-full flex-col justify-between overflow-hidden bg-white lg:grid lg:h-auto lg:max-h-none lg:max-w-[1160px] lg:grid-cols-[1.16fr_1fr] lg:rounded-3xl lg:border lg:border-[#0B5338]/10 lg:shadow-[0_28px_70px_-24px_rgba(11,83,56,0.18)]">
 
-            <!-- ================================================================= -->
-            <!-- LEFT COLUMN (Desktop) / COMPACT ~22% HEADER (Mobile)              -->
-            <!-- ================================================================= -->
             <section
                 aria-label="Manfaat Akun Warga SAKPINTU"
                 class="relative order-1 flex h-[23dvh] min-h-[148px] max-h-[196px] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-b from-[#E8F5EF] to-[#D8EFE4] px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-8 sm:px-8 sm:pt-5 lg:order-1 lg:h-auto lg:min-h-[670px] lg:max-h-none lg:bg-gradient-to-br lg:from-[#F7FCFA] lg:via-[#EBF7F1] lg:to-[#D9EFE4] lg:px-11 lg:pt-10 lg:pb-44"
             >
-                <!-- Soft Decorative Mint Blobs & Curved Arc SVG -->
+
                 <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                     <div class="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-[#BFE7D4]/45 blur-3xl"></div>
                     <div class="absolute bottom-24 -left-16 h-60 w-60 rounded-full bg-[#CBEAD9]/50 blur-2xl"></div>
@@ -59,7 +56,6 @@
                         <circle cx="515" cy="310" r="2.5" fill="#0E6245" fill-opacity="0.2" />
                     </svg>
 
-                    <!-- 3 Floating Circular Icon Badges (Desktop) -->
                     <div class="hidden lg:block">
                         <div class="animate-float-slow absolute top-[14%] right-[17%] flex h-12 w-12 items-center justify-center rounded-full border border-[#0E6245]/10 bg-white/95 text-[#0E6245] shadow-[0_10px_24px_-8px_rgba(11,83,56,0.22)]">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -89,7 +85,6 @@
                         </div>
                     </div>
 
-                    <!-- Subtle Floating Badges (Mobile) -->
                     <div class="lg:hidden">
                         <div class="absolute top-4 right-14 flex h-8 w-8 items-center justify-center rounded-full border border-[#0E6245]/12 bg-white/75 text-[#0E6245]/80 shadow-2xs backdrop-blur-[2px]">
                             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -111,7 +106,6 @@
                     </div>
                 </div>
 
-                <!-- Foreground Content -->
                 <div class="relative z-10 max-w-[420px]">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 lg:gap-3 group">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/90 p-1 shadow-xs ring-1 ring-[#0E6245]/10 lg:h-11 lg:w-11 lg:p-1.5">
@@ -185,7 +179,6 @@
                     </div>
                 </div>
 
-                <!-- Government Building Photo at Bottom with Soft Emerald Mint Duotone & Fade -->
                 <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 overflow-hidden lg:h-48" aria-hidden="true">
                     <img
                         src="{{ asset('images/offices/dukcapil.jpg') }}"
@@ -197,18 +190,15 @@
                 </div>
             </section>
 
-            <!-- ================================================================= -->
-            <!-- RIGHT COLUMN (Desktop) / ~78% WHITE SHEET (Mobile, No-Scroll)     -->
-            <!-- ================================================================= -->
             <main
                 class="relative z-20 order-2 -mt-5 flex min-h-0 flex-1 flex-col justify-between rounded-t-[28px] bg-white px-5 pt-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_-10px_rgba(11,83,56,0.12)] sm:px-8 sm:pt-5 sm:pb-5 lg:order-2 lg:mt-0 lg:flex-none lg:rounded-none lg:px-10 lg:py-8 lg:shadow-none xl:px-12"
             >
-                <!-- Centered Registration Form Container -->
+
                 <div class="mx-auto mt-5 mb-auto w-full max-w-[360px] sm:mt-6 lg:my-auto">
                     <span class="mb-2 inline-flex items-center gap-1.5 rounded-full border border-[#0E6245]/15 bg-[#F4FAF7] px-2.5 py-0.5 text-[0.68rem] font-semibold text-[#0B5338]">
                         Gratis · Akun Warga
                     </span>
-                    <!-- Mobile Left-Aligned Heading -->
+
                     <div class="text-left lg:hidden">
                         <h1 class="text-[1.4rem] leading-tight font-extrabold tracking-[-0.02em] text-[#111827] sm:text-[1.55rem]">
                             Buat Akun Warga
@@ -218,7 +208,6 @@
                         </p>
                     </div>
 
-                    <!-- Desktop Heading -->
                     <div class="hidden text-left lg:block">
                         <p class="text-[1.25rem] font-semibold tracking-[-0.01em] text-[#1F2937]">
                             Daftar Akun di
@@ -237,12 +226,10 @@
                         </div>
                     @endif
 
-                    <!-- Registration Form -->
                     <form action="{{ route('register.submit') }}" method="POST" class="mt-3.5 space-y-2.5 sm:mt-4 sm:space-y-3 lg:mt-6 lg:space-y-3.5">
                         @csrf
                         <input type="hidden" name="auth_mode" value="register">
 
-                        <!-- Full Name Input -->
                         <div>
                             <label for="register-name" class="sr-only">Nama lengkap</label>
                             <div class="relative">
@@ -267,7 +254,6 @@
                             </div>
                         </div>
 
-                        <!-- Email Input -->
                         <div>
                             <label for="register-email" class="sr-only">Email</label>
                             <div class="relative">
@@ -291,7 +277,6 @@
                             </div>
                         </div>
 
-                        <!-- Password Input -->
                         <div>
                             <label for="register-password" class="sr-only">Kata sandi</label>
                             <div class="relative">
@@ -331,7 +316,6 @@
                             </div>
                         </div>
 
-                        <!-- Password Confirmation Input -->
                         <div>
                             <label for="register-password-confirmation" class="sr-only">Konfirmasi kata sandi</label>
                             <div class="relative">
@@ -354,7 +338,6 @@
                             </div>
                         </div>
 
-                        <!-- Primary Submit CTA -->
                         <button
                             type="submit"
                             class="mt-1 inline-flex h-[45px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B5338] px-5 py-2.5 text-[0.9rem] font-bold text-white shadow-[0_8px_20px_-8px_rgba(11,83,56,0.55)] transition-colors duration-150 hover:bg-[#0E6245] active:scale-[0.99] sm:h-[46px] lg:mt-2 lg:h-auto lg:min-h-[48px] lg:py-3 lg:text-[0.9375rem] lg:font-semibold"
@@ -368,14 +351,13 @@
                     </form>
 
                     @if ($googleOAuthReady || $demoAllowed)
-                    <!-- Horizontal Divider ("atau") -->
+
                     <div class="my-3 flex items-center gap-3 text-[0.76rem] text-[#6B7280] sm:my-3.5 lg:my-5 lg:text-[0.8rem]">
                         <span class="h-px flex-1 bg-gray-200"></span>
                         <span>atau</span>
                         <span class="h-px flex-1 bg-gray-200"></span>
                     </div>
 
-                    <!-- Secondary Google Button -->
                     @if ($googleOAuthReady)
                         <a
                             href="{{ route('auth.google.redirect') }}"
@@ -406,7 +388,6 @@
                     @endif
                     @endif
 
-                    <!-- Login Link -->
                     <p class="mt-3 text-center text-[0.8rem] text-[#4B5563] sm:mt-3.5 lg:mt-5 lg:text-[0.84rem]">
                         Sudah punya akun?
                         <a href="{{ route('login') }}" class="font-semibold text-[#0E6245] underline underline-offset-4 transition-colors hover:text-[#0B5338]">
@@ -415,7 +396,6 @@
                     </p>
                 </div>
 
-                <!-- Bottom Divider & Back to Home Link -->
                 <div class="mx-auto mt-1 w-full max-w-[360px] border-t border-gray-100 pt-2.5 text-center lg:mt-2 lg:pt-4">
                     <a
                         href="{{ route('home') }}"
@@ -431,7 +411,6 @@
             </main>
         </div>
 
-        <!-- Local Google OAuth Simulation Modal -->
         @include('pages.partials.auth-google-modal')
     </div>
 </body>

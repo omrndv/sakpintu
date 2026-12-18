@@ -16,7 +16,6 @@ function initHomeGsap() {
     const root = document.querySelector('[data-home-gsap-root]');
     if (!root) return;
 
-    // Respect SAKPINTU Mode Nyaman (explicit accessibility toggle)
     if (document.documentElement.classList.contains('mode-nyaman')) {
         return;
     }
@@ -68,7 +67,6 @@ function initHomeGsap() {
             });
         }
 
-        // 3. INTERACTIVE 4-TAB CORE FEATURES SHOWCASE
         const featSection = document.querySelector('[data-gsap-section="features"]');
         if (featSection) {
             const headerEls = featSection.querySelectorAll('[data-gsap-feature-header]');
@@ -117,7 +115,6 @@ function initHomeGsap() {
                 }, '-=0.25');
             }
 
-            // Smooth panel animation whenever user switches feature tab
             const panel = featSection.querySelector('[data-gsap-feature-panel]');
             if (panel) {
                 tabEls.forEach((tabBtn) => {
@@ -141,7 +138,6 @@ function initHomeGsap() {
             }
         }
 
-        // 4. LIVE OPENSTREETMAP RADAR SECTION
         const radarSection = document.querySelector('[data-gsap-section="radar"]');
         if (radarSection) {
             const mapCol = radarSection.querySelector('[data-gsap-radar-map]');
@@ -189,7 +185,6 @@ function initHomeGsap() {
             }
         }
 
-        // 5. 4 REAL-WORLD USE CASE EDITORIAL CARDS
         const usecaseSection = document.querySelector('[data-gsap-section="usecases"]');
         if (usecaseSection) {
             const headerEls = usecaseSection.querySelectorAll('[data-gsap-usecase-header]');
@@ -227,7 +222,6 @@ function initHomeGsap() {
             }
         }
 
-        // 6. SPLIT HELP + FAQ ACCORDION
         const faqSection = document.querySelector('[data-gsap-section="faq"]');
         if (faqSection) {
             const leftCol = faqSection.querySelector('[data-gsap-faq-left]');
@@ -263,12 +257,10 @@ function initHomeGsap() {
         }
     }, root);
 
-    // Refresh ScrollTrigger positions once lazy images & Leaflet finish sizing
     window.addEventListener('load', () => {
         ScrollTrigger.refresh();
     }, { once: true });
 
-    // Clean up if navigated away
     window.addEventListener('pagehide', () => {
         ctx.revert();
     }, { once: true });

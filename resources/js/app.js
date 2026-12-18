@@ -425,7 +425,6 @@ document.addEventListener('DOMContentLoaded', () => {
     Alpine.start();
     window.refreshLucideIcons();
 
-    // Scroll-triggered blur-to-sharp reveal observer
     const revealNodes = document.querySelectorAll('[data-reveal]');
     if (revealNodes.length > 0 && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver(
@@ -445,7 +444,6 @@ document.addEventListener('DOMContentLoaded', () => {
         revealNodes.forEach((el) => el.classList.add('is-visible'));
     }
 
-    // Subtle top scroll progress bar
     const progressEl = document.getElementById('scroll-progress-bar');
     if (progressEl) {
         const updateProgress = () => {

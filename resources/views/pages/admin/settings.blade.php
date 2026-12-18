@@ -4,12 +4,11 @@
 
 @section('content')
     <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <!-- LEFT (7 cols): Full Categorized Settings with iOS/SaaS On-Off Toggle Switches -->
+
         <div class="space-y-5 xl:col-span-7">
             <form action="{{ route('admin.settings.update') }}" method="POST" class="space-y-5">
                 @csrf
 
-                <!-- Card 1: Operasional & Layanan Publik -->
                 <section class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs">
                     <div class="flex items-center gap-3 border-b border-black/[0.06] bg-[#FAFAF7] px-5 py-3.5">
                         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EDF7F2] text-[#0B5338]">
@@ -22,7 +21,7 @@
                     </div>
 
                     <div class="divide-y divide-black/[0.05] px-5">
-                        <!-- SLA Hours -->
+
                         <div class="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-center">
                             <div>
                                 <p class="text-[0.84rem] font-bold text-[#111827]">Batas SLA Verifikasi CS</p>
@@ -108,7 +107,6 @@
                     </div>
                 </section>
 
-                <!-- Card 2: Saka AI, Live Chat & Keamanan Privasi -->
                 <section class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs">
                     <div class="flex items-center gap-3 border-b border-black/[0.06] bg-[#FAFAF7] px-5 py-3.5">
                         <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-sky-700">
@@ -174,7 +172,6 @@
                     </div>
                 </section>
 
-                <!-- Card 3: Broadcast Pengumuman Resmi Publik -->
                 @php
                     $announcementOn = (bool) ($settings['announcement_enabled'] ?? false);
                     $announcementLevel = (string) ($settings['announcement_level'] ?? 'info');
@@ -232,9 +229,8 @@
             </form>
         </div>
 
-        <!-- RIGHT (5 cols): Service Health + Saka AI Analytics + CSV Export Center -->
         <div class="space-y-5 xl:col-span-5">
-            <!-- Service Health Indicators -->
+
             <section class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs">
                 <div class="flex items-center justify-between border-b border-black/[0.06] bg-[#FAFAF7] px-5 py-3.5">
                     <div class="flex items-center gap-2.5">
@@ -273,7 +269,6 @@
                 </div>
             </section>
 
-            <!-- Monitoring Saka AI & Analitik -->
             <section class="space-y-3.5 rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
@@ -313,7 +308,6 @@
                 </div>
             </section>
 
-            <!-- CSV Aggregate Export Center -->
             <section class="space-y-3 rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs">
                 <div class="flex items-center gap-2.5">
                     <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-50 text-amber-800">

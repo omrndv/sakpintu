@@ -9,8 +9,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('role', 30)->default('citizen')->after('password')->index(); // citizen, cs, agency, super_admin
-            $table->string('agency_type', 40)->nullable()->after('role')->index(); // polisi, pemda, imigrasi, ombudsman
+            $table->string('role', 30)->default('citizen')->after('password')->index();
+            $table->string('agency_type', 40)->nullable()->after('role')->index();
             $table->string('agency_name', 120)->nullable()->after('agency_type');
         });
 
@@ -28,8 +28,8 @@ return new class extends Migration
             $table->unsignedInteger('amount_asked')->default(0);
             $table->unsignedInteger('pungli_delta')->default(0);
             $table->text('chronology');
-            $table->string('status', 30)->default('submitted')->index(); // submitted, verified_cs, assigned_agency, in_progress, resolved, rejected
-            $table->string('target_agency_type', 40)->nullable()->index(); // polisi, pemda, imigrasi, ombudsman
+            $table->string('status', 30)->default('submitted')->index();
+            $table->string('target_agency_type', 40)->nullable()->index();
             $table->foreignId('handled_by_cs_id')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('handled_by_agency_id')->nullable()->constrained('users')->nullOnDelete();
             $table->text('cs_note')->nullable();
@@ -42,7 +42,7 @@ return new class extends Migration
             $table->string('session_token', 64)->unique();
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->string('visitor_name', 100)->default('Warga');
-            $table->string('status', 30)->default('bot')->index(); // bot, waiting_cs, assigned_cs, closed
+            $table->string('status', 30)->default('bot')->index();
             $table->foreignId('assigned_cs_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('last_message_at')->nullable();
             $table->timestamps();
@@ -51,7 +51,7 @@ return new class extends Migration
         Schema::create('chat_messages', function (Blueprint $table) {
             $table->id();
             $table->foreignId('chat_session_id')->constrained('chat_sessions')->cascadeOnDelete();
-            $table->string('sender_type', 20); // user, bot, cs, system
+            $table->string('sender_type', 20);
             $table->string('sender_name', 100);
             $table->text('body');
             $table->timestamps();

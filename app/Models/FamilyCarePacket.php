@@ -44,11 +44,6 @@ class FamilyCarePacket extends Model
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * Build natural elderly-friendly spoken scripts in Bahasa Jawa Krama, Sunda Halus, and Indonesia.
-     *
-     * @return array<string, array{label: string, short: string, greeting: string, detail: string, speech: string}>
-     */
     public function regionalScripts(): array
     {
         $recipient = trim($this->recipient_name ?: 'Bapak / Ibu');

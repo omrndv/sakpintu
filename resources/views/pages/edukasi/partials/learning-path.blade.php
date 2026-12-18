@@ -1,7 +1,7 @@
-{{-- Section 3: Jalur Belajar Utama (Context-Aware Roadmap + 5-Step Interactive Rail) --}}
+
 <section id="jalur-belajar" aria-labelledby="jalur-heading">
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-        {{-- 1. SECTION HEADER --}}
+
         <div class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div class="max-w-[60ch]">
                 <h2 id="jalur-heading" class="section-heading mb-3.5">
@@ -18,7 +18,6 @@
             </div>
         </div>
 
-        {{-- 2. CONTEXT-AWARE SCENARIO SWITCHER --}}
         <div class="mb-10">
             <div
                 role="tablist"
@@ -50,7 +49,6 @@
             </div>
         </div>
 
-        {{-- 3. INTERACTIVE 5-STEP HORIZONTAL CONNECTED RAIL --}}
         <div class="mb-8">
             <div class="mb-4 flex items-center justify-between">
                 <p class="text-xs font-semibold uppercase tracking-[0.06em] text-[#6E767A]">
@@ -63,7 +61,7 @@
 
             <div class="no-scrollbar relative -mx-2 overflow-x-auto px-2 pb-2">
                 <div class="relative min-w-[640px] md:min-w-0">
-                    {{-- Continuous 2px Connecting Track behind the 5 Step Badges --}}
+
                     <div
                         aria-hidden="true"
                         class="pointer-events-none absolute top-[19px] right-[10%] left-[10%] z-0 h-[2px] bg-[#E2E1DC]"
@@ -75,7 +73,6 @@
                         ></div>
                     </div>
 
-                    {{-- 5 Step Nodes --}}
                     <div class="relative z-10 grid grid-cols-5 gap-3 md:gap-4">
                         <template x-for="(step, idx) in currentLpScenario.steps" :key="idx">
                             <button
@@ -113,12 +110,11 @@
             </div>
         </div>
 
-        {{-- 4. SPACIOUS FOCUSED DETAIL CARD --}}
         <article aria-live="polite" class="detail-card">
             <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-                {{-- LEFT COLUMN (7 COLS): ACTION & GUIDANCE --}}
+
                 <div class="flex flex-col lg:col-span-7">
-                    {{-- Meta Line --}}
+
                     <div class="mb-3 flex flex-wrap items-center gap-2 text-xs">
                         <span
                             class="tabular-nums font-semibold tracking-[0.06em] text-[#00703C]"
@@ -130,17 +126,14 @@
                         <span class="font-medium text-[#6E767A]" x-text="currentLpScenario.label">Alur Umum</span>
                     </div>
 
-                    {{-- Step Title --}}
                     <h3 class="detail-heading mb-3.5" x-text="currentLpStep.title">
                         {{ $learningPath[0]['title'] ?? 'Kenali kebutuhan layanan Anda sejak awal' }}
                     </h3>
 
-                    {{-- Clear 2-sentence explanation --}}
                     <p class="mb-6 text-[0.96875rem] leading-[1.65] text-[#4F5659]" x-text="currentLpStep.desc">
                         {{ $learningPath[0]['summary'] ?? '' }}
                     </p>
 
-                    {{-- Scannable Reading Bullets --}}
                     <div class="mb-7">
                         <p class="mb-3 text-xs font-semibold uppercase tracking-[0.06em] text-[#6E767A]">
                             Yang perlu dilakukan:
@@ -155,7 +148,6 @@
                         </ul>
                     </div>
 
-                    {{-- Action Footer Row --}}
                     <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E1DC] pt-5">
                         <a
                             :href="lpRouteUrl(currentLpStep.routeKey)"
@@ -188,13 +180,11 @@
                     </div>
                 </div>
 
-                {{-- RIGHT COLUMN (5 COLS): PRACTICAL FIELD CONTEXT CARD --}}
                 <aside class="context-box rounded-2xl border border-[#E2E1DC] bg-[#FAFAF7] p-6 lg:col-span-5">
                     <p class="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-[#6E767A]">
                         INFO PRAKTIS DI LAPANGAN
                     </p>
 
-                    {{-- Key-Value Row 1: Tujuan / Instansi --}}
                     <div class="flex items-start gap-3 border-t border-[#E2E1DC] py-3.5">
                         <i data-lucide="building-2" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#4F5659]" stroke-width="1.75" aria-hidden="true"></i>
                         <div class="min-w-0">
@@ -203,7 +193,6 @@
                         </div>
                     </div>
 
-                    {{-- Key-Value Row 2: Acuan Biaya Resmi --}}
                     <div class="mb-4 flex items-start gap-3 border-t border-[#E2E1DC] py-3.5">
                         <i
                             data-lucide="banknote"
@@ -222,7 +211,6 @@
                         </div>
                     </div>
 
-                    {{-- Gold Callout: Jebakan Umum (Anti Bolak-Balik) --}}
                     <div class="rounded-xl border border-[#EAD7B0] bg-[#FBF3E1] p-4">
                         <div class="mb-1.5 flex items-center gap-2 text-xs font-semibold text-[#B38129]">
                             <i data-lucide="alert-triangle" class="h-4 w-4 shrink-0" stroke-width="1.75" aria-hidden="true"></i>

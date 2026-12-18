@@ -1,21 +1,16 @@
-/**
- * SAKPINTU Hero Multi-Layer Depth Parallax (Alpine.js Component)
- *
- * Smoothly interpolates (lerps) cursor & scroll parallax across three depth layers
- * (outer doorway arch, inner sage kawung arch, and foreground officer portrait)
- * with automatic idle RAF sleep and Mode Nyaman opt-out.
- */
+
+
 export function registerHeroOfficerParallax(Alpine) {
     Alpine.data('heroOfficerParallax', () => ({
-        // Current smoothed values
+
         cx: 0,
         cy: 0,
         cs: 0,
-        // Target values
+
         tx: 0,
         ty: 0,
         ts: 0,
-        // Computed layer styles
+
         outerArchStyle: 'transform: translate3d(0px, 0px, 0)',
         innerArchStyle: 'transform: translate3d(0px, 0px, 0)',
         officerStyle: 'transform: translate3d(0px, 0px, 0)',
@@ -59,7 +54,6 @@ export function registerHeroOfficerParallax(Alpine) {
             heroSection.addEventListener('pointerleave', onPointerLeave, { passive: true });
             window.addEventListener('scroll', onScroll, { passive: true });
 
-            // Sync initial scroll position
             onScroll();
 
             this._cleanupFns.push(() => {
@@ -119,17 +113,14 @@ export function registerHeroOfficerParallax(Alpine) {
             const y = this.cy;
             const s = this.cs;
 
-            // Back layer: Outer arch (moves with cursor & drifts subtly downward on scroll)
             const ox = (x * 20).toFixed(2);
             const oy = (y * 12 + s * 22).toFixed(2);
             this.outerArchStyle = `transform: translate3d(${ox}px, ${oy}px, 0)`;
 
-            // Mid layer: Inner sage kawung arch
             const ix = (x * 11).toFixed(2);
             const iy = (y * 7 + s * 12).toFixed(2);
             this.innerArchStyle = `transform: translate3d(${ix}px, ${iy}px, 0)`;
 
-            // Foreground layer: Officer portrait (counter-parallax + subtle 3D tilt, bounded so head never clips)
             const fx = (x * -12).toFixed(2);
             const fy = (y * -6 + s * -10).toFixed(2);
             const ry = (x * 3.6).toFixed(2);

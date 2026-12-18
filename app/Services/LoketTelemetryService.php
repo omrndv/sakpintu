@@ -8,13 +8,7 @@ use Illuminate\Support\Collection;
 
 class LoketTelemetryService
 {
-    /**
-     * Build live telemetry payload for a single PublicOffice using active (non-expired) pulses.
-     *
-     * @param  Collection<int, LoketPulse>|null  $preloadedPulses
-     * @param  Collection<int, PublicOffice>|null  $cityOffices
-     * @return array<string, mixed>
-     */
+
     public function summarizeOffice(PublicOffice $office, ?Collection $preloadedPulses = null, ?Collection $cityOffices = null): array
     {
         $pulses = $preloadedPulses ?? LoketPulse::active()
@@ -48,7 +42,6 @@ class LoketTelemetryService
         $totalReports = $pulses->count();
         $latestPulse = $pulses->first();
 
-        // Priority status resolution: critical operational alerts win when reported recently
         $status = 'lancar';
         if ($counts[LoketPulse::TYPE_BLANKO_HABIS] >= 1 && $counts[LoketPulse::TYPE_BLANKO_HABIS] >= $counts[LoketPulse::TYPE_LANCAR]) {
             $status = LoketPulse::TYPE_BLANKO_HABIS;
@@ -127,11 +120,6 @@ class LoketTelemetryService
         ];
     }
 
-    /**
-     * Build city-level active reroute alerts (for /peta, /diagnosa, and /admin).
-     *
-     * @return array<int, array<string, mixed>>
-     */
     public function cityAlerts(?string $city = null): array
     {
         $query = PublicOffice::query();
@@ -186,9 +174,6 @@ class LoketTelemetryService
         return (int) round($earthRadius * 2 * atan2(sqrt($a), sqrt(1 - $a)));
     }
 
-    /**
-     * @param  Collection<int, PublicOffice>  $cityOffices
-     */
     private function findHealthyAlternative(PublicOffice $source, Collection $cityOffices): ?PublicOffice
     {
         $candidates = $cityOffices
@@ -208,11 +193,6 @@ class LoketTelemetryService
         return $candidates->first();
     }
 
-    /**
-     * Deterministic hourly load profile (08:00–15:00) for "Waktu Emas Berangkat".
-     *
-     * @return array<int, array{hour: string, load: int, level: string}>
-     */
     private function goldenHoursForOffice(PublicOffice $office): array
     {
         $base = $office->type === 'mpp'

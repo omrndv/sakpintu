@@ -14,7 +14,6 @@ use App\Http\Controllers\SakpintuController;
 use App\Http\Controllers\SuperAdminGovernanceController;
 use Illuminate\Support\Facades\Route;
 
-// Public Citizen Tools
 Route::get('/', [SakpintuController::class, 'home'])->name('home');
 Route::get('/dompet-ajaib', [DompetAjaibController::class, 'index'])->name('dompet.ajaib');
 Route::get('/api/dompet-ajaib/plan', [DompetAjaibController::class, 'plan'])->name('dompet.ajaib.plan');
@@ -24,7 +23,6 @@ Route::get('/studio-surat', [SakpintuController::class, 'studio'])->name('studio
 Route::get('/radar-transparansi', [SakpintuController::class, 'radar'])->name('radar');
 Route::redirect('/radar-pungli', '/radar-transparansi', 301);
 
-// Pusat Edukasi Warga (Interactive Civic Learning Center)
 Route::get('/edukasi', [EducationController::class, 'index'])->name('edukasi.index');
 Route::get('/edukasi/{slug}', [EducationController::class, 'show'])
     ->where('slug', '[a-z0-9\-]+')
@@ -38,7 +36,6 @@ Route::post('/radar-transparansi/usulan-aturan', [SakpintuController::class, 'st
     ->middleware('throttle:15,1')
     ->name('radar.suggestion');
 
-// Fase 2: Peta Instansi + GPS + OSRM Routing + Radar Pungli 4 Warna
 Route::get('/peta', [MapController::class, 'index'])->name('maps');
 Route::get('/api/peta/search', [MapController::class, 'search'])
     ->middleware('throttle:60,1')
@@ -50,7 +47,6 @@ Route::get('/api/peta/office/{office}/live-place', [MapController::class, 'offic
     ->middleware('throttle:30,1')
     ->name('maps.office_live_place');
 
-// Denyut Loket Live: crowd-sourced counter telemetry (blanko habis / server eror / antre / calo)
 Route::get('/api/loket-pulse', [LoketPulseController::class, 'index'])
     ->middleware('throttle:60,1')
     ->name('loket.pulse.index');
@@ -58,7 +54,6 @@ Route::post('/api/loket-pulse', [LoketPulseController::class, 'store'])
     ->middleware('throttle:12,1')
     ->name('loket.pulse.store');
 
-// Titip Urus & Saka Bahasa Ibu: no-login elderly-friendly family packet
 Route::post('/api/paket-keluarga', [FamilyCareController::class, 'store'])
     ->middleware('throttle:15,1')
     ->name('family.store');
@@ -70,7 +65,6 @@ Route::post('/api/paket-keluarga/{token}/ping', [FamilyCareController::class, 'p
     ->middleware('throttle:20,1')
     ->name('family.ping');
 
-// Auth & Role Switcher
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
@@ -84,12 +78,10 @@ Route::post('/masuk-demo', [AuthController::class, 'demoLogin'])->middleware('th
 Route::post('/demo/reset', [AuthController::class, 'resetDemo'])->middleware('throttle:5,10')->name('demo.reset');
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-// Public Anonymous Pungli Report Submission (no login required, throttled)
 Route::post('/lapor', [CitizenPortalController::class, 'storePublicTicket'])
     ->middleware('throttle:10,1')
     ->name('lapor.store');
 
-// Fase 3: Portal Warga (Wajib login)
 Route::prefix('portal-warga')->name('portal.warga')->middleware('auth')->group(function () {
     Route::get('/', [CitizenPortalController::class, 'index']);
     Route::get('/tiket', [CitizenPortalController::class, 'tickets'])->name('.tickets');
@@ -107,12 +99,10 @@ Route::prefix('portal-warga')->name('portal.warga')->middleware('auth')->group(f
         ->name('.edukasi.show');
 });
 
-// Private Ticket Evidence Stream (auth + PungliTicketPolicy: owner / CS / Super Admin / assigned agency only)
 Route::get('/tiket/{ticket}/bukti', [CitizenPortalController::class, 'showEvidence'])
     ->middleware('auth')
     ->name('ticket.evidence');
 
-// Fase 3: Live Chat Citizen API (Gemini Hybrid AI -> CS Handover via AJAX Polling)
 Route::prefix('api/chat')->middleware('throttle:45,1')->group(function () {
     Route::post('/init', [ChatController::class, 'initSession'])->name('chat.init');
     Route::get('/messages', [ChatController::class, 'pollMessages'])->name('chat.poll');
@@ -121,13 +111,11 @@ Route::prefix('api/chat')->middleware('throttle:45,1')->group(function () {
     Route::post('/reset', [ChatController::class, 'resetSession'])->name('chat.reset');
 });
 
-// Live Voice AI Co-Pilot "Saka" & Agentic Guided Navigation API (Gemini Tool Calling + Neural TTS)
 Route::prefix('api/ai-assistant')->middleware('throttle:45,1')->group(function () {
     Route::post('/chat', [SakaAssistantController::class, 'chat'])->name('saka.chat');
     Route::post('/tts', [SakaAssistantController::class, 'tts'])->name('saka.tts');
 });
 
-// Fase 3: Portal Admin Multi-Role (Super Admin, CS, Instansi Kepolisian/Pemda/Imigrasi/Ombudsman)
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:super_admin,cs,agency'])->group(function () {
     Route::get('/', [AdminPortalController::class, 'index'])->name('portal');
     Route::get('/tiket', [AdminPortalController::class, 'tickets'])->name('tickets');
@@ -161,7 +149,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:super_admin,cs
     Route::post('/users/{targetUser}/reset-password', [SuperAdminGovernanceController::class, 'resetUserPassword'])->middleware('role:super_admin')->name('user.reset_password');
     Route::delete('/users/{targetUser}', [SuperAdminGovernanceController::class, 'destroyUser'])->middleware('role:super_admin')->name('user.destroy');
 
-    // CS Live Chat Console AJAX API (strictly super_admin & cs)
     Route::middleware('role:super_admin,cs')->group(function () {
         Route::get('/api/chat/sessions', [AdminPortalController::class, 'listChatSessions'])->name('chat.sessions');
         Route::get('/api/chat/sessions/{session}', [AdminPortalController::class, 'showChatSession'])->name('chat.show');

@@ -1,15 +1,14 @@
-{{-- Section 5: Checklist Kesiapan Warga (#F2F1EC) --}}
+
 <section id="kesiapan-dan-faq" aria-labelledby="heading-checklist" class="edu-checklist-section">
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-            {{-- LEFT (5 cols): Header, Progress & Reset --}}
+
             <div class="lg:col-span-5">
                 <h2 id="heading-checklist" class="edu-s5-title">Sudah siap berangkat ke loket?</h2>
                 <p class="edu-s5-subtitle">
                     Centang poin yang sudah siap. Tersimpan lokal di browser Anda.
                 </p>
 
-                {{-- Honest Progress Header --}}
                 <div class="mt-7 rounded-2xl border border-[#D8D6CE] bg-white p-5">
                     <div class="mb-2.5 flex items-baseline justify-between gap-4">
                         <span
@@ -53,7 +52,6 @@
                 </div>
             </div>
 
-            {{-- RIGHT (7 cols): Unified Editorial Checklist Card --}}
             <div class="lg:col-span-7">
                 <div class="editorial-card" role="list">
                     @foreach ($checklist as $item)
@@ -92,7 +90,6 @@
                         </div>
                     @endforeach
 
-                    {{-- Calm 100% Readiness Footer Banner --}}
                     <div
                         class="ready-banner"
                         :class="checklistProgress === 100 ? 'is-visible' : ''"
@@ -112,11 +109,10 @@
     </div>
 </section>
 
-{{-- Section 6: Pertanyaan Umum (FAQ) & Bottom CTA Banner (#FAFAF7) --}}
 <section id="faq-edukasi" aria-labelledby="heading-faq" class="edu-faq-section">
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-            {{-- LEFT (5 cols): FAQ Intro & Ask Saka AI --}}
+
             <div class="lg:col-span-5">
                 <h2 id="heading-faq" class="edu-s5-title">Hal yang sering ditanyakan warga</h2>
                 <p class="edu-s5-subtitle">
@@ -142,7 +138,6 @@
                 </div>
             </div>
 
-            {{-- RIGHT (7 cols): Unified Editorial FAQ Accordion Card --}}
             <div class="lg:col-span-7">
                 <div class="editorial-card">
                     @foreach ($faqs as $faq)
@@ -181,7 +176,6 @@
             </div>
         </div>
 
-        {{-- Bottom CTA Banner --}}
         <div class="mt-16 sm:mt-24" aria-labelledby="cta-heading">
             <div class="cta-banner">
                 <div>

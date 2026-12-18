@@ -34,9 +34,6 @@ class SakaAssistantController extends Controller
         private readonly GeminiService $gemini
     ) {}
 
-    /**
-     * Conversational + Agentic Tool-Calling endpoint for Saka Live Voice Co-Pilot.
-     */
     public function chat(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -143,7 +140,6 @@ PROMPT;
             ]);
         }
 
-        // Graceful deterministic Indonesian Agentic Fallback so live guidance works 100% even offline/quota-limited
         $fallback = $this->deterministicFallback($userMessage, $currentPath);
 
         return response()->json([
@@ -154,9 +150,6 @@ PROMPT;
         ]);
     }
 
-    /**
-     * Optional Neural Indonesian TTS endpoint (ElevenLabs Multilingual v2 -> Gemini TTS -> 204 Web Speech fallback).
-     */
     public function tts(Request $request): Response
     {
         if (\App\Models\SystemSetting::getValue('enable_saka_voice_tts', '1') !== '1') {
@@ -179,9 +172,6 @@ PROMPT;
         ]);
     }
 
-    /**
-     * @return array<int, array<string, mixed>>
-     */
     private function functionDeclarations(): array
     {
         return [
@@ -252,10 +242,6 @@ PROMPT;
         ];
     }
 
-    /**
-     * @param  array<int, array{name: string, args: array<string, mixed>}>  $calls
-     * @return array<int, array{name: string, args: array<string, mixed>}>
-     */
     private function sanitizeToolCalls(array $calls): array
     {
         $allowedNames = ['navigate_to_page', 'focus_and_highlight', 'start_guided_workflow', 'clear_guide'];
@@ -363,9 +349,6 @@ PROMPT;
         return $clean;
     }
 
-    /**
-     * @param  array<int, array{name: string, args: array<string, mixed>}>  $calls
-     */
     private function defaultSpeechForToolCalls(array $calls): string
     {
         $first = $calls[0] ?? null;
@@ -382,11 +365,6 @@ PROMPT;
         };
     }
 
-    /**
-     * Smart local fallback that still drives real spotlight & multi-step workflows.
-     *
-     * @return array{reply: string, tool_calls: array<int, array{name: string, args: array<string, mixed>}>}
-     */
     private function deterministicFallback(string $message, string $currentPath): array
     {
         $q = mb_strtolower($message);

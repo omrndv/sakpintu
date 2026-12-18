@@ -12,9 +12,7 @@ use Illuminate\View\View;
 
 class FamilyCareController extends Controller
 {
-    /**
-     * Create a no-login "Paket Siap Loket" for parents/elderly and return the shareable link.
-     */
+
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -82,9 +80,6 @@ class FamilyCareController extends Controller
         ], 201);
     }
 
-    /**
-     * Public (no-login) elderly-friendly high-contrast guide.
-     */
     public function show(string $token): View
     {
         $packet = FamilyCarePacket::where('token', $token)->firstOrFail();
@@ -95,9 +90,6 @@ class FamilyCareController extends Controller
         ]);
     }
 
-    /**
-     * Parent taps "Kabari Anak Saya": records the status so the family can see it.
-     */
     public function ping(Request $request, string $token): JsonResponse
     {
         $packet = FamilyCarePacket::where('token', $token)->firstOrFail();

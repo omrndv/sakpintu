@@ -44,14 +44,14 @@
         }
     })"
 >
-    {{-- A. Hero Editorial + Live Architectural Stage & Floating Handbook --}}
+
     <section aria-labelledby="edu-hero-title" class="edu-hero">
-        {{-- Subtle 48px Architectural Hairline Grid --}}
+
         <div class="arch-canvas-grid" aria-hidden="true"></div>
 
         <div class="mx-auto w-full max-w-7xl px-5 sm:px-10 lg:px-12">
             <div class="edu-grid">
-                {{-- LEFT COLUMN: Content & Hierarchy (With Inline Right Floating Laptop on Mobile!) --}}
+
                 <div>
                     <div class="grid grid-cols-12 items-center gap-2 lg:block">
                         <div class="col-span-7 lg:col-span-12">
@@ -61,7 +61,6 @@
                             </h1>
                         </div>
 
-                        {{-- Mobile Floating Laptop Visual (Right Side of Hero Headline on First Screen!) --}}
                         <div class="relative col-span-5 flex items-center justify-center lg:hidden" aria-hidden="true">
                             <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
                                 <span class="h-[132px] w-[132px] rounded-full border border-dashed border-[#00703C]/20 sm:h-[168px] sm:w-[168px]"></span>
@@ -100,7 +99,6 @@
                         </a>
                     </div>
 
-                    {{-- Bottom 3 Feature Points Row (Compact 3-Col Strip on Mobile, Flex Row on Desktop) --}}
                     <div class="trust-row !mt-6 !grid !grid-cols-3 !gap-2 !pt-5 sm:!mt-10 sm:!flex sm:!flex-wrap sm:!gap-x-7 sm:!pt-7">
                         <div class="trust-item !flex-col !items-start !gap-1.5 sm:!flex-row sm:!items-center sm:!gap-2.5">
                             <span class="trust-icon-box !h-8 !w-8 sm:!h-9 sm:!w-9" aria-hidden="true">
@@ -125,7 +123,6 @@
                     </div>
                 </div>
 
-                {{-- RIGHT COLUMN (Desktop): Full Floating Book Stage & Live Line Animations --}}
                 <div class="hidden lg:block">
                     @include('pages.edukasi.partials.hero-visual')
                 </div>
@@ -133,10 +130,9 @@
         </div>
     </section>
 
-    {{-- B & D. Section 2: Katalog Materi Edukasi (Paginated 3-Card Grid + Slide-Over Drawer) --}}
     <section id="katalog-edukasi" aria-labelledby="heading-katalog" class="catalog-section">
         <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
-            {{-- 1. Header Row --}}
+
             <div class="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
                 <div>
                     <h2 id="heading-katalog" class="catalog-heading">
@@ -144,7 +140,6 @@
                     </h2>
                 </div>
 
-                {{-- Subtle Metadata Inline --}}
                 <div class="tabular-nums flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-[#4F5659]">
                     <span class="inline-flex items-center gap-1.5">
                         <i data-lucide="clock" class="h-4 w-4 text-[#6E767A]" stroke-width="1.8" aria-hidden="true"></i>
@@ -158,9 +153,8 @@
                 </div>
             </div>
 
-            {{-- 2. Search & Category Filter Panel --}}
             <div class="filter-panel mb-10 space-y-4 rounded-[20px] border border-[#E2E1DC] bg-[#F2F1EC] p-5 md:p-6">
-                {{-- Row 1: Search Input + 4 Quick-Search Chips --}}
+
                 <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
                     <div class="relative flex h-[48px] flex-1 items-center rounded-xl border border-[#E2E1DC] bg-white px-4 transition-colors focus-within:border-[#00703C]">
                         <label for="edu-search-input" class="sr-only">Cari topik atau layanan publik</label>
@@ -187,7 +181,6 @@
                         </button>
                     </div>
 
-                    {{-- 4 Quick-Search Chips --}}
                     <div class="flex shrink-0 flex-wrap items-center gap-2">
                         @foreach (['KTP hilang', 'buat SIM', 'biaya paspor', 'lapor pungli'] as $quickTerm)
                             <button
@@ -204,7 +197,6 @@
                     </div>
                 </div>
 
-                {{-- Row 2: Category Filter Buttons + Tersimpan on Far Right --}}
                 <div class="flex flex-col justify-between gap-2.5 pt-1 xl:flex-row xl:items-center">
                     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori edukasi">
                         @foreach ($categories as $cat)
@@ -244,7 +236,6 @@
                 </div>
             </div>
 
-            {{-- 3. 3-Card Horizontal Paginated Grid (With Rich Editorial Illustrations) --}}
             <div x-show="visibleCount > 0" class="grid grid-cols-1 gap-6 sm:gap-7 md:grid-cols-3">
                 @foreach ($modules as $mod)
                     @php
@@ -258,7 +249,7 @@
                         class="module-card group flex cursor-pointer flex-col justify-between !overflow-hidden !p-0"
                     >
                         <div>
-                            {{-- Top Visual Illustration Banner --}}
+
                             <div class="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E2E1DC]/70 {{ $isContain ? 'bg-gradient-to-br from-[#ECF6F0] via-[#F5FAF7] to-[#E4F0E9] p-4' : 'bg-[#F2F1EC]' }}">
                                 <img
                                     src="{{ asset($modImg) }}"
@@ -277,19 +268,17 @@
                             </div>
 
                             <div class="p-5 pb-0 sm:p-6 sm:pb-0">
-                                {{-- Card Title --}}
+
                                 <h3 class="mb-2 text-[1.0625rem] font-semibold leading-[1.35] tracking-[-0.015em] text-[#17191A] transition-colors group-hover:text-[#00703C] sm:text-[1.125rem]">
                                     {{ $mod['title'] }}
                                 </h3>
 
-                                {{-- Concise Description --}}
                                 <p class="line-clamp-3 text-[0.84rem] leading-relaxed text-[#4F5659] sm:text-sm">
                                     {{ $mod['summary'] }}
                                 </p>
                             </div>
                         </div>
 
-                        {{-- Card Footer --}}
                         <div class="mx-5 mt-5 flex items-center justify-between gap-3 border-t border-[#E2E1DC]/80 py-4 sm:mx-6 sm:mt-6">
                             <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#00703C]">
                                 <span>Pelajari</span>
@@ -319,7 +308,6 @@
                 @endforeach
             </div>
 
-            {{-- Empty State --}}
             <div
                 x-show="visibleCount === 0"
                 x-cloak
@@ -351,9 +339,8 @@
                 </button>
             </div>
 
-            {{-- 4. Clean Pagination & View Controls --}}
             <div x-show="visibleCount > 0" class="mt-10 space-y-6">
-                {{-- Center: Prev + Elongating Dots + Next --}}
+
                 <div x-show="!showAll && totalPages > 1" class="flex items-center justify-center gap-4">
                     <button
                         type="button"
@@ -389,7 +376,6 @@
                     </button>
                 </div>
 
-                {{-- Status & View Toggle Row --}}
                 <div class="flex flex-col justify-between gap-3 border-t border-[#E2E1DC]/80 pt-4 text-sm sm:flex-row sm:items-center">
                     <p class="tabular-nums text-[#4F5659]" aria-live="polite">
                         Menampilkan <strong class="font-semibold text-[#17191A]" x-text="rangeLabel">1–3</strong> dari <span x-text="visibleCount">{{ count($modules) }}</span> modul
@@ -409,7 +395,6 @@
         </div>
     </section>
 
-    {{-- 5. Slide-Over Reading Drawer --}}
     <div
         id="eduDrawerBackdrop"
         class="drawer-backdrop fixed inset-0 z-50 flex justify-end bg-[#142B24]/40 backdrop-blur-[2px]"
@@ -422,7 +407,7 @@
         @keydown.escape.window="if (drawerModule) closeDrawer()"
     >
         <div class="drawer-panel flex h-full w-full max-w-xl flex-col overflow-hidden border-l border-[#E2E1DC] bg-[#FAFAF7] shadow-2xl">
-            {{-- Drawer Header --}}
+
             <div class="flex shrink-0 items-center justify-between gap-4 border-b border-[#E2E1DC] bg-white px-6 py-4">
                 <div class="flex min-w-0 items-center gap-2.5">
                     <span class="truncate text-xs font-semibold text-[#00703C]" x-text="drawerModule?.category_label || ''"></span>
@@ -443,14 +428,12 @@
                 </button>
             </div>
 
-            {{-- Drawer Body --}}
             <div class="flex-1 space-y-6 overflow-y-auto px-6 py-7 sm:px-8" x-show="drawerModule">
                 <div>
                     <h3 id="eduDrawerTitle" class="mb-2.5 text-xl font-semibold leading-snug tracking-[-0.02em] text-[#17191A] sm:text-[1.375rem]" x-text="drawerModule?.title || ''"></h3>
                     <p class="text-[0.9375rem] leading-relaxed text-[#4F5659]" x-text="drawerModule?.summary || ''"></p>
                 </div>
 
-                {{-- Poin Kunci & Persiapan Berkas --}}
                 <div class="rounded-2xl border border-[#E2E1DC] bg-white p-5" x-show="(drawerModule?.checklist || []).length > 0">
                     <div class="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00703C]">
                         <i data-lucide="list-checks" class="h-4 w-4" aria-hidden="true"></i>
@@ -466,7 +449,6 @@
                     </ul>
                 </div>
 
-                {{-- Catatan Biaya & Keamanan --}}
                 <div class="rounded-2xl border border-[#C3EBDA] bg-[#E6F4EC]/70 p-5" x-show="(drawerModule?.security_tips || []).length > 0 || drawerModule?.governance_note">
                     <div class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#00703C]">
                         <i data-lucide="receipt" class="h-4 w-4" aria-hidden="true"></i>
@@ -475,7 +457,6 @@
                     <p class="text-sm leading-relaxed text-[#17191A]" x-text="(drawerModule?.security_tips || [])[0] || drawerModule?.governance_note || ''"></p>
                 </div>
 
-                {{-- Langkah Praktis di Loket --}}
                 <div class="rounded-2xl border border-[#E2E1DC] bg-white p-5" x-show="(drawerModule?.steps || []).length > 0">
                     <div class="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#4F5659]">
                         <i data-lucide="route" class="h-4 w-4 text-[#00703C]" aria-hidden="true"></i>
@@ -492,7 +473,6 @@
                 </div>
             </div>
 
-            {{-- Drawer Footer --}}
             <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#E2E1DC] bg-white px-6 py-4" x-show="drawerModule">
                 <button
                     type="button"
@@ -531,13 +511,10 @@
         </div>
     </div>
 
-    {{-- C. Featured Learning Path --}}
     @include('pages.edukasi.partials.learning-path')
 
-    {{-- E. Civic Quest Interactive Simulator --}}
     @include('pages.edukasi.partials.simulator')
 
-    {{-- F. Readiness Checklist & Curated FAQ --}}
     @include('pages.edukasi.partials.checklist-faq')
 </div>
 @endsection

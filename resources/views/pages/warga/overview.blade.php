@@ -49,7 +49,6 @@
         ];
     @endphp
 
-    {{-- Floating Dismissible Toast for Auth Success (Zero Layout Shift) --}}
     @if (session('auth_success'))
         <div
             x-data="{ show: true }"
@@ -79,9 +78,6 @@
         </div>
     @endif
 
-    {{-- =====================================================================
-         MOBILE ANDROID-APP EXPERIENCE (< lg / < 1024px)
-    ===================================================================== --}}
     <div
         x-data="{
             slide: 0,
@@ -156,7 +152,7 @@
         }"
         class="mx-auto w-full max-w-2xl space-y-4 px-4 pt-3 pb-28 sm:px-6 lg:hidden"
     >
-        {{-- Mode Lansia Active Banner (Mobile) --}}
+
         <div
             x-show="modeLansia || fontScale !== 100"
             x-cloak
@@ -170,7 +166,6 @@
             </button>
         </div>
 
-        {{-- 1. Native App Search Bar --}}
         <form data-tour-step="search" action="{{ route('portal.warga.diagnose') }}" method="GET">
             <div class="flex items-center gap-2 rounded-2xl border border-black/[0.08] bg-white p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
                 <input
@@ -189,7 +184,6 @@
             </div>
         </form>
 
-        {{-- 2. 5 Vibrant 3D Bento Squircle Shortcuts (SIM, Paspor, KTP, SKCK, NIB UMKM) --}}
         <section data-tour-step="tools" aria-label="Layanan Populer">
             <div class="grid grid-cols-5 gap-1.5">
                 @foreach ($mobileServices as $ms)
@@ -201,7 +195,6 @@
             </div>
         </section>
 
-        {{-- 3. Swipeable Interactive Green App Banner Carousel (Fixed-Pixel Visuals so Font Scaling Never Distorts Images) --}}
         <section data-tour-step="banner" aria-label="Sorotan Layanan">
             <div
                 @touchstart.passive="onTouchStart($event)"
@@ -230,7 +223,6 @@
                                     </div>
                                 </div>
 
-                                {{-- Fixed Pixel Visual Stage (Immune to Mode Lansia Font Scaling) --}}
                                 <div class="relative col-span-5 flex h-[142px] items-end justify-center self-end">
                                     <template x-if="s.isCutout">
                                         <div class="relative flex h-[142px] w-full items-end justify-center">
@@ -262,7 +254,6 @@
                 </div>
             </div>
 
-            {{-- Interactive Carousel Controls (Dots + Prev/Next) --}}
             <div class="mt-2.5 flex items-center justify-center gap-2">
                 <button
                     type="button"
@@ -294,7 +285,6 @@
             </div>
         </section>
 
-        {{-- 4. Instansi Terpantau / Terdekat (Foto Asli + Adaptif Kota/GPS Akun) --}}
         @if ($featuredOffice)
             <section
                 data-tour-step="map"
@@ -321,7 +311,6 @@
                     </a>
                 </div>
 
-                {{-- Office Card with Real Photo --}}
                 <a
                     :href="office.maps_url || '{{ route('portal.warga.maps') }}'"
                     class="group flex items-center gap-3.5 rounded-2xl border border-black/[0.06] bg-white p-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out hover:border-[#007E44]/25 hover:shadow-[0_6px_18px_rgba(15,76,58,0.08)] active:scale-[0.985] sm:p-3.5"
@@ -363,7 +352,6 @@
                     <i data-lucide="chevron-right" class="h-4 w-4 shrink-0 text-[#9CA3AF] transition-transform duration-200 group-hover:translate-x-0.5"></i>
                 </a>
 
-                {{-- Route Action Strip --}}
                 <a
                     :href="office.maps_url || '{{ route('portal.warga.maps') }}'"
                     class="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-3.5 py-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all duration-200 ease-out hover:border-[#007E44]/25 active:scale-[0.985]"
@@ -386,7 +374,6 @@
             </section>
         @endif
 
-        {{-- 5. Quick Actions Grid (Buat Laporan & Tiket + Titip Urus Lansia) --}}
         <section data-tour-step="report" aria-label="Aksi Cepat Warga" class="grid grid-cols-2 gap-2.5">
             <a
                 href="{{ route('portal.warga.create') }}"
@@ -416,11 +403,8 @@
         </section>
     </div>
 
-    {{-- =====================================================================
-         DESKTOP PORTAL OVERVIEW (>= lg / >= 1024px)
-    ===================================================================== --}}
     <div class="mx-auto hidden w-full max-w-[1280px] space-y-6 px-4 py-6 sm:px-6 lg:block lg:px-8">
-        {{-- Mode Lansia Active Banner --}}
+
         <div
             x-show="modeLansia"
             x-cloak
@@ -441,10 +425,9 @@
             </button>
         </div>
 
-        {{-- BAND 1: HERO BANNER (DEEP FOREST GREEN + SAGE ARCH OFFICER) --}}
         <section class="warga-hero-banner-bg relative overflow-hidden rounded-2xl text-white shadow-[0_10px_30px_-10px_rgba(15,76,58,0.28)]">
             <div class="grid grid-cols-1 items-center gap-6 px-6 pt-7 pb-0 sm:px-8 lg:min-h-[238px] lg:grid-cols-12 lg:py-0">
-                {{-- Left Content --}}
+
                 <div class="z-10 lg:col-span-6 lg:py-8">
                     <h2 class="text-2xl font-bold leading-tight tracking-[-0.02em] text-white sm:text-[32px]">
                         Halo, {{ $userName }}.
@@ -482,9 +465,8 @@
                     </div>
                 </div>
 
-                {{-- Right Content: Radar Pungli Badge + Light-Sage Arch Officer --}}
                 <div class="relative flex flex-col items-center justify-end gap-4 self-end sm:flex-row sm:items-end lg:col-span-6 lg:gap-5">
-                    {{-- Dark Glass Badge: RADAR PUNGLI KOTA --}}
+
                     <div class="z-10 min-w-[205px] rounded-2xl border border-white/15 bg-[#07261C]/75 px-4 py-3.5 backdrop-blur-md sm:mb-6">
                         <p class="text-[10.5px] font-semibold uppercase tracking-wider text-white/65">
                             Radar Pungli Kota
@@ -500,7 +482,6 @@
                         </p>
                     </div>
 
-                    {{-- Warm Light-Sage Arch Backdrop + Compressed WebP Citizen --}}
                     <div class="relative flex h-[248px] w-[224px] shrink-0 items-end justify-center sm:w-[248px]">
                         <div
                             aria-hidden="true"
@@ -519,7 +500,6 @@
             </div>
         </section>
 
-        {{-- BAND 1B: 7 QUICK SHORTCUTS (Mobile/Tablet or when Desktop Sidebar is Collapsed) --}}
         <section
             aria-label="Layanan Cepat Warga"
             data-ai-guide="portal-services-grid"
@@ -544,7 +524,6 @@
             </div>
         </section>
 
-        {{-- BAND 2: 4-COLUMN METRIC STRIP (NO DUPLICATE 86% METRIC) --}}
         <section aria-label="Ringkasan Metrik Layanan" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             @if ($totalMyTickets > 0)
                 <a href="{{ route('portal.warga.tickets') }}" class="lansia-card rounded-2xl border border-[#E6EAE7] bg-white p-4 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] transition-colors hover:border-[#18755A]/40">
@@ -609,9 +588,8 @@
             </a>
         </section>
 
-        {{-- BAND 3: MAIN 2-COLUMN CONTENT GRID (60% LEFT / 40% RIGHT) --}}
         <section class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-            {{-- LEFT CARD (7 COLS ~60%): Riwayat & Pelacakan Tiket (Clean Empty State Only) --}}
+
             <div class="lansia-card flex flex-col rounded-2xl border border-[#E6EAE7] bg-white p-5 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)] sm:p-6 lg:col-span-7">
                 <div class="mb-4 flex items-start justify-between gap-3">
                     <div>
@@ -670,7 +648,7 @@
                         @endforeach
                     </ul>
                 @else
-                    {{-- Clean, Spacious Empty State (Titip Urus Lansia moved OUT!) --}}
+
                     <div class="flex min-h-[250px] flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-[#D3DBD6] bg-[#F6F7F5]/55 px-6 py-10 text-center">
                         <div class="mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8F3EE] text-[#0F4C3A]">
                             <i data-lucide="shield-check" class="h-5 w-5"></i>
@@ -692,7 +670,6 @@
                 @endif
             </div>
 
-            {{-- RIGHT CARD (5 COLS ~40%): Dompet Ajaib 3D --}}
             <div
                 x-data="{
                     activeCard: 'ktp',
@@ -741,7 +718,6 @@
                         </a>
                     </div>
 
-                    {{-- Interactive Dark Green Wallet Card --}}
                     <div class="warga-wallet-card-bg rounded-2xl p-4 text-white shadow-sm sm:p-5">
                         <div class="flex items-center justify-between text-[10.5px] font-semibold uppercase tracking-wider text-white/75">
                             <span>Dompet Warga</span>
@@ -787,7 +763,6 @@
                         </div>
                     </div>
 
-                    {{-- Dynamic Requirement Box Underneath --}}
                     <div class="mt-4 rounded-xl border border-[#E6EAE7] bg-[#F6F7F5] p-4">
                         <div class="flex items-start justify-between gap-2">
                             <h4 class="text-sm font-bold text-[#161B18]" x-text="cards[activeCard].title"></h4>
@@ -806,9 +781,8 @@
             </div>
         </section>
 
-        {{-- BAND 4: BOTTOM 3-COLUMN FEATURE ROW (EQUAL-HEIGHT CARDS) --}}
         <section aria-label="Fitur Tambahan & Edukasi" class="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {{-- Card 1: Titip Urus Lansia (Dedicated Standalone Card!) --}}
+
             <div class="lansia-card flex flex-col justify-between rounded-2xl border border-[#E6EAE7] bg-white p-5 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)]">
                 <div>
                     <div class="flex items-start justify-between gap-3">
@@ -837,7 +811,6 @@
                 </a>
             </div>
 
-            {{-- Card 2: Radar Pungli · Sebaran Zona --}}
             <div
                 x-data="{
                     hoveredZone: null,
@@ -932,7 +905,6 @@
                 </div>
             </div>
 
-            {{-- Card 3: Pusat Edukasi · Hak Tarif Resmi --}}
             <div class="lansia-card flex flex-col justify-between rounded-2xl border border-[#E6EAE7] bg-white p-5 shadow-[0_1px_2px_rgba(15,76,58,0.04),0_4px_14px_rgba(15,76,58,0.03)]">
                 <div>
                     <h3 class="lansia-scale-title text-[15.5px] font-bold text-[#161B18]">
@@ -989,7 +961,6 @@
                         this.offices = [];
                     }
 
-                    // 1. Instant match from cached GPS coords or saved city
                     try {
                         localStorage.removeItem('sakpintu_manual_city');
                         const savedCoords = JSON.parse(localStorage.getItem('sakpintu_user_coords') || 'null');
@@ -1001,7 +972,6 @@
                         }
                     } catch (_) {}
 
-                    // 2. Always auto-detect fresh location automatically
                     this.detectGps(true);
                 },
 
@@ -1022,7 +992,7 @@
                     for (const item of this.offices) {
                         if (!item.lat || !item.lng) continue;
                         const d = this.haversineKm(lat, lng, item.lat, item.lng);
-                        // Slight preference for active offices
+
                         const score = item.is_active === false ? d + 50 : d;
                         if (score < bestDist) {
                             bestDist = score;

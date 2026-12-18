@@ -42,7 +42,6 @@
     >
         <div class="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
 
-            <!-- TOP BAR: Editorial Title, City Selector & 2D/3D Toggle -->
             <div class="flex flex-col gap-4 pb-5 lg:flex-row lg:items-end lg:justify-between">
                 <div class="min-w-0">
                     <h1 class="text-[1.65rem] leading-[1.12] font-bold tracking-[-0.025em] text-[#064E3B] sm:text-[2.15rem]">
@@ -53,7 +52,6 @@
                     </p>
                 </div>
 
-                <!-- Controls: Segmented 3D/2D Mode Switcher + City -->
                 <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
                     <div
                         data-ai-guide="dompet-mode-toggle"
@@ -126,9 +124,8 @@
                 </div>
             </div>
 
-            <!-- HORIZONTAL CONTROL BAR: Isi Dompet + Pilih Semua Hilang -->
             <div class="flex flex-col gap-3 rounded-2xl border border-[#12171A]/[0.07] bg-white px-4 py-3 shadow-[0_6px_20px_-14px_rgba(15,23,42,0.12)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                <!-- Left: Isi dompet 4 interactive pill toggles (2-col grid on mobile, inline flex on sm+) -->
+
                 <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
                     <span class="whitespace-nowrap text-[0.8125rem] font-medium text-[#4F5659]">Isi dompet:</span>
                     <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
@@ -150,7 +147,6 @@
                     </div>
                 </div>
 
-                <!-- Right: 1 Quick Action Button -->
                 <div class="flex shrink-0 items-center">
                     <button
                         type="button"
@@ -163,7 +159,6 @@
                 </div>
             </div>
 
-            <!-- Flying Card Toast -->
             <div
                 x-show="flyingCardNotice"
                 x-cloak
@@ -174,19 +169,16 @@
                 <span x-text="flyingCardNotice"></span>
             </div>
 
-            <!-- ===================================================================== -->
-            <!-- FASE 1: DOMPET AJAIB 3D & URUTAN URUS DOKUMEN (2 EQUAL-HEIGHT COLS)   -->
-            <!-- ===================================================================== -->
             <div x-show="stage === 'wallet'" class="mt-5 grid grid-cols-1 gap-5 lg:mt-6 lg:grid-cols-12 lg:items-stretch lg:gap-6">
-                <!-- Left Panel: Clean 2D Document Cards / 3D Wallet Stage -->
+
                 <div class="flex lg:col-span-6">
                     <div data-ai-guide="dompet-card-stage" class="relative flex w-full flex-col overflow-hidden rounded-[24px] border border-[#12171A]/[0.07] bg-white p-2.5 shadow-[0_12px_32px_-16px_rgba(16,185,129,0.18)] sm:p-3.5">
-                        <!-- Adaptive Stage Canvas (Soft Mint in 2D, Warm Studio in 3D) -->
+
                         <div
                             class="relative flex flex-1 flex-col overflow-hidden rounded-[18px] transition-colors duration-300"
                             :class="simpleMode2D ? 'bg-gradient-to-br from-[#E6F7EE] via-[#F0FBF5] to-[#DCF3E7]' : 'bg-gradient-to-b from-[#E6DDD0] to-[#D7CCB9] h-[340px] sm:h-auto sm:min-h-[460px]'"
                         >
-                            <!-- 3D Mode Top-Left Status Badge -->
+
                             <div x-show="!simpleMode2D" class="pointer-events-none absolute top-4 left-4 z-10 sm:top-5 sm:left-5">
                                 <span
                                     class="inline-flex items-center rounded-full border px-3 py-1 text-[0.75rem] font-semibold shadow-xs backdrop-blur-xs"
@@ -195,11 +187,9 @@
                                 ></span>
                             </div>
 
-                            <!-- 3D Three.js Canvas -->
                             <div x-show="!simpleMode2D" class="relative h-[340px] w-full sm:h-full sm:min-h-[460px]">
                                 <div x-ref="walletCanvas" class="h-[340px] w-full sm:h-full sm:min-h-[460px]"></div>
 
-                                <!-- Floating Interactive Card Status Badges -->
                                 <template x-for="c in cardCatalog" :key="c.key">
                                     <button
                                         type="button"
@@ -214,7 +204,6 @@
                                     ></button>
                                 </template>
 
-                                <!-- Bottom-Right Rotate 360° Button (3D Mode Only) -->
                                 <div class="absolute right-3.5 bottom-3.5 z-10 sm:right-4 sm:bottom-4">
                                     <button
                                         type="button"
@@ -230,10 +219,9 @@
                                 </div>
                             </div>
 
-                            <!-- 2D Clean Interactive Visual Cards Stage -->
                             <div x-show="simpleMode2D" x-cloak class="flex flex-1 flex-col justify-between p-3.5 sm:p-5">
                                 <div>
-                                    <!-- Top Inline Header -->
+
                                     <div class="flex flex-wrap items-center gap-2">
                                         <span
                                             class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[0.72rem] font-semibold shadow-2xs sm:px-3 sm:py-1 sm:text-[0.75rem]"
@@ -245,7 +233,6 @@
                                         </p>
                                     </div>
 
-                                    <!-- 2x2 Visual Document Cards Grid -->
                                     <div class="mt-3.5 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3.5">
                                         <template x-for="c in cardCatalog" :key="c.key">
                                             <button
@@ -256,9 +243,9 @@
                                                     ? 'border-[#34D399] ring-2 ring-[#10B981]/20 shadow-[0_10px_24px_-10px_rgba(16,185,129,0.38)]'
                                                     : 'border-white/90 shadow-[0_4px_14px_-6px_rgba(15,23,42,0.08)] hover:border-[#34D399]/60'"
                                             >
-                                                <!-- Realistic Indonesian Document Card Vector Illustration -->
+
                                                 <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-black/[0.06] bg-white">
-                                                    <!-- KTP-el Vector Card -->
+
                                                     <template x-if="c.key === 'ktp'">
                                                         <svg viewBox="0 0 240 150" class="h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                                             <defs>
@@ -269,20 +256,20 @@
                                                                 </linearGradient>
                                                             </defs>
                                                             <rect width="240" height="150" fill="url(#ktpBg)"/>
-                                                            <!-- Subtle Guilloche Arcs -->
+
                                                             <circle cx="120" cy="145" r="76" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/>
                                                             <circle cx="120" cy="145" r="56" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.3"/>
                                                             <circle cx="196" cy="126" r="46" fill="#FFFFFF" opacity="0.22"/>
-                                                            <!-- Official Header Typography -->
+
                                                             <text x="120" y="17" text-anchor="middle" fill="#0B3D6B" font-size="7.5" font-weight="800" font-family="system-ui, sans-serif" letter-spacing="0.4">REPUBLIK INDONESIA</text>
                                                             <text x="120" y="26" text-anchor="middle" fill="#0F4C81" font-size="6.2" font-weight="700" font-family="system-ui, sans-serif" letter-spacing="0.3">KARTU TANDA PENDUDUK</text>
-                                                            <!-- Gold Emblem & Chip -->
+
                                                             <circle cx="24" cy="20" r="8" fill="#EAB308" opacity="0.9"/>
                                                             <circle cx="24" cy="20" r="4.5" fill="#FEF08A"/>
                                                             <rect x="16" y="42" width="24" height="18" rx="3.5" fill="#F4C95D" stroke="#CA8A04" stroke-width="0.9"/>
                                                             <line x1="16" y1="51" x2="40" y2="51" stroke="#CA8A04" stroke-width="0.8"/>
                                                             <line x1="28" y1="42" x2="28" y2="60" stroke="#CA8A04" stroke-width="0.8"/>
-                                                            <!-- NIK & Identity Field Rows -->
+
                                                             <text x="48" y="48" fill="#0F2942" font-size="6" font-weight="700" font-family="monospace">NIK : 3374 0821 0495 0002</text>
                                                             <rect x="48" y="54" width="84" height="4.5" rx="2" fill="#0F2942" opacity="0.58"/>
                                                             <rect x="16" y="70" width="28" height="3.5" rx="1.5" fill="#0F2942" opacity="0.35"/>
@@ -294,35 +281,34 @@
                                                             <rect x="16" y="103" width="22" height="3.5" rx="1.5" fill="#0F2942" opacity="0.3"/>
                                                             <rect x="50" y="103" width="68" height="4" rx="2" fill="#0F2942" opacity="0.34"/>
                                                             <rect x="16" y="116" width="54" height="3.5" rx="1.5" fill="#0F2942" opacity="0.28"/>
-                                                            <!-- Portrait Box -->
+
                                                             <rect x="172" y="38" width="52" height="66" rx="5" fill="#DBEAFE" stroke="#60A5FA" stroke-width="1.2"/>
                                                             <circle cx="198" cy="61" r="11.5" fill="#475569"/>
                                                             <path d="M180 102 C183 84, 213 84, 216 102 Z" fill="#334155"/>
-                                                            <!-- Signature -->
+
                                                             <path d="M178 122 Q188 113 196 121 T216 119" fill="none" stroke="#0F2942" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
                                                         </svg>
                                                     </template>
 
-                                                    <!-- SIM C Vector Card -->
                                                     <template x-if="c.key === 'sim'">
                                                         <svg viewBox="0 0 240 150" class="h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                                             <rect width="240" height="150" fill="#F8FAFC"/>
-                                                            <!-- Crimson Header Band -->
+
                                                             <rect width="240" height="32" fill="#DC2626"/>
                                                             <rect y="32" width="240" height="2" fill="#991B1B" opacity="0.35"/>
                                                             <text x="120" y="14" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="800" font-family="system-ui, sans-serif" letter-spacing="0.5">REPUBLIK INDONESIA</text>
                                                             <text x="120" y="25" text-anchor="middle" fill="#FEE2E2" font-size="6.4" font-weight="700" font-family="system-ui, sans-serif" letter-spacing="0.4">SURAT IZIN MENGEMUDI</text>
-                                                            <!-- Badge C -->
+
                                                             <rect x="196" y="40" width="28" height="24" rx="6" fill="#0F172A"/>
                                                             <text x="210" y="57" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" font-family="system-ui, sans-serif">C</text>
-                                                            <!-- Portrait Box -->
+
                                                             <rect x="16" y="42" width="52" height="66" rx="5" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.2"/>
                                                             <circle cx="42" cy="65" r="11" fill="#475569"/>
                                                             <path d="M24 105 C27 87, 57 87, 60 105 Z" fill="#1E293B"/>
-                                                            <!-- Official Circular Watermark -->
+
                                                             <circle cx="192" cy="108" r="24" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2" opacity="0.45"/>
                                                             <circle cx="192" cy="108" r="17" fill="none" stroke="#94A3B8" stroke-width="0.8" opacity="0.35"/>
-                                                            <!-- Detail Rows -->
+
                                                             <rect x="78" y="44" width="96" height="6.5" rx="3" fill="#0F172A" opacity="0.78"/>
                                                             <rect x="78" y="57" width="84" height="4.5" rx="2" fill="#475569" opacity="0.48"/>
                                                             <rect x="78" y="69" width="106" height="4.5" rx="2" fill="#475569" opacity="0.4"/>
@@ -333,7 +319,6 @@
                                                         </svg>
                                                     </template>
 
-                                                    <!-- STNK Vector Card -->
                                                     <template x-if="c.key === 'stnk'">
                                                         <svg viewBox="0 0 240 150" class="h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                                             <defs>
@@ -346,13 +331,13 @@
                                                             <rect width="240" height="150" fill="url(#stnkBg)"/>
                                                             <rect x="9" y="9" width="222" height="132" rx="7" fill="none" stroke="#B7A96D" stroke-width="1.1" stroke-dasharray="3 2"/>
                                                             <circle cx="120" cy="82" r="34" fill="#CA8A04" opacity="0.1"/>
-                                                            <!-- Emblem + Header -->
+
                                                             <circle cx="28" cy="26" r="7.5" fill="#CA8A04" opacity="0.8"/>
                                                             <circle cx="28" cy="26" r="4" fill="#FEF9C3"/>
                                                             <text x="128" y="24" text-anchor="middle" fill="#4A3F16" font-size="6.4" font-weight="800" font-family="system-ui, sans-serif" letter-spacing="0.25">SURAT TANDA NOMOR KENDARAAN</text>
                                                             <text x="128" y="34" text-anchor="middle" fill="#6E5F24" font-size="5.6" font-weight="700" font-family="system-ui, sans-serif">KEPOLISIAN NEGARA REPUBLIK INDONESIA</text>
                                                             <line x1="20" y1="42" x2="220" y2="42" stroke="#C5B378" stroke-width="0.9"/>
-                                                            <!-- Structured Data Columns -->
+
                                                             <rect x="20" y="51" width="84" height="4.5" rx="2" fill="#4A3F16" opacity="0.52"/>
                                                             <rect x="20" y="63" width="72" height="4" rx="2" fill="#5C4B1C" opacity="0.38"/>
                                                             <rect x="20" y="74" width="88" height="4" rx="2" fill="#5C4B1C" opacity="0.35"/>
@@ -361,7 +346,7 @@
                                                             <rect x="130" y="51" width="84" height="4.5" rx="2" fill="#4A3F16" opacity="0.52"/>
                                                             <rect x="130" y="63" width="68" height="4" rx="2" fill="#5C4B1C" opacity="0.38"/>
                                                             <rect x="130" y="74" width="78" height="4" rx="2" fill="#5C4B1C" opacity="0.35"/>
-                                                            <!-- Barcode / Validation Stamp Box -->
+
                                                             <rect x="130" y="96" width="84" height="28" rx="4" fill="#FFFFFF" opacity="0.82" stroke="#C5B378" stroke-width="1"/>
                                                             <rect x="138" y="103" width="38" height="4" rx="1.5" fill="#4A3F16" opacity="0.5"/>
                                                             <rect x="138" y="111" width="64" height="5" rx="1.5" fill="#6E5F24" opacity="0.3"/>
@@ -369,7 +354,6 @@
                                                         </svg>
                                                     </template>
 
-                                                    <!-- ATM / JKN Vector Card -->
                                                     <template x-if="c.key === 'atm'">
                                                         <svg viewBox="0 0 240 150" class="h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                                             <defs>
@@ -380,20 +364,20 @@
                                                                 </linearGradient>
                                                             </defs>
                                                             <rect width="240" height="150" fill="url(#atmBg)"/>
-                                                            <!-- White Top Strip -->
+
                                                             <rect width="240" height="32" fill="#FFFFFF" opacity="0.96"/>
                                                             <circle cx="24" cy="16" r="8" fill="#10B981"/>
                                                             <path d="M21 16h6M24 13v6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
                                                             <text x="38" y="15" fill="#065F46" font-size="7.2" font-weight="800" font-family="system-ui, sans-serif">Kartu Indonesia Sehat</text>
                                                             <text x="38" y="24" fill="#0F766E" font-size="5.4" font-weight="600" font-family="system-ui, sans-serif">JKN-KIS &amp; Layanan Perbankan</text>
-                                                            <!-- Subtle Archipelago Silhouette & Glow -->
+
                                                             <circle cx="196" cy="112" r="52" fill="#6EE7B7" opacity="0.16"/>
                                                             <path d="M46 92 Q64 76 84 88 T128 84 T172 90 T212 82 L212 104 Q170 112 128 104 T46 106 Z" fill="#FFFFFF" opacity="0.14"/>
-                                                            <!-- EMV Gold Chip -->
+
                                                             <rect x="20" y="48" width="30" height="22" rx="4.5" fill="#FCD34D" stroke="#D97706" stroke-width="1"/>
                                                             <line x1="20" y1="59" x2="50" y2="59" stroke="#D97706" stroke-width="0.9"/>
                                                             <line x1="35" y1="48" x2="35" y2="70" stroke="#D97706" stroke-width="0.9"/>
-                                                            <!-- Card Number Bars -->
+
                                                             <rect x="20" y="92" width="36" height="5.5" rx="2.75" fill="#ECFDF5" opacity="0.88"/>
                                                             <rect x="64" y="92" width="36" height="5.5" rx="2.75" fill="#ECFDF5" opacity="0.88"/>
                                                             <rect x="108" y="92" width="36" height="5.5" rx="2.75" fill="#ECFDF5" opacity="0.88"/>
@@ -404,7 +388,6 @@
                                                     </template>
                                                 </div>
 
-                                                <!-- Card Meta + Hilang/Ada Pill (No text truncation) -->
                                                 <div class="mt-2.5 flex flex-col gap-1">
                                                     <div class="flex items-center justify-between gap-1.5">
                                                         <p class="truncate text-[0.875rem] font-bold text-[#12171A] sm:text-[0.95rem]" x-text="c.label"></p>
@@ -423,7 +406,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Bottom-Right Rotate 360° Button (In-flow in 2D mode so it NEVER overlaps Card 4 on mobile!) -->
                                 <div class="mt-3.5 flex justify-end">
                                     <button
                                         type="button"
@@ -442,11 +424,10 @@
                     </div>
                 </div>
 
-                <!-- Right Panel: Urutan Urus Dokumen -->
                 <div class="flex lg:col-span-6">
                     <div class="flex w-full flex-col justify-between rounded-[24px] border border-[#12171A]/[0.07] bg-white p-5 shadow-[0_12px_32px_-16px_rgba(15,23,42,0.08)] sm:p-6">
                         <div>
-                            <!-- Header -->
+
                             <div class="flex flex-wrap items-center gap-2.5">
                                 <h2 class="text-[1.1875rem] font-bold tracking-[-0.015em] text-[#12171A]">Urutan Urus Dokumen</h2>
                                 <span
@@ -458,17 +439,15 @@
                                 Ikuti urutan ini agar tidak ditolak di loket.
                             </p>
 
-                            <!-- Empty State -->
                             <div x-show="!plan.steps || plan.steps.length === 0" x-cloak class="mt-6 rounded-2xl border border-dashed border-[#12171A]/15 bg-[#F8FAF9] p-6 text-center">
                                 <p class="text-[0.9375rem] font-semibold text-[#12171A]">Dompet Anda penuh</p>
                                 <p class="mt-1 text-[0.8125rem] text-[#4F5659]">Ketuk minimal 1 kartu yang hilang atau rusak untuk menyusun rute otomatis.</p>
                             </div>
 
-                            <!-- Vertical Emerald Timeline -->
                             <div x-show="plan.steps && plan.steps.length > 0" class="relative mt-5 space-y-4">
                                 <template x-for="(step, idx) in plan.steps" :key="step.id">
                                     <div class="relative flex items-start gap-3.5">
-                                        <!-- Solid emerald vertical connector -->
+
                                         <span
                                             x-show="idx < plan.steps.length - 1"
                                             class="absolute top-7 left-[13px] h-[calc(100%-4px)] w-[2px] rounded-full bg-[#6EE7B7]/85"
@@ -501,7 +480,7 @@
                         </div>
 
                         <div class="mt-6 space-y-3 border-t border-[#12171A]/[0.07] pt-5">
-                            <!-- Summary Totals (2 Side-by-Side Boxes with Subtle Icons) -->
+
                             <div x-show="plan.steps && plan.steps.length > 0" class="grid grid-cols-2 gap-3">
                                 <div class="rounded-2xl border border-[#12171A]/[0.07] bg-[#F8FAF9] px-3.5 py-3 sm:px-4">
                                     <div class="flex items-center justify-between gap-2">
@@ -526,7 +505,6 @@
                                 </div>
                             </div>
 
-                            <!-- 2 Side-by-Side Action Buttons -->
                             <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                                 <button
                                     type="button"
@@ -555,24 +533,19 @@
                 </div>
             </div>
 
-            <!-- ===================================================================== -->
-            <!-- FASE 2: PETA KOTA 3D (MapLibre + OpenFreeMap + Slider Waktu + Fly)    -->
-            <!-- ===================================================================== -->
             <div x-show="stage === 'map'" x-cloak class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-                <!-- Left: 3D MapLibre Canvas + Putar Masa Depan Overlay + Slider Waktu -->
+
                 <div class="lg:col-span-8">
                     <div class="relative overflow-hidden rounded-2xl border border-[#17191A]/[0.08] bg-white shadow-[0_8px_24px_-12px_rgba(23,25,26,0.06)]">
-                        <!-- MapLibre 3D Container -->
+
                         <div x-show="!simpleMode2D" class="relative h-[440px] w-full sm:h-[520px]">
                             <div x-ref="map3dCanvas" class="h-full w-full"></div>
 
-                            <!-- Subtle Time-of-Day Sky Mood Tint -->
                             <div
                                 class="pointer-events-none absolute inset-0 bg-gradient-to-b transition-all duration-500"
                                 :class="skyMoodClass()"
                             ></div>
 
-                            <!-- Putar Masa Depan Live Caption Overlay -->
                             <div
                                 x-show="futureCaption"
                                 x-cloak
@@ -603,7 +576,6 @@
                             </div>
                         </div>
 
-                        <!-- 2D Fallback List View (Simple Mode) -->
                         <div x-show="simpleMode2D" x-cloak class="p-6">
                             <div class="flex items-center justify-between gap-3">
                                 <p class="text-[0.9375rem] font-semibold text-[#17191A]">Peta sederhana 2D - alur misi (<span x-text="city"></span>)</p>
@@ -616,7 +588,6 @@
                             </div>
                         </div>
 
-                        <!-- SLIDER WAKTU BAR (07:00 – 17:00 WIB) -->
                         <div class="border-t border-[#17191A]/[0.08] bg-white px-5 py-4 sm:px-6">
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <div class="flex items-center gap-2">
@@ -656,7 +627,6 @@
                     </div>
                 </div>
 
-                <!-- Right: Misi Berantai + Radar Gagal Datang + Launch One-Thumb -->
                 <div class="flex flex-col justify-between gap-5 lg:col-span-4">
                     <div class="rounded-2xl border border-[#17191A]/[0.08] bg-white p-6">
                         <div class="flex items-center justify-between gap-2">
@@ -706,11 +676,8 @@
                 </div>
             </div>
 
-            <!-- ===================================================================== -->
-            <!-- FASE 3: MODE SATU JEMPOL (Sudah / Ditolak → Replan Hidup / Bantu Saya)-->
-            <!-- ===================================================================== -->
             <div x-show="stage === 'one_thumb'" x-cloak class="mx-auto mt-8 max-w-2xl space-y-5">
-                <!-- Replan Hidup Banner -->
+
                 <div
                     x-show="replanNotice"
                     x-cloak
@@ -725,7 +692,7 @@
 
                 <template x-if="activeStep()">
                     <div class="overflow-hidden rounded-2xl border border-[#17191A]/12 bg-white shadow-[0_12px_32px_-16px_rgba(23,25,26,0.08)]">
-                        <!-- Step Header -->
+
                         <div class="bg-[#17191A] px-6 py-6 text-white sm:px-8">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="rounded-md bg-[#00703C] px-2.5 py-1 text-[0.75rem] font-medium text-white" x-text="`Langkah ${activeStep().order} dari ${plan.steps.length}`"></span>
@@ -735,9 +702,8 @@
                             <p class="mt-1.5 text-[0.9375rem] text-white/75" x-text="activeStep().office.name"></p>
                         </div>
 
-                        <!-- Step Body -->
                         <div class="space-y-6 p-6 sm:p-8">
-                            <!-- Key Info Row -->
+
                             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div class="rounded-xl bg-[#EAF4EE] p-4">
                                     <p class="text-[0.75rem] font-medium text-[#005A30]">Tarif resmi negara</p>
@@ -749,7 +715,6 @@
                                 </div>
                             </div>
 
-                            <!-- Checklist Yang Wajib Dibawa -->
                             <div>
                                 <p class="text-[0.8125rem] font-medium text-[#4F5659]">Bawa ke loket ini</p>
                                 <ul class="mt-3 space-y-2.5">
@@ -762,12 +727,10 @@
                                 </ul>
                             </div>
 
-                            <!-- Radar Gagal Datang -->
                             <div class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[0.8125rem] leading-relaxed text-amber-950">
                                 <strong class="font-semibold">Radar Gagal Datang:</strong> <span x-text="activeStep().radar_warning"></span>
                             </div>
 
-                            <!-- ONE-THUMB ACTION BUTTONS -->
                             <div class="space-y-3 pt-2">
                                 <button
                                     type="button"
@@ -808,9 +771,6 @@
                 </div>
             </div>
 
-            <!-- ===================================================================== -->
-            <!-- FASE 4: DOMPET PENUH KEMBALI                                          -->
-            <!-- ===================================================================== -->
             <div x-show="stage === 'complete'" x-cloak class="mx-auto mt-10 max-w-xl rounded-2xl border border-[#00703C]/25 bg-white p-8 text-center shadow-xs sm:p-10">
                 <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF4EE] text-[#00703C]">
                     <i data-lucide="shield-check" class="h-7 w-7"></i>
@@ -843,7 +803,6 @@
 
         </div>
 
-        <!-- CHECKLIST SAKU LAYANAN MODAL (Print PDF / Kirim WA) -->
         <div
             x-show="checklistModalOpen"
             x-cloak
@@ -888,7 +847,6 @@
                     </template>
                 </div>
 
-                <!-- Ringkasan Total Tarif & Estimasi -->
                 <div class="mt-4 grid grid-cols-2 gap-3 border-t border-[#12171A]/10 pt-4">
                     <div class="rounded-xl border border-[#12171A]/10 bg-[#FBFBF8] px-3.5 py-2.5">
                         <p class="text-[0.75rem] text-[#6E767A]">Total Tarif Resmi</p>
@@ -922,7 +880,6 @@
             </div>
         </div>
 
-        <!-- BANTU SAYA MODAL (Mode Loket: Kartu Tarif Resmi + Skrip Sopan Anti-Pungli + Live Chat CS) -->
         <div
             x-show="helpModalOpen"
             x-cloak

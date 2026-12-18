@@ -35,7 +35,7 @@
     @unless ($isFullBleedMap)
         <x-system-announcement-banner />
     @endunless
-    <!-- Top Navigation Bar (Consistent across all pages including /peta) -->
+
     <header
         x-data="{ scrolled: false }"
         x-init="scrolled = window.scrollY > 12"
@@ -44,7 +44,7 @@
         class="no-print sticky top-0 z-[600] border-b {{ $isFullBleedMap ? 'hidden lg:block border-[#17191A]/[0.08] bg-[#FAFAF7]/95 backdrop-blur-md' : 'border-transparent bg-transparent' }} transition-all duration-200"
     >
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 sm:px-10 lg:h-[72px] lg:px-12">
-            <!-- Brand -->
+
             <a href="{{ route('home') }}" class="flex min-w-0 shrink-0 items-center gap-2.5 group">
                 <img
                     src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
@@ -57,7 +57,6 @@
                 <span class="text-[0.9375rem] font-semibold tracking-[0.02em] text-[#17191A]">SAKPINTU</span>
             </a>
 
-            <!-- Centered 5-Item Desktop Navigation (Clean IA: Beranda · Dompet Ajaib · Peta · Layanan ▾ · Edukasi) -->
             <nav aria-label="Navigasi utama" class="hidden items-center gap-1 lg:flex">
                 @php
                     $isHome = request()->routeIs('home');
@@ -99,7 +98,6 @@
                     @endif
                 </a>
 
-                <!-- Clean Dropdown: Layanan (Diagnosa, Cek Berkas, Surat A4, Radar Pungli) -->
                 <div
                     x-data="{ toolsOpen: false }"
                     @keydown.escape.window="toolsOpen = false"
@@ -157,10 +155,9 @@
                 </a>
             </nav>
 
-            <!-- Right Auth / Portal Actions -->
             <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 @auth
-                    <!-- Sleek Profile Avatar Dropdown (No exposed Logout or competing lime CTA!) -->
+
                     <div x-data="{ profileOpen: false }" class="relative">
                         <button
                             type="button"
@@ -225,7 +222,6 @@
         </div>
     </header>
 
-    <!-- Main Workspace -->
     <main class="flex-1 {{ $isFullBleedMap ? 'pb-0' : 'pb-24 lg:pb-0' }}">
         @yield('content')
     </main>
@@ -235,7 +231,6 @@
         <x-mobile-bottom-dock context="app" />
     @endunless
 
-    <!-- Mobile "Lainnya" Bottom Sheet (Swipe down, wheel-overscroll, click handle/×/backdrop to close) -->
     <div
         x-show="moreSheetOpen"
         x-cloak
@@ -346,7 +341,6 @@
         </div>
     </div>
 
-    <!-- Unified Floating Saka AI & Live CS Widget (Bottom-Right across all citizen routes) -->
     @if (! request()->routeIs('admin.*'))
         @include('components.live-chat-widget')
     @endif

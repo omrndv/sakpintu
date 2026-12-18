@@ -69,9 +69,9 @@
         @endif
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-            <!-- Left (7 cols): Upload FIRST on mobile (iLovePDF style), Preset right below -->
+
             <div class="flex flex-col gap-6 lg:col-span-7">
-                <!-- Portal Preset Selector (2nd on mobile, 1st on desktop) -->
+
                 <div data-ai-guide="inspector-presets" class="order-2 rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:order-1">
                     <p class="text-[0.8125rem] font-medium text-[#4F5659]">Target standar portal</p>
                     <div class="mt-3.5 grid grid-cols-3 gap-3">
@@ -89,7 +89,6 @@
                     </div>
                 </div>
 
-                <!-- Upload / Preview Box (1st on mobile - instant iLovePDF feel!) -->
                 <div class="order-1 rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:order-2 sm:p-8">
                     <div
                         x-show="!previewUrl"
@@ -132,7 +131,6 @@
                         </div>
                     </div>
 
-                    <!-- Preview Active -->
                     <div x-show="previewUrl" x-cloak class="space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="min-w-0">
@@ -163,7 +161,6 @@
                 </div>
             </div>
 
-            <!-- Right (5 cols): Unified Quality Panel + Auto-Compressor -->
             <aside class="space-y-6 lg:col-span-5">
                 <div class="rounded-2xl border border-[#17191A]/[0.08] bg-white p-6 sm:p-7">
                     <div class="flex items-center justify-between border-b border-[#17191A]/[0.08] pb-4">
@@ -211,7 +208,7 @@
                     </div>
 
                     <div x-show="analysis" x-cloak class="mt-4 space-y-5">
-                        <!-- Overall Score -->
+
                         <div class="flex items-baseline justify-between">
                             <div>
                                 <p class="text-[0.75rem] font-medium text-[#6B7280]">Skor Kesiapan Berkas</p>
@@ -221,7 +218,6 @@
                             </div>
                         </div>
 
-                        <!-- 3-Axis Metrics -->
                         <dl class="divide-y divide-black/[0.06] border-y border-black/[0.08] text-[0.82rem]">
                             <div class="py-3">
                                 <div class="flex items-center justify-between">
@@ -252,7 +248,6 @@
                             </div>
                         </dl>
 
-                        <!-- Actionable Recommendations -->
                         <div class="rounded-xl bg-[#F3F2F1] p-3.5">
                             <p class="text-[0.7rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Saran Perbaikan</p>
                             <ul class="mt-1.5 space-y-1.5 text-[0.8rem] text-[#111827]">
@@ -265,7 +260,6 @@
                             </ul>
                         </div>
 
-                        <!-- 1-Click Auto-Optimizer (Unified Ink/Lime Design!) -->
                         <div class="rounded-2xl border border-black/[0.08] bg-[#F3F2F1] p-4 space-y-3">
                             <div>
                                 <p class="text-[0.85rem] font-bold text-[#111827]">Optimasi Siap Unggah (Lokal)</p>
@@ -443,7 +437,7 @@
                 img.src = dataUrl;
             },
             runAnalysis(img, fileSize) {
-                // Analyze at higher resolution (up to 640px) so out-of-focus blur is not masked by downscaling
+
                 const w = Math.min(640, Math.max(360, img.width));
                 const h = Math.max(180, Math.round((img.height / img.width) * w));
                 const canvas = document.createElement('canvas');
@@ -459,7 +453,6 @@
                     gray[i] = 0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
                 }
 
-                // Focus on central 56% document core to ignore outer white borders, letterboxing, and hand edges
                 const xStart = Math.max(2, Math.floor(w * 0.22));
                 const xEnd = Math.min(w - 2, Math.floor(w * 0.78));
                 const yStart = Math.max(2, Math.floor(h * 0.24));
@@ -475,7 +468,6 @@
                 }
                 const meanLum = lumCount > 0 ? (lumSum / lumCount) : 140;
 
-                // 4x4 tile-based median Laplacian variance + crisp text-stroke edge density
                 const gridCols = 4;
                 const gridRows = 4;
                 const tileW = Math.max(8, Math.floor((xEnd - xStart) / gridCols));

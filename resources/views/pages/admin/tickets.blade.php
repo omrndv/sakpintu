@@ -257,10 +257,10 @@
         @keydown.window="handleKeydown($event)"
         class="flex min-h-0 flex-1 flex-col gap-3"
     >
-        <!-- Top Filter, Search & Sort Toolbar (Auto-hidden on mobile when inspecting ticket detail) -->
+
         <div :class="mobileDetailOpen ? 'hidden lg:block' : 'block'" class="shrink-0 space-y-2">
             <div class="flex flex-col gap-2.5 rounded-2xl border border-[#E5E7E3] bg-white p-3 shadow-2xs xl:flex-row xl:items-center xl:justify-between">
-                <!-- Filter Pills (Single-row swipe on mobile with subtle right-edge fade hint) -->
+
                 <div class="relative min-w-0">
                     <div class="scrollbar-none flex flex-nowrap items-center gap-1.5 overflow-x-auto pr-7 pb-0.5 lg:flex-wrap lg:overflow-visible lg:pr-0 lg:pb-0">
                         <button
@@ -301,7 +301,6 @@
                     <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white via-white/80 to-transparent lg:hidden"></div>
                 </div>
 
-                <!-- Search & Sort Controls -->
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <div class="relative flex min-h-[44px] items-center rounded-xl border border-[#E5E7E3] bg-[#FAFAF7] px-3 focus-within:border-[#0F4C3A] focus-within:bg-white sm:w-72 lg:min-h-[38px]">
                         <i data-lucide="search" class="mr-2 h-4 w-4 shrink-0 text-[#9CA3AF]"></i>
@@ -337,7 +336,6 @@
                 </div>
             </div>
 
-            <!-- Micro Summary Line -->
             <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.74rem] text-[#6B7280]">
                 <p class="tabular-nums">
                     Menampilkan <strong class="font-bold text-[#111827]" x-text="filteredTickets().length + ' tiket'"></strong>
@@ -353,15 +351,14 @@
             </div>
         </div>
 
-        <!-- Master-Detail Split-Pane Workspace -->
         <div class="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:gap-4 lg:grid-cols-[minmax(330px,38%)_1fr]">
-            <!-- LEFT PANE: TICKET QUEUE (MASTER) -->
+
             <section
                 aria-label="Antrean Tiket"
                 :class="mobileDetailOpen ? 'hidden lg:flex' : 'flex'"
                 class="min-h-0 flex-col overflow-hidden rounded-2xl border border-[#E5E7E3] bg-white shadow-2xs"
             >
-                <!-- Sticky Mini-Header -->
+
                 <div class="flex shrink-0 items-center justify-between gap-2 border-b border-[#E5E7E3] bg-[#FAFAF7]/80 px-4 py-2.5">
                     <p class="flex items-center gap-1.5 text-[0.72rem] font-bold tracking-wider text-[#374151] uppercase">
                         <i data-lucide="list-filter" class="h-3.5 w-3.5 text-[#0F4C3A]"></i>
@@ -373,7 +370,6 @@
                     ></span>
                 </div>
 
-                <!-- Scrollable Ticket Queue -->
                 <div class="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3">
                     <template x-for="t in filteredTickets()" :key="t.id">
                         <button
@@ -439,13 +435,12 @@
                 </div>
             </section>
 
-            <!-- RIGHT PANE: VERIFICATION WORKSPACE (DETAIL) -->
             <section
                 aria-label="Ruang Kerja Verifikasi Tiket"
                 :class="mobileDetailOpen ? 'flex' : 'hidden lg:flex'"
                 class="min-h-0 flex-col overflow-hidden rounded-2xl border border-[#E5E7E3] bg-white shadow-2xs"
             >
-                <!-- Mobile Drill-Down Back Button -->
+
                 <div class="flex shrink-0 items-center justify-between border-b border-[#E5E7E3] bg-[#FAFAF7]/90 px-3 py-2 lg:hidden">
                     <button
                         type="button"
@@ -457,7 +452,6 @@
                     <span class="font-mono-num text-[0.75rem] font-semibold text-[#6B7280]" x-text="activeTicket() ? ('#' + activeTicket().ticket_code) : ''"></span>
                 </div>
 
-                <!-- Scrollable Detail Body -->
                 <div x-ref="detailScroll" class="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
                     <template x-if="!activeTicket()">
                         <div class="flex h-full flex-col items-center justify-center p-10 text-center text-[#6B7280]">
@@ -467,7 +461,7 @@
 
                     <template x-if="activeTicket()">
                         <div class="space-y-5">
-                            <!-- Detail Header -->
+
                             <div class="space-y-2 border-b border-[#E5E7E3] pb-4">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="font-mono-num inline-flex items-center rounded-lg border border-[#DCE5E1] bg-[#F1F5F3] px-2 py-0.5 text-[0.75rem] font-bold text-[#1E3A32]" x-text="'#' + activeTicket().ticket_code"></span>
@@ -493,7 +487,6 @@
                                     <p class="mt-0.5 text-[0.8rem] font-medium text-[#6B7280] tabular-nums" x-text="activeTicket().service_name + ' · Masuk: ' + activeTicket().created_at_full"></p>
                                 </div>
 
-                                <!-- Reporter Privacy Strip -->
                                 <div class="pt-1 text-[0.76rem]">
                                     <span class="text-[#374151]">
                                         Pelapor: <strong class="font-mono-num text-[#111827]" x-text="activeTicket().masked_reporter_name"></strong>
@@ -501,7 +494,6 @@
                                 </div>
                             </div>
 
-                            <!-- 3-Column Bento Tariff Comparison -->
                             <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                                 <div class="rounded-xl border border-[#E5E7E3] bg-[#FAFAF7] p-3.5">
                                     <p class="text-[0.66rem] font-bold tracking-wider text-[#6B7280] uppercase">Tarif Resmi</p>
@@ -520,7 +512,6 @@
                                 </div>
                             </div>
 
-                            <!-- Chronology & Attachment Evidence -->
                             <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
                                 <div class="rounded-xl border border-[#E5E7E3] bg-[#FAFAF7] p-4">
                                     <p class="mb-2 text-[0.68rem] font-bold tracking-wider text-[#6B7280] uppercase">Kronologi Warga</p>
@@ -557,7 +548,6 @@
                                 </div>
                             </div>
 
-                            <!-- Progress & History Timeline -->
                             <div class="rounded-xl border border-[#E5E7E3] bg-[#FAFAF7] p-4">
                                 <p class="mb-3 text-[0.68rem] font-bold tracking-wider text-[#6B7280] uppercase">Progres &amp; Riwayat Tiket</p>
                                 <div class="space-y-2.5 pl-1 text-[0.76rem]">
@@ -614,7 +604,6 @@
                                 </template>
                             </div>
 
-                            <!-- CS Verification Action Panel -->
                             <template x-if="canVerify && ['submitted', 'verified_cs', 'assigned_agency'].includes(activeTicket().status)">
                                 <form
                                     :action="activeTicket().verify_url"
@@ -668,7 +657,6 @@
                                                 class="w-full resize-none rounded-xl border border-[#E5E7E3] bg-[#FAFAF7] px-3 py-2.5 text-[16px] text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#0F4C3A] focus:bg-white focus:outline-none sm:text-[0.8rem]"
                                             ></textarea>
 
-                                            <!-- Quick Note Chips -->
                                             <div class="mt-2 flex flex-wrap gap-1.5">
                                                 <template x-for="chip in quickChips" :key="chip">
                                                     <button
@@ -693,10 +681,9 @@
                                 </form>
                             </template>
 
-                            <!-- Agency Official Response Panel (Read-Only Guard for Resolved Tickets) -->
                             <template x-if="canRespond && activeTicket().status !== 'rejected'">
                                 <div>
-                                    <!-- Read-Only Summary Card when ticket is already resolved -->
+
                                     <div
                                         x-show="activeTicket().status === 'resolved' && !editingResolved"
                                         class="flex flex-col justify-between gap-3 rounded-xl border border-[#C3E3D1] bg-[#E6F4EC]/75 p-4 sm:flex-row sm:items-center"
@@ -714,7 +701,6 @@
                                         </button>
                                     </div>
 
-                                    <!-- Editable Agency Form -->
                                     <form
                                         x-show="activeTicket().status !== 'resolved' || editingResolved"
                                         :action="activeTicket().respond_url"
@@ -776,7 +762,6 @@
                     </template>
                 </div>
 
-                <!-- Sticky Bottom Prev / Next Batch Triage Footer -->
                 <div class="flex shrink-0 items-center justify-between gap-2 border-t border-[#E5E7E3] bg-[#FAFAF7]/90 px-3 py-2 sm:px-5 sm:py-2.5">
                     <button
                         type="button"
@@ -804,7 +789,6 @@
             </section>
         </div>
 
-        <!-- Evidence Lightbox Zoom Modal (1x / 1.5x / 2x) -->
         <div
             x-show="lightboxOpen"
             x-cloak

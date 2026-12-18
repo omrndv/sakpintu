@@ -11,10 +11,6 @@ class CivicDiagnosisService
         private readonly GeminiService $gemini
     ) {}
 
-    /**
-     * Menganalisis keluhan warga berbahasa Indonesia alami menjadi
-     * rantai layanan lintas-instansi terurut lengkap dengan peringatan aturan.
-     */
     public function diagnose(string $query): array
     {
         $normalized = mb_strtolower(trim($query));
@@ -29,7 +25,6 @@ class CivicDiagnosisService
         $aiPowered = false;
         $aiSummary = null;
 
-        // 1. Deteksi skenario khusus tingkat tinggi (Multi-Case & Aturan Kritis)
         if (str_contains($normalized, 'dompet hilang') || str_contains($normalized, 'kecopetan')) {
             $matchedSlugs[] = 'surat-kehilangan-polisi';
             $matchedSlugs[] = 'ktp-hilang';
@@ -49,7 +44,6 @@ class CivicDiagnosisService
             ];
         }
 
-        // Deteksi SIM mati lewat masa berlaku vs perpanjangan
         if (str_contains($normalized, 'sim')) {
             if (
                 str_contains($normalized, 'mati') ||
@@ -74,7 +68,6 @@ class CivicDiagnosisService
             }
         }
 
-        // Deteksi kata kunci per layanan dari database
         foreach ($allServices as $slug => $service) {
             foreach ($service->keywords ?? [] as $kw) {
                 if (str_contains($normalized, mb_strtolower($kw))) {
@@ -87,13 +80,11 @@ class CivicDiagnosisService
             }
         }
 
-        // Deteksi indikasi pungli di query
         $hasPungliCue = str_contains($normalized, 'pungli')
             || str_contains($normalized, 'calo')
             || str_contains($normalized, 'diminta')
             || str_contains($normalized, 'bayar mahal');
 
-        // 2. Hybrid Gemini Semantic Extraction (for complex/nuanced queries when API key is configured)
         if ($this->gemini->isConfigured()) {
             $catalog = $allServices->map(fn (CivicService $s) => [
                 'slug' => $s->slug,
@@ -139,12 +130,6 @@ class CivicDiagnosisService
         return $this->resolveChain($matchedSlugs, $allServices, $query, $alerts, $aiPowered, $aiSummary);
     }
 
-    /**
-     * Build an ordered service chain from an explicit list of selected service slugs
-     * (used by the interactive document switcher on Lembar Siap ke Loket).
-     *
-     * @param  array<int, string>  $slugs
-     */
     public function buildChainFromSlugs(array $slugs, string $queryLabel = ''): array
     {
         $allServices = CivicService::orderBy('priority_order')->get()->keyBy('slug');
@@ -160,13 +145,6 @@ class CivicDiagnosisService
         return $this->resolveChain($validSlugs, $allServices, $queryLabel ?: 'Pilihan Dokumen Terpilih', [], false, null);
     }
 
-    /**
-     * Shared prerequisite resolution and chain formatting.
-     *
-     * @param  array<int, string>  $matchedSlugs
-     * @param  Collection<string, CivicService>  $allServices
-     * @param  array<int, array<string, string>>  $alerts
-     */
     private function resolveChain(
         array $matchedSlugs,
         Collection $allServices,
@@ -202,7 +180,6 @@ class CivicDiagnosisService
             ];
         }
 
-        /** @var Collection<int, CivicService> $chain */
         $chain = collect($resolvedSlugs)
             ->map(fn (string $slug) => $allServices->get($slug))
             ->filter()

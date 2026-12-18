@@ -32,22 +32,18 @@
         class="relative flex min-h-dvh w-full flex-col justify-between lg:flex-row lg:items-center lg:justify-center lg:p-6 xl:p-10"
         style="background: radial-gradient(circle at 12% 14%, #F6FCF9 0%, #EDF7F2 50%, #E1F2EA 100%);"
     >
-        <!-- Main Split-Screen Card (Desktop) / Hero + White Sheet (Mobile) -->
+
         <div class="relative flex min-h-dvh w-full flex-col justify-between bg-white lg:grid lg:min-h-0 lg:max-w-[1160px] lg:grid-cols-[1.16fr_1fr] lg:overflow-hidden lg:rounded-3xl lg:border lg:border-[#0B5338]/10 lg:shadow-[0_28px_70px_-24px_rgba(11,83,56,0.18)]">
 
-            <!-- ================================================================= -->
-            <!-- LEFT COLUMN (Desktop) / COMPACT ~22% HEADER (Mobile)              -->
-            <!-- ================================================================= -->
             <section
                 aria-label="Informasi SAKPINTU"
                 class="relative flex h-[23dvh] min-h-[148px] max-h-[196px] shrink-0 flex-col justify-between overflow-hidden bg-gradient-to-b from-[#E8F5EF] to-[#D8EFE4] px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-8 sm:px-8 sm:pt-5 lg:h-auto lg:min-h-[670px] lg:max-h-none lg:bg-gradient-to-br lg:from-[#F7FCFA] lg:via-[#EBF7F1] lg:to-[#D9EFE4] lg:px-11 lg:pt-10 lg:pb-44"
             >
-                <!-- Soft Decorative Mint Blobs & Curved Arc SVG -->
+
                 <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                     <div class="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-[#BFE7D4]/45 blur-3xl"></div>
                     <div class="absolute bottom-24 -left-16 h-60 w-60 rounded-full bg-[#CBEAD9]/50 blur-2xl"></div>
 
-                    <!-- Curved Architectural Arc Lines (Desktop & Mobile) -->
                     <svg class="absolute inset-0 h-full w-full" viewBox="0 0 600 680" fill="none" preserveAspectRatio="xMaxYMid slice">
                         <path
                             d="M 80 -30 C 310 35, 470 215, 490 480 C 495 545, 488 615, 470 690"
@@ -62,14 +58,13 @@
                             stroke-width="1.2"
                             stroke-dasharray="4 6"
                         />
-                        <!-- Subtle connection dots -->
+
                         <circle cx="468" cy="145" r="3" fill="#0E6245" fill-opacity="0.22" />
                         <circle cx="515" cy="310" r="2.5" fill="#0E6245" fill-opacity="0.2" />
                     </svg>
 
-                    <!-- 3 Floating Circular Icon Badges along the Arc (Desktop) -->
                     <div class="hidden lg:block">
-                        <!-- Badge 1: Gedung Instansi -->
+
                         <div class="animate-float-slow absolute top-[14%] right-[17%] flex h-12 w-12 items-center justify-center rounded-full border border-[#0E6245]/10 bg-white/95 text-[#0E6245] shadow-[0_10px_24px_-8px_rgba(11,83,56,0.22)]">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="3" x2="21" y1="22" y2="22" />
@@ -81,7 +76,6 @@
                             </svg>
                         </div>
 
-                        <!-- Badge 2: Komunitas / Warga -->
                         <div class="animate-float-delayed absolute top-[35%] right-[8%] flex h-12 w-12 items-center justify-center rounded-full border border-[#0E6245]/10 bg-white/95 text-[#0E6245] shadow-[0_10px_24px_-8px_rgba(11,83,56,0.22)]">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -91,7 +85,6 @@
                             </svg>
                         </div>
 
-                        <!-- Badge 3: Pengaturan / Layanan -->
                         <div class="animate-float-slow absolute top-[55%] right-[10%] flex h-11 w-11 items-center justify-center rounded-full border border-[#0E6245]/10 bg-white/95 text-[#0E6245] shadow-[0_10px_24px_-8px_rgba(11,83,56,0.22)]">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="3" />
@@ -100,7 +93,6 @@
                         </div>
                     </div>
 
-                    <!-- Subtle Floating Badges (Mobile: Building + Citizens) -->
                     <div class="lg:hidden">
                         <div class="absolute top-4 right-14 flex h-8 w-8 items-center justify-center rounded-full border border-[#0E6245]/12 bg-white/75 text-[#0E6245]/80 shadow-2xs backdrop-blur-[2px]">
                             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -122,9 +114,8 @@
                     </div>
                 </div>
 
-                <!-- Foreground Content -->
                 <div class="relative z-10 max-w-[420px]">
-                    <!-- Logo SAKPINTU Resmi -->
+
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 lg:gap-3 group">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/90 p-1 shadow-xs ring-1 ring-[#0E6245]/10 lg:h-11 lg:w-11 lg:p-1.5">
                             <img
@@ -139,12 +130,10 @@
                         </span>
                     </a>
 
-                    <!-- Mobile Compact Tagline -->
                     <p class="mt-3 max-w-[270px] text-[0.9rem] leading-[1.35] font-bold tracking-[-0.01em] text-[#0B5338] sm:max-w-[320px] sm:text-[0.95rem] lg:hidden">
                         Urus Layanan Publik, Lebih Mudah, Lebih Pasti!
                     </p>
 
-                    <!-- Desktop Main Layered Headline (Tagline Resmi SAKPINTU) -->
                     <h1 class="mt-10 hidden text-[2.35rem] leading-[1.16] font-extrabold tracking-[-0.025em] text-[#0F172A] lg:block">
                         Urus Layanan Publik,<br>
                         Lebih Mudah,
@@ -153,15 +142,12 @@
                         </span>
                     </h1>
 
-                    <!-- Short Emerald Accent Divider (Desktop) -->
                     <div class="mt-5 hidden h-[3px] w-11 rounded-full bg-[#0E6245]/75 lg:block"></div>
 
-                    <!-- Sub-description (Desktop) -->
                     <p class="mt-4 hidden max-w-[370px] text-[0.9375rem] leading-[1.6] text-[#374151] lg:block">
                         Satu pintu kesiapan layanan publik Indonesia: cek urutan syarat antar-instansi, tarif resmi negara, indeks bebas pungli per loket, dan laporan resmi.
                     </p>
 
-                    <!-- 3 Horizontal Feature Highlights (Desktop) -->
                     <div class="mt-7 hidden grid-cols-3 gap-4 lg:grid">
                         <div class="flex flex-col items-center gap-2 text-center lg:flex-row lg:items-start lg:text-left">
                             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#0E6245]/25 bg-white/80 text-[#0E6245]">
@@ -204,28 +190,23 @@
                     </div>
                 </div>
 
-                <!-- Government Building Photo at Bottom with Soft Emerald Mint Duotone & Fade -->
                 <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 overflow-hidden lg:h-48" aria-hidden="true">
                     <img
                         src="{{ asset('images/offices/mpp.jpg') }}"
                         alt=""
                         class="h-full w-full object-cover object-center opacity-35 mix-blend-multiply grayscale contrast-110 lg:opacity-55"
                     >
-                    <!-- Soft emerald atmospheric tint -->
+
                     <div class="absolute inset-0 bg-[#0E6245]/20 mix-blend-color"></div>
-                    <!-- Smooth top-to-bottom fade into panel background -->
+
                     <div class="absolute inset-0 bg-gradient-to-b from-[#DFF1E8] via-[#DFF1E8]/85 to-[#0B5338]/20 lg:from-[#E5F4EC] lg:via-[#E5F4EC]/55 lg:to-[#0B5338]/25"></div>
                 </div>
             </section>
 
-            <!-- ================================================================= -->
-            <!-- RIGHT COLUMN (Desktop) / ~78% WHITE SHEET (Mobile, No-Scroll)     -->
-            <!-- ================================================================= -->
             <main
                 class="relative z-20 -mt-5 flex min-h-0 flex-1 flex-col justify-between rounded-t-[28px] bg-white px-5 pt-3.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_-10px_rgba(11,83,56,0.12)] sm:px-8 sm:pt-5 sm:pb-5 lg:mt-0 lg:flex-none lg:rounded-none lg:px-10 lg:py-8 lg:shadow-none xl:px-12"
             >
 
-                <!-- Top-Right Pill Trigger: Akses Cepat Demo Juri / Warga (opens Modal Pop-up) -->
                 <div class="relative mx-auto flex w-full max-w-[360px] justify-end">
                     @if ($demoAllowed)
                         <button
@@ -243,9 +224,8 @@
                     @endif
                 </div>
 
-                <!-- Centered Login Form Container -->
                 <div class="mx-auto mt-5 mb-auto w-full max-w-[360px] sm:mt-6 lg:my-auto">
-                    <!-- Mobile Left-Aligned Heading (No Redundant SAKPINTU) -->
+
                     <div class="text-left lg:hidden">
                         <h1 class="text-[1.4rem] leading-tight font-extrabold tracking-[-0.02em] text-[#111827] sm:text-[1.55rem]">
                             Selamat Datang
@@ -255,7 +235,6 @@
                         </p>
                     </div>
 
-                    <!-- Desktop Heading (Unchanged) -->
                     <div class="hidden text-left lg:block">
                         <p class="text-[1.25rem] font-semibold tracking-[-0.01em] text-[#1F2937]">
                             Selamat Datang di
@@ -274,12 +253,10 @@
                         </div>
                     @endif
 
-                    <!-- Email & Password Form -->
                     <form data-ai-guide="auth-email-form" action="{{ route('login.submit') }}" method="POST" class="mt-3.5 space-y-2.5 sm:mt-4 sm:space-y-3 lg:mt-6 lg:space-y-3.5">
                         @csrf
                         <input type="hidden" name="auth_mode" value="login">
 
-                        <!-- Email Input -->
                         <div>
                             <label for="login-email" class="sr-only">Email</label>
                             <div class="relative">
@@ -302,7 +279,6 @@
                             </div>
                         </div>
 
-                        <!-- Password Input -->
                         <div>
                             <label for="login-password" class="sr-only">Password</label>
                             <div class="relative">
@@ -341,7 +317,6 @@
                             </div>
                         </div>
 
-                        <!-- Remember Me -->
                         <div class="flex items-center justify-between pt-0.5">
                             <label for="login-remember" class="inline-flex cursor-pointer items-center gap-2 text-[0.8rem] font-medium text-[#4B5563]">
                                 <input
@@ -356,7 +331,6 @@
                             </label>
                         </div>
 
-                        <!-- Primary Submit CTA -->
                         <button
                             type="submit"
                             class="mt-1 inline-flex h-[45px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B5338] px-5 py-2.5 text-[0.9rem] font-bold text-white shadow-[0_8px_20px_-8px_rgba(11,83,56,0.55)] transition-colors duration-150 hover:bg-[#0E6245] active:scale-[0.99] sm:h-[46px] lg:mt-2 lg:h-auto lg:min-h-[48px] lg:py-3 lg:text-[0.9375rem] lg:font-semibold"
@@ -370,14 +344,13 @@
                     </form>
 
                     @if ($googleOAuthReady || $demoAllowed)
-                    <!-- Horizontal Divider ("atau") -->
+
                     <div class="my-3 flex items-center gap-3 text-[0.76rem] text-[#6B7280] sm:my-3.5 lg:my-5 lg:text-[0.8rem]">
                         <span class="h-px flex-1 bg-gray-200"></span>
                         <span>atau</span>
                         <span class="h-px flex-1 bg-gray-200"></span>
                     </div>
 
-                    <!-- Secondary Google Button -->
                     @if ($googleOAuthReady)
                         <a
                             href="{{ route('auth.google.redirect') }}"
@@ -408,7 +381,6 @@
                     @endif
                     @endif
 
-                    <!-- Register Link -->
                     <p class="mt-3 text-center text-[0.8rem] text-[#4B5563] sm:mt-3.5 lg:mt-5 lg:text-[0.84rem]">
                         Belum punya akun?
                         <a href="{{ route('register') }}" class="font-semibold text-[#0E6245] underline underline-offset-4 transition-colors hover:text-[#0B5338]">
@@ -417,7 +389,6 @@
                     </p>
                 </div>
 
-                <!-- Bottom Divider & Back to Home Link (Always Visible Inside Viewport) -->
                 <div class="mx-auto mt-1 w-full max-w-[360px] border-t border-gray-100 pt-2.5 text-center lg:mt-2 lg:pt-4">
                     <a
                         href="{{ route('home') }}"
@@ -434,7 +405,7 @@
         </div>
 
         @if ($demoAllowed)
-            <!-- Modal Pop-Up: Akses Cepat Demo Juri / Warga -->
+
             <div
                 x-show="demoMenuOpen"
                 x-cloak
@@ -506,7 +477,6 @@
             </div>
         @endif
 
-        <!-- Local Google OAuth Simulation Modal -->
         @include('pages.partials.auth-google-modal')
     </div>
 </body>

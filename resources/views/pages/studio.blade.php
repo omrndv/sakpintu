@@ -39,7 +39,6 @@
             </div>
         @endif
 
-        <!-- Mobile Dual-Tab Switcher (Non-sticky so it NEVER occludes form inputs while scrolling!) -->
         <div class="no-print mb-4 lg:hidden">
             <div class="grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F3F2F1] p-1.5">
                 <button
@@ -62,12 +61,12 @@
         </div>
 
         <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            <!-- Left (5 cols): Form Controls -->
+
             <div
                 :class="mobileTab === 'form' ? 'block' : 'hidden lg:block'"
                 class="no-print space-y-6 lg:col-span-5"
             >
-                <!-- Template Picker -->
+
                 <div data-ai-guide="studio-template-picker" class="rounded-2xl border border-[#17191A]/[0.08] bg-white p-6">
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-[0.8125rem] font-medium text-[#4F5659]">Pilih jenis surat</p>
@@ -93,7 +92,6 @@
                     </div>
                 </div>
 
-                <!-- Data Pemohon Form -->
                 <div class="space-y-5 rounded-2xl border border-[#17191A]/[0.08] bg-white p-6">
                     <p class="text-[0.8125rem] font-medium text-[#4F5659]">Data pemohon</p>
 
@@ -140,7 +138,6 @@
                         </div>
                     </div>
 
-                    <!-- Conditional Fields per Template -->
                     <div x-show="template === 'kuasa'" class="space-y-3 border-t border-black/[0.06] pt-4">
                         <p class="text-[0.72rem] font-bold tracking-[0.04em] text-[#6B7280] uppercase">Data Penerima Kuasa</p>
                         <input type="text" x-model="form.penerimaNama" placeholder="Nama Penerima Kuasa" class="w-full rounded-xl border border-black/15 px-3 py-2 text-[0.85rem] focus:border-[#111827] focus:outline-none">
@@ -192,7 +189,6 @@
                 </div>
             </div>
 
-            <!-- Right (7 cols): Live A4 Paper Preview -->
             <div
                 :class="mobileTab === 'preview' ? 'block' : 'hidden lg:block'"
                 class="lg:col-span-7 lg:pb-16 print:!block"
@@ -210,12 +206,11 @@
                 </div>
 
                 <div class="print-sheet rounded-2xl border border-black/10 bg-white p-5 text-[#111827] shadow-sm sm:p-10 lg:p-12" style="min-height: 680px; font-family: Georgia, 'Times New Roman', Times, serif;">
-                    <!-- Document Header -->
+
                     <div class="text-center">
                         <h2 class="text-[18px] font-bold tracking-[0.06em] uppercase underline underline-offset-4" x-text="documentTitle()"></h2>
                     </div>
 
-                    <!-- Body -->
                     <div class="mt-8 space-y-5 text-[14px] leading-[1.75]">
                         <p>Saya yang bertanda tangan di bawah ini:</p>
 
@@ -244,7 +239,6 @@
                             </tbody>
                         </table>
 
-                        <!-- Kuasa Recipient Block -->
                         <template x-if="template === 'kuasa'">
                             <div class="space-y-3">
                                 <p>Dengan ini memberikan kuasa penuh kepada:</p>
@@ -265,7 +259,6 @@
                             </div>
                         </template>
 
-                        <!-- Main Legal Clause -->
                         <p class="text-justify">
                             <span x-text="bodyPrefix()"></span>
                             <span
@@ -279,7 +272,6 @@
                         </p>
                     </div>
 
-                    <!-- Signature Block -->
                     <div class="mt-14 flex justify-end">
                         <div class="w-60 text-center text-[14px]">
                             <p><span x-text="form.kota || 'Semarang'"></span>, <span x-text="form.tanggal"></span></p>

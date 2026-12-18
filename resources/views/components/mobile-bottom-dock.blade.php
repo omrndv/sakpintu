@@ -50,7 +50,7 @@
         class="sakpintu-dock-glass relative mx-auto max-w-md rounded-[24px] border border-[#DCE7E1]/95 px-1.5 pt-2 pb-1.5 transition-all duration-250 ease-out"
     >
         <div class="grid grid-cols-5 items-end">
-            {{-- 1. BERANDA --}}
+
             <a
                 href="{{ $homeHref }}"
                 @if ($isHome) aria-current="page" @endif
@@ -62,7 +62,6 @@
                 <span class="text-[0.64rem] leading-none {{ $isHome ? 'font-bold text-[#0B5338]' : 'font-semibold' }}">Beranda</span>
             </a>
 
-            {{-- 2. SIMULASI ALUR --}}
             <a
                 href="{{ $simulasiHref }}"
                 @if ($isSimulasi) aria-current="page" @endif
@@ -74,7 +73,6 @@
                 <span class="text-[0.64rem] leading-none {{ $isSimulasi ? 'font-bold text-[#0B5338]' : 'font-semibold' }}">Simulasi</span>
             </a>
 
-            {{-- 3. PETA (CENTER HIGHLIGHTED FLAGSHIP FEATURE) --}}
             <a
                 href="{{ $petaHref }}"
                 @if ($isPeta) aria-current="page" @endif
@@ -87,7 +85,6 @@
                 <span class="text-[0.66rem] leading-none font-bold text-[#0B5338]">Peta</span>
             </a>
 
-            {{-- 4. LAYANAN (Opens Sheet containing Cek Berkas, Diagnosa, Surat A4, Radar Pungli, etc.) --}}
             <button
                 type="button"
                 @click="{{ $isMapsContext ? 'mobileMenuOpen = true' : 'moreSheetOpen = true' }}"
@@ -100,7 +97,6 @@
                 <span class="text-[0.64rem] leading-none {{ $isLayanan ? 'font-bold text-[#0B5338]' : 'font-semibold' }}">Layanan</span>
             </button>
 
-            {{-- 5. EDUKASI (Public) or TIKET (Portal Warga with proper Ticket Icon) --}}
             <a
                 href="{{ $rightHref }}"
                 @if ($isRightTab) aria-current="page" @endif

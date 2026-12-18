@@ -52,7 +52,6 @@ export class Map3DController {
                 resolve();
             });
 
-            // Safety fallback so UI never hangs if external tiles are slow
             setTimeout(() => {
                 if (!this.loaded) {
                     this.loaded = true;
@@ -101,7 +100,7 @@ export class Map3DController {
                 );
             }
         } catch {
-            // Gracefully ignore if vector style omits openmaptiles source
+
         }
     }
 
@@ -171,7 +170,6 @@ export class Map3DController {
         this.clearMarkers();
         this.clearReplanLayers();
 
-        // Home marker
         const homeEl = document.createElement('div');
         homeEl.className = 'flex items-center gap-1 rounded-full border-2 border-white bg-[#0B0C0C] px-2.5 py-1 text-[11px] font-bold text-white shadow-lg';
         homeEl.innerHTML = '<span>Rumah</span>';
@@ -250,7 +248,7 @@ export class Map3DController {
                 lineCoords = json.routes[0].geometry.coordinates;
             }
         } catch {
-            // Keep direct fallback polyline
+
         }
 
         this.map.getSource(sourceId).setData({
@@ -270,13 +268,10 @@ export class Map3DController {
         const rejCoords = getLngLat(rejectedOffice);
         const altCoords = getLngLat(altOffice);
 
-        // 1. Show rejected segment in dashed GOV.UK red
         await this.drawOSRMRoute('route-rejected', [fromCoord, rejCoords]);
 
-        // 2. Branch to alternative office in bright GOV.UK blue
         await this.drawOSRMRoute('route-replan', [fromCoord, altCoords]);
 
-        // 3. Drop glowing alternative marker
         const el = document.createElement('div');
         el.innerHTML = `
             <div style="display:flex;align-items:center;gap:5px;border-radius:9999px;border:2px solid #FFFFFF;background:#1D70B8;color:#FFFFFF;padding:6px 11px;font-size:11px;font-weight:800;box-shadow:0 10px 24px rgba(29,112,184,0.45);white-space:nowrap;">
@@ -288,7 +283,6 @@ export class Map3DController {
             .addTo(this.map);
         this.markers.push(altMarker);
 
-        // 4. Fly camera dramatically to new office
         this.flyToOffice(altOffice, 15.6, 25);
     }
 
@@ -333,7 +327,6 @@ export class Map3DController {
         const totalSteps = plan.steps.length;
         const stepMs = Math.max(2600, Math.floor(16000 / totalSteps));
 
-        // 0s: Home departure
         onCaption?.({
             badge: 'PUTAR MASA DEPAN · 00:00',
             title: `Berangkat dari ${plan.home.label}`,
@@ -365,7 +358,6 @@ export class Map3DController {
             this.flythroughTimers.push(t);
         });
 
-        // Final overview
         const endTimer = setTimeout(() => {
             const waypoints = [[plan.home.lng, plan.home.lat], ...plan.steps.map((s) => getLngLat(s.office))];
             this.fitAll(waypoints);

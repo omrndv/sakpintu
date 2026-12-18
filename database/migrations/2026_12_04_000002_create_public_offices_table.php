@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('slug')->unique();
-            $table->string('type', 40)->index(); // klinik_sim, satpas, polsek, dukcapil, imigrasi, mpp
+            $table->string('type', 40)->index();
             $table->string('category_label', 80);
             $table->string('city', 60)->index();
             $table->string('address');
@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('longitude', 10, 7);
             $table->string('opening_hours', 100)->default('Senin–Jumat, 08.00–15.00');
             $table->json('services');
-            $table->unsignedTinyInteger('clean_rate')->default(95); // 0-100%
+            $table->unsignedTinyInteger('clean_rate')->default(95);
             $table->unsignedInteger('reports_count')->default(12);
             $table->text('pungli_note')->nullable();
             $table->timestamps();

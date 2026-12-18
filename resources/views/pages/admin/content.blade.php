@@ -65,7 +65,7 @@
         }"
         class="space-y-5"
     >
-        <!-- 1. Top KPI Cards -->
+
         <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <div class="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-2xs">
                 <div class="flex items-center justify-between">
@@ -112,7 +112,6 @@
             </div>
         </div>
 
-        <!-- 2. Segmented Tab Bar + Search -->
         <div class="flex flex-col gap-3 rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
             <div class="scrollbar-none flex gap-1 overflow-x-auto rounded-xl bg-[#F4F5F7] p-1">
                 <button type="button" @click="tab = 'tarif'" :class="tab === 'tarif' ? 'bg-white text-[#111827] shadow-2xs font-bold' : 'text-[#6B7280] font-semibold'" class="shrink-0 rounded-lg px-3.5 py-2 text-[0.78rem] transition-all">
@@ -138,7 +137,6 @@
             </div>
         </div>
 
-        <!-- TAB 1: CLEAN DATA TABLE FOR TARIF & SYARAT (Opens Slide-Over Drawer) -->
         <div x-show="tab === 'tarif'" class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs">
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[760px] text-left text-[0.82rem]">
@@ -188,7 +186,6 @@
             </div>
         </div>
 
-        <!-- TAB 2: MODUL PUSAT EDUKASI -->
         <div x-show="tab === 'edukasi'" x-cloak class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             @foreach ($educationModules as $mod)
                 <article class="flex flex-col justify-between rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs transition-shadow hover:shadow-md">
@@ -217,9 +214,8 @@
             @endforeach
         </div>
 
-        <!-- TAB 3: SURAT A4 & PRESET KOMPRESI BERKAS -->
         <div x-show="tab === 'surat'" x-cloak class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <!-- Compression Presets with Interactive Sliders -->
+
             <form action="{{ route('admin.content.compression.update') }}" method="POST" class="space-y-4 rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs lg:col-span-5">
                 @csrf
                 <div class="flex items-center gap-2.5 border-b border-black/[0.05] pb-3">
@@ -266,7 +262,6 @@
                 </button>
             </form>
 
-            <!-- 4 Official Letter Templates -->
             <div class="space-y-3 rounded-2xl border border-black/[0.06] bg-white p-5 shadow-2xs lg:col-span-7">
                 <div class="flex items-center justify-between border-b border-black/[0.05] pb-3">
                     <div>
@@ -298,7 +293,6 @@
             </div>
         </div>
 
-        <!-- SLIDE-OVER EDITOR DRAWER FOR TARIF & SYARAT -->
         <div x-show="drawerOpen" x-cloak class="fixed inset-0 z-[95] flex justify-end">
             <div @click="drawerOpen = false" x-transition.opacity class="fixed inset-0 bg-[#111827]/45 backdrop-blur-[2px]"></div>
 
@@ -350,7 +344,6 @@
                                 <textarea name="anti_pungli_tip" rows="2" x-model="editing.anti_pungli_tip" required class="mt-1 w-full rounded-xl border border-black/15 px-3.5 py-2 text-[16px] sm:text-[0.82rem]"></textarea>
                             </div>
 
-                            <!-- Interactive Checklist Builder for Requirements -->
                             <div class="rounded-2xl border border-black/[0.07] bg-[#FAFAF7] p-4">
                                 <div class="mb-2.5 flex items-center justify-between">
                                     <label class="text-[0.76rem] font-extrabold text-[#111827]">Daftar Persyaratan Berkas</label>
@@ -392,7 +385,6 @@
             </div>
         </div>
 
-        <!-- MODAL: + TAMBAH LAYANAN PUBLIK BARU -->
         <div x-show="addServiceOpen" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-[95] flex items-center justify-center bg-[#111827]/50 p-3 backdrop-blur-xs">
             <div @click.outside="addServiceOpen = false" class="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
                 <div class="mb-4 flex items-center justify-between border-b border-black/[0.06] pb-3">

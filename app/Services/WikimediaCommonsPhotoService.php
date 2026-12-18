@@ -16,12 +16,6 @@ class WikimediaCommonsPhotoService
 
     private const USER_AGENT = 'SAKPINTU/1.0 (https://sakpintu.vercel.app; contact@sakpintu.id) LaravelHttp/1.0';
 
-    /**
-     * Terms in file titles/descriptions that indicate non-building graphics,
-     * logos, portraits, maps, or promotional posters rather than real exterior photos.
-     *
-     * @var array<int, string>
-     */
     private const REJECT_TERMS = [
         'logo',
         'lambang',
@@ -111,12 +105,6 @@ class WikimediaCommonsPhotoService
         'protest',
     ];
 
-    /**
-     * Curated primary & fallback search queries per office slug / type so Wikimedia returns
-     * authentic exterior photos of Indonesian civic buildings.
-     *
-     * @return array<int, string>
-     */
     public function buildSearchQueries(PublicOffice $office): array
     {
         $slugOverrides = [
@@ -177,18 +165,6 @@ class WikimediaCommonsPhotoService
         return array_values(array_unique(array_filter($queries)));
     }
 
-    /**
-     * Find a legally reusable, open-licensed photo for a single office.
-     *
-     * @return array{
-     *     photo_url: string,
-     *     photo_source: string,
-     *     photo_attribution: string,
-     *     photo_license: string,
-     *     photo_source_url: string,
-     *     file_title: string
-     * }|null
-     */
     public function findPhotoForOffice(PublicOffice $office): ?array
     {
         foreach ($this->buildSearchQueries($office) as $query) {
@@ -202,26 +178,9 @@ class WikimediaCommonsPhotoService
         return null;
     }
 
-    /**
-     * Fast parallel sync across a collection of PublicOffice records using Http::pool()
-     * with query deduplication so we respect Wikimedia Commons API rate limits and finish quickly.
-     *
-     * @param  Collection<int, PublicOffice>  $offices
-     * @return array<int, array{
-     *     office: PublicOffice,
-     *     match: array{
-     *         photo_url: string,
-     *         photo_source: string,
-     *         photo_attribution: string,
-     *         photo_license: string,
-     *         photo_source_url: string,
-     *         file_title: string
-     *     }|null
-     * }>
-     */
     public function findPhotosInBatch(Collection $offices): array
     {
-        // Step 1: Collect unique candidate queries across all offices (up to 3 per office for speed)
+
         $uniqueQueries = [];
         $officeQueries = [];
 
@@ -233,7 +192,6 @@ class WikimediaCommonsPhotoService
             }
         }
 
-        // Step 2: Fetch unique queries in polite concurrent chunks of 5
         $queryCache = [];
         $queryList = array_keys($uniqueQueries);
         foreach (array_chunk($queryList, 5) as $chunk) {
@@ -276,7 +234,6 @@ class WikimediaCommonsPhotoService
             usleep(150000);
         }
 
-        // Step 3: Score & pick best unique photo per office (avoid reusing identical photo across two offices in the same city when alternatives exist)
         $results = [];
         $usedUrlsByCity = [];
 
@@ -298,7 +255,6 @@ class WikimediaCommonsPhotoService
                 }
             }
 
-            // If every candidate was already used in the same city, allow reuse as second pass rather than losing a real photo
             if ($match === null) {
                 foreach ($officeQueries[$office->id] ?? [] as $q) {
                     $pages = $queryCache[$q] ?? [];
@@ -326,9 +282,6 @@ class WikimediaCommonsPhotoService
         return $results;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     private function fetchGeneratorSearchPages(string $query): array
     {
         try {
@@ -360,18 +313,6 @@ class WikimediaCommonsPhotoService
         }
     }
 
-    /**
-     * @param  array<string, mixed>  $pages
-     * @param  array<int, string>  $excludeUrls
-     * @return array{
-     *     photo_url: string,
-     *     photo_source: string,
-     *     photo_attribution: string,
-     *     photo_license: string,
-     *     photo_source_url: string,
-     *     file_title: string
-     * }|null
-     */
     private function pickBestFromPages(array $pages, PublicOffice $office, array $excludeUrls = []): ?array
     {
         $cityLower = mb_strtolower($office->city);
@@ -441,7 +382,7 @@ class WikimediaCommonsPhotoService
             }
 
             $thumbUrl = (string) ($info['thumburl'] ?? $info['url'] ?? '');
-            // Remove Wikimedia tracking query params so URLs stay clean & cacheable
+
             if (str_contains($thumbUrl, '?utm_source=')) {
                 $thumbUrl = substr($thumbUrl, 0, strpos($thumbUrl, '?utm_source='));
             }
@@ -471,9 +412,6 @@ class WikimediaCommonsPhotoService
         return $bestMatch;
     }
 
-    /**
-     * @return array<int, string>
-     */
     private function typePositiveKeywords(string $type, string $officeName): array
     {
         return match ($type) {

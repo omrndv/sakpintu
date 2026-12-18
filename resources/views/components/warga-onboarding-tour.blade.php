@@ -17,7 +17,7 @@
     aria-label="Panduan interaktif Portal Warga SAKPINTU"
     class="no-print fixed inset-0 z-[90]"
 >
-    {{-- Full Blurred Backdrop (Welcome Step) --}}
+
     <div
         x-show="!spot.visible"
         x-transition.opacity.duration.200ms
@@ -25,7 +25,6 @@
         class="fixed inset-0 bg-[#0B1F17]/55 backdrop-blur-[5px]"
     ></div>
 
-    {{-- 4-Panel Blurred Backdrop Around Spotlight Cutout --}}
     <template x-if="spot.visible">
         <div>
             <div
@@ -49,7 +48,6 @@
                 :style="`top: ${spot.top}px; left: ${spot.left + spot.width}px; height: ${spot.height}px;`"
             ></div>
 
-            {{-- Glowing Emerald Spotlight Focus Frame --}}
             <div
                 x-ref="spotRing"
                 class="pointer-events-none fixed rounded-2xl border-2 border-[#34D399] shadow-[0_0_0_5px_rgba(16,185,129,0.22),0_12px_32px_rgba(0,0,0,0.25)]"
@@ -58,7 +56,6 @@
         </div>
     </template>
 
-    {{-- Card Wrapper: Flex-Centered when Welcome Step (Zero Transform Conflict!), Exact Fixed Coords when Spotlight Active --}}
     <div
         :class="spot.visible ? 'pointer-events-none fixed inset-0 z-[95]' : 'fixed inset-0 z-[95] flex items-center justify-center p-4'"
     >
@@ -94,7 +91,6 @@
                 <span x-text="currentStep.tip"></span>
             </div>
 
-            {{-- Progress Dots + Navigation Controls --}}
             <div class="mt-4 flex items-center justify-between gap-3 border-t border-black/[0.06] pt-3.5">
                 <div class="flex items-center gap-1.5">
                     <template x-for="(s, idx) in activeSteps" :key="s.id">

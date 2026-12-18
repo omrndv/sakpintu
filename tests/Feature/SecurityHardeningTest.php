@@ -99,13 +99,11 @@ class SecurityHardeningTest extends TestCase
     {
         config(['sakpintu.demo_login' => true]);
 
-        // Staff roles rejected on /masuk-demo
         $this->post('/masuk-demo', ['role' => 'super_admin'])->assertForbidden();
         $this->post('/masuk-demo', ['role' => 'cs'])->assertForbidden();
         $this->post('/masuk-demo', ['role' => 'polisi'])->assertForbidden();
         $this->assertGuest();
 
-        // Staff emails rejected on /auth/google/demo (prevents Super Admin takeover)
         $this->post('/auth/google/demo', [
             'google_name' => 'Attacker',
             'google_email' => 'admin@sakpintu.id',
@@ -132,19 +130,16 @@ class SecurityHardeningTest extends TestCase
             'last_message_at' => now(),
         ]);
 
-        // Another logged-in user cannot hijack the session via X-Chat-Token
         $this->actingAs($attacker)
             ->withHeaders(['X-Chat-Token' => $session->session_token])
             ->getJson('/api/chat/messages')
             ->assertForbidden();
 
-        // Guest cannot hijack an authenticated user's session either
         auth()->logout();
         $this->withHeaders(['X-Chat-Token' => $session->session_token])
             ->getJson('/api/chat/messages')
             ->assertForbidden();
 
-        // Owner CAN access their own session via X-Chat-Token
         $this->actingAs($owner)
             ->withHeaders(['X-Chat-Token' => $session->session_token])
             ->getJson('/api/chat/messages')

@@ -1,8 +1,4 @@
-/**
- * SAKPINTU UI Action & Route Registry
- * Maps every route, interactive element (`data-ai-guide`), and curated multi-step guided workflows
- * for Saka - Live Voice AI Co-Pilot & Agentic Guided Navigation.
- */
+
 
 export const SAKPINTU_ROUTES = [
     {
@@ -63,7 +59,7 @@ export const SAKPINTU_ROUTES = [
 ];
 
 export const SAKPINTU_TARGETS = [
-    // Global Navbar
+
     { id: 'nav-dompet', path: '/', label: 'Menu Dompet Ajaib', desc: 'Membuka simulasi Dompet Ajaib 3D untuk kasus dompet hilang.' },
     { id: 'nav-diagnosa', path: '/', label: 'Menu Diagnosa', desc: 'Membuka halaman diagnosa syarat berkas & urutan instansi.' },
     { id: 'nav-peta', path: '/', label: 'Menu Peta', desc: 'Membuka peta instansi & radar pungli 4 warna.' },
@@ -72,7 +68,6 @@ export const SAKPINTU_TARGETS = [
     { id: 'nav-radar', path: '/', label: 'Menu Radar Pungli', desc: 'Membuka kalkulator selisih pungli & laporan warga.' },
     { id: 'nav-auth', path: '/', label: 'Tombol Masuk / Akun', desc: 'Masuk ke Portal Warga atau membuka menu akun aktif.' },
 
-    // Home (/)
     { id: 'home-search-input', path: '/', label: 'Kolom Cari Urusan', desc: 'Ketik urusan Anda seperti KTP hilang, bikin SIM, atau Paspor.' },
     { id: 'home-search-submit', path: '/', label: 'Tombol Diagnosa', desc: 'Mulai menganalisis syarat & urutan instansi berdasarkan ketikan Anda.' },
     { id: 'home-btn-dompet', path: '/', label: 'Tombol Dompet Ajaib 3D', desc: 'Langsung buka pengalaman interaktif dompet hilang.' },
@@ -81,19 +76,16 @@ export const SAKPINTU_TARGETS = [
     { id: 'home-card-surat', path: '/', label: 'Kartu Surat A4', desc: 'Pintasan ke pembuat surat pernyataan resmi gratis.' },
     { id: 'home-card-radar', path: '/', label: 'Kartu Radar Pungli', desc: 'Pintasan ke kalkulator cek pungli & skor instansi.' },
 
-    // Dompet Ajaib (/dompet-ajaib)
     { id: 'dompet-city-select', path: '/dompet-ajaib', label: 'Pilih Kota', desc: 'Pilih kota domisili untuk menyusun rute instansi lokal.' },
     { id: 'dompet-mode-toggle', path: '/dompet-ajaib', label: 'Ganti Mode 2D/3D', desc: 'Beralih antara Mode 2D Ringan dan Mode 3D Sinematik.' },
     { id: 'dompet-card-stage', path: '/dompet-ajaib', label: 'Pilih Kartu Hilang', desc: 'Ketuk kartu KTP-el, SIM C, STNK, atau ATM/JKN yang hilang.' },
     { id: 'dompet-launch-map', path: '/dompet-ajaib', label: 'Putar Masa Depan & Peta 3D', desc: 'Jalankan pratinjau perjalanan 20 detik menuju semua loket.' },
 
-    // Diagnosa (/diagnosa)
     { id: 'diagnose-search-input', path: '/diagnosa', label: 'Kolom Keluhan Diagnosa', desc: 'Ketik keluhan layanan publik secara bebas.' },
     { id: 'diagnose-search-submit', path: '/diagnosa', label: 'Tombol Cari Syarat', desc: 'Tampilkan urutan instansi, syarat berkas, dan tarif resmi.' },
     { id: 'diagnose-quick-chips', path: '/diagnosa', label: 'Chip Kasus Cepat', desc: 'Pilih langsung skenario umum seperti Dompet hilang atau Buat SIM.' },
     { id: 'diagnose-verified-list', path: '/diagnosa', label: 'Daftar Layanan Terverifikasi', desc: 'Pilih satu layanan resmi untuk langsung melihat syaratnya.' },
 
-    // Peta (/peta)
     { id: 'peta-search-input', path: '/peta', label: 'Kolom Cari Peta', desc: 'Cari tujuan layanan (misal: buat SIM, paspor, dompet hilang) atau nama kantor.' },
     { id: 'peta-search-submit', path: '/peta', label: 'Tombol Cari Peta', desc: 'Menampilkan rute berantai dan lokasi instansi terdekat.' },
     { id: 'peta-gps-button', path: '/peta', label: 'Tombol GPS Saya', desc: 'Deteksi posisi Anda saat ini untuk jarak & rute akurat.' },
@@ -105,26 +97,21 @@ export const SAKPINTU_TARGETS = [
     { id: 'family-voice-card', path: '/paket-keluarga/demo-lansia-mpp', label: 'Kartu Suara Saka Bahasa Ibu', desc: 'Mendengarkan panduan loket dengan Bahasa Jawa Krama, Sunda Halus, atau Indonesia.' },
     { id: 'family-show-card', path: '/paket-keluarga/demo-lansia-mpp', label: 'Tunjukkan ke Petugas Loket', desc: 'Membuka layar huruf besar berisi tujuan permohonan, tarif resmi, dan dasar hukum.' },
 
-    // Inspektor Berkas (/inspektor-berkas)
     { id: 'inspector-upload-btn', path: '/inspektor-berkas', label: 'Pilih Foto Berkas', desc: 'Unggah atau foto KTP/KK/pasfoto untuk diperiksa & dikompres lokal.' },
     { id: 'inspector-sample-good', path: '/inspektor-berkas', label: 'Tombol Sampel Tajam', desc: 'Coba simulasi inspeksi kualitas foto berkas secara instan.' },
     { id: 'inspector-presets', path: '/inspektor-berkas', label: 'Target Standar Portal', desc: 'Pilih batas ukuran portal: M-Paspor ≤200KB, OSS/SKCK ≤500KB, atau Arsip A4.' },
 
-    // Studio Surat (/studio-surat)
     { id: 'studio-template-picker', path: '/studio-surat', label: 'Pilih Jenis Surat', desc: 'Pilih template Surat Kehilangan, Kuasa, Domisili, atau Perubahan Data.' },
     { id: 'studio-fill-example', path: '/studio-surat', label: 'Isi Contoh Otomatis', desc: 'Isi cepat contoh data surat untuk melihat pratinjau A4.' },
     { id: 'studio-print-btn', path: '/studio-surat', label: 'Cetak / Simpan PDF A4', desc: 'Cetak atau simpan surat pernyataan resmi ke PDF A4.' },
 
-    // Radar Transparansi (/radar-transparansi)
     { id: 'radar-tabs', path: '/radar-transparansi', label: 'Tab Radar Anti-Pungli', desc: 'Pindah antara Kalkulator Cek Pungli, Skor Instansi, dan Kirim Laporan.' },
     { id: 'radar-calculator-form', path: '/radar-transparansi', label: 'Kalkulator Cek Pungli', desc: 'Masukkan tarif yang diminta petugas untuk cek apakah sesuai aturan resmi.' },
 
-    // Portal Warga (/portal-warga)
     { id: 'portal-lapor-btn', path: '/portal-warga', label: 'Tombol Laporkan Pungli', desc: 'Kirim aduan pungli resmi disertai bukti foto & tiket pelacakan.' },
     { id: 'portal-pantau-tiket', path: '/portal-warga', label: 'Tombol Pantau Tiket', desc: 'Lacak progres 5 tahap tindak lanjut laporan Anda.' },
     { id: 'portal-services-grid', path: '/portal-warga', label: 'Layanan Siap Pakai', desc: 'Akses 6 fitur utama Sakpintu langsung dari Dashboard Warga.' },
 
-    // Auth (/masuk)
     { id: 'auth-email-form', path: '/masuk', label: 'Form Masuk Akun', desc: 'Form email dan kata sandi untuk masuk ke Portal Warga atau Admin.' },
     { id: 'auth-email-form', path: '/masuk', label: 'Form Login Email', desc: 'Masuk atau daftar akun warga menggunakan email dan kata sandi.' },
 ];

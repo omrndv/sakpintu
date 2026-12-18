@@ -22,9 +22,6 @@ class PublicOffice extends Model
         Cache::forget('sakpintu:home:stats');
     }
 
-    /**
-     * @return Collection<int, self>
-     */
     public static function cachedActive(): Collection
     {
         $rows = Cache::remember(
@@ -85,13 +82,6 @@ class PublicOffice extends Model
         ];
     }
 
-    /**
-     * 4-level Radar Pungli classification:
-     * green  (90-100): Aman (Terverifikasi)
-     * yellow (70-89):  Waspada
-     * red    (40-69):  Ada Laporan
-     * black  (0-39):   Berisiko Tinggi
-     */
     public function getRadarLevelAttribute(): string
     {
         if ($this->clean_rate >= 90) {

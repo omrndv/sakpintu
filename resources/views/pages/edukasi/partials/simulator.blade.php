@@ -1,9 +1,9 @@
-{{-- Section 4: Civic Quest - Dark Forest Stage + Focused Simulation Theater Modal --}}
+
 <section id="civic-quest" class="bg-[#FAFAF7]" aria-labelledby="cq-heading">
     <div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <div class="civic-stage">
             <div class="relative z-10 grid grid-cols-1 items-stretch lg:grid-cols-12">
-                {{-- LEFT (6 cols): Editorial Copy & Primary CTA --}}
+
                 <div class="flex flex-col justify-center p-7 sm:p-10 lg:col-span-6 lg:py-12 lg:pr-8 lg:pl-12">
                     <h2 id="cq-heading" class="stage-heading mb-4">
                         Latih keputusan sebelum menghadapi loket nyata
@@ -29,10 +29,9 @@
                     </div>
                 </div>
 
-                {{-- RIGHT (6 cols): Elevated White Scenario List Card --}}
                 <div class="flex items-center p-6 sm:p-8 lg:col-span-6 lg:py-9 lg:pr-9 lg:pl-4">
                     <div class="nyaman-border w-full rounded-[20px] border border-[#E2E1DC]/60 bg-white p-2 shadow-[0_18px_40px_-18px_rgba(4,37,29,0.35)]">
-                        {{-- Card Header --}}
+
                         <div class="flex items-center justify-between border-b border-[#ECEAE4] px-4 pt-3 pb-2.5">
                             <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[#4F5659]">
                                 Pilih Skenario Latihan
@@ -42,7 +41,6 @@
                             </span>
                         </div>
 
-                        {{-- 3 Interactive Scenario Rows --}}
                         <div class="divide-y divide-[#ECEAE4]">
                             <template x-for="(sc, idx) in cqScenarios" :key="sc.id">
                                 <button
@@ -87,7 +85,6 @@
     </div>
 </section>
 
-{{-- LAYER 2: FOCUSED SIMULATION THEATER MODAL --}}
 <div
     id="cqTheaterBackdrop"
     class="theater-backdrop fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-3 sm:p-6"
@@ -103,7 +100,7 @@
         x-show="cqActiveScenarioIdx !== null"
         x-cloak
     >
-        {{-- TOP BAR --}}
+
         <div class="shrink-0 border-b border-[#E2E1DC] bg-white px-5 py-4 sm:px-7">
             <div class="flex items-start justify-between gap-4">
                 <div class="min-w-0">
@@ -125,7 +122,6 @@
                 </button>
             </div>
 
-            {{-- Thin 3-Segment Progress Bar --}}
             <div class="mt-3.5 grid grid-cols-3 gap-2" aria-hidden="true">
                 <template x-for="(_, i) in (cqCurrentScenario?.steps || [])" :key="i">
                     <div
@@ -138,7 +134,6 @@
             </div>
         </div>
 
-        {{-- LIVE CONSEQUENCE TELEMETRY STRIP --}}
         <div class="shrink-0 border-b border-[#E2E1DC] bg-[#F2F1EC] px-5 py-3 sm:px-7">
             <div class="grid grid-cols-3 gap-3 sm:gap-6">
                 <div class="min-w-0">
@@ -177,9 +172,8 @@
             </div>
         </div>
 
-        {{-- SCROLLABLE MAIN SCENE / DEBRIEF BODY --}}
         <div id="cqTheaterBody" class="flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-8">
-            {{-- STEP VIEW --}}
+
             <template x-if="!cqIsDebrief && cqCurrentStep">
                 <div class="reveal-anim mx-auto max-w-[660px]">
                     <div class="mb-3.5 inline-flex items-center gap-2 text-xs font-medium text-[#4F5659]">
@@ -189,7 +183,6 @@
 
                     <p class="mb-5 text-[1.0625rem] font-medium leading-[1.6] text-[#17191A]" x-text="cqCurrentStep.narrative"></p>
 
-                    {{-- Quote Block --}}
                     <template x-if="cqCurrentStep.quote">
                         <blockquote
                             class="my-5 rounded-xl border border-[#E2E1DC] border-l-[3px] bg-white p-4 sm:p-5"
@@ -200,7 +193,6 @@
                         </blockquote>
                     </template>
 
-                    {{-- Synthetic Visuals for Document Quality Scenario --}}
                     <template x-if="cqCurrentStep.visualType === 'glare'">
                         <div class="relative my-5 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#26302D] bg-[#141A18] p-5 sm:p-6">
                             <div class="relative flex aspect-[1.586/1] w-full max-w-[320px] flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br from-[#DDF0FA] via-[#CBE8F7] to-[#B5DCF0] p-3.5 text-[#102A3C] shadow-lg">
@@ -277,7 +269,6 @@
                         </div>
                     </template>
 
-                    {{-- 3 Decision Options --}}
                     <div class="mt-5 space-y-3">
                         <template x-for="(opt, idx) in cqCurrentStep.options" :key="opt.key">
                             <div>
@@ -301,7 +292,6 @@
                                     <span class="text-[0.9375rem] font-medium leading-relaxed text-[#17191A]" x-text="opt.label"></span>
                                 </button>
 
-                                {{-- Educational Feedback Reveal --}}
                                 <template x-if="cqSelectedOptionIdx === idx">
                                     <div
                                         class="reveal-anim mt-3 rounded-[14px] border p-4 sm:p-5"
@@ -336,7 +326,6 @@
                         </template>
                     </div>
 
-                    {{-- Next Button --}}
                     <div class="reveal-anim mt-6 flex justify-end" x-show="cqSelectedOptionIdx !== null">
                         <button
                             type="button"
@@ -350,7 +339,6 @@
                 </div>
             </template>
 
-            {{-- DEBRIEF VIEW --}}
             <template x-if="cqIsDebrief && cqCurrentScenario">
                 <div class="reveal-anim mx-auto max-w-[660px] space-y-6">
                     <div class="rounded-2xl border border-[#E2E1DC] bg-white p-5 sm:p-6">
@@ -437,7 +425,6 @@
             </template>
         </div>
 
-        {{-- SUBTLE KEYBOARD HINT FOOTER --}}
         <div class="hidden shrink-0 items-center justify-between border-t border-[#ECEAE4] bg-white px-7 py-2.5 text-[11px] text-[#6E767A] sm:flex">
             <span>Pintasan: tekan <strong class="font-semibold text-[#4F5659]">1 / 2 / 3</strong> untuk memilih, <strong class="font-semibold text-[#4F5659]">Enter</strong> untuk lanjut, <strong class="font-semibold text-[#4F5659]">Esc</strong> untuk keluar.</span>
             <span>Data sintetis · 100% lokal di browser</span>

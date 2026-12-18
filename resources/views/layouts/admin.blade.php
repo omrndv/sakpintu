@@ -64,7 +64,7 @@
         @resize.window="if (window.innerWidth >= 1024) { moreMenuOpen = false; roleSheetOpen = false; }"
         class="flex min-h-dvh w-full bg-[#FAFAF7]"
     >
-        <!-- DESKTOP COLLAPSIBLE ADMIN SIDEBAR -->
+
         <aside
             :class="[sidebarCollapsed ? 'w-[4.5rem]' : 'w-64', sidebarAnimating ? 'transition-[width] duration-200 ease-out' : '']"
             class="sakpintu-sidebar-aside sticky top-0 hidden h-dvh w-64 shrink-0 flex-col justify-between border-r border-black/[0.06] bg-white text-[#111827] lg:flex"
@@ -84,7 +84,6 @@
                     </a>
                 </div>
 
-                <!-- Navigation Menu -->
                 <nav aria-label="Menu Admin" class="flex-1 space-y-0.5 overflow-y-auto px-3 py-4">
                     <p x-show="!sidebarCollapsed" class="px-3 pb-1.5 text-[0.68rem] font-semibold tracking-wider text-[#9CA3AF] uppercase">Konsol</p>
 
@@ -224,7 +223,6 @@
                 </nav>
             </div>
 
-            <!-- Floating Middle-Edge Toggle -->
             <button
                 type="button"
                 @click="toggleSidebar()"
@@ -237,7 +235,6 @@
                 </span>
             </button>
 
-            <!-- Compact 1-Row User Footer -->
             @if ($adminUser)
                 <div class="shrink-0 border-t border-black/[0.06] p-3">
                     <div class="flex items-center justify-between gap-2 rounded-xl px-1.5 py-1" :class="sidebarCollapsed ? 'flex-col gap-2 px-0' : ''">
@@ -269,9 +266,8 @@
             @endif
         </aside>
 
-        <!-- MAIN WORKSPACE AREA -->
         <div class="flex min-w-0 flex-1 flex-col">
-            <!-- Clean Admin Topbar -->
+
             <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-[#E5E7E3] bg-white/95 px-3 backdrop-blur-md sm:px-6">
                 <div class="flex min-w-0 items-center gap-2">
                     <a href="{{ route('admin.portal') }}" aria-label="Beranda Admin SAKPINTU" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDF7F2] ring-1 ring-[#0B5338]/10 lg:hidden">
@@ -300,7 +296,6 @@
                     </div>
                 </div>
 
-                <!-- Right: Demo Role Dropdown, Date Pill, Role Badge & Actions -->
                 <div class="flex shrink-0 items-center gap-2">
                     @php
                         $demoRoles = [
@@ -370,7 +365,6 @@
                             {{ $adminUser->role_label }}
                         </span>
 
-                        <!-- Live Notification Bell Button (44x44 touch target) -->
                         <button
                             type="button"
                             @click="toggleNotif()"
@@ -404,7 +398,6 @@
                 </div>
             </header>
 
-            <!-- Content Container -->
             <main class="{{ $isFullHeightWorkspace ? 'flex h-[calc(100dvh-4rem)] w-full flex-col overflow-hidden px-3 pt-2.5 pb-[calc(5.35rem+env(safe-area-inset-bottom))] sm:px-4 sm:pt-3.5 lg:px-5 lg:py-4' : 'mx-auto w-full max-w-[1280px] flex-1 space-y-5 px-3.5 pt-3.5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-6 lg:px-8 lg:pb-8' }}">
                 @if (session('admin_success'))
                     <div class="animate-fade-up shrink-0 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[0.84rem] font-semibold text-emerald-900">
@@ -450,7 +443,6 @@
             </main>
         </div>
 
-        <!-- NATIVE FLOATING LIQUID-GLASS BOTTOM DOCK FOR ADMIN & CS MOBILE -->
         <div class="no-print pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] lg:hidden">
             @php
                 $isSuperAdmin = $adminUser && $adminUser->isSuperAdmin();
@@ -461,7 +453,7 @@
                 aria-label="Navigasi Admin Mobile"
                 class="sakpintu-dock-glass pointer-events-auto mx-auto grid {{ $adminCols }} items-center rounded-[24px] border border-[#DCE7E1]/95 px-1.5 py-1.5 shadow-[0_14px_34px_-10px_rgba(11,83,56,0.22),0_2px_10px_-2px_rgba(17,24,39,0.08)]"
             >
-                <!-- 1. RINGKAS -->
+
                 <a
                     href="{{ route('admin.portal') }}"
                     @if ($isAdminOverview) aria-current="page" @endif
@@ -473,7 +465,6 @@
                     <span class="text-[0.7rem] leading-none {{ $isAdminOverview ? 'font-extrabold text-[#0B5338]' : 'font-medium' }}">Ringkas</span>
                 </a>
 
-                <!-- 2. TIKET -->
                 <a
                     href="{{ route('admin.tickets') }}"
                     @if ($isAdminTickets) aria-current="page" @endif
@@ -488,7 +479,6 @@
                     <span class="text-[0.7rem] leading-none {{ $isAdminTickets ? 'font-extrabold text-[#0B5338]' : 'font-medium' }}">Tiket</span>
                 </a>
 
-                <!-- 3. LIVE CHAT CS -->
                 @if ($adminUser && ($adminUser->isCs() || $isSuperAdmin))
                     <a
                         href="{{ route('admin.chat') }}"
@@ -508,7 +498,6 @@
                     </a>
                 @endif
 
-                <!-- 4 & 5. RADAR & ROLE (Super Admin Only) -->
                 @if ($isSuperAdmin)
                     <a
                         href="{{ route('admin.radar') }}"
@@ -540,7 +529,7 @@
         </div>
 
         @if ($adminUser && $adminUser->isSuperAdmin())
-            <!-- Super Admin Mobile "Lainnya" Bottom Sheet -->
+
             <div x-show="moreMenuOpen" x-cloak class="fixed inset-0 z-[65] lg:hidden">
                 <div @click="moreMenuOpen = false" class="fixed inset-0 bg-[#111827]/35 backdrop-blur-[2px]"></div>
                 <div class="fixed inset-x-3 bottom-[calc(5.2rem+env(safe-area-inset-bottom))] z-[70] overflow-hidden rounded-[24px] border border-black/[0.08] bg-white p-4 shadow-2xl">
@@ -577,7 +566,7 @@
         @endif
 
         @if ($adminUser && $demoStaffMode)
-            <!-- Mobile Demo Jury Role Switcher Bottom Sheet -->
+
             <div x-show="roleSheetOpen" x-cloak @keydown.escape.window="roleSheetOpen = false" class="fixed inset-0 z-[65] lg:hidden">
                 <div @click="roleSheetOpen = false" class="fixed inset-0 bg-[#111827]/35 backdrop-blur-[2px]"></div>
                 <div
@@ -621,10 +610,9 @@
             </div>
         @endif
 
-        <!-- GLOBAL NOTIFICATION CENTER OVERLAY (Outside header so fixed backdrop covers full viewport cleanly) -->
         @if ($adminUser)
             <div @keydown.escape.window="notifOpen = false">
-                <!-- Full-Viewport Backdrop -->
+
                 <div
                     x-show="notifOpen"
                     x-cloak
@@ -633,7 +621,6 @@
                     class="fixed inset-0 z-[60] bg-[#111827]/35 backdrop-blur-[2px] sm:bg-transparent sm:backdrop-blur-none"
                 ></div>
 
-                <!-- Notification Panel (Mobile Floating Sheet / Desktop Anchored Popover) -->
                 <div
                     x-show="notifOpen"
                     x-cloak

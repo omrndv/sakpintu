@@ -84,7 +84,7 @@ class AdminAuditLog extends Model
                 'ip_address' => request()?->ip(),
             ]);
         } catch (\Throwable) {
-            // Never break primary admin action if audit logging encounters a transient DB issue
+
         }
     }
 }

@@ -15,6 +15,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Canonical role is 'citizen'; irreversible normalization
+
     }
 };

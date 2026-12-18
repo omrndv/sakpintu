@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('public_office_id')->constrained('public_offices')->cascadeOnDelete();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('pulse_type', 32)->index(); // lancar, padat, blanko_habis, server_eror, ada_calo
+            $table->string('pulse_type', 32)->index();
             $table->unsignedSmallInteger('wait_minutes')->nullable();
             $table->string('note', 200)->nullable();
             $table->decimal('reporter_lat', 10, 7)->nullable();
@@ -36,7 +36,7 @@ return new class extends Migration
             $table->decimal('office_lng', 10, 7)->nullable();
             $table->string('fee_label', 120)->default('GRATIS (Rp 0)');
             $table->string('legal_basis', 220)->nullable();
-            $table->string('language', 8)->default('jv'); // jv, su, id
+            $table->string('language', 8)->default('jv');
             $table->json('checklist_items')->nullable();
             $table->string('family_phone', 32)->nullable();
             $table->string('notes', 300)->nullable();

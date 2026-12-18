@@ -108,11 +108,6 @@ class MapController extends Controller
         ]);
     }
 
-    /**
-     * Search public offices, resolve natural Indonesian service intents
-     * (e.g. "buat KTP di Purwokerto", "ingin buat SIM", "dompet hilang"),
-     * strictly filter by supported services, and sort by relevance / distance / score.
-     */
     public function search(Request $request): JsonResponse
     {
         $rawQ = trim((string) $request->query('q', ''));
@@ -127,7 +122,6 @@ class MapController extends Controller
             ? (float) $request->query('max_distance')
             : null;
 
-        // Detect city mention inside natural query (e.g. "buat KTP di Purwokerto")
         $detectedCity = $this->serviceSearch->detectCityFromQuery($rawQ);
         $effectiveCity = $detectedCity ?? $requestedCity;
 
@@ -138,7 +132,6 @@ class MapController extends Controller
 
         $allOffices = $query->get();
 
-        // Compute Haversine distance from user GPS (only if user opted in) or city center
         $distanceBasis = ($lat !== null && $lng !== null) ? 'gps' : 'city_center';
         $refLat = $lat;
         $refLng = $lng;
@@ -161,7 +154,6 @@ class MapController extends Controller
             ];
         })->sortBy('distance_km')->values();
 
-        // Detect structured civic service intent & clarification options
         $intent = $this->serviceSearch->detectIntent($rawQ, $serviceFilter);
         $journey = $this->serviceSearch->buildJourney(
             $intent,
@@ -172,9 +164,8 @@ class MapController extends Controller
 
         $strippedQ = $this->serviceSearch->stripLocationTerms($rawQ);
 
-        // Apply strict service relevance + radar + distance filters
         $filtered = $withDistance->filter(function (array $item) use ($radarFilter, $strippedQ, $intent, $maxDistanceKm) {
-            /** @var PublicOffice $office */
+
             $office = $item['model'];
 
             if ($radarFilter !== 'all' && $radarFilter !== '' && $office->radar_level !== $radarFilter) {
@@ -185,7 +176,6 @@ class MapController extends Controller
                 return false;
             }
 
-            // Strictly validate office supports the requested service intent!
             if ($intent !== null) {
                 return $this->serviceSearch->officeSupportsIntent($office, $intent);
             }
@@ -201,7 +191,6 @@ class MapController extends Controller
             return true;
         })->values();
 
-        // Apply requested sorting
         $sorted = match ($sort) {
             'clean_rate' => $filtered->sortByDesc(fn (array $item) => $item['model']->clean_rate)->values(),
             'name' => $filtered->sortBy(fn (array $item) => mb_strtolower($item['model']->name))->values(),
@@ -227,7 +216,6 @@ class MapController extends Controller
             return $payload;
         })->values();
 
-        // Optional live Google Places enrichment ONLY when API key & billing are configured
         $externalPlaces = [];
         if ($this->googlePlaces->isConfigured() && $rawQ !== '') {
             $externalPlaces = $this->googlePlaces->searchText($rawQ, $refLat, $refLng, 4);
@@ -256,9 +244,6 @@ class MapController extends Controller
         ]);
     }
 
-    /**
-     * Resolve a multi-step service journey for a query and city (used by Diagnose flow).
-     */
     public function journeyForQuery(string $query, string $city = 'Semarang'): ?array
     {
         $rawQ = trim($query);
@@ -312,10 +297,6 @@ class MapController extends Controller
         return $journey;
     }
 
-    /**
-     * Fetch fresh Google Maps Platform Places (New) details & photos for a specific office on demand.
-     * Only stores allowed `provider_place_id`; never caches prohibited photo binaries permanently.
-     */
     public function officeLivePlace(PublicOffice $office): JsonResponse
     {
         if (! $this->googlePlaces->isConfigured()) {
@@ -341,7 +322,6 @@ class MapController extends Controller
             );
             $place = $candidates[0] ?? null;
 
-            // Saving `place_id` is explicitly permitted by Google Maps Platform Terms
             if ($place !== null && ! empty($place['provider_place_id']) && $office->provider_place_id !== $place['provider_place_id']) {
                 $office->forceFill(['provider_place_id' => $place['provider_place_id']])->save();
             }
@@ -374,9 +354,6 @@ class MapController extends Controller
         ]);
     }
 
-    /**
-     * On-demand Google Places (New) photo media streaming proxy (only active when configured).
-     */
     public function placePhoto(Request $request): Response|JsonResponse
     {
         if (! $this->googlePlaces->isConfigured()) {

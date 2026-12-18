@@ -61,7 +61,6 @@ class AuthController extends Controller
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
-        // Clear any pre-existing session so a login attempt can never fall back to another account
         if (Auth::check()) {
             Auth::logout();
             $request->session()->invalidate();
@@ -84,7 +83,6 @@ class AuthController extends Controller
                 ->with('auth_success', "Selamat datang kembali, {$user->name} ({$user->role_label})!");
         }
 
-        // Generic error message so registered emails are never enumerated
         return redirect()->route('login')
             ->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])
             ->onlyInput('email', 'auth_mode');
@@ -134,10 +132,6 @@ class AuthController extends Controller
             ->with('auth_success', "Selamat datang, {$user->name}! Akun warga berhasil dibuat dan siap digunakan.");
     }
 
-    /**
-     * Redirect to Google OAuth when Socialite + credentials are configured,
-     * or gracefully fall back to the built-in local Google OAuth modal (when demo_login is enabled).
-     */
     public function redirectToGoogle(): RedirectResponse
     {
         if ($this->isGoogleOAuthConfigured()) {
@@ -151,9 +145,6 @@ class AuthController extends Controller
         return redirect()->route('login', ['google_modal' => 1]);
     }
 
-    /**
-     * Handle Google OAuth callback when Socialite is installed & configured.
-     */
     public function handleGoogleCallback(Request $request): RedirectResponse
     {
         if (! $this->isGoogleOAuthConfigured()) {
@@ -182,10 +173,6 @@ class AuthController extends Controller
         }
     }
 
-    /**
-     * Local Google OAuth simulation for demo environments (strictly gated by config('sakpintu.demo_login')).
-     * Staff accounts are NEVER allowed to sign in through this demo endpoint.
-     */
     public function googleDemoLogin(Request $request): RedirectResponse
     {
         abort_unless((bool) config('sakpintu.demo_login', false), 403, 'Login demo dinonaktifkan.');
@@ -264,10 +251,6 @@ class AuthController extends Controller
             && filled(config('services.google.client_secret'));
     }
 
-    /**
-     * 1-Click Demo Login - strictly gated by config('sakpintu.demo_login') and config('sakpintu.demo_staff_login').
-     * Matches ONLY allowlisted demo account emails from config/sakpintu.php.
-     */
     public function demoLogin(Request $request): RedirectResponse
     {
         abort_unless((bool) config('sakpintu.demo_login', false), 403, 'Login demo dinonaktifkan pada lingkungan produksi.');
@@ -321,10 +304,6 @@ class AuthController extends Controller
             ->with('auth_success', "Masuk sebagai {$user->name} ({$user->role_label}).");
     }
 
-    /**
-     * Optional token-protected backup endpoint to trigger demo reset on shared hosting.
-     * No public UI button should point here.
-     */
     public function resetDemo(Request $request, DemoDataResetService $service): JsonResponse
     {
         abort_unless(DemoDataResetService::isDemoStaffMode(), 403, 'Mode demo penjurian tidak aktif.');
@@ -347,9 +326,6 @@ class AuthController extends Controller
         ]);
     }
 
-    /**
-     * Prevent open redirect by allowing only relative paths or URLs matching the app host.
-     */
     private function sanitizeLocalRedirect(?string $candidate, string $fallback): string
     {
         $candidate = trim((string) $candidate);

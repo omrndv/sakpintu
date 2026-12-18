@@ -107,7 +107,6 @@ export function registerWargaOnboardingTour(Alpine) {
                 return;
             }
 
-            // Build active step list: always keep Welcome + only steps that have a visible target on current viewport
             this.activeSteps = this.allSteps.filter((step) => {
                 if (!step.selector) return true;
                 return Boolean(this._findVisibleTarget(step.selector));

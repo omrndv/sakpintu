@@ -84,9 +84,6 @@
         })->values();
     @endphp
 
-    {{-- =====================================================================
-         MOBILE NATIVE-APP ADMIN & CS EXPERIENCE (< lg / < 1024px)
-    ===================================================================== --}}
     <div
         x-data="{
             mobileDashFilter: 'all',
@@ -108,12 +105,11 @@
         }"
         class="space-y-4 lg:hidden"
     >
-        <!-- 1. Forest Emerald Command Hero Card (Kawung Texture + Resolve Ring) -->
+
         <section aria-label="Ringkasan Utama" class="civic-kawung-dark relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#063228] via-[#0B4A38] to-[#11644B] p-4.5 text-white ring-1 ring-white/15 shadow-[0_16px_34px_-12px_rgba(11,83,56,0.48)]">
             <div aria-hidden="true" class="pointer-events-none absolute -top-12 -right-10 h-40 w-40 rounded-full bg-[#35B88A]/25 blur-2xl"></div>
             <div aria-hidden="true" class="pointer-events-none absolute -bottom-14 -left-10 h-36 w-36 rounded-full bg-[#FFDD00]/12 blur-2xl"></div>
 
-            <!-- Top Status Row -->
             <div class="relative flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-2.5 py-1 text-[0.66rem] font-bold tracking-wide text-[#D1FAE5] backdrop-blur-sm">
                     <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34D399]"></span>
@@ -124,7 +120,6 @@
                 </span>
             </div>
 
-            <!-- Hero Metric + Resolve Rate Ring -->
             <div class="relative mt-4 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <p class="text-[0.66rem] font-semibold tracking-wider text-white/70 uppercase">Potensi Pungli Terpantau</p>
@@ -136,7 +131,6 @@
                     </p>
                 </div>
 
-                <!-- Circular Resolve Ring -->
                 <div class="relative flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-full bg-white/[0.06] ring-1 ring-white/10">
                     <svg viewBox="0 0 64 64" class="h-full w-full -rotate-90 p-1" aria-label="Rasio penyelesaian {{ $resolveRate }} persen">
                         <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6" />
@@ -159,7 +153,6 @@
                 </div>
             </div>
 
-            <!-- Bottom Glassmorphic 3-Stat Strip -->
             <div class="relative mt-4 grid grid-cols-3 gap-1.5 rounded-2xl bg-white/10 p-1.5 ring-1 ring-white/10 backdrop-blur-sm">
                 @if ($user->isAgency())
                     <a href="{{ route('admin.tickets', ['status' => 'forwarded']) }}" class="rounded-xl px-2 py-2 text-center transition-colors active:bg-white/15">
@@ -213,7 +206,6 @@
             </div>
         </section>
 
-        <!-- 3. Urgent Action Pill Banner -->
         @if (($user->isCs() || $user->isSuperAdmin()) && ($waitingChatCount ?? 0) > 0)
             <a href="{{ route('admin.chat') }}" class="flex items-center justify-between gap-3 rounded-[22px] border border-red-200/80 bg-gradient-to-r from-[#FEF2F2] via-white to-white p-3.5 shadow-[0_6px_20px_-8px_rgba(212,53,28,0.2)] transition-transform active:scale-[0.985]">
                 <div class="flex min-w-0 items-center gap-3">
@@ -257,7 +249,6 @@
             </a>
         @endif
 
-        <!-- 4. Menu Cepat with 3D Liquid Glass Bento Icons -->
         <section aria-label="Menu Cepat" class="rounded-[24px] border border-black/[0.05] bg-white p-4 shadow-[0_6px_24px_-12px_rgba(11,83,56,0.12)]">
             <div class="mb-3.5 flex items-center justify-between">
                 <h3 class="text-[0.82rem] font-extrabold text-[#111827]">Menu Cepat</h3>
@@ -329,7 +320,6 @@
             @endif
         </section>
 
-        <!-- 5. Swipeable Denyut Loket Live Cards (if any) -->
         @if (! empty($loketAlerts))
             <section aria-label="Denyut Loket Live" class="space-y-2">
                 <div class="flex items-center justify-between px-1">
@@ -354,7 +344,6 @@
             </section>
         @endif
 
-        <!-- 6. Interactive Tap-to-Inspect Weekly Activity Card -->
         <section aria-label="Aktivitas Mingguan" class="rounded-[24px] border border-black/[0.05] bg-white p-4 shadow-[0_6px_24px_-12px_rgba(11,83,56,0.12)]">
             <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
@@ -368,7 +357,6 @@
                 </span>
             </div>
 
-            <!-- Interactive 7-Day Bar Chart (Tap any day to inspect) -->
             <div class="mt-3.5 grid grid-cols-7 items-end gap-1.5 border-b border-black/[0.06] pb-2">
                 @foreach ($adminBars as $barIdx => $bar)
                     @php
@@ -422,7 +410,6 @@
                 @endforeach
             </div>
 
-            <!-- Pipeline Progress Bar -->
             <div class="mt-3.5 space-y-2 border-t border-black/[0.06] pt-3">
                 <div class="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-[#EDF1EE]" role="img" aria-label="Proporsi status tiket">
                     @if ($resolvedPct > 0)
@@ -445,7 +432,6 @@
             </div>
         </section>
 
-        <!-- 7. Structured Priority Ticket Feed + Empty State -->
         <section aria-label="Antrean Prioritas" class="overflow-hidden rounded-[24px] border border-black/[0.05] bg-white shadow-[0_6px_24px_-12px_rgba(11,83,56,0.12)]">
             <div class="border-b border-black/[0.06] px-4 pt-4 pb-3">
                 <div class="flex items-center justify-between gap-2">
@@ -456,7 +442,6 @@
                     </a>
                 </div>
 
-                <!-- Horizontal Filter Pills (min-h-[44px] touch target) -->
                 <div class="scrollbar-none mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5">
                     <button
                         type="button"
@@ -534,7 +519,6 @@
                     </a>
                 </template>
 
-                <!-- Dynamic Filter Empty State -->
                 <div x-show="visibleMobileTickets().length === 0" x-cloak class="px-4 py-8 text-center">
                     <span class="mx-auto flex h-10 w-10 items-center justify-center rounded-2xl bg-[#E8F5EF] text-[#0B5338]">
                         <i data-lucide="check-circle-2" class="h-5 w-5"></i>
@@ -553,9 +537,6 @@
         </section>
     </div>
 
-    {{-- =====================================================================
-         DESKTOP ADMIN OVERVIEW (>= lg / >= 1024px)
-    ===================================================================== --}}
     <div x-data="{ dashFilter: 'all' }" class="hidden space-y-5 lg:block">
         @if (! empty($loketAlerts))
             <div class="rounded-2xl border border-red-200 bg-red-50 p-4 sm:p-5" data-ai-guide="admin-loket-alerts">
@@ -575,9 +556,8 @@
             </div>
         @endif
 
-        <!-- TOP ROW: 8 cols / 4 cols -->
         <div class="grid grid-cols-1 gap-5 xl:grid-cols-12">
-            <!-- TOP LEFT (8 cols): Konsol Pengawasan · Tiket Masuk Mingguan -->
+
             <div class="flex flex-col rounded-2xl border border-black/[0.07] bg-white p-5 shadow-2xs sm:p-6 xl:col-span-8">
                 <div class="flex flex-wrap items-start justify-between gap-2 border-b border-black/[0.06] pb-4">
                     <div>
@@ -594,9 +574,8 @@
                     </span>
                 </div>
 
-                <!-- Inner 2-col split -->
                 <div class="grid flex-1 grid-cols-1 gap-5 pt-5 md:grid-cols-12">
-                    <!-- Left (~64% = 8/12): Hero Metric + Daily Bar Chart (Sen–Min) -->
+
                     <div class="flex flex-col justify-between md:col-span-8 md:border-r md:border-black/[0.06] md:pr-5">
                         <div class="flex items-baseline gap-2.5">
                             <span class="font-mono-num text-[2.25rem] leading-none font-extrabold tracking-tight text-[#111827]">{{ $weeklyTicketsCount }}</span>
@@ -606,7 +585,6 @@
                             </div>
                         </div>
 
-                        <!-- Bar Chart with Y-Axis Hints & Baseline (108px exact calibrated plot area) -->
                         <div class="mt-7 flex items-end gap-3">
                             <div class="font-mono-num flex h-[108px] select-none flex-col justify-between text-[0.72rem] leading-none font-semibold text-[#9CA3AF]">
                                 <span>{{ $maxDayCount }}</span>
@@ -638,7 +616,6 @@
                             </div>
                         </div>
 
-                        <!-- X-Axis Day Labels -->
                         <div class="mt-2 flex gap-3">
                             <div class="w-[10px]"></div>
                             <div class="grid flex-1 grid-cols-7 gap-2 text-center text-[0.68rem] font-semibold sm:gap-3">
@@ -656,7 +633,6 @@
                         </div>
                     </div>
 
-                    <!-- Right (~36% = 4/12): Cleanly Separated KPI Breakdown -->
                     <div class="flex flex-col justify-between space-y-3 md:col-span-4">
                         <div class="space-y-1">
                             <p class="mb-1 px-2 text-[0.7rem] font-bold tracking-wider text-[#9CA3AF] uppercase">
@@ -759,7 +735,6 @@
                 </div>
             </div>
 
-            <!-- TOP RIGHT (4 cols): Tingkat Tindak Lanjut (EXACT pathLength=100 SVG SEMICIRCLE GAUGE) -->
             <div class="flex flex-col justify-between rounded-2xl border border-black/[0.07] bg-white p-5 shadow-2xs sm:p-6 xl:col-span-4">
                 <div>
                     <h2 class="text-[0.98rem] font-extrabold text-[#111827]">Tingkat Tindak Lanjut</h2>
@@ -794,7 +769,6 @@
                     </div>
                 </div>
 
-                <!-- Horizontal Stacked Pipeline Bar + Legend -->
                 <div class="space-y-2.5 border-t border-black/[0.06] pt-3">
                     <div class="flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full bg-[#EDF1EE]" role="img" aria-label="Proporsi status tiket">
                         @if ($resolvedPct > 0)
@@ -827,9 +801,8 @@
             </div>
         </div>
 
-        <!-- BOTTOM ROW: 8 cols / 4 cols -->
         <div class="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-12">
-            <!-- BOTTOM LEFT (8 cols): Tiket Terbaru (Urgency-First Sorting + Inline Filter Pills) -->
+
             <div class="flex flex-col rounded-2xl border border-black/[0.07] bg-white p-5 shadow-2xs sm:p-6 xl:col-span-8">
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <div>
@@ -847,7 +820,6 @@
                     </a>
                 </div>
 
-                <!-- Inline Filter Pills -->
                 <div class="mb-4 flex flex-wrap items-center gap-1.5">
                     <button
                         type="button"
@@ -885,7 +857,6 @@
                     </button>
                 </div>
 
-                <!-- Ticket Rows -->
                 <div class="flex-1 space-y-2.5">
                     @forelse ($prioritizedTickets->take(6) as $t)
                         @php
@@ -937,9 +908,8 @@
                 </div>
             </div>
 
-            <!-- BOTTOM RIGHT (4 cols): Balanced Vertical Stack -->
             <div class="flex flex-col justify-between gap-5 xl:col-span-4">
-                <!-- Card 1: Aksi Cepat -->
+
                 <div class="space-y-3 rounded-2xl border border-black/[0.07] bg-white p-5 shadow-2xs">
                     <h2 class="text-[0.95rem] font-extrabold text-[#111827]">Aksi Cepat</h2>
 
@@ -1043,7 +1013,6 @@
                     @endif
                 </div>
 
-                <!-- Card 2: Total Potensi Pungli Terlapor -->
                 <div class="flex flex-1 flex-col justify-between rounded-2xl border border-[#DCE6DF] bg-gradient-to-br from-white to-[#F4F8F5] p-5 shadow-2xs">
                     <div>
                         <div class="flex items-center justify-between gap-2">

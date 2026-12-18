@@ -31,7 +31,7 @@
         x-data="adminRadarManager(@js($officePayload))"
         class="space-y-4"
     >
-        <!-- Top Toolbar: Search, Filters, Map Toggle, View Switch & + Tambah Instansi -->
+
         <div class="flex flex-col gap-3 rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-2xs xl:flex-row xl:items-center xl:justify-between">
             <div class="flex flex-1 flex-col gap-2.5 sm:flex-row sm:items-center">
                 <div class="flex flex-1 items-center gap-2 rounded-xl border border-black/12 bg-[#F6F7F5] px-3 py-2 focus-within:border-[#0B5338] focus-within:bg-white">
@@ -73,7 +73,6 @@
                     <span x-text="mapExpanded ? 'Sembunyikan Peta' : 'Tampilkan Peta'"></span>
                 </button>
 
-                <!-- View Switcher: Kartu vs Tabel Ringkas -->
                 <div class="inline-flex rounded-xl border border-black/[0.08] bg-[#F4F5F7] p-1 text-[0.74rem] font-bold">
                     <button
                         type="button"
@@ -106,7 +105,6 @@
             </div>
         </div>
 
-        <!-- INTERACTIVE LEAFLET OVERVIEW MAP -->
         <div x-show="mapExpanded" x-transition class="overflow-hidden rounded-2xl border border-black/[0.07] bg-white shadow-2xs">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] bg-[#FAFAF7] px-4 py-2.5">
                 <div class="flex items-center gap-2">
@@ -128,7 +126,6 @@
             <div id="admin-radar-overview-map" class="relative z-10 h-[280px] w-full sm:h-[340px]"></div>
         </div>
 
-        <!-- Micro Summary + Pagination Info -->
         <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[0.75rem] text-[#6B7280]">
             <p class="tabular-nums">
                 Menampilkan <strong class="font-bold text-[#111827]" x-text="paginated().length"></strong> dari
@@ -140,7 +137,6 @@
             </p>
         </div>
 
-        <!-- MODE 1: CARD GRID VIEW -->
         <div x-show="viewMode === 'cards'" class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <template x-for="office in paginated()" :key="office.id">
                 <form
@@ -182,7 +178,6 @@
                             <span class="font-mono-num shrink-0 rounded-full px-2.5 py-0.5 text-[0.72rem] font-bold" :class="badgeClass(office.radar_level)" x-text="office.clean_rate + '%'"></span>
                         </div>
 
-                        <!-- System Score vs Manual Override Toggle -->
                         <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-black/[0.06] bg-[#FAFAF7] px-3 py-2">
                             <div class="text-[0.72rem]">
                                 <span class="font-semibold text-[#6B7280]">Skor Sistem:</span>
@@ -200,7 +195,6 @@
 
                         <input type="hidden" name="clean_rate" :value="rate">
 
-                        <!-- Manual Override Panel -->
                         <div x-show="manualMode" x-cloak class="space-y-2 rounded-xl border border-amber-200 bg-amber-50/50 p-3">
                             <div class="grid grid-cols-12 gap-2.5">
                                 <div class="col-span-4">
@@ -270,7 +264,6 @@
             </template>
         </div>
 
-        <!-- MODE 2: COMPACT TABLE VIEW -->
         <div x-show="viewMode === 'table'" x-cloak class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs">
             <div class="overflow-x-auto">
                 <table class="w-full min-w-[760px] text-left text-[0.8rem]">
@@ -316,7 +309,6 @@
             </div>
         </div>
 
-        <!-- Pagination Controls -->
         <div x-show="totalPages() > 1" class="flex items-center justify-between gap-2 rounded-2xl border border-black/[0.06] bg-white px-4 py-2.5 shadow-2xs">
             <button
                 type="button"
@@ -337,7 +329,6 @@
             </button>
         </div>
 
-        <!-- MODAL: + TAMBAH INSTANSI BARU (WITH INTERACTIVE LOCATION PICKER MAP) -->
         <div x-show="addModalOpen" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-[90] flex items-center justify-center bg-[#111827]/55 p-3 backdrop-blur-xs">
             <div @click.outside="addModalOpen = false" class="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
                 <div class="mb-4 flex items-center justify-between border-b border-black/[0.06] pb-3">
@@ -348,7 +339,6 @@
                     <button type="button" @click="addModalOpen = false" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3F4F6] text-[#4B5563]">&times;</button>
                 </div>
 
-                <!-- Interactive Picker Map -->
                 <div class="mb-4 space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-[0.72rem] font-bold text-[#0B5338]">Pilih Titik Lokasi di Peta</span>
@@ -426,7 +416,6 @@
             </div>
         </div>
 
-        <!-- MODAL: EDIT PROFIL LOKASI (WITH INTERACTIVE LOCATION PICKER MAP) -->
         <div x-show="editModalOpen" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-[90] flex items-center justify-center bg-[#111827]/55 p-3 backdrop-blur-xs">
             <div @click.outside="editModalOpen = false" class="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
                 <div class="mb-4 flex items-center justify-between border-b border-black/[0.06] pb-3">
@@ -437,7 +426,6 @@
                     <button type="button" @click="editModalOpen = false" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3F4F6] text-[#4B5563]">&times;</button>
                 </div>
 
-                <!-- Interactive Edit Picker Map -->
                 <div class="mb-4">
                     <div id="edit-office-picker-map" class="h-[210px] w-full overflow-hidden rounded-xl border border-black/12"></div>
                 </div>

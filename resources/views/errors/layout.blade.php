@@ -36,10 +36,9 @@
     @endphp
 
     <div class="relative flex min-h-dvh flex-col justify-between overflow-x-hidden">
-        <!-- Subtle Ambient Background Glow -->
+
         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-gradient-to-b from-[#EDF7F2]/70 to-transparent"></div>
 
-        <!-- Clean Minimal Top Header -->
         <header class="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6 sm:py-5">
             <a href="{{ url('/') }}" class="group inline-flex items-center gap-2.5">
                 <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-2xs ring-1 ring-black/[0.06] transition-transform duration-150 group-hover:scale-105">
@@ -52,13 +51,12 @@
             </a>
         </header>
 
-        <!-- Main Error Card -->
         <main class="mx-auto flex w-full max-w-5xl flex-1 items-center px-4 py-4 sm:px-6 sm:py-8">
             <section class="w-full overflow-hidden rounded-[28px] border border-black/[0.07] bg-white shadow-[0_22px_52px_-20px_rgba(11,83,56,0.14),0_4px_14px_-4px_rgba(17,24,39,0.05)]">
                 <div class="grid grid-cols-1 items-center lg:grid-cols-12">
-                    <!-- Illustration Stage (Top on mobile, Right on desktop) -->
+
                     <div class="relative flex flex-col items-center justify-end overflow-hidden bg-gradient-to-b {{ $archBg }} border-b px-6 pt-6 lg:order-2 lg:col-span-5 lg:h-full lg:min-h-[420px] lg:border-b-0 lg:border-l">
-                        <!-- Decorative Watermark Code -->
+
                         <span
                             aria-hidden="true"
                             class="font-mono-num pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 text-[5.25rem] leading-none font-black tracking-tighter text-[#0B5338]/[0.07] select-none sm:text-[6.5rem]"
@@ -66,7 +64,6 @@
                             {{ $code }}
                         </span>
 
-                        <!-- Soft White Arch Frame behind cutout -->
                         <div aria-hidden="true" class="absolute inset-x-8 bottom-0 h-[78%] rounded-t-full border-x border-t border-white/75 bg-white/55 backdrop-blur-[2px]"></div>
 
                         <img
@@ -76,7 +73,6 @@
                         >
                     </div>
 
-                    <!-- Copy & Action Controls -->
                     <div class="p-6 sm:p-8 lg:order-1 lg:col-span-7 lg:p-11">
                         <div class="flex items-center gap-2.5 text-[0.74rem] font-extrabold tracking-[0.08em] uppercase {{ $kickerText }}">
                             <span aria-hidden="true" class="h-[2.5px] w-5 rounded-full {{ $kickerBar }}"></span>
@@ -99,7 +95,6 @@
                             </div>
                         @endif
 
-                        <!-- Action Buttons -->
                         <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                             @yield('actions')
                         </div>
@@ -108,7 +103,6 @@
             </section>
         </main>
 
-        <!-- Minimal Footer -->
         <footer class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-[0.74rem] text-[#6E767A] sm:px-6">
             <span>&copy; {{ date('Y') }} SAKPINTU &middot; Layanan Publik Transparan</span>
             <div class="flex items-center gap-4 font-semibold">

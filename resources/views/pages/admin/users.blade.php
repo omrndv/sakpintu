@@ -80,7 +80,7 @@
         }"
         class="space-y-5"
     >
-        <!-- 1. 4 Role KPI Cards -->
+
         <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <div class="rounded-2xl border border-black/[0.06] bg-white p-4 shadow-2xs">
                 <div class="flex items-center justify-between">
@@ -127,7 +127,6 @@
             </div>
         </div>
 
-        <!-- 2. Modern Toolbar: Search, Role Filter Pills & + Tambah Akun Staff -->
         <div class="flex flex-col gap-3 rounded-2xl border border-black/[0.06] bg-white p-3.5 shadow-2xs xl:flex-row xl:items-center xl:justify-between">
             <div class="flex flex-1 flex-col gap-2.5 sm:flex-row sm:items-center">
                 <div class="flex flex-1 items-center gap-2 rounded-xl border border-black/12 bg-[#FAFAF7] px-3 py-2 focus-within:border-[#0B5338] focus-within:bg-white sm:max-w-xs">
@@ -154,7 +153,6 @@
             </button>
         </div>
 
-        <!-- 3. Dribbble-Style Enterprise User Table (Desktop) + Clean Cards (Mobile) -->
         <div class="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-2xs">
             <div class="hidden overflow-x-auto md:block">
                 <table class="w-full min-w-[740px] text-left text-[0.82rem]">
@@ -232,7 +230,6 @@
                 </table>
             </div>
 
-            <!-- Mobile Clean User Cards -->
             <div class="divide-y divide-black/[0.05] md:hidden">
                 <template x-for="u in filtered()" :key="u.id">
                     <div class="flex items-center justify-between gap-3 p-4">
@@ -256,7 +253,6 @@
             </div>
         </div>
 
-        <!-- MODAL: UBAH ROLE PENGGUNA -->
         <div x-show="roleModalOpen" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-[95] flex items-center justify-center bg-[#111827]/50 p-3 backdrop-blur-xs">
             <div @click.outside="roleModalOpen = false" class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl">
                 <template x-if="activeUser">
@@ -298,7 +294,6 @@
             </div>
         </div>
 
-        <!-- MODAL: RESET KATA SANDI -->
         <div x-show="resetModalOpen" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-[95] flex items-center justify-center bg-[#111827]/50 p-3 backdrop-blur-xs">
             <div @click.outside="resetModalOpen = false" class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl">
                 <template x-if="activeUser">
@@ -324,7 +319,6 @@
             </div>
         </div>
 
-        <!-- MODAL: + TAMBAH AKUN STAFF -->
         <div x-show="addModalOpen" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-[95] flex items-center justify-center bg-[#111827]/50 p-3 backdrop-blur-xs">
             <div @click.outside="addModalOpen = false" class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl">
                 <div class="mb-4 flex items-center justify-between border-b border-black/[0.06] pb-3">

@@ -83,7 +83,6 @@
             </div>
         @endif
 
-        <!-- Page Header -->
         <header class="no-print flex items-start justify-between gap-3">
             <div class="min-w-0 space-y-0.5">
                 <h1 class="text-[1.35rem] leading-tight font-bold tracking-[-0.025em] text-[#111827] sm:text-[1.75rem]">
@@ -102,7 +101,6 @@
             </a>
         </header>
 
-        <!-- Search + Single-Row Scrollable Filter Pills -->
         <div class="no-print space-y-3">
             <form action="{{ route('portal.warga.tickets') }}" method="GET">
                 <div class="flex items-center gap-1.5 rounded-2xl border border-black/[0.08] bg-white p-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-colors focus-within:border-[#0B5338]">
@@ -170,7 +168,7 @@
         @endif
 
         @if ($displayTickets->isEmpty())
-            <!-- Clean Empty State -->
+
             <div class="rounded-2xl border border-black/[0.06] bg-white px-6 py-12 text-center shadow-2xs">
                 <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EDF7F2] text-[#0B5338]">
                     <i data-lucide="shield-check" class="h-6 w-6"></i>
@@ -189,7 +187,6 @@
                 </div>
             </div>
 
-            <!-- 3-Step SLA & Privacy Guarantee Strip (Shown only on Empty State) -->
             <section aria-label="Jaminan Perlindungan dan Alur Penanganan" class="space-y-3 pt-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <p class="text-[0.72rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">
@@ -240,9 +237,9 @@
                 </div>
             </section>
         @else
-            <!-- MASTER-DETAIL SPLIT VIEW (Readable & Calm for All Ages) -->
+
             <div class="no-print grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-                <!-- Left Column: Ticket List -->
+
                 <div class="space-y-3 lg:col-span-7">
                     @foreach ($displayTickets as $ticket)
                         @php
@@ -296,11 +293,10 @@
                     @endforeach
                 </div>
 
-                <!-- Right Column: Sticky Detail Pelacakan Panel -->
                 <aside id="ticket-detail-panel" class="scroll-mt-20 lg:sticky lg:top-20 lg:col-span-5">
                     <template x-if="selectedTicket">
                         <div class="rounded-2xl border border-black/[0.08] bg-white p-5 shadow-2xs sm:p-6 space-y-5">
-                            <!-- Top Code & Masked Name -->
+
                             <div class="flex flex-wrap items-start justify-between gap-3">
                                 <div>
                                     <p class="text-[0.7rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Detail Pelacakan</p>
@@ -316,7 +312,6 @@
                                 </div>
                             </div>
 
-                            <!-- Fee Comparison Box -->
                             <div class="grid grid-cols-2 gap-3 rounded-xl border border-black/[0.06] bg-[#FAFBFA] p-4">
                                 <div>
                                     <p class="text-[0.75rem] text-[#6B7280]">Tarif Resmi</p>
@@ -328,7 +323,6 @@
                                 </div>
                             </div>
 
-                            <!-- Chronology -->
                             <div>
                                 <p class="text-[0.7rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Kronologi</p>
                                 <template x-if="selectedTicket.can_view_private">
@@ -349,12 +343,11 @@
                                 </template>
                             </div>
 
-                            <!-- Progres Penanganan Timeline -->
                             <div class="border-t border-black/[0.06] pt-4">
                                 <p class="text-[0.7rem] font-bold tracking-[0.06em] text-[#6B7280] uppercase">Progres Penanganan</p>
 
                                 <ol class="mt-3 space-y-3 text-[0.84rem]">
-                                    <!-- Step 4: Selesai & Pemulihan Hak -->
+
                                     <li class="flex items-start justify-between gap-2">
                                         <div class="flex items-start gap-2.5">
                                             <span
@@ -377,7 +370,6 @@
                                         ></span>
                                     </li>
 
-                                    <!-- Step 3: Tindak Lanjut Instansi -->
                                     <li class="flex items-start justify-between gap-2">
                                         <div class="flex items-start gap-2.5">
                                             <span
@@ -400,7 +392,6 @@
                                         ></span>
                                     </li>
 
-                                    <!-- Step 2: Verifikasi CS -->
                                     <li class="flex items-start justify-between gap-2">
                                         <div class="flex items-start gap-2.5">
                                             <span
@@ -423,7 +414,6 @@
                                         ></span>
                                     </li>
 
-                                    <!-- Step 1: Tiket Terbit & Terenkripsi -->
                                     <li class="flex items-start justify-between gap-2">
                                         <div class="flex items-start gap-2.5">
                                             <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#10B981]"></span>
@@ -434,7 +424,6 @@
                                 </ol>
                             </div>
 
-                            <!-- Official Ticket Proof Print/Download Action -->
                             <div class="no-print flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] pt-4">
                                 <span class="text-[0.74rem] text-[#6B7280]">Arsip resmi pelapor terenkripsi</span>
                                 <button
@@ -456,10 +445,9 @@
             </div>
         @endif
 
-        <!-- OFFICIAL A4 PRINTABLE TICKET RECEIPT (Hidden on screen, clean official document on Print / Save as PDF) -->
         <template x-if="selectedTicket">
             <section aria-label="Tanda Bukti Resmi Pengaduan" class="hidden print:block print-sheet text-[#111827]">
-                <!-- Official Letterhead / Kop -->
+
                 <div class="flex items-center justify-between border-b-2 border-[#0F4C3A] pb-3">
                     <div class="flex items-center gap-3">
                         <img
@@ -478,7 +466,6 @@
                     </div>
                 </div>
 
-                <!-- Status & Privacy Banner -->
                 <div class="mt-3 flex items-center justify-between gap-4 rounded-lg border border-[#007E44]/25 bg-[#EDF7F2] px-3.5 py-2">
                     <div class="text-[0.78rem]">
                         <span class="text-[#4B5563]">Status: </span>
@@ -489,7 +476,6 @@
                     </span>
                 </div>
 
-                <!-- Structured Metadata Table -->
                 <div class="mt-3.5 overflow-hidden rounded-lg border border-black/15">
                     <table class="w-full border-collapse text-left text-[0.8rem]">
                         <tbody>
@@ -517,7 +503,6 @@
                     </table>
                 </div>
 
-                <!-- Fee Audit Summary -->
                 <div class="mt-3 grid grid-cols-2 gap-3.5">
                     <div class="rounded-lg border border-black/15 bg-[#F9FAFB] p-3">
                         <p class="text-[0.68rem] font-semibold tracking-wider text-[#6B7280] uppercase">Tarif Resmi Negara</p>
@@ -529,7 +514,6 @@
                     </div>
                 </div>
 
-                <!-- Chronology -->
                 <div class="mt-3.5">
                     <p class="text-[0.68rem] font-bold tracking-[0.06em] text-[#4B5563] uppercase">Kronologi Laporan</p>
                     <div class="mt-1 rounded-lg border border-black/15 p-3 text-[0.8rem] leading-relaxed text-[#111827]">
@@ -540,7 +524,6 @@
                     </div>
                 </div>
 
-                <!-- Official Timeline -->
                 <div class="mt-3.5">
                     <p class="text-[0.68rem] font-bold tracking-[0.06em] text-[#4B5563] uppercase">Riwayat Progres Penanganan</p>
                     <ol class="mt-1.5 space-y-1.5 rounded-lg border border-black/15 p-3 text-[0.78rem]">
@@ -563,7 +546,6 @@
                     </ol>
                 </div>
 
-                <!-- Official Verification Footer -->
                 <div class="mt-4 flex items-end justify-between border-t border-black/15 pt-3 text-[0.7rem] text-[#6B7280]">
                     <div>
                         <p class="font-semibold text-[#111827]">Dokumen Sah Dihasilkan Secara Elektronik oleh SAKPINTU</p>

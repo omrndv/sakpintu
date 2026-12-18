@@ -67,7 +67,7 @@
             }
         }"
     >
-        <!-- Header -->
+
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <h1 class="text-[1.45rem] font-bold tracking-[-0.02em] text-[#111827] sm:text-[1.65rem]">Pusat Edukasi Warga</h1>
@@ -78,7 +78,6 @@
             </div>
         </div>
 
-        <!-- Search & Category Filter -->
         <div class="rounded-2xl border border-black/8 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <div class="relative">
                 <i data-lucide="search" class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]"></i>
@@ -106,7 +105,6 @@
             </div>
         </div>
 
-        <!-- Featured Module (Prevents 13th-card orphan row & highlights flagship citizen protection guide) -->
         @if ($featuredModule)
             @php
                 $featStyle = $categoryStyles[$featuredModule['category']] ?? $categoryStyles['alat-bantuan'];
@@ -152,7 +150,6 @@
             </a>
         @endif
 
-        <!-- Symmetric 4x3 Module Grid (12 cards) -->
         <div class="grid grid-cols-1 gap-4 pb-24 md:grid-cols-2 lg:grid-cols-3 lg:pb-0">
             @foreach ($gridModules as $mod)
                 @php
@@ -204,7 +201,6 @@
             @endforeach
         </div>
 
-        <!-- Empty State -->
         <div
             x-show="visibleCount() === 0"
             x-cloak

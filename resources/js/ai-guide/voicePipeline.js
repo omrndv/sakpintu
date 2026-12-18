@@ -1,9 +1,4 @@
-/**
- * Real-Time Indonesian Voice Pipeline for Saka Co-Pilot:
- * - Web Audio API microphone visualizer (7 live bars) + RMS Barge-In detection
- * - SpeechRecognition (id-ID) supporting Hands-Free Live Mode & Push-to-Talk
- * - Neural TTS via /api/ai-assistant/tts (ElevenLabs / Gemini TTS) with instant Web Speech id-ID fallback
- */
+
 
 export class SakaVoicePipeline {
     constructor(options = {}) {
@@ -111,7 +106,6 @@ export class SakaVoicePipeline {
             }
             this.onLevels(bars);
 
-            // Real-time Barge-In / Interrupt if user speaks loudly over Saka in Hands-Free mode
             const avgEnergy = energySum / 7;
             if (this.isSpeaking && this.handsFree) {
                 if (avgEnergy > 0.24) {
@@ -158,7 +152,6 @@ export class SakaVoicePipeline {
     async startListening(handsFree = false) {
         this.handsFree = handsFree;
 
-        // Barge-in immediately if Saka is currently speaking
         if (this.isSpeaking) {
             this.stopSpeaking();
         }
@@ -309,7 +302,6 @@ export class SakaVoicePipeline {
         const clean = (text || '').trim();
         if (!clean) return;
 
-        // Pause STT while Saka speaks to avoid echo loop (Web Audio RMS still monitors barge-in!)
         if (this.recognition) {
             try { this.recognition.abort(); } catch {}
             this.isListening = false;
@@ -334,7 +326,6 @@ export class SakaVoicePipeline {
             }
         };
 
-        // 1. Try Server Neural TTS (ElevenLabs / Gemini TTS)
         try {
             this.ttsAbortController = new AbortController();
             const res = await fetch(this.ttsUrl, {
@@ -374,7 +365,6 @@ export class SakaVoicePipeline {
             }
         }
 
-        // 2. Instant Graceful Fallback: Browser Web Speech Synthesis (id-ID Neural/Local)
         if (!this.synthSupported) {
             finish();
             return;

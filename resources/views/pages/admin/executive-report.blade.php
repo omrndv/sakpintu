@@ -20,7 +20,7 @@
     </style>
 </head>
 <body class="bg-[#F3F5F4] text-[#111827] antialiased">
-    <!-- Floating Print Toolbar (Hidden on Print) -->
+
     <div class="no-print sticky top-0 z-30 border-b border-black/[0.08] bg-white/95 px-4 py-3 backdrop-blur-md">
         <div class="mx-auto flex max-w-[210mm] flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
@@ -39,9 +39,8 @@
         </div>
     </div>
 
-    <!-- A4 Report Sheet -->
     <main class="a4-sheet mx-auto my-6 max-w-[210mm] rounded-2xl border border-black/[0.08] bg-white p-8 shadow-lg sm:p-10">
-        <!-- Letterhead / Kop Laporan -->
+
         <header class="flex flex-col justify-between gap-4 border-b-2 border-[#0B5338] pb-5 sm:flex-row sm:items-end">
             <div class="flex items-center gap-3.5">
                 <img src="{{ asset('images/sakpintu/logo-sakpintu.png') }}" alt="SAKPINTU" class="h-12 w-12 shrink-0 object-contain">
@@ -59,7 +58,6 @@
             </div>
         </header>
 
-        <!-- 1. Ringkasan KPI Utama -->
         <section class="page-break-avoid mt-6">
             <h2 class="text-[0.76rem] font-extrabold tracking-wider text-[#0B5338] uppercase">1. Ringkasan Kinerja Ekosistem</h2>
             <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -86,7 +84,6 @@
             </div>
         </section>
 
-        <!-- 2. Distribusi Tiket per Instansi Pengawas -->
         <section class="page-break-avoid mt-6">
             <h2 class="text-[0.76rem] font-extrabold tracking-wider text-[#0B5338] uppercase">2. Distribusi Eskalasi Tiket per Instansi</h2>
             <div class="mt-2.5 overflow-hidden rounded-xl border border-black/[0.08]">
@@ -112,7 +109,6 @@
             </div>
         </section>
 
-        <!-- 3. Peringkat Transparansi Loket (Top 5 Bersih vs Top 5 Perlu Pengawasan) -->
         <section class="page-break-avoid mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div class="rounded-xl border border-emerald-200/80 bg-[#F4FBF7]/60 p-4">
                 <h2 class="text-[0.74rem] font-extrabold tracking-wider text-emerald-900 uppercase">3A. Top 5 Instansi Paling Bersih</h2>
@@ -145,7 +141,6 @@
             </div>
         </section>
 
-        <!-- 4. Jejak Audit Integritas Terbaru -->
         <section class="page-break-avoid mt-6">
             <h2 class="text-[0.76rem] font-extrabold tracking-wider text-[#0B5338] uppercase">4. Jejak Audit Integritas Terbaru (10 Aktivitas Terakhir)</h2>
             <div class="mt-2.5 overflow-hidden rounded-xl border border-black/[0.08]">
@@ -176,7 +171,6 @@
             </div>
         </section>
 
-        <!-- Footer / Signature Stamp -->
         <footer class="mt-8 flex items-end justify-between border-t border-black/[0.08] pt-4 text-[0.68rem] text-[#6B7280]">
             <div>
                 <p class="font-bold text-[#111827]">Dokumen Dihasilkan Otomatis oleh Sistem SAKPINTU</p>

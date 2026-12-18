@@ -41,7 +41,6 @@ class PublicServiceMapFlowTest extends TestCase
         $this->assertNotEmpty($steps[0]['source_name']);
         $this->assertNotEmpty($steps[0]['verified_at']);
 
-        // Every returned office MUST be in Purwokerto AND support 'ktp'
         $offices = $response->json('offices');
         $this->assertNotEmpty($offices);
         foreach ($offices as $office) {
@@ -150,13 +149,11 @@ class PublicServiceMapFlowTest extends TestCase
     {
         $office = PublicOffice::where('slug', 'disdukcapil-kota-semarang')->firstOrFail();
 
-        // When unconfigured, never pretends Google Places is live
         config(['services.google_places.enabled' => false, 'services.google_places.api_key' => null]);
         $this->getJson("/api/peta/office/{$office->id}/live-place")
             ->assertOk()
             ->assertJsonPath('configured', false);
 
-        // When configured, fetches fresh Google Places photo proxy + attribution and stores only allowed place_id
         config([
             'services.google_places.enabled' => true,
             'services.google_places.api_key' => 'test-live-key',
@@ -196,7 +193,7 @@ class PublicServiceMapFlowTest extends TestCase
 
     public function test_map_payload_exposes_verified_coordinates_street_view_and_exact_photo_policy(): void
     {
-        // Semarang MPP points to exact Terminal Mangkang coordinates and uses verified official photo
+
         $semarang = $this->getJson('/api/peta/search?city=Semarang')->assertOk();
         $semarangOffices = collect($semarang->json('offices'));
         $mppSemarang = $semarangOffices->firstWhere('slug', 'mpp-kota-semarang');
@@ -217,7 +214,6 @@ class PublicServiceMapFlowTest extends TestCase
         $this->assertSame('official_gov', $klinikSemarang['photo_status']);
         $this->assertSame('/images/offices/real/klinik-sim-bhayangkara-semarang.jpg', $klinikSemarang['photo_url']);
 
-        // Purwokerto offices point to exact building coordinates and serve verified real building photos
         $purwokerto = $this->getJson('/api/peta/search?city=Purwokerto')->assertOk();
         $pwtOffices = collect($purwokerto->json('offices'));
         $mppBanyumas = $pwtOffices->firstWhere('slug', 'mpp-kabupaten-banyumas-purwokerto');
@@ -235,7 +231,6 @@ class PublicServiceMapFlowTest extends TestCase
         $dindukcapilBanyumas = $pwtOffices->firstWhere('slug', 'dindukcapil-kabupaten-banyumas-purwokerto');
         $this->assertSame('/images/offices/real/dindukcapil-kabupaten-banyumas-purwokerto.jpg', $dindukcapilBanyumas['photo_url']);
 
-        // Exact Wikimedia Commons matches (Gedung Siola & Polrestabes Surabaya) stored locally with open-licensed attribution
         $surabaya = $this->getJson('/api/peta/search?city=Surabaya')->assertOk();
         $surabayaOffices = collect($surabaya->json('offices'));
         $siolaSurabaya = $surabayaOffices->firstWhere('slug', 'mpp-siola-surabaya');
@@ -252,35 +247,30 @@ class PublicServiceMapFlowTest extends TestCase
         $this->assertGreaterThanOrEqual(95, PublicOffice::count());
         $this->assertGreaterThanOrEqual(19, PublicOffice::distinct('city')->count('city'));
 
-        // Sabang (ujung barat) resolves to Banda Aceh gateway
         $sabang = $this->getJson('/api/peta/search?q='.urlencode('buat KTP di Sabang'))->assertOk();
         $sabang->assertJsonPath('detected_city', 'Banda Aceh')
             ->assertJsonPath('effective_city', 'Banda Aceh');
         $this->assertNotEmpty($sabang->json('offices'));
 
-        // Merauke (ujung timur) resolves directly to Merauke
         $merauke = $this->getJson('/api/peta/search?q='.urlencode('buat paspor di Merauke'))->assertOk();
         $merauke->assertJsonPath('detected_city', 'Merauke')
             ->assertJsonPath('effective_city', 'Merauke');
         $meraukeSlugs = collect($merauke->json('offices'))->pluck('slug')->all();
         $this->assertContains('imigrasi-kelas-2-merauke', $meraukeSlugs);
 
-        // Pulau Rote (ujung selatan) resolves to Kupang gateway
         $rote = $this->getJson('/api/peta/search?q='.urlencode('buat KTP di Pulau Rote'))->assertOk();
         $rote->assertJsonPath('detected_city', 'Kupang')
             ->assertJsonPath('effective_city', 'Kupang');
         $this->assertNotEmpty($rote->json('offices'));
 
-        // Miangas (ujung utara) resolves to Manado gateway with verified real photo
         $miangas = $this->getJson('/api/peta/search?q='.urlencode('buat KTP di Miangas'))->assertOk();
         $miangas->assertJsonPath('detected_city', 'Manado')
             ->assertJsonPath('effective_city', 'Manado');
         $mppManado = collect($miangas->json('offices'))->firstWhere('slug', 'mpp-kota-manado');
         $this->assertNotNull($mppManado);
-        $this->assertGreaterThan(1.0, (float) $mppManado['lat']); // Northern hemisphere
+        $this->assertGreaterThan(1.0, (float) $mppManado['lat']);
         $this->assertSame('/images/offices/real/mpp-kota-manado.jpg', $mppManado['photo_url']);
 
-        // Denpasar & Palembang serve their visually verified local real building photos
         $denpasar = $this->getJson('/api/peta/search?city=Denpasar')->assertOk();
         $mppDenpasar = collect($denpasar->json('offices'))->firstWhere('slug', 'mpp-sewaka-dharma-denpasar');
         $this->assertNotNull($mppDenpasar);

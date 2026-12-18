@@ -50,7 +50,7 @@
             class="mx-auto max-w-7xl space-y-8 px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12"
         >
     @endif
-        <!-- Flash Messages -->
+
         @if ($errors->any())
             <div role="alert" class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-[0.85rem] font-medium text-red-800">
                 {{ $errors->first() }}
@@ -67,7 +67,6 @@
             </div>
         @endif
 
-        <!-- Clean 3-Tab Switcher (Consistent btn-gov active state, zero 2-line wrap on 390px) -->
         <div data-ai-guide="radar-tabs" class="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F3F2F1] p-1.5 sm:inline-grid sm:w-auto">
             <button
                 type="button"
@@ -97,7 +96,6 @@
             </button>
         </div>
 
-        <!-- TAB 1: KALKULATOR CEK PUNGLI & DRAFT SP4N-LAPOR! -->
         <section
             id="kalkulator-pungli"
             x-show="activeTab === 'kalkulator'"
@@ -129,7 +127,7 @@
             </div>
 
             <div data-ai-guide="radar-calculator-form" class="grid grid-cols-1 divide-y divide-[#17191A]/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-                <!-- Left (5 cols): Inputs -->
+
                 <div class="space-y-5 p-6 sm:p-8 lg:col-span-5">
                     <div>
                         <label class="block text-[0.8125rem] font-medium text-[#17191A]">Jenis layanan publik</label>
@@ -169,7 +167,6 @@
                     </div>
                 </div>
 
-                <!-- Right (7 cols): Instant Verdict & SP4N-LAPOR! Draft -->
                 <div class="space-y-5 p-6 sm:p-8 lg:col-span-7">
                     <div class="grid grid-cols-3 gap-3 sm:gap-4">
                         <div class="rounded-xl border border-[#17191A]/[0.06] bg-[#FAFAF7] p-4">
@@ -252,16 +249,14 @@
             </div>
         </section>
 
-        <!-- TAB 2: INDEKS TRANSPARANSI & LAPORAN WARGA -->
         <section x-show="activeTab === 'indeks'" x-cloak x-transition.opacity.duration.150ms class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            <!-- Transparency Index (Card list on Mobile, Clean Table on Desktop) -->
+
             <div class="overflow-hidden rounded-2xl border border-black/[0.08] bg-white lg:col-span-7">
                 <div class="border-b border-black/[0.06] px-4 py-4 sm:px-5">
                     <h2 class="text-[1rem] font-bold text-[#111827]">Indeks Transparansi Layanan</h2>
                     <p class="text-[0.78rem] text-[#6B7280]">Tarif resmi negara vs rata-rata laporan warga terverifikasi (periode pilot berjalan).</p>
                 </div>
 
-                <!-- Mobile Card List -->
                 <ul class="divide-y divide-black/[0.06] sm:hidden">
                     @foreach ($sortedServiceStats as $row)
                         <li class="p-4">
@@ -294,7 +289,6 @@
                     @endforeach
                 </ul>
 
-                <!-- Desktop Table -->
                 <div class="hidden overflow-x-auto sm:block">
                     <table class="w-full text-left text-[0.825rem]">
                         <thead class="border-b border-black/[0.06] bg-[#F3F2F1] text-[0.7rem] font-semibold tracking-[0.04em] text-[#6B7280] uppercase">
@@ -334,7 +328,6 @@
                 </div>
             </div>
 
-            <!-- Live Feed of Citizen Reports -->
             <div class="overflow-hidden rounded-2xl border border-black/[0.08] bg-white lg:col-span-5">
                 <div class="flex items-center justify-between border-b border-black/[0.06] px-4 py-4 sm:px-5">
                     <div>
@@ -389,9 +382,8 @@
             </div>
         </section>
 
-        <!-- TAB 3: KIRIM DATA ANONIM RADAR & USULAN PEMBARUAN ATURAN -->
         <section x-show="activeTab === 'lapor'" x-cloak x-transition.opacity.duration.150ms class="space-y-4">
-            <!-- Clear distinction banner: Anonymous Radar vs Official Tracked Ticket -->
+
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/10 bg-[#E6F4EC] px-4 py-3.5 sm:px-5">
                 <p class="text-[0.82rem] text-[#111827]">
                     <strong>Butuh tindak lanjut resmi ke Propam / Inspektorat + kode pelacakan?</strong> Gunakan form tiket resmi di Portal Warga.
@@ -402,7 +394,7 @@
             </div>
 
             <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-            <!-- Submit Live Transparency Report -->
+
             <div
                 x-data="{
                     radarServices: @js($services->map(fn ($s) => ['id' => (string) $s->id, 'fee' => (int) $s->official_fee])->values()),
@@ -576,7 +568,6 @@
                 </form>
             </div>
 
-            <!-- Suggest Rule Update -->
             <div id="usulan-aturan" class="rounded-2xl border border-black/[0.08] bg-white p-5 sm:p-6 lg:col-span-5">
                 <div class="flex items-center justify-between">
                     <h2 class="text-[1rem] font-bold text-[#111827]">Usulkan Pembaruan Aturan</h2>

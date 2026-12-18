@@ -54,9 +54,6 @@ class PungliTicket extends Model
         return $this->belongsTo(User::class, 'handled_by_agency_id');
     }
 
-    /**
-     * Protect citizen identity on public ticket lookups (e.g. "Budi Santoso" -> "B*** S******").
-     */
     public function getMaskedReporterNameAttribute(): string
     {
         $words = preg_split('/\s+/', trim((string) $this->reporter_name)) ?: [];
