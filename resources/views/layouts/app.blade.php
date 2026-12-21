@@ -48,7 +48,7 @@
 
             <a href="{{ route('home') }}" class="flex min-w-0 shrink-0 items-center gap-2.5 group">
                 <img
-                    src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
+                    src="{{ asset('images/sakpintu/logo-sakpintu.webp') }}"
                     alt="Logo SAKPINTU"
                     width="32"
                     height="32"

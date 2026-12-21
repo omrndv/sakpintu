@@ -99,7 +99,7 @@
                     subtitle: 'Pantau skor kebersihan {{ $offices->count() }} instansi di sekitarmu.',
                     cta: 'Buka Radar',
                     href: '{{ route('portal.warga.radar') }}',
-                    image: '{{ asset('images/sakpintu/portal-warga-woman.jpg') }}',
+                    image: '{{ asset('images/sakpintu/portal-warga-woman.webp') }}',
                     alt: 'Warga perempuan SAKPINTU mengecek layanan di ponsel',
                     isCutout: false
                 },
@@ -108,7 +108,7 @@
                     subtitle: 'Identitas pelapor disamarkan & progres tiket terpantau live.',
                     cta: 'Buat Laporan',
                     href: '{{ route('portal.warga.create') }}',
-                    image: '{{ asset('images/sakpintu/portal-warga-couple.jpg') }}',
+                    image: '{{ asset('images/sakpintu/portal-warga-couple.webp') }}',
                     alt: 'Warga SAKPINTU bersama mendukung layanan bebas pungli',
                     isCutout: false
                 }

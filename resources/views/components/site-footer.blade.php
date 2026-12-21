@@ -45,7 +45,7 @@
             <div class="space-y-4 md:col-span-4">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
                     <img
-                        src="{{ asset('images/sakpintu/logo-sakpintu.png') }}"
+                        src="{{ asset('images/sakpintu/logo-sakpintu.webp') }}"
                         alt="Logo SAKPINTU"
                         width="28"
                         height="28"
@@ -66,7 +66,7 @@
                         <img src="{{ asset('images/institutions/ombudsman.svg') }}" alt="Logo Ombudsman RI" width="72" height="20" loading="lazy" decoding="async" class="h-5 w-auto object-contain">
                     </a>
                     <a href="{{ route('portal.warga') }}" aria-label="Portal Laporan SAKPINTU" title="Portal Warga" class="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-white/95 px-2.5 text-[0.75rem] font-semibold text-[#17191A] shadow-2xs transition-colors hover:bg-white">
-                        <img src="{{ asset('images/sakpintu/logo-sakpintu.png') }}" alt="Logo SAKPINTU" width="18" height="18" loading="lazy" decoding="async" class="h-4.5 w-4.5 object-contain">
+                        <img src="{{ asset('images/sakpintu/logo-sakpintu.webp') }}" alt="Logo SAKPINTU" width="18" height="18" loading="lazy" decoding="async" class="h-4.5 w-4.5 object-contain">
                         <span>Portal</span>
                     </a>
                 </div>

@@ -201,18 +201,18 @@ class PublicServiceMapFlowTest extends TestCase
         $this->assertEqualsWithDelta(-6.9691161, (float) $mppSemarang['lat'], 0.0002);
         $this->assertEqualsWithDelta(110.2889752, (float) $mppSemarang['lng'], 0.0002);
         $this->assertSame('official_gov', $mppSemarang['photo_status']);
-        $this->assertSame('/images/offices/real/mpp-kota-semarang.jpg', $mppSemarang['photo_url']);
+        $this->assertSame('/images/offices/real/mpp-kota-semarang.webp', $mppSemarang['photo_url']);
         $this->assertSame('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-6.9691161,110.2889752&fov=90', $mppSemarang['street_view_url']);
         $this->assertStringContainsString('maps.google.com/maps?q=', (string) $mppSemarang['google_maps_embed_url']);
         $this->assertStringContainsString('ll=-6.9691161,110.2889752', (string) $mppSemarang['google_maps_embed_url']);
 
         $imigrasiSemarang = $semarangOffices->firstWhere('slug', 'imigrasi-kelas-1-semarang');
         $this->assertSame('official_gov', $imigrasiSemarang['photo_status']);
-        $this->assertSame('/images/offices/real/imigrasi-kelas-1-semarang.jpg', $imigrasiSemarang['photo_url']);
+        $this->assertSame('/images/offices/real/imigrasi-kelas-1-semarang.webp', $imigrasiSemarang['photo_url']);
 
         $klinikSemarang = $semarangOffices->firstWhere('slug', 'klinik-sim-bhayangkara-semarang');
         $this->assertSame('official_gov', $klinikSemarang['photo_status']);
-        $this->assertSame('/images/offices/real/klinik-sim-bhayangkara-semarang.jpg', $klinikSemarang['photo_url']);
+        $this->assertSame('/images/offices/real/klinik-sim-bhayangkara-semarang.webp', $klinikSemarang['photo_url']);
 
         $purwokerto = $this->getJson('/api/peta/search?city=Purwokerto')->assertOk();
         $pwtOffices = collect($purwokerto->json('offices'));
@@ -221,24 +221,24 @@ class PublicServiceMapFlowTest extends TestCase
         $this->assertEqualsWithDelta(-7.4168701, (float) $mppBanyumas['lat'], 0.0002);
         $this->assertEqualsWithDelta(109.2391728, (float) $mppBanyumas['lng'], 0.0002);
         $this->assertSame('official_gov', $mppBanyumas['photo_status']);
-        $this->assertSame('/images/offices/real/mpp-kabupaten-banyumas-purwokerto.jpg', $mppBanyumas['photo_url']);
+        $this->assertSame('/images/offices/real/mpp-kabupaten-banyumas-purwokerto.webp', $mppBanyumas['photo_url']);
         $this->assertSame('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-7.4168701,109.2391728&fov=90', $mppBanyumas['street_view_url']);
 
         $polrestaBanyumas = $pwtOffices->firstWhere('slug', 'spkt-skck-polresta-banyumas-purwokerto');
-        $this->assertSame('/images/offices/real/spkt-skck-polresta-banyumas-purwokerto.jpg', $polrestaBanyumas['photo_url']);
+        $this->assertSame('/images/offices/real/spkt-skck-polresta-banyumas-purwokerto.webp', $polrestaBanyumas['photo_url']);
         $satpasBanyumas = $pwtOffices->firstWhere('slug', 'satpas-polresta-banyumas-purwokerto');
-        $this->assertSame('/images/offices/real/satpas-polresta-banyumas-purwokerto.jpg', $satpasBanyumas['photo_url']);
+        $this->assertSame('/images/offices/real/satpas-polresta-banyumas-purwokerto.webp', $satpasBanyumas['photo_url']);
         $dindukcapilBanyumas = $pwtOffices->firstWhere('slug', 'dindukcapil-kabupaten-banyumas-purwokerto');
-        $this->assertSame('/images/offices/real/dindukcapil-kabupaten-banyumas-purwokerto.jpg', $dindukcapilBanyumas['photo_url']);
+        $this->assertSame('/images/offices/real/dindukcapil-kabupaten-banyumas-purwokerto.webp', $dindukcapilBanyumas['photo_url']);
 
         $surabaya = $this->getJson('/api/peta/search?city=Surabaya')->assertOk();
         $surabayaOffices = collect($surabaya->json('offices'));
         $siolaSurabaya = $surabayaOffices->firstWhere('slug', 'mpp-siola-surabaya');
         $this->assertSame('wikimedia_commons', $siolaSurabaya['photo_status']);
-        $this->assertSame('/images/offices/real/mpp-siola-surabaya.jpg', $siolaSurabaya['photo_url']);
+        $this->assertSame('/images/offices/real/mpp-siola-surabaya.webp', $siolaSurabaya['photo_url']);
         $satpasSurabaya = $surabayaOffices->firstWhere('slug', 'satpas-colombo-surabaya');
         $this->assertSame('wikimedia_commons', $satpasSurabaya['photo_status']);
-        $this->assertSame('/images/offices/real/satpas-colombo-surabaya.jpg', $satpasSurabaya['photo_url']);
+        $this->assertSame('/images/offices/real/satpas-colombo-surabaya.webp', $satpasSurabaya['photo_url']);
         $this->assertStringContainsString('Wikimedia Commons', (string) $satpasSurabaya['photo_attribution']);
     }
 
@@ -269,18 +269,18 @@ class PublicServiceMapFlowTest extends TestCase
         $mppManado = collect($miangas->json('offices'))->firstWhere('slug', 'mpp-kota-manado');
         $this->assertNotNull($mppManado);
         $this->assertGreaterThan(1.0, (float) $mppManado['lat']);
-        $this->assertSame('/images/offices/real/mpp-kota-manado.jpg', $mppManado['photo_url']);
+        $this->assertSame('/images/offices/real/mpp-kota-manado.webp', $mppManado['photo_url']);
 
         $denpasar = $this->getJson('/api/peta/search?city=Denpasar')->assertOk();
         $mppDenpasar = collect($denpasar->json('offices'))->firstWhere('slug', 'mpp-sewaka-dharma-denpasar');
         $this->assertNotNull($mppDenpasar);
         $this->assertSame('wikimedia_commons', $mppDenpasar['photo_status']);
-        $this->assertSame('/images/offices/real/mpp-sewaka-dharma-denpasar.jpg', $mppDenpasar['photo_url']);
+        $this->assertSame('/images/offices/real/mpp-sewaka-dharma-denpasar.webp', $mppDenpasar['photo_url']);
 
         $palembang = $this->getJson('/api/peta/search?city=Palembang')->assertOk();
         $mppPalembang = collect($palembang->json('offices'))->firstWhere('slug', 'mpp-kota-palembang');
         $this->assertNotNull($mppPalembang);
         $this->assertSame('official_gov', $mppPalembang['photo_status']);
-        $this->assertSame('/images/offices/real/mpp-kota-palembang.jpg', $mppPalembang['photo_url']);
+        $this->assertSame('/images/offices/real/mpp-kota-palembang.webp', $mppPalembang['photo_url']);
     }
 }

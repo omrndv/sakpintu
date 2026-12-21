@@ -1,8 +1,3 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
-
 let homeLeafletPromise = null;
 window.__loadHomeLeaflet = () => {
     if (!homeLeafletPromise) {
@@ -12,262 +7,119 @@ window.__loadHomeLeaflet = () => {
 };
 window.dispatchEvent(new CustomEvent('sakpintu:home-leaflet-loader-ready'));
 
-function initHomeGsap() {
+function initHomeAnimations() {
     const root = document.querySelector('[data-home-gsap-root]');
     if (!root) return;
 
-    if (document.documentElement.classList.contains('mode-nyaman')) {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || document.documentElement.classList.contains('mode-nyaman')) {
         return;
     }
 
-    const ctx = gsap.context(() => {
-        const heroItems = gsap.utils.toArray('[data-gsap-hero-item]');
-        if (heroItems.length) {
-            gsap.from(heroItems, {
-                y: 14,
-                duration: 0.55,
-                stagger: 0.065,
-                ease: 'power3.out',
-                clearProps: 'transform',
-            });
-        }
-
-        document.querySelectorAll('[data-gsap-count]').forEach((el) => {
-            const target = Number(el.getAttribute('data-gsap-count'));
-            const suffix = el.getAttribute('data-gsap-suffix') || '';
-            if (!Number.isFinite(target) || target <= 0) return;
-
-            const counter = { val: 0 };
-            gsap.to(counter, {
-                val: target,
-                duration: 1.25,
-                delay: 0.35,
-                ease: 'power2.out',
-                onUpdate: () => {
-                    el.textContent = `${Math.round(counter.val)}${suffix}`;
-                },
+    const animateIn = (nodes, { y = 18, x = 0, duration = 520, stagger = 55 } = {}) => {
+        const list = Array.from(nodes);
+        if (!list.length) return;
+        list.forEach((el, idx) => {
+            el.style.opacity = '0';
+            el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            el.style.transition = `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${idx * stagger}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${idx * stagger}ms`;
+        });
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                list.forEach((el) => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translate3d(0, 0, 0)';
+                });
+                const totalMs = duration + list.length * stagger + 80;
+                setTimeout(() => {
+                    list.forEach((el) => {
+                        el.style.transition = '';
+                        el.style.transform = '';
+                        el.style.opacity = '';
+                    });
+                }, totalMs);
             });
         });
+    };
 
-        const instSection = document.querySelector('[data-gsap-section="institutions"]');
-        if (instSection) {
-            const items = instSection.querySelectorAll('[data-gsap-inst]');
-            gsap.from(items, {
-                y: 18,
-                opacity: 0,
-                duration: 0.55,
-                stagger: 0.06,
-                ease: 'power2.out',
-                clearProps: 'transform,opacity',
-                scrollTrigger: {
-                    trigger: instSection,
-                    start: 'top 86%',
-                    once: true,
-                },
-            });
-        }
+    const heroItems = root.querySelectorAll('[data-gsap-hero-item]');
+    if (heroItems.length) {
+        animateIn(heroItems, { y: 12, duration: 480, stagger: 55 });
+    }
 
-        const featSection = document.querySelector('[data-gsap-section="features"]');
-        if (featSection) {
-            const headerEls = featSection.querySelectorAll('[data-gsap-feature-header]');
-            const tabEls = featSection.querySelectorAll('[data-gsap-feature-tab]');
-            const cardEls = featSection.querySelectorAll('[data-gsap-feature-card]');
+    root.querySelectorAll('[data-gsap-count]').forEach((el) => {
+        const target = Number(el.getAttribute('data-gsap-count'));
+        const suffix = el.getAttribute('data-gsap-suffix') || '';
+        if (!Number.isFinite(target) || target <= 0) return;
 
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: featSection,
-                    start: 'top 82%',
-                    once: true,
-                },
-            });
+        const duration = 950;
+        const startDelay = 250;
+        setTimeout(() => {
+            const start = performance.now();
+            const tick = (now) => {
+                const progress = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = `${Math.round(target * eased)}${suffix}`;
+                if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        }, startDelay);
+    });
 
-            if (headerEls.length) {
-                tl.from(headerEls, {
-                    y: 22,
-                    opacity: 0,
-                    duration: 0.6,
-                    stagger: 0.07,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
+    const sectionSpecs = [
+        { selector: '[data-gsap-section="institutions"]', items: '[data-gsap-inst]', y: 16, stagger: 45 },
+        { selector: '[data-gsap-section="features"]', items: '[data-gsap-feature-header], [data-gsap-feature-tab], [data-gsap-feature-card]', y: 20, stagger: 50 },
+        { selector: '[data-gsap-section="radar"]', items: '[data-gsap-radar-map], [data-gsap-radar-copy], [data-gsap-legend]', y: 18, stagger: 55 },
+        { selector: '[data-gsap-section="usecases"]', items: '[data-gsap-usecase-header], [data-gsap-usecase-card]', y: 22, stagger: 55 },
+        { selector: '[data-gsap-section="faq"]', items: '[data-gsap-faq-left], [data-gsap-faq-right]', y: 20, stagger: 70 },
+    ];
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const spec = sectionSpecs.find((s) => entry.target.matches(s.selector));
+                    if (spec) {
+                        const nodes = entry.target.querySelectorAll(spec.items);
+                        animateIn(nodes, { y: spec.y, duration: 540, stagger: spec.stagger });
+                    }
+                    observer.unobserve(entry.target);
                 });
-            }
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
 
-            if (tabEls.length) {
-                tl.from(tabEls, {
-                    y: 14,
-                    opacity: 0,
-                    duration: 0.45,
-                    stagger: 0.05,
-                    ease: 'power2.out',
-                    clearProps: 'transform,opacity',
-                }, '-=0.3');
-            }
-
-            if (cardEls.length) {
-                tl.from(cardEls, {
-                    y: 26,
-                    opacity: 0,
-                    scale: 0.98,
-                    duration: 0.65,
-                    stagger: 0.09,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                }, '-=0.25');
-            }
-
-            const panel = featSection.querySelector('[data-gsap-feature-panel]');
-            if (panel) {
-                tabEls.forEach((tabBtn) => {
-                    tabBtn.addEventListener('click', () => {
-                        if (document.documentElement.classList.contains('mode-nyaman')) return;
-                        gsap.fromTo(
-                            panel.querySelectorAll('[data-gsap-feature-card]'),
-                            { y: 12, opacity: 0.35 },
-                            {
-                                y: 0,
-                                opacity: 1,
-                                duration: 0.36,
-                                stagger: 0.04,
-                                ease: 'power2.out',
-                                overwrite: 'auto',
-                                clearProps: 'transform,opacity',
-                            }
-                        );
-                    });
+        sectionSpecs.forEach((spec) => {
+            const section = root.querySelector(spec.selector);
+            if (!section) return;
+            const rect = section.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) {
+                animateIn(section.querySelectorAll(spec.items), { y: spec.y, duration: 540, stagger: spec.stagger });
+            } else {
+                section.querySelectorAll(spec.items).forEach((el) => {
+                    el.style.opacity = '0';
+                    el.style.transform = `translate3d(0, ${spec.y}px, 0)`;
                 });
+                observer.observe(section);
             }
-        }
+        });
+    }
 
-        const radarSection = document.querySelector('[data-gsap-section="radar"]');
-        if (radarSection) {
-            const mapCol = radarSection.querySelector('[data-gsap-radar-map]');
-            const copyCol = radarSection.querySelector('[data-gsap-radar-copy]');
-            const legends = radarSection.querySelectorAll('[data-gsap-legend]');
-
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: radarSection,
-                    start: 'top 80%',
-                    once: true,
-                },
+    const featSection = root.querySelector('[data-gsap-section="features"]');
+    const panel = featSection?.querySelector('[data-gsap-feature-panel]');
+    if (featSection && panel) {
+        featSection.querySelectorAll('[data-gsap-feature-tab]').forEach((tabBtn) => {
+            tabBtn.addEventListener('click', () => {
+                if (document.documentElement.classList.contains('mode-nyaman')) return;
+                animateIn(panel.querySelectorAll('[data-gsap-feature-card]'), { y: 10, duration: 280, stagger: 35 });
             });
-
-            if (mapCol) {
-                tl.from(mapCol, {
-                    x: -26,
-                    scale: 0.98,
-                    opacity: 0,
-                    duration: 0.75,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                });
-            }
-
-            if (copyCol) {
-                tl.from(copyCol, {
-                    x: 26,
-                    opacity: 0,
-                    duration: 0.72,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                }, '-=0.55');
-            }
-
-            if (legends.length) {
-                tl.from(legends, {
-                    y: 12,
-                    opacity: 0,
-                    duration: 0.42,
-                    stagger: 0.05,
-                    ease: 'power2.out',
-                    clearProps: 'transform,opacity',
-                }, '-=0.35');
-            }
-        }
-
-        const usecaseSection = document.querySelector('[data-gsap-section="usecases"]');
-        if (usecaseSection) {
-            const headerEls = usecaseSection.querySelectorAll('[data-gsap-usecase-header]');
-            const cards = usecaseSection.querySelectorAll('[data-gsap-usecase-card]');
-
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: usecaseSection,
-                    start: 'top 82%',
-                    once: true,
-                },
-            });
-
-            if (headerEls.length) {
-                tl.from(headerEls, {
-                    y: 20,
-                    opacity: 0,
-                    duration: 0.58,
-                    stagger: 0.07,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                });
-            }
-
-            if (cards.length) {
-                tl.from(cards, {
-                    y: 32,
-                    scale: 0.97,
-                    opacity: 0,
-                    duration: 0.65,
-                    stagger: 0.09,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                }, '-=0.3');
-            }
-        }
-
-        const faqSection = document.querySelector('[data-gsap-section="faq"]');
-        if (faqSection) {
-            const leftCol = faqSection.querySelector('[data-gsap-faq-left]');
-            const rightCol = faqSection.querySelector('[data-gsap-faq-right]');
-
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: faqSection,
-                    start: 'top 82%',
-                    once: true,
-                },
-            });
-
-            if (leftCol) {
-                tl.from(leftCol, {
-                    y: 24,
-                    opacity: 0,
-                    duration: 0.65,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                });
-            }
-
-            if (rightCol) {
-                tl.from(rightCol, {
-                    y: 28,
-                    opacity: 0,
-                    duration: 0.68,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                }, '-=0.45');
-            }
-        }
-    }, root);
-
-    window.addEventListener('load', () => {
-        ScrollTrigger.refresh();
-    }, { once: true });
-
-    window.addEventListener('pagehide', () => {
-        ctx.revert();
-    }, { once: true });
+        });
+    }
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHomeGsap, { once: true });
+    document.addEventListener('DOMContentLoaded', initHomeAnimations, { once: true });
 } else {
-    initHomeGsap();
+    initHomeAnimations();
 }

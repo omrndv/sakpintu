@@ -126,8 +126,8 @@
                 $institutionLogos = [
                     ['name' => 'Dukcapil', 'scope' => 'e-KTP & KK', 'logo' => 'images/institutions/kemendagri.webp', 'alt' => 'Logo Kemendagri Dukcapil', 'wide' => false, 'w' => 28, 'h' => 28],
                     ['name' => 'Polri', 'scope' => 'STPLK & SKCK', 'logo' => 'images/institutions/polri.webp', 'alt' => 'Logo Kepolisian Negara RI', 'wide' => false, 'w' => 28, 'h' => 28],
-                    ['name' => 'Imigrasi', 'scope' => 'Paspor RI', 'logo' => 'images/institutions/imigrasi.svg', 'alt' => 'Logo Direktorat Jenderal Imigrasi', 'wide' => false, 'w' => 28, 'h' => 28],
-                    ['name' => 'Korlantas', 'scope' => 'SIM & Samsat', 'logo' => 'images/institutions/korlantas.svg', 'alt' => 'Logo Korlantas Polri', 'wide' => false, 'w' => 28, 'h' => 28],
+                    ['name' => 'Imigrasi', 'scope' => 'Paspor RI', 'logo' => 'images/institutions/imigrasi.webp', 'alt' => 'Logo Direktorat Jenderal Imigrasi', 'wide' => false, 'w' => 28, 'h' => 28],
+                    ['name' => 'Korlantas', 'scope' => 'SIM & Samsat', 'logo' => 'images/institutions/korlantas.webp', 'alt' => 'Logo Korlantas Polri', 'wide' => false, 'w' => 28, 'h' => 28],
                     ['name' => 'OSS · BKPM', 'scope' => 'NIB UMKM', 'logo' => 'images/institutions/bkpm.png', 'alt' => 'Logo Kementerian Investasi / BKPM', 'wide' => true, 'w' => 68, 'h' => 20],
                     ['name' => 'Ombudsman RI', 'scope' => 'Pengawasan', 'logo' => 'images/institutions/ombudsman.svg', 'alt' => 'Logo Ombudsman Republik Indonesia', 'wide' => true, 'w' => 68, 'h' => 20],
                 ];
@@ -179,8 +179,7 @@
                     badge: 'Tampilan simpel & 3D',
                     statLabel: 'Yang Anda dapatkan',
                     statVal: '1 hari selesai',
-                    items: ['Pilih berkas yang hilang hanya lewat ketukan layar', 'Urutan kantor otomatis tersusun agar tidak ditolak loket', 'Mode ringkas untuk cek checklist saat sudah di jalan'],
-                    photo: '{{ asset('images/feature-citizen.jpg') }}'
+                    items: ['Pilih berkas yang hilang hanya lewat ketukan layar', 'Urutan kantor otomatis tersusun agar tidak ditolak loket', 'Mode ringkas untuk cek checklist saat sudah di jalan']
                 },
                 peta: {
                     kicker: 'Pilih kantor terdekat & bersih',
@@ -191,8 +190,7 @@
                     badge: '24 instansi · 5 kota',
                     statLabel: 'Skor MPP Semarang',
                     statVal: '96% bersih',
-                    items: ['Rute otomatis untuk motor, mobil, atau jalan kaki', 'Info kendala loket terbaru (misal blanko habis atau antre)', 'Rute alternatif otomatis jika kantor yang dituju tutup'],
-                    photo: '{{ asset('images/offices/mpp.jpg') }}'
+                    items: ['Rute otomatis untuk motor, mobil, atau jalan kaki', 'Info kendala loket terbaru (misal blanko habis atau antre)', 'Rute alternatif otomatis jika kantor yang dituju tutup']
                 },
                 berkas: {
                     kicker: 'Privasi aman di HP Anda',
@@ -203,8 +201,7 @@
                     badge: 'Tidak diunggah ke server',
                     statLabel: 'Target ukuran',
                     statVal: '≤ 200 KB',
-                    items: ['Deteksi otomatis foto buram dan kurang cahaya', 'Kompres 1-klik siap unggah ke M-Paspor atau IKD', 'Buat & cetak PDF surat resmi ukuran A4 siap tanda tangan'],
-                    photo: '{{ asset('images/offices/dukcapil.jpg') }}'
+                    items: ['Deteksi otomatis foto buram dan kurang cahaya', 'Kompres 1-klik siap unggah ke M-Paspor atau IKD', 'Buat & cetak PDF surat resmi ukuran A4 siap tanda tangan']
                 },
                 saka: {
                     kicker: 'Pemandu suara & tanya jawab',
@@ -215,8 +212,7 @@
                     badge: '13 panduan · Suara AI',
                     statLabel: 'Akses warga',
                     statVal: 'Tanpa login',
-                    items: ['Panduan suara & sorot layar otomatis lintas halaman', 'Bisa langsung disambungkan ke petugas CS manusia', 'Latihan 3 simulasi kasus sebelum datang ke loket'],
-                    photo: '{{ asset('images/offices/satpas.jpg') }}'
+                    items: ['Panduan suara & sorot layar otomatis lintas halaman', 'Bisa langsung disambungkan ke petugas CS manusia', 'Latihan 3 simulasi kasus sebelum datang ke loket']
                 }
             }
         }"
@@ -397,6 +393,11 @@
             mppImg: '{{ asset('images/offices/mpp-thumb.webp') }}',
             dukcapilImg: '{{ asset('images/offices/dukcapil-thumb.webp') }}',
             satpasImg: '{{ asset('images/offices/satpas-thumb.webp') }}',
+            mapSemarang: '{{ asset('images/maps/home-semarang.webp') }}',
+            mapJakarta: '{{ asset('images/maps/home-jakarta.webp') }}',
+            mapBandung: '{{ asset('images/maps/home-bandung.webp') }}',
+            mapSurabaya: '{{ asset('images/maps/home-surabaya.webp') }}',
+            mapYogyakarta: '{{ asset('images/maps/home-yogyakarta.webp') }}',
         })"
         class="border-y border-[#17191A]/[0.08] bg-[#F2F1EC] py-20 sm:py-24 lg:py-32"
     >
@@ -405,12 +406,82 @@
 
                 <div data-gsap-radar-map class="lg:col-span-6">
                     <div class="relative isolate z-0 overflow-hidden rounded-2xl border border-[#17191A]/10 bg-[#EAE9E4] shadow-[0_12px_32px_-16px_rgba(23,25,26,0.14)]">
-                        <div x-ref="homeMapCanvas" class="h-[380px] w-full sm:h-[420px]"></div>
+                        <div class="relative h-[380px] w-full overflow-hidden sm:h-[420px]">
+                            <template x-if="!interactiveMode">
+                                <div class="absolute top-1/2 left-1/2 aspect-[3/2] min-h-full min-w-full -translate-x-1/2 -translate-y-1/2">
+                                    <img
+                                        :src="cityData[selectedCity].staticImg"
+                                        :alt="`Peta Radar ${selectedCity}`"
+                                        width="720"
+                                        height="480"
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="h-full w-full select-none object-cover"
+                                    >
+                                    <svg
+                                        class="pointer-events-none absolute inset-0 h-full w-full"
+                                        viewBox="0 0 100 100"
+                                        preserveAspectRatio="none"
+                                        aria-hidden="true"
+                                    >
+                                        <polyline
+                                            :points="routePolylinePoints()"
+                                            fill="none"
+                                            stroke="#00703C"
+                                            stroke-width="0.85"
+                                            stroke-opacity="0.7"
+                                            stroke-dasharray="1.8 2.1"
+                                            vector-effect="non-scaling-stroke"
+                                            style="stroke-width: 3px; stroke-dasharray: 6 8;"
+                                        />
+                                    </svg>
+                                    <template x-for="pin in cityData[selectedCity].pins" :key="`${selectedCity}-${pin.key}`">
+                                        <button
+                                            type="button"
+                                            @click="selectStaticPin(pin.key)"
+                                            :style="`left:${pin.x}%; top:${pin.y}%;`"
+                                            :class="pin.key === activePinKey ? 'z-20 scale-110' : 'z-10 hover:scale-105'"
+                                            class="absolute -translate-x-1/2 -translate-y-[68%] flex flex-col items-center transition-transform duration-150 focus:outline-none"
+                                            :aria-label="`${pin.name} ${pin.rate}%`"
+                                        >
+                                            <span
+                                                class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 shadow-[0_6px_16px_-4px_rgba(23,25,26,0.28)]"
+                                                :style="`border: 2.5px solid ${pin.color};`"
+                                            >
+                                                <template x-if="pin.photo">
+                                                    <img :src="pin.photo" :alt="pin.short" width="32" height="32" loading="lazy" decoding="async" class="h-full w-full rounded-full object-cover">
+                                                </template>
+                                                <template x-if="!pin.photo">
+                                                    <span class="flex h-full w-full items-center justify-center rounded-full text-[11px] font-bold text-white" :style="`background:${pin.color};`">!</span>
+                                                </template>
+                                            </span>
+                                            <span
+                                                class="mt-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] font-medium text-white shadow-[0_2px_6px_rgba(0,0,0,0.16)]"
+                                                :style="`background:${pin.key === activePinKey ? '#17191A' : 'rgba(23,25,26,0.88)'};`"
+                                                x-text="`${pin.short} ${pin.rate}%`"
+                                            ></span>
+                                        </button>
+                                    </template>
+                                </div>
+                            </template>
+                            <div x-show="interactiveMode" x-ref="homeMapCanvas" class="h-full w-full"></div>
+                        </div>
 
                         <div class="pointer-events-none absolute top-4 left-4 z-[450] inline-flex items-center gap-2 rounded-lg border border-[#17191A]/10 bg-white/95 px-3 py-1.5 text-[0.75rem] font-medium text-[#17191A] shadow-xs backdrop-blur-xs">
                             <span class="h-2 w-2 rounded-full bg-[#00703C]"></span>
                             <span x-text="`Peta Radar · ${selectedCity}`"></span>
                         </div>
+
+                        <button
+                            type="button"
+                            x-show="!interactiveMode"
+                            @click="enableInteractiveMap()"
+                            :disabled="loadingMap"
+                            class="absolute top-4 right-4 z-[450] inline-flex items-center gap-1.5 rounded-lg border border-[#17191A]/10 bg-white/95 px-2.5 py-1.5 text-[0.72rem] font-medium text-[#17191A] shadow-xs backdrop-blur-xs transition-colors hover:bg-white"
+                        >
+                            <i data-lucide="maximize-2" class="h-3.5 w-3.5 text-[#00703C]"></i>
+                            <span x-text="loadingMap ? 'Memuat...' : 'Geser peta'"></span>
+                        </button>
 
                         <div class="absolute inset-x-4 bottom-4 z-[450] rounded-xl border border-[#17191A]/10 bg-white/95 p-4 shadow-md backdrop-blur-md">
                             <div class="flex items-start justify-between gap-3">
@@ -643,59 +714,66 @@
                 selectedCity: 'Semarang',
                 selectedGoal: 'dompet hilang',
                 activePinKey: 'mpp',
+                interactiveMode: false,
+                loadingMap: false,
                 map: null,
                 markers: [],
                 routeLine: null,
 
                 cityData: {
                     Semarang: {
+                        staticImg: imgs.mapSemarang,
                         center: [-6.9935, 110.4285],
                         zoom: 12.6,
                         pins: [
-                            { key: 'mpp', short: 'MPP', name: 'Mal Pelayanan Publik (MPP) Semarang', rate: 96, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.9825, lng: 110.4126, photo: imgs.mppImg, note: 'Antrean digital tertib, layanan Adminduk & OSS gratis Rp 0.' },
-                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Kota Semarang', rate: 92, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.9950, lng: 110.4437, photo: imgs.dukcapilImg, note: 'Cetak ulang e-KTP & KK gratis 100%, bawa STPLK jika hilang.' },
-                            { key: 'satpas', short: 'Satpas', name: 'Satpas Polrestabes Semarang', rate: 76, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -7.0160, lng: 110.4538, photo: imgs.satpasImg, note: 'Bayar PNBP resmi lewat BRI VA, waspadai calo di area luar.' },
-                            { key: 'polsek', short: 'Polsek', name: 'Polsek Tembalang (SPKT & SKCK)', rate: 58, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -7.0330, lng: 110.4280, photo: '', note: 'Waspadai pungutan tidak resmi untuk STPLK yang seharusnya Rp 0.' },
+                            { key: 'mpp', short: 'MPP', name: 'Mal Pelayanan Publik (MPP) Semarang', rate: 96, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.9825, lng: 110.4126, x: 41.67, y: 27.48, photo: imgs.mppImg, note: 'Antrean digital tertib, layanan Adminduk & OSS gratis Rp 0.' },
+                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Kota Semarang', rate: 92, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.9950, lng: 110.4437, x: 54.25, y: 35.12, photo: imgs.dukcapilImg, note: 'Cetak ulang e-KTP & KK gratis 100%, bawa STPLK jika hilang.' },
+                            { key: 'satpas', short: 'Satpas', name: 'Satpas Polrestabes Semarang', rate: 76, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -7.0160, lng: 110.4538, x: 58.33, y: 47.96, photo: imgs.satpasImg, note: 'Bayar PNBP resmi lewat BRI VA, waspadai calo di area luar.' },
+                            { key: 'polsek', short: 'Polsek', name: 'Polsek Tembalang (SPKT & SKCK)', rate: 58, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -7.0330, lng: 110.4280, x: 47.90, y: 58.35, photo: '', note: 'Waspadai pungutan tidak resmi untuk STPLK yang seharusnya Rp 0.' },
                         ],
                     },
                     Jakarta: {
+                        staticImg: imgs.mapJakarta,
                         center: [-6.2088, 106.8456],
                         zoom: 12.2,
                         pins: [
-                            { key: 'mpp', short: 'MPP', name: 'Mal Pelayanan Publik DKI Jakarta', rate: 95, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.2215, lng: 106.8325, photo: imgs.mppImg, note: 'Layanan terpadu KTP, OSS, & izin usaha gratis dan transparan.' },
-                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Provinsi DKI Jakarta', rate: 91, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.1785, lng: 106.7985, photo: imgs.dukcapilImg, note: 'Pelayanan Adminduk cepat & tanpa pungutan.' },
-                            { key: 'satpas', short: 'Satpas', name: 'Satpas SIM Daan Mogot', rate: 74, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -6.1610, lng: 106.7590, photo: imgs.satpasImg, note: 'Gunakan loket resmi BRI, hindari calo di luar gerbang.' },
-                            { key: 'polsek', short: 'Polsek', name: 'SPKT Polsek Metro Setiabudi', rate: 62, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -6.2125, lng: 106.8275, photo: '', note: 'Surat kehilangan STPLK gratis Rp 0 sesuai aturan.' },
+                            { key: 'mpp', short: 'MPP', name: 'Mal Pelayanan Publik DKI Jakarta', rate: 95, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.2215, lng: 106.8325, x: 64.87, y: 61.38, photo: imgs.mppImg, note: 'Layanan terpadu KTP, OSS, & izin usaha gratis dan transparan.' },
+                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Provinsi DKI Jakarta', rate: 91, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.1785, lng: 106.7985, x: 51.11, y: 35.13, photo: imgs.dukcapilImg, note: 'Pelayanan Adminduk cepat & tanpa pungutan.' },
+                            { key: 'satpas', short: 'Satpas', name: 'Satpas SIM Daan Mogot', rate: 74, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -6.1610, lng: 106.7590, x: 35.13, y: 24.45, photo: imgs.satpasImg, note: 'Gunakan loket resmi BRI, hindari calo di luar gerbang.' },
+                            { key: 'polsek', short: 'Polsek', name: 'SPKT Polsek Metro Setiabudi', rate: 62, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -6.2125, lng: 106.8275, x: 62.84, y: 55.89, photo: '', note: 'Surat kehilangan STPLK gratis Rp 0 sesuai aturan.' },
                         ],
                     },
                     Bandung: {
+                        staticImg: imgs.mapBandung,
                         center: [-6.9175, 107.6191],
                         zoom: 12.6,
                         pins: [
-                            { key: 'mpp', short: 'MPP', name: 'Mal Pelayanan Publik Kota Bandung', rate: 96, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.9125, lng: 107.6305, photo: imgs.mppImg, note: 'Antrean online rapi & bebas pungli.' },
-                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Kota Bandung', rate: 90, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.9165, lng: 107.6245, photo: imgs.dukcapilImg, note: 'Cetak e-KTP & KK gratis 100%.' },
-                            { key: 'satpas', short: 'Satpas', name: 'Satpas Polrestabes Bandung', rate: 78, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -6.9142, lng: 107.6102, photo: imgs.satpasImg, note: 'Pastikan bayar PNBP resmi di kasir bank.' },
-                            { key: 'polsek', short: 'Polsek', name: 'SPKT Polsek Coblong', rate: 60, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -6.8895, lng: 107.6145, photo: '', note: 'Penerbitan STPLK resmi Rp 0.' },
+                            { key: 'mpp', short: 'MPP', name: 'Mal Pelayanan Publik Kota Bandung', rate: 96, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.9125, lng: 107.6305, x: 58.21, y: 54.53, photo: imgs.mppImg, note: 'Antrean online rapi & bebas pungli.' },
+                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Kota Bandung', rate: 90, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -6.9165, lng: 107.6245, x: 53.36, y: 59.42, photo: imgs.dukcapilImg, note: 'Cetak e-KTP & KK gratis 100%.' },
+                            { key: 'satpas', short: 'Satpas', name: 'Satpas Polrestabes Bandung', rate: 78, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -6.9142, lng: 107.6102, x: 41.79, y: 56.61, photo: imgs.satpasImg, note: 'Pastikan bayar PNBP resmi di kasir bank.' },
+                            { key: 'polsek', short: 'Polsek', name: 'SPKT Polsek Coblong', rate: 60, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -6.8895, lng: 107.6145, x: 45.27, y: 26.41, photo: '', note: 'Penerbitan STPLK resmi Rp 0.' },
                         ],
                     },
                     Surabaya: {
+                        staticImg: imgs.mapSurabaya,
                         center: [-7.2575, 112.7521],
                         zoom: 12.5,
                         pins: [
-                            { key: 'mpp', short: 'MPP', name: 'MPP Siola Kota Surabaya', rate: 97, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -7.2563, lng: 112.7378, photo: imgs.mppImg, note: 'Salah satu MPP tercepat & terbersih di Indonesia.' },
-                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Kota Surabaya', rate: 93, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -7.2565, lng: 112.7385, photo: imgs.dukcapilImg, note: 'Layanan Adminduk digital Klampid New Generation gratis.' },
-                            { key: 'satpas', short: 'Satpas', name: 'Satpas Colombo Surabaya', rate: 79, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -7.2325, lng: 112.7275, photo: imgs.satpasImg, note: 'Ikuti antrean resmi & pembayaran BRI VA.' },
-                            { key: 'polsek', short: 'Polsek', name: 'SPKT Polsek Gubeng', rate: 64, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -7.2745, lng: 112.7545, photo: '', note: 'Surat kehilangan STPLK gratis Rp 0.' },
+                            { key: 'mpp', short: 'MPP', name: 'MPP Siola Kota Surabaya', rate: 97, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -7.2563, lng: 112.7378, x: 47.41, y: 46.34, photo: imgs.mppImg, note: 'Salah satu MPP tercepat & terbersih di Indonesia.' },
+                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Kota Surabaya', rate: 93, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -7.2565, lng: 112.7385, x: 47.98, y: 46.59, photo: imgs.dukcapilImg, note: 'Layanan Adminduk digital Klampid New Generation gratis.' },
+                            { key: 'satpas', short: 'Satpas', name: 'Satpas Colombo Surabaya', rate: 79, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -7.2325, lng: 112.7275, x: 39.08, y: 17.22, photo: imgs.satpasImg, note: 'Ikuti antrean resmi & pembayaran BRI VA.' },
+                            { key: 'polsek', short: 'Polsek', name: 'SPKT Polsek Gubeng', rate: 64, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -7.2745, lng: 112.7545, x: 60.92, y: 68.61, photo: '', note: 'Surat kehilangan STPLK gratis Rp 0.' },
                         ],
                     },
                     Yogyakarta: {
+                        staticImg: imgs.mapYogyakarta,
                         center: [-7.7956, 110.3695],
                         zoom: 13,
                         pins: [
-                            { key: 'mpp', short: 'MPP', name: 'Mal Pelayanan Publik Kota Yogyakarta', rate: 96, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -7.8012, lng: 110.3910, photo: imgs.mppImg, note: 'Layanan ramah lansia, tertib, dan gratis.' },
-                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Kota Yogyakarta', rate: 94, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -7.8005, lng: 110.3915, photo: imgs.dukcapilImg, note: 'Cetak e-KTP & KK cepat tanpa biaya tambahan.' },
-                            { key: 'satpas', short: 'Satpas', name: 'Satpas Polresta Yogyakarta', rate: 82, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -7.8015, lng: 110.3648, photo: imgs.satpasImg, note: 'Pembayaran PNBP SIM transparan via loket bank.' },
-                            { key: 'polsek', short: 'Polsek', name: 'SPKT Polsek Gondokusuman', rate: 66, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -7.7835, lng: 110.3820, photo: '', note: 'STPLK resmi Rp 0.' },
+                            { key: 'mpp', short: 'MPP', name: 'Mal Pelayanan Publik Kota Yogyakarta', rate: 96, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -7.8012, lng: 110.3910, x: 60.40, y: 53.57, photo: imgs.mppImg, note: 'Layanan ramah lansia, tertib, dan gratis.' },
+                            { key: 'dukcapil', short: 'Dukcapil', name: 'Disdukcapil Kota Yogyakarta', rate: 94, color: '#00703C', badgeClass: 'bg-[#EAF4EE] text-[#005A30]', lat: -7.8005, lng: 110.3915, x: 60.80, y: 52.72, photo: imgs.dukcapilImg, note: 'Cetak e-KTP & KK cepat tanpa biaya tambahan.' },
+                            { key: 'satpas', short: 'Satpas', name: 'Satpas Polresta Yogyakarta', rate: 82, color: '#C27803', badgeClass: 'bg-amber-100 text-amber-900', lat: -7.8015, lng: 110.3648, x: 39.20, y: 53.94, photo: imgs.satpasImg, note: 'Pembayaran PNBP SIM transparan via loket bank.' },
+                            { key: 'polsek', short: 'Polsek', name: 'SPKT Polsek Gondokusuman', rate: 66, color: '#C81E1E', badgeClass: 'bg-red-100 text-red-900', lat: -7.7835, lng: 110.3820, x: 53.11, y: 31.89, photo: '', note: 'STPLK resmi Rp 0.' },
                         ],
                     },
                 },
@@ -705,9 +783,19 @@
                     return list.find((p) => p.key === this.activePinKey) || list[0];
                 },
 
-                init() {
-                    const ensureAndMount = async () => {
-                        if (this.map || !this.$refs.homeMapCanvas) return;
+                routePolylinePoints() {
+                    const list = this.cityData[this.selectedCity]?.pins || [];
+                    return list.map((p) => `${p.x},${p.y}`).join(' ');
+                },
+
+                selectStaticPin(key) {
+                    this.activePinKey = key;
+                },
+
+                async enableInteractiveMap() {
+                    if (this.interactiveMode || this.loadingMap) return;
+                    this.loadingMap = true;
+                    try {
                         if (!window.L) {
                             if (typeof window.__loadHomeLeaflet === 'function') {
                                 await window.__loadHomeLeaflet();
@@ -722,24 +810,16 @@
                                 });
                             }
                         }
-                        this.mountMap();
-                    };
-
-                    this.$nextTick(() => {
-                        if (this.map || !this.$refs.homeMapCanvas) return;
-                        if ('IntersectionObserver' in window) {
-                            const io = new IntersectionObserver((entries) => {
-                                if (entries.some((e) => e.isIntersecting)) {
-                                    io.disconnect();
-                                    ensureAndMount();
-                                }
-                            }, { rootMargin: '300px 0px' });
-                            io.observe(this.$refs.homeMapCanvas);
-                        } else {
-                            ensureAndMount();
-                        }
-                    });
+                        this.interactiveMode = true;
+                        this.$nextTick(() => {
+                            this.mountMap();
+                        });
+                    } finally {
+                        this.loadingMap = false;
+                    }
                 },
+
+                init() {},
 
                 mountMap() {
                     if (this.map || !this.$refs.homeMapCanvas || !window.L) return;
@@ -748,6 +828,7 @@
                     this.map = window.L.map(this.$refs.homeMapCanvas, {
                         center: cfg.center,
                         zoom: cfg.zoom,
+                        preferCanvas: true,
                         zoomControl: false,
                         attributionControl: false,
                         scrollWheelZoom: false,
@@ -761,6 +842,7 @@
                     }).addTo(this.map);
 
                     this.renderCityPins();
+                    requestAnimationFrame(() => this.map?.invalidateSize());
                 },
 
                 renderCityPins() {
@@ -828,6 +910,7 @@
                     this.activePinKey = 'mpp';
                     if (!this.map) return;
                     this.renderCityPins();
+                    requestAnimationFrame(() => this.map?.invalidateSize());
                 },
             }));
         });

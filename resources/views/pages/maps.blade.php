@@ -3,7 +3,9 @@
 @section('title', 'Peta Layanan Publik & Radar Pungli - SAKPINTU')
 
 @push('head')
-    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+    <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
+    <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+    <link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>
     <link rel="preconnect" href="https://router.project-osrm.org" crossorigin>
 @endpush
 
